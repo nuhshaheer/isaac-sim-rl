@@ -1,0 +1,126 @@
+# CLAUDE.md: instructions for AI agents working on isaac-sim-rl
+
+## What this project is
+
+Reinforcement learning for legged locomotion in NVIDIA Isaac Lab (Isaac Sim ecosystem). The goal is to own an
+RL training loop end to end. The plan is:
+
+1. Train a PPO policy on a stock locomotion task (ANYmal or Unitree).
+2. Train on an environment and reward function written in this repo.
+3. Run one controlled experiment, such as a domain-randomization ablation, a reward-shaping study or a
+   sample-efficiency study.
+
+The deliverable is a trained policy plus a measured finding about how it was trained.
+The full brief is in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
+
+The current state is always in [PROJECT_STATUS.md](PROJECT_STATUS.md). Do not rely on this file for status.
+
+## Reading order for a new agent
+
+Run `/catchup` first. It does all of this. Done by hand, the order is:
+
+1. [PROJECT_STATUS.md](PROJECT_STATUS.md): the authoritative current state.
+2. [TODO.md](TODO.md): prioritized next tasks.
+3. [docs/experiment_log.md](docs/experiment_log.md): every training and evaluation run.
+4. [docs/sessions/SESSION_LOG.md](docs/sessions/SESSION_LOG.md), then the newest session log. Read older logs only when needed.
+5. [docs/training_protocol.md](docs/training_protocol.md) and [docs/environment_setup.md](docs/environment_setup.md).
+6. [DECISIONS.md](DECISIONS.md) and [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
+
+Then check the documents against the code, logs and checkpoints. Documentation can be stale; evidence wins.
+
+## Session workflow
+
+- **Start:** `/catchup` (defined in [.claude/skills/catchup/SKILL.md](.claude/skills/catchup/SKILL.md)). It syncs from
+  GitHub safely (fetch, then fast-forward only), reads the docs, audits the project and summarizes the state and the next task.
+- **End:** `/wrap` (defined in [.claude/skills/wrap/SKILL.md](.claude/skills/wrap/SKILL.md)). It audits the project,
+  updates every affected document, writes or updates this session's log, validates, and gives the user exact
+  commands to commit and push.
+- Helper scripts live in `.claude/scripts/`. All are Bash: on Windows use the Bash tool (Git Bash), never PowerShell.
+  - `git_sync.sh` syncs from GitHub safely and never pushes.
+  - `check_docs.sh` checks documentation consistency.
+  - `audit_project.sh` is a read-only audit of Git state, environment, running jobs, training runs, artifacts and secrets.
+
+## Git rules (strict)
+
+- **Never push.** Never run `git push` in any form, and never publish to GitHub by any other route (no `gh` commands that
+  upload content). The user reviews and pushes every change from their own terminal. `.claude/settings.json` denies
+  `git push`, `git clean` and `git reset --hard` for the Bash and PowerShell tools. Do not work around the deny rules.
+- Never force anything: no force-push, no `git reset --hard`, no `git clean`, no `git checkout -- <file>` or
+  `git restore` on changes you did not make, and no `git stash drop`. Stop and ask instead.
+- Do not commit unless the user explicitly authorizes a local commit in the current session. By default,
+  leave changes uncommitted and unstaged, and give the user the commands.
+- Never `git add -A` or `git add .`. Name the files.
+- Uncommitted changes you did not make belong to the user. Preserve them and mention them.
+- Pulling is allowed only as a fast-forward when it is safe (`git_sync.sh` enforces this). Report divergence or
+  conflicts. Do not resolve them destructively.
+- Branch: `main`. Remote: `origin` = https://github.com/nuhshaheer-2007/isaac-sim-rl (private).
+
+## Evidence rules
+
+- Never invent training results, rewards, success rates, step counts, checkpoint contents or evaluation metrics.
+  Every number in the docs must come from a log, file or command output you saw, and must name its source
+  (experiment ID, file path or command).
+- A run that was launched has not necessarily finished. A run that finished has not necessarily learned the task.
+  A policy that trained is not evaluated until an evaluation under documented conditions has been run.
+- Use the status labels defined in [PROJECT_STATUS.md](PROJECT_STATUS.md): Verified; Implemented, unverified;
+  Training in progress; Trained, not evaluated; Evaluated; Planned; Blocked; Tentative.
+- Separate facts from hypotheses. Mark anything taken from external docs but not yet confirmed on this machine as
+  "untested here".
+
+## Compute and long-running jobs
+
+The GPU is an RTX 5070 Laptop GPU with 8 GB VRAM. That is below Isaac Sim's documented 16 GB baseline, so be conservative.
+
+- Before any GPU job, run `bash .claude/scripts/audit_project.sh` and check the JOBS section. Run one GPU job at a time.
+- **Allowed without asking:** syntax and import checks, unit tests, `--help` calls, and smoke tests that are headless,
+  use few environments and few iterations, and are expected to finish within about 5 minutes. Record the exact command.
+- **Ask the user first** for anything larger. Give the command, the expected duration and the expected VRAM use. Run
+  approved long jobs in the background with output written to a log file, and record them in
+  `docs/experiment_log.md` with status `running`.
+- Never stop, kill or restart a training or simulation process you did not start in this session without the user's
+  explicit authorization. If a run looks stuck, report it with evidence.
+- Never start a long training run just to understand the project.
+
+## Checkpoints, logs and experiment records
+
+- Training outputs (`logs/`, checkpoints, TensorBoard events, videos, exported policies) are **not** committed to Git.
+  See D-003 in [DECISIONS.md](DECISIONS.md). They live on disk, outside OneDrive where possible (D-006).
+- Never delete, move, rename or overwrite run folders, checkpoints, simulation assets or experiment records without the
+  user's explicit authorization.
+- Every run that produced checkpoints or TensorBoard events gets an entry in
+  [docs/experiment_log.md](docs/experiment_log.md), with its run-folder name, so that `audit_project.sh` can match it.
+  Smoke tests may be grouped into one entry.
+- An entry needs enough to reproduce the run:
+  - the code revision of this repo and of Isaac Lab
+  - the exact command and the folder it was run from
+  - the task ID, number of environments and seed(s)
+  - the config overrides and the location of the dumped config
+  - package versions (from the ENV section of the audit)
+  - the run folder and checkpoint paths
+- Record failed and abandoned runs too, with what went wrong. Failures are results.
+
+## Recording changes and problems
+
+- Configuration changes (task configs, rewards, hyperparameters, physics settings) go in the session log. If they
+  affect results, they also go in the experiment entry.
+- Significant technical choices get a numbered entry in [DECISIONS.md](DECISIONS.md). Never delete an old decision:
+  mark it `Superseded` and link to its replacement.
+- Bugs, instability and unresolved issues go in PROJECT_STATUS.md section 11 and in [TODO.md](TODO.md).
+  Failed approaches go in the session log and, if they are lessons, in PROJECT_BACKGROUND.md.
+
+## Coding conventions
+
+No project code exists yet. When it does:
+
+- Target Isaac Lab 3.0 and Python 3.12. Follow Isaac Lab's own config-class and task-registration patterns, and match
+  the style of surrounding code.
+- Keep project code, such as the custom task and its reward terms, in this repository. Isaac Lab itself stays in its own
+  checkout outside OneDrive (tentative, D-006).
+- Isaac Lab 3.0 changed quaternion order from WXYZ to XYZW. Check this when porting 2.x examples.
+- Note in PROJECT_STATUS.md and TODO.md any test or check added, or still missing, for new code.
+
+## Environment notes
+
+- The OS is Windows 11. This repo is inside OneDrive and its path contains spaces, so always quote paths.
+- Isaac Lab and Isaac Sim are **not installed yet**. See [docs/environment_setup.md](docs/environment_setup.md).
+- Set `ISAACLAB_PATH` to the Isaac Lab checkout once it exists. `audit_project.sh` uses it to report versions and runs.

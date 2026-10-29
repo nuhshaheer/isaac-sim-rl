@@ -1,0 +1,76 @@
+# isaac-sim-rl .gitignore
+# Covers what this project uses or plans to use: Isaac Lab 3.x (uv-managed Python 3.12),
+# RSL-RL / other RL libraries, TensorBoard, optional Weights & Biases, Isaac Sim / Omniverse.
+# Training outputs are NOT committed: record them in docs/experiment_log.md instead
+# (see DECISIONS.md D-003). To publish one final policy later, use Git LFS deliberately.
+
+# --- Secrets and private configuration (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+*credentials*.json
+.netrc
+wandb/settings
+.claude/local.env
+
+# --- Claude Code personal files (shared skills, scripts and settings.json ARE committed) ---
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- RL training and evaluation outputs (large, regenerable, machine-specific) ---
+logs/
+outputs/
+runs/
+wandb/
+videos/
+checkpoints/
+exported/
+events.out.tfevents.*
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.jit
+*.safetensors
+
+# --- Generated datasets and recordings ---
+*.hdf5
+*.h5
+*.npz
+*.mp4
+*.avi
+*.mkv
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env_isaaclab/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Isaac Sim / Omniverse local links and caches ---
+_isaac_sim
+_build/
+.cache/
+*.log
+
+# --- OS and editor clutter ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.swp
+*~
+.vscode/
+.idea/

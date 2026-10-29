@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git -C * push *)",
+      "Bash(git clean *)",
+      "Bash(git reset --hard *)",
+      "PowerShell(git push *)",
+      "PowerShell(git -C * push *)",
+      "PowerShell(git clean *)",
+      "PowerShell(git reset --hard *)"
+    ]
+  }
+}

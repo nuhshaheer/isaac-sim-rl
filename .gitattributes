@@ -1,0 +1,26 @@
+# Normalize line endings in the repository (LF), let Git convert for the OS on checkout.
+* text=auto
+
+# Shell and Python scripts must stay LF even on Windows, or bash/python fail ("\r: command not found").
+*.sh   text eol=lf
+*.py   text eol=lf
+# Windows batch files need CRLF.
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+
+# Text USD stays diffable; binary USD and model/media files are never converted or diffed as text.
+*.usda text
+*.usd  binary
+*.usdc binary
+*.usdz binary
+*.pt   binary
+*.pth  binary
+*.onnx binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.mp4  binary
+*.pdf  binary
+*.stl  binary
+*.obj  binary
