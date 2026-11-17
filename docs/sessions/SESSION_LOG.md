@@ -8,4 +8,5 @@ For the current state of the project, read [PROJECT_STATUS.md](../../PROJECT_STA
 
 | Date | Session log | Topic | Outcome |
 |---|---|---|---|
+| 2026-11-17 | [2026-11-17-catchup-and-mycobot-arm-pivot.md](2026-11-17-catchup-and-mycobot-arm-pivot.md) | Catch-up, GitHub account rename, myCobot 280 arm, Linux dual boot, effort estimate | Docs fixed for the rename; project switched from legged locomotion to the myCobot 280 arm (D-008); Windows-first proposed (D-009). No install or training yet; driver and adapter still needed |
 | 2026-10-29 | [2026-10-29-project-setup-and-handoff-workflow.md](2026-10-29-project-setup-and-handoff-workflow.md) | Git and GitHub setup, handoff documentation, `/catchup` and `/wrap` | Repo initialized; private GitHub repo created (nothing pushed); docs built from verified facts; skills and scripts implemented and tested. Isaac Lab not installed yet |

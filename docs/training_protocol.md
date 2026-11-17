@@ -1,6 +1,7 @@
 # Training and Evaluation Protocol
 
-**Status (2026-10-29): no training pipeline exists yet.** Nothing here has been run on this machine.
+**Status (2026-11-17): no training pipeline exists yet.** Nothing here has been run on this machine. Since 2026-11-17 the
+task is reaching with a 6-DOF arm, the user's myCobot 280, instead of legged locomotion (D-008).
 Each section is labeled **Planned** (the intended procedure, from Isaac Lab documentation or standard practice) or
 **Verified** (run and recorded). When a step is exercised, replace the plan with what actually worked, and cite the
 experiment ID.
@@ -10,7 +11,8 @@ experiment ID.
 | Component | Status |
 |---|---|
 | Simulator / Isaac Lab install | Planned (see [environment_setup.md](environment_setup.md)) |
-| Task / environment | Planned (stock locomotion task not chosen) |
+| Task / environment | Planned: a stock Franka reach task first, then a myCobot 280 reach task written in this repo (D-008) |
+| Real robot | Planned: the myCobot 280, blocked until it has a power adapter and cable (section 17) |
 | Training entry point | Planned |
 | Evaluation entry point | Planned |
 | Project code in this repo | None |
@@ -35,7 +37,8 @@ uv run isaaclab play --rl_library rsl_rl --task <TASK_ID> --viz newton_gl
 
 ## 3. Task, observation and action spaces (Planned)
 
-The task is not chosen. When it is, copy the following from its config file, citing the file path and Isaac Lab revision:
+The stock task is not confirmed yet (a Franka reach task is planned; Isaac Lab 2.x had `Isaac-Reach-Franka-v0`, and 3.0
+is untested here). When it is, copy the following from its config file, citing the file path and Isaac Lab revision:
 
 - the task ID and the environment config class
 - the observation terms, with dimensions and noise
@@ -62,8 +65,10 @@ Record the physics `dt`, the control decimation and the resulting policy frequen
 
 ## 7. Randomization and domain randomization (Planned)
 
-Record the randomized quantities and their ranges (friction, mass, pushes, initial state) from the task config.
-A domain-randomization ablation is a candidate research question, so these values matter.
+Record the randomized quantities and their ranges (for example joint friction and damping, link masses, actuator gains,
+action delay, observation noise and initial state) from the task config. The proposed research question (D-008) is
+whether domain randomization reduces the sim-to-real gap on the real arm, so these values matter. Base the ranges on the
+real-arm measurements in section 17, not on guesses.
 
 ## 8. Seed management (Planned)
 
@@ -104,11 +109,14 @@ A domain-randomization ablation is a candidate research question, so these value
   1. Use a fixed checkpoint (record its path).
   2. Use a fixed set of evaluation seeds.
   3. Use deterministic actions (the policy mean).
-  4. Run a fixed number of episodes, and record the command conditions (velocity-command ranges).
-- Candidate metrics for locomotion: linear and angular velocity-tracking error, the fall or termination rate, the mean
-  episode length, and the mean return. Report the mean and spread across seeds.
+  4. Run a fixed number of episodes, and record the command conditions (the range of target positions).
+- Candidate metrics for reaching: the end-effector position error at the end of each episode (and orientation error, if
+  the task includes it), the fraction of episodes that end within a tolerance, the time to reach the target, and the mean
+  return. Report the mean and spread across seeds.
+- On the real arm, use a fixed list of target positions inside a safe workspace, and measure the reached position the
+  same way for every condition. Record how the position was measured, for example from the arm's own reported joint angles.
 - Videos are qualitative evidence only.
-- The metric definitions and success thresholds are **Open** until the stock task is chosen (TODO P2).
+- The metric definitions and success thresholds are **Open** until the stock task is confirmed (TODO P2).
 
 ## 13. Logging and visualization (Planned)
 
@@ -134,5 +142,22 @@ produced a run folder, also record it in the experiment log.
 
 ## 16. Known limitations
 
-- None measured yet. The expected limitations are the VRAM ceiling (section 5) and the sim-to-real gap, which is out of
-  scope for Phase 1.
+- None measured yet. The expected limitations are the VRAM ceiling (section 5) and the myCobot 280's hobby-grade servos
+  (section 17). The sim-to-real gap is now in scope: measuring it is the proposed research question (D-008).
+
+## 17. Real-arm protocol: myCobot 280 (Planned, untested here)
+
+Blocked until the arm has a power adapter and a cable (TODO P0-hardware).
+
+- **Control:** Elephant Robotics' `pymycobot` Python library, over USB serial (or the network for the Raspberry Pi
+  variant). Position commands only; no torque control (general knowledge, untested here).
+- **Measure before designing the simulated task**, and record each value with its command and date:
+  - the highest command rate the arm reliably follows
+  - the delay between sending a command and the arm moving
+  - repeatability: the spread when commanding the same position several times
+  - the joint limits the firmware enforces, compared with the URDF
+- **Use the measurements:** set the policy's control rate and the action delay in simulation from them, and use them as
+  the centre of the randomization ranges (section 7).
+- **Safety:** low speed settings, joint limits tighter than the hardware limits, a workspace clear of objects and people,
+  and an easy way to cut power. Run every new policy in simulation first.
+- **Record:** each real-arm test gets an EXP entry with the checkpoint, the target list, the speed settings and the measured errors.

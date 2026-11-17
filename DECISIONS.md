@@ -11,7 +11,8 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 ### D-001: Use Isaac Lab and PPO for legged locomotion, stock task first
 
 - **Date:** 2026-10-25 (from the original project brief, preserved in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md))
-- **Status:** Accepted
+- **Status:** Superseded by [D-008](#d-008-use-the-mycobot-280-robot-arm-instead-of-legged-locomotion) on 2026-11-17.
+  Isaac Lab and PPO still apply; legged locomotion was dropped in favor of the user's myCobot 280 arm.
 - **Question:** Which simulator, algorithm and task should the project use to own an RL loop end to end?
 - **Decision:**
   - Use NVIDIA Isaac Lab and train a locomotion policy with PPO.
@@ -65,12 +66,14 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 - **Date:** 2026-10-29
 - **Status:** Accepted
 - **Question:** Where does the project live online?
-- **Decision:** `https://github.com/nuhshaheer-2007/isaac-sim-rl`, created **private** and empty, with the description
+- **Decision:** `https://github.com/nuhshaheer/isaac-sim-rl`, created **private** and empty, with the description
   "Reinforcement learning development, simulation environments, training, and evaluation in NVIDIA Isaac Sim."
   It is the `origin` remote, and the branch is `main`.
 - **Rationale:** the name was requested by the user, and no existing repo served this project (checked with `gh repo list`).
   Private is the reversible choice and matches the user's other new project repo (`slam-robot`). The user can make it
-  public with `gh repo edit nuhshaheer-2007/isaac-sim-rl --visibility public --accept-visibility-change-consequences`.
+  public with `gh repo edit nuhshaheer/isaac-sim-rl --visibility public --accept-visibility-change-consequences`.
+- **Note (2026-11-17):** the repo was created under the account name `nuhshaheer-2007`. The user later renamed the account
+  to `nuhshaheer`. The decision itself is unchanged; GitHub redirects the old URL (`gh repo view` on both names, 2026-11-17).
 - **Alternatives:** public from the start (deferred to the user).
 - **Evidence:** `gh repo view` reports `"visibility":"PRIVATE","isEmpty":true`.
 
@@ -129,4 +132,65 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 - **Rationale:** it is the default path in Isaac Lab's docs, and it was designed for massively parallel legged-locomotion
   training (Rudin et al. 2021; see PROJECT_BACKGROUND.md).
 - **Alternatives:** skrl, RL-Games and Stable-Baselines3, all of which Isaac Lab supports.
-- **Evidence:** documentation only; it has not been run here. This becomes Accepted once the locomotion task trains with it.
+- **Evidence:** documentation only; it has not been run here. This becomes Accepted once the first real task (now the
+  arm reach task, D-008) trains with it.
+
+### D-008: Use the myCobot 280 robot arm instead of legged locomotion
+
+- **Date:** 2026-11-17
+- **Status:** Accepted for the switch to the arm. The build order below is Tentative until the user confirms it.
+- **Supersedes:** [D-001](#d-001-use-isaac-lab-and-ppo-for-legged-locomotion-stock-task-first).
+- **Question:** Which robot and task should the project train, given that the user owns an Elephant Robotics myCobot 280
+  and that the aim is to learn RL and Isaac Lab?
+- **Decision:**
+  - Keep NVIDIA Isaac Lab and PPO, unchanged from D-001.
+  - Drop legged locomotion. The user said on 2026-11-17: "we can do it with the 6 dof arm, we dont need to have a walking policy".
+  - The target robot is the user's myCobot 280, a 6-DOF desktop arm. The first task of our own is reaching: move the
+    end effector to a target position.
+  - Build order (Tentative, proposed by the agent on 2026-11-17):
+    1. Install Isaac Lab and run the Cartpole smoke test.
+    2. Train a stock arm task (a Franka reach task) to learn the pipeline on a known-good setup.
+    3. Write a myCobot 280 reach environment and reward in this repo (import its URDF), then train and evaluate it in simulation.
+    4. Bring up the real arm (power, Python control) and measure its command rate, latency and accuracy. These numbers
+       set the simulated control rate and the randomization ranges.
+    5. Research question (proposed): does domain randomization reduce the sim-to-real gap, measured as reach error on
+       the real arm? The fallback, if the hardware is not ready, is a simulation-only reward-shaping or sample-efficiency study.
+- **Rationale:**
+  - The user's aim is to learn RL, Isaac Lab and related skills (stated 2026-11-17); the robot is a means to that.
+  - A robot the user already owns makes real sim-to-real testing possible, which a walking policy would not have had in Phase 1.
+  - Importing a custom robot into Isaac Lab is a core skill that the stock walking tasks would skip.
+  - Reach tasks are small, so they should fit 8 GB of VRAM more easily than locomotion (hypothesis, not measured).
+- **Costs and risks:**
+  - Reaching is simpler RL than walking, with less reward design.
+  - The myCobot's hobby-grade servos take position commands only, with limited accuracy and command rate (untested here).
+  - The user has no power adapter or cables for it, so a small purchase is needed. The original brief planned to buy nothing in Phase 1.
+- **Alternatives:** keep legged locomotion (D-001), turned down by the user.
+- **Evidence:** the user's statements in the 2026-11-17 session. The facts about Isaac Lab 3.0's arm tasks, the myCobot
+  URDF and the `pymycobot` library are from general knowledge and untested here.
+
+### D-009: Operating system: Windows 11 first, Linux dual boot only if needed
+
+- **Date:** 2026-11-17
+- **Status:** Tentative. This is the agent's recommendation in answer to the user's question about a Linux dual boot;
+  the user has not confirmed it.
+- **Question:** Should Isaac Lab run on Windows 11, or on a Linux install dual-booted on this laptop?
+- **Decision (proposed):** install and train on Windows 11. Set up a Linux dual boot only if one of these happens:
+  - the Cartpole or a later smoke test fails with an error specific to Windows
+  - a feature the project needs is Linux-only
+  - training speed is clearly poor and Windows is the likely cause
+
+  If the project switches, it switches before the first baseline training run, so that every recorded experiment runs on one OS.
+- **Rationale:**
+  - Isaac Lab 3.0.0 lists Windows 11 x86_64 as supported (official docs, untested here).
+  - The planned headless Newton setup (D-005, option A) avoids Isaac Sim's GUI and rendering, where most reported
+    Windows problems are.
+  - A dual boot on this laptop has costs (general knowledge, untested here): Device Encryption may be on, so the recovery
+    key is needed; Secure Boot requires signing the NVIDIA driver; the hybrid Intel + NVIDIA graphics need setup; and a
+    Blackwell GPU needs recent Linux drivers and kernels.
+  - Linux does not change the hard limits: 8 GB of VRAM and 31.7 GB of RAM.
+- **Alternatives:**
+  - Linux dual boot now: Ubuntu is Isaac Lab's main platform, with more tutorials and bug reports. It might leave a
+    little more VRAM free (hypothesis, not measured).
+  - WSL2: not evaluated.
+- **Evidence:** C: had 278 GB free on 2026-10-29 ([docs/environment_setup.md](docs/environment_setup.md) section 1),
+  enough for a Linux partition if one is needed.

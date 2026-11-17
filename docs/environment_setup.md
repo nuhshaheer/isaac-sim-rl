@@ -19,7 +19,7 @@ untested procedure. Replace it with the verified procedure as each step is perfo
 | NVIDIA driver | 592.15 (`nvidia-smi` reports CUDA driver API 13.1); Windows driver package version 32.0.15.9215 | `nvidia-smi` |
 | Disk | C: 952 GB total, 278 GB free | `df -h` |
 | Windows long paths | enabled (`LongPathsEnabled = 1`) | registry `HKLM\SYSTEM\CurrentControlSet\Control\FileSystem` |
-| Git / Git LFS / GitHub CLI | 2.54.0.windows.1 / 3.7.1 / 2.97.0 (logged in as `nuhshaheer-2007`) | `git --version`, `git lfs version`, `gh --version`, `gh auth status` |
+| Git / Git LFS / GitHub CLI | 2.54.0.windows.1 / 3.7.1 / 2.97.0 (logged in to the account now named `nuhshaheer`; on 2026-11-17 `gh auth status` still showed the old name `nuhshaheer-2007`, which the CLI caches locally) | `git --version`, `git lfs version`, `gh --version`, `gh auth status` |
 | Pythons present | 3.10.11, 3.11.0, 3.12.2 (python.org); 3.13.9 (Anaconda base); 3.14.3 (py launcher default) | each interpreter's `--version` |
 | conda | 25.11.1 (envs: `base`, `rena-viz`) | `conda --version`, `conda env list` |
 | pixi | installed (`~/.pixi/bin/pixi.exe`) | `ls ~/.pixi/bin` |
@@ -30,6 +30,9 @@ untested procedure. Replace it with the verified procedure as each step is perfo
 | Claude Code | 2.1.312 (VS Code extension) | `CLAUDE_CODE_EXECPATH` |
 
 To refresh this table, run `bash .claude/scripts/audit_project.sh` (ENV section) and copy any values that changed.
+
+**Re-checked 2026-11-17** with `audit_project.sh` and `ls`: the driver is still 592.15, `uv` is still not installed,
+`ISAACLAB_PATH` is unset, and `C:\dev` exists but `C:\dev\IsaacLab` does not. The other rows were not re-checked.
 
 ## 2. Target software stack (from official docs, untested here)
 
@@ -59,6 +62,8 @@ The choice is still Open in D-005.
 | RAM is 31.7 GB against a 32 GB minimum | Minor | Close heavy apps during simulation |
 | `uv` is not installed | Easy | Section 5, step 3 |
 | The repo is in OneDrive and its path has spaces | Risk | Install Isaac Lab at `C:\dev\IsaacLab` (D-006, Tentative) |
+| Windows rather than Linux | Proposed as acceptable | Windows 11 first; a Linux dual boot only if a D-009 trigger occurs (D-009, Tentative) |
+| The myCobot 280 has no power adapter or cables | **Blocks hardware work** (not installation) | Section 9 (user) |
 
 ## 4. Python environment manager
 
@@ -131,3 +136,19 @@ https://forums.developer.nvidia.com/t/isaac-sim-5-1-gui-crash-access-violation-o
 ## 8. Launch commands
 
 None are verified yet. The planned training and evaluation entry points are in [training_protocol.md](training_protocol.md) section 2.
+
+## 9. Robot hardware: Elephant Robotics myCobot 280
+
+| Item | Value | Source |
+|---|---|---|
+| Robot | Elephant Robotics myCobot 280, a 6-DOF desktop arm | the user, 2026-11-17 |
+| Variant (M5Stack, Raspberry Pi, Jetson Nano or Arduino) | **unknown**; printed on the base or its label | to be checked by the user |
+| Gripper | **unknown** | to be checked by the user |
+| Power adapter and cables | **none**; the user has the arm only | the user, 2026-11-17 |
+| Power rating | **unknown**; read it from the base or from Elephant Robotics' docs for the variant. Do not guess | to be checked by the user |
+| Control software | `pymycobot` (Elephant Robotics' Python library) over USB serial, or the network for the Raspberry Pi variant | general knowledge, untested here |
+| Simulation model | a URDF from Elephant Robotics | general knowledge, untested here |
+
+Some variants may need a firmware flash before Python control works (general knowledge, untested here). Record the
+firmware version and the tool used if that happens. The measurements to take once it runs are in
+[training_protocol.md](training_protocol.md) section 17.

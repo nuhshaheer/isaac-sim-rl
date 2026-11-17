@@ -4,21 +4,25 @@ Reinforcement learning development, simulation environments, training, and evalu
 
 ## Objective
 
-The goal is to own a reinforcement learning training loop end to end. The project trains a legged-locomotion policy
-with **PPO** in **NVIDIA Isaac Lab**:
+The goal is to learn RL and Isaac Lab by owning a reinforcement learning training loop end to end. The project trains a
+reaching policy for a 6-DOF robot arm, an Elephant Robotics **myCobot 280**, with **PPO** in **NVIDIA Isaac Lab**.
+This replaced the original legged-locomotion plan on 2026-11-17 (D-008 in [DECISIONS.md](DECISIONS.md)).
 
-1. Train on a stock task (ANYmal or Unitree).
-2. Train on an environment and reward function written in this repo.
-3. Run one controlled experiment, such as a domain-randomization ablation, reward shaping or sample efficiency.
+1. Train on a stock arm task (a Franka reach task).
+2. Train on a myCobot 280 environment and reward function written in this repo.
+3. Run the policy on the real arm.
+4. Run one controlled experiment, such as a domain-randomization ablation (proposed: does it reduce the sim-to-real
+   gap?), reward shaping or sample efficiency.
 
 The deliverable is **a trained policy plus a measured finding about how it was trained**. The full brief and
 background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 
-## Current state (2026-10-29)
+## Current state (2026-11-17)
 
 **Pre-installation.** The repository, the documentation and the agent workflow are set up. Isaac Lab is not installed
 yet, and no environment, training run or checkpoint exists. The NVIDIA driver must be updated first (592.15 is
-installed; Isaac Lab 3.0.0 lists 595.97 for Windows).
+installed; Isaac Lab 3.0.0 lists 595.97 for Windows). The myCobot 280 needs a power adapter and a cable before any
+hardware work.
 The authoritative, detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, and the next tasks are in **[TODO.md](TODO.md)**.
 
 ## Repository layout
@@ -116,4 +120,4 @@ git push -u origin main          # first push; afterwards just: git push
   `git add <file>` and `git rebase --continue`, or back out with `git rebase --abort`. Then push.
 - **Never force-push.**
 
-The GitHub repository is **private**: https://github.com/nuhshaheer-2007/isaac-sim-rl.
+The GitHub repository is **private**: https://github.com/nuhshaheer/isaac-sim-rl.

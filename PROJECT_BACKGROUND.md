@@ -10,22 +10,26 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
   in the author's résumé.
 - **Fact (from the brief):** the deliverable is "a policy I trained, plus a measured finding about how I trained it".
   A trained policy alone is not the goal. The project must also produce a controlled, measured result.
+- **Fact (the user, 2026-11-17):** the user's aim is to learn RL, Isaac Lab and related skills. The robot and task are a
+  means to that, so the user dropped the walking policy in favor of a robot arm they own (D-008).
 - This is project 3 of a series by the same author. Project 1 is a mecanum-wheel SLAM robot, which is relevant to the
   Phase 2 sim-to-real option. Project 2 is a wind tunnel.
 
 ## 2. Task definition and success criteria
 
-- **Fact (from the brief):** the task is legged locomotion, trained with PPO in Isaac Lab, first on a stock task with an
-  existing asset (ANYmal or Unitree), then on an environment and reward function written for this project.
-- **Proposal:** the stock task should be velocity-command tracking on flat terrain, the standard first task in
-  Isaac Lab's locomotion suite. Rough terrain comes later.
+- **Fact (from the brief, superseded):** the brief's task was legged locomotion (ANYmal or Unitree). On 2026-11-17 the user
+  replaced it with a 6-DOF arm (D-008).
+- **Fact (D-008, 2026-11-17):** the robot is the user's Elephant Robotics myCobot 280. The task is reaching: move the end
+  effector to a target position. It is trained with PPO in Isaac Lab, first on a stock arm task (a Franka reach task),
+  then on a myCobot environment and reward function written for this project, then tested on the real arm.
 - **Open:** quantitative success criteria are not defined yet. Candidate metrics, to be finalized before the first real
   evaluation:
-  - linear and angular velocity-tracking error under commanded velocities
-  - the fraction of episodes that end in a fall or termination
-  - mean episode length and return on a fixed evaluation seed set
+  - the end-effector position error at the end of an episode (and orientation error, if included)
+  - the fraction of episodes that end within a tolerance of the target
+  - the time to reach the target, and the mean return on a fixed evaluation seed set
 - **Fact (from the brief):** the research question will be one of a domain-randomization ablation, reward shaping, or
-  sample efficiency. It is not chosen yet.
+  sample efficiency. **Proposal (D-008):** a domain-randomization ablation measured on the real arm, asking whether
+  randomization reduces the sim-to-real gap. It is not confirmed yet.
 
 ## 3. Relevant robotics and RL background
 
@@ -41,25 +45,32 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
 - **Fact (Isaac Lab docs, 2026-10-29):** Isaac Lab 3.0 is multi-backend. Physics and rendering can run through
   Newton (a Warp-based physics engine), OVPhysX, OVRTX or the full Isaac Sim, and Kit-less Newton workflows do not
   require Isaac Sim. Environments can be trained with RSL-RL, skrl, RL-Games or Stable-Baselines3.
-- Key concepts this project will work with:
-  - Observation space: proprioception, velocity commands, and possibly a height scan.
-  - Action space: usually joint-position targets tracked by PD controllers.
-  - Reward terms: tracking rewards plus regularization penalties on torque, action rate and foot slip.
-  - Termination conditions.
-  - Control decimation: the policy acts at a lower rate than physics steps.
-  - Domain randomization: friction, mass and pushes.
-  - Curriculum.
+- **Fact:** randomizing a simulator's visual and physical parameters during training can let a policy transfer to real
+  hardware without real-world training data. (Tobin et al., 2017, *Domain Randomization for Transferring Deep Neural
+  Networks from Simulation to the Real World*, IROS 2017, arXiv:1703.06907; Peng et al., 2018, *Sim-to-Real Transfer of
+  Robotic Control with Dynamics Randomization*, ICRA 2018, arXiv:1710.06537, which used a robot arm.)
+- Key concepts this project will work with (for the reach task):
+  - Observation space: joint positions and velocities, the target position, and possibly the previous action.
+  - Action space: usually joint-position targets, matching the myCobot's position-only servos.
+  - Reward terms: a distance-to-target reward plus regularization penalties on action rate and joint velocity.
+  - Termination conditions: usually a time limit.
+  - Control decimation: the policy acts at a lower rate than physics steps. On the real arm the rate is set by what the
+    servos accept (to be measured).
+  - Domain randomization: joint friction and damping, masses, actuator gains, action delay and observation noise.
+  - The sim-to-real gap: the difference between performance in simulation and on the real arm.
 
 ## 4. Environment and framework choices
 
-- The simulator is NVIDIA Isaac Lab (D-001, Accepted). The version and backend are Open (D-005); the leaning is
-  Isaac Lab 3.0.0 with Newton for headless training.
+- The simulator is NVIDIA Isaac Lab (D-008, Accepted; carried over from D-001, now Superseded). The version and backend
+  are Open (D-005); the leaning is Isaac Lab 3.0.0 with Newton for headless training.
+- The operating system is proposed as Windows 11 first, with a Linux dual boot only if needed (D-009, Tentative).
 - The PPO library is RSL-RL (D-007, Tentative).
 - Training outputs stay out of Git and are recorded in the experiment log (D-003, Accepted).
 
 ## 5. Design constraints
 
-- **Fact (from the brief):** nothing is to be bought for Phase 1.
+- **Fact (from the brief):** nothing is to be bought for Phase 1. Since D-008, the only expected purchase is a power
+  adapter and a USB cable for the myCobot 280, which the user already owns.
 - **Fact:** the work happens on one Windows 11 laptop (details in [docs/environment_setup.md](docs/environment_setup.md)).
 - **Fact:** agents never push to GitHub. The user reviews and pushes every change (D-002).
 - **Fact:** results must be reproducible from recorded commands, revisions, configurations and seeds (D-003).
@@ -71,13 +82,18 @@ All verified on 2026-10-29:
 - The GPU is an NVIDIA GeForce RTX 5070 Laptop GPU with **8 GB VRAM**, compute capability 12.0 (Blackwell). Isaac Sim 6.2
   documents 16 GB VRAM (RTX 4080) as its minimum and says GPUs under 16 GB "may be insufficient" for complex scenes.
   - **Hypothesis:** headless, Kit-less Newton training without cameras needs much less VRAM, so 8 GB should be enough
-    for a moderate number of environments on proprioceptive locomotion tasks. This is untested and must be measured.
+    for a moderate number of environments on proprioceptive tasks such as arm reaching. This is untested and must be measured.
 - RAM is 31.7 GB, at Isaac Sim's documented 32 GB minimum.
 - The CPU is an i9-14900HX with 24 cores and 32 threads. This is not expected to be a bottleneck for GPU-parallel training (hypothesis).
 - The laptop also has an Intel UHD integrated GPU.
   - **Hypothesis:** GUI and rendering apps may need to be pinned to the NVIDIA GPU in Windows graphics settings.
     Headless training should not be affected.
 - The driver is 592.15, older than the 595.97 Isaac Lab 3.0.0 lists for Windows. It must be updated before installation.
+- **Fact (the user, 2026-11-17):** the user owns an Elephant Robotics myCobot 280 arm, without its power adapter or cables.
+  The variant and whether it has a gripper are unknown. Details are in
+  [docs/environment_setup.md](docs/environment_setup.md) section 9.
+  - **Hypothesis:** its hobby-grade, position-controlled servos limit accuracy and command rate, so the simulated task
+    must be designed around measured values. Untested here.
 
 ## 7. Research and technical references
 
@@ -85,6 +101,8 @@ All verified on 2026-10-29:
 - Isaac Lab installation (3.0): https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html
 - Isaac Sim 6.2 requirements: https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/requirements.html
 - PPO: arXiv:1707.06347 · massively parallel locomotion: arXiv:2109.11978 · Orbit: arXiv:2301.04195
+- Domain randomization: arXiv:1703.06907 · dynamics randomization for sim-to-real: arXiv:1710.06537
+- Elephant Robotics (myCobot 280 documentation, URDF and `pymycobot`): to be located and recorded when the hardware work starts
 
 ## 8. Previous approaches and lessons learned
 
@@ -96,8 +114,9 @@ All verified on 2026-10-29:
 
 - **Hypothesis:** GPU-parallel physics is generally not bit-for-bit deterministic across runs, even with the same seed.
   Comparisons must therefore use several seeds and report the spread. Check this on the first repeated short run.
-- **Fact:** a policy that trains well in simulation can still fail on hardware because of the sim-to-real gap, which is the
-  subject of the optional Phase 2. Simulation results alone do not show real-world performance.
+- **Fact:** a policy that trains well in simulation can still fail on hardware because of the sim-to-real gap. Since
+  D-008 this gap is in scope: the real myCobot 280 will be used to measure it. Simulation results alone do not show
+  real-world performance.
 
 ## 10. Original project brief (verbatim, 2026-10-25)
 

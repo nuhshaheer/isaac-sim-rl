@@ -2,13 +2,15 @@
 
 ## What this project is
 
-Reinforcement learning for legged locomotion in NVIDIA Isaac Lab (Isaac Sim ecosystem). The goal is to own an
-RL training loop end to end. The plan is:
+Reinforcement learning for a 6-DOF robot arm in NVIDIA Isaac Lab (Isaac Sim ecosystem). The goal is to learn RL and
+Isaac Lab by owning an RL training loop end to end. The robot is the user's Elephant Robotics myCobot 280, learning to
+reach target positions. This replaced the original legged-locomotion plan on 2026-11-17 (D-008). The plan is:
 
-1. Train a PPO policy on a stock locomotion task (ANYmal or Unitree).
-2. Train on an environment and reward function written in this repo.
-3. Run one controlled experiment, such as a domain-randomization ablation, a reward-shaping study or a
-   sample-efficiency study.
+1. Train a PPO policy on a stock arm task (a Franka reach task).
+2. Train on a myCobot 280 environment and reward function written in this repo.
+3. Run the policy on the real arm.
+4. Run one controlled experiment, such as a domain-randomization ablation (proposed: does it reduce the sim-to-real
+   gap?), a reward-shaping study or a sample-efficiency study.
 
 The deliverable is a trained policy plus a measured finding about how it was trained.
 The full brief is in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
@@ -53,7 +55,8 @@ Then check the documents against the code, logs and checkpoints. Documentation c
 - Uncommitted changes you did not make belong to the user. Preserve them and mention them.
 - Pulling is allowed only as a fast-forward when it is safe (`git_sync.sh` enforces this). Report divergence or
   conflicts. Do not resolve them destructively.
-- Branch: `main`. Remote: `origin` = https://github.com/nuhshaheer-2007/isaac-sim-rl (private).
+- Branch: `main`. Remote: `origin` = https://github.com/nuhshaheer/isaac-sim-rl (private). The account was renamed from
+  `nuhshaheer-2007`; GitHub redirects the old name.
 
 ## Evidence rules
 
