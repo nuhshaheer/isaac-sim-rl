@@ -20,7 +20,7 @@ a session log says what an agent did, while this file says what each run was and
 | ID | Date | Objective | Status | Run folder | Headline result (source) |
 |---|---|---|---|---|---|
 
-*No experiments have been run as of 2026-10-29. The next one is planned as EXP-001: the Isaac Lab Cartpole smoke test (see [TODO.md](../TODO.md)).*
+*No experiments have been run as of 2026-12-12. The next one is planned as EXP-001: the Isaac Lab Cartpole smoke test (see [TODO.md](../TODO.md)).*
 
 ## Entry template
 

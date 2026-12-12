@@ -69,8 +69,10 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
 
 ## 5. Design constraints
 
-- **Fact (from the brief):** nothing is to be bought for Phase 1. Since D-008, the only expected purchase is a power
-  adapter and a USB cable for the myCobot 280, which the user already owns.
+- **Fact (from the brief):** nothing is to be bought for Phase 1. Since D-008, the expected purchases for the
+  myCobot 280, which the user already owns, are a 12 V power adapter (ordered 2026-12-07) and possibly a USB-C data cable.
+  The mount is to be 3D-printed rather than bought (D-010).
+- **Fact (the user, 2026-12-07):** the user is cost-conscious about hardware; a gripper is considered too expensive for now.
 - **Fact:** the work happens on one Windows 11 laptop (details in [docs/environment_setup.md](docs/environment_setup.md)).
 - **Fact:** agents never push to GitHub. The user reviews and pushes every change (D-002).
 - **Fact:** results must be reproducible from recorded commands, revisions, configurations and seeds (D-003).
@@ -89,8 +91,8 @@ All verified on 2026-10-29:
   - **Hypothesis:** GUI and rendering apps may need to be pinned to the NVIDIA GPU in Windows graphics settings.
     Headless training should not be affected.
 - The driver is 592.15, older than the 595.97 Isaac Lab 3.0.0 lists for Windows. It must be updated before installation.
-- **Fact (the user, 2026-11-17):** the user owns an Elephant Robotics myCobot 280 arm, without its power adapter or cables.
-  The variant and whether it has a gripper are unknown. Details are in
+- **Fact (the user, 2026-11-17 and 2026-12-07):** the user owns an Elephant Robotics **myCobot 280 M5**, whose base
+  label reads "12V 60W". None of the kit's accessories are present: no adapter, cables, base or gripper. Details are in
   [docs/environment_setup.md](docs/environment_setup.md) section 9.
   - **Hypothesis:** its hobby-grade, position-controlled servos limit accuracy and command rate, so the simulated task
     must be designed around measured values. Untested here.
@@ -102,11 +104,18 @@ All verified on 2026-10-29:
 - Isaac Sim 6.2 requirements: https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/requirements.html
 - PPO: arXiv:1707.06347 · massively parallel locomotion: arXiv:2109.11978 · Orbit: arXiv:2301.04195
 - Domain randomization: arXiv:1703.06907 · dynamics randomization for sim-to-real: arXiv:1710.06537
-- Elephant Robotics (myCobot 280 documentation, URDF and `pymycobot`): to be located and recorded when the hardware work starts
+- Elephant Robotics myCobot 280 M5 documentation:
+  - product parameters: https://docs.elephantrobotics.com/docs/mycobot_280_m5_en/1-ProductInformation/2.ProductParameter/2-ProductParameters.html
+  - spec sheet: https://www.elephantrobotics.com/en/mycobot-280-m5-new-specificatons-en/
+  - the URDF and `pymycobot`: still to be located and recorded when the hardware work starts
 
 ## 8. Previous approaches and lessons learned
 
 - None yet. Training has not started.
+- Hardware lesson (2026-12-07): Elephant Robotics' own documentation contradicts itself on the 280 M5's supply. Its
+  parameters page gives 12V 5A in the table but mentions an "8.4V 5A" adapter and a 6.5 × 2.0 mm socket in the text,
+  while most guides say 5.5 × 2.1 mm. The label on the unit settled the voltage. For electrical ratings, trust the label
+  on the device over the docs, and do not guess.
 - Setup lesson (2026-10-29): the brief assumed a CUDA PyTorch build was installed, but only a CPU build exists (`torch 2.13.0+cpu`
   in Python 3.11). The GPU itself is present. Do not infer the environment from notes; check it with commands.
 

@@ -3,7 +3,7 @@
 How to reproduce the development and simulation environment. Every value is marked as either
 **verified on this machine** (with the date and command) or **from official docs, untested here**.
 
-**Status (2026-10-29): Isaac Lab, Isaac Sim and the RL libraries are NOT installed.** Section 5 is the planned,
+**Status (still true on 2026-12-12): Isaac Lab, Isaac Sim and the RL libraries are NOT installed.** Section 5 is the planned,
 untested procedure. Replace it with the verified procedure as each step is performed.
 
 ## 1. Machine (verified 2026-10-29)
@@ -11,7 +11,7 @@ untested procedure. Replace it with the verified procedure as each step is perfo
 | Item | Value | How verified |
 |---|---|---|
 | Computer | Lenovo 83LY (laptop) | `Get-CimInstance Win32_ComputerSystem` |
-| OS | Windows 11 Home, version 10.0.26200 (build 26200) | `Get-CimInstance Win32_OperatingSystem` |
+| OS | Windows 11 Home, version 10.0.26200 (build 26200) on 2026-10-29; **10.0.26300** on 2026-12-07 and 2026-12-12 (`cmd /c ver` gave 10.0.26300.9974 on 2026-12-07) | `Get-CimInstance Win32_OperatingSystem`; later the audit ENV section |
 | CPU | Intel Core i9-14900HX, 24 cores / 32 threads | `Get-CimInstance Win32_Processor` |
 | RAM | 31.7 GB visible to Windows | `Win32_ComputerSystem.TotalPhysicalMemory` |
 | Discrete GPU | NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB VRAM, compute capability 12.0 (Blackwell) | `nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv` |
@@ -33,6 +33,10 @@ To refresh this table, run `bash .claude/scripts/audit_project.sh` (ENV section)
 
 **Re-checked 2026-11-17** with `audit_project.sh` and `ls`: the driver is still 592.15, `uv` is still not installed,
 `ISAACLAB_PATH` is unset, and `C:\dev` exists but `C:\dev\IsaacLab` does not. The other rows were not re-checked.
+
+**Re-checked 2026-12-07 and 2026-12-12** with `audit_project.sh`, `nvidia-smi`, `which uv` and `ls`. Unchanged: the
+driver (592.15), `uv` (not installed), `ISAACLAB_PATH` (unset) and `C:\dev\IsaacLab` (does not exist). Changed: the
+Windows build, now 10.0.26300.
 
 ## 2. Target software stack (from official docs, untested here)
 
@@ -63,7 +67,7 @@ The choice is still Open in D-005.
 | `uv` is not installed | Easy | Section 5, step 3 |
 | The repo is in OneDrive and its path has spaces | Risk | Install Isaac Lab at `C:\dev\IsaacLab` (D-006, Tentative) |
 | Windows rather than Linux | Proposed as acceptable | Windows 11 first; a Linux dual boot only if a D-009 trigger occurs (D-009, Tentative) |
-| The myCobot 280 has no power adapter or cables | **Blocks hardware work** (not installation) | Section 9 (user) |
+| The myCobot 280 M5 has no accessories: the adapter is ordered but has not arrived, and there is no USB-C data cable and no base | **Blocks hardware work** (not installation) | Section 9 (user) |
 
 ## 4. Python environment manager
 
@@ -142,12 +146,43 @@ None are verified yet. The planned training and evaluation entry points are in [
 | Item | Value | Source |
 |---|---|---|
 | Robot | Elephant Robotics myCobot 280, a 6-DOF desktop arm | the user, 2026-11-17 |
-| Variant (M5Stack, Raspberry Pi, Jetson Nano or Arduino) | **unknown**; printed on the base or its label | to be checked by the user |
-| Gripper | **unknown** | to be checked by the user |
-| Power adapter and cables | **none**; the user has the arm only | the user, 2026-11-17 |
-| Power rating | **unknown**; read it from the base or from Elephant Robotics' docs for the variant. Do not guess | to be checked by the user |
-| Control software | `pymycobot` (Elephant Robotics' Python library) over USB serial, or the network for the Raspberry Pi variant | general knowledge, untested here |
+| Variant | **myCobot 280 M5** (M5Stack) | the user, 2026-12-07 |
+| Power rating on the base label | **"12V 60W"**, which implies 5 A. It matches Elephant Robotics' M5 spec sheet (DC 12V, 5A, 60W) | the user read the label, 2026-12-07 |
+| Polarity symbol on the label | **not reported**; center-positive is assumed (the usual case, untested here) | to be checked by the user |
+| DC power socket size | **not measured.** The user sees a round socket, which does not distinguish the sizes. Most guides give 5.5 × 2.1 mm; Elephant Robotics' parameters page gives 6.5 mm outer and 2.0 mm inner | sources below; confirm by plug fit when the adapter arrives |
+| Kit accessories | **none**: no power adapter, no cables, no base and no gripper | the user, 2026-12-07 |
+| Gripper | **none.** Not needed for the reach task; the user considers one too expensive for now | the user, 2026-12-07 |
+| Power adapter | **ordered 2026-12-07, not yet arrived; the model was not recorded.** Recommended spec: 12V DC, 5A (60W), 5.5 × 2.1 mm, center-positive, UL or ETL listed (D-010) | the user, 2026-12-07 |
+| USB cable | **still needed**: a USB-C data cable (not charge-only), from the base's Type-C port to the laptop | official parameters page (Type-C for PC communication) |
+| Mount | **none yet.** Planned: a 3D-printed plate with the user's blue LEGO Technic friction pins, fixed to the desk (D-010, Tentative) | the user, 2026-12-07 |
+| Control software | `pymycobot` (Elephant Robotics' Python library) over USB serial through the base's Type-C port | general knowledge, untested here |
 | Simulation model | a URDF from Elephant Robotics | general knowledge, untested here |
+
+**From Elephant Robotics' documentation** (read 2026-12-07, untested here):
+
+- [M5 product parameters](https://docs.elephantrobotics.com/docs/mycobot_280_m5_en/1-ProductInformation/2.ProductParameter/2-ProductParameters.html):
+  - The specs table gives "Power Input | 12V, 5A", "Weight | 800g" and "Communication | Type-C".
+  - The text on the DC socket gives 6.5 mm outer and 2.0 mm inner, and says "the 8.4V 5A DC power adapter provided by
+    the manufacturer can be used". This contradicts the table. The user's label says 12V, so the 8.4 V figure does not
+    apply to this unit.
+  - The base Type-C port "can be used to connect and communicate with the PC. When this interface is used, the G1 and
+    G3 interfaces are occupied."
+  - The Type-C port at the end of the arm can be used for PC communication and firmware updates.
+- [M5 spec sheet](https://www.elephantrobotics.com/en/mycobot-280-m5-new-specificatons-en/) (2023 model, judging by its links):
+  - "Power Input | DC 12V, 5A 60W", "Weight | 850g" and "Interfaces | Type-C *1".
+  - Payload 250 g, working radius 280 mm, positioning accuracy ±0.5 mm, working temperature −5 °C to 45 °C.
+- The "Unpacking and first use" page did not load (two timeouts). Third-party guides, such as
+  [this Hackster guide](https://www.hackster.io/Elephant-Robotics-Official/compact-6-dof-robot-arm-mycobot-280-pi-setup-guide-user-case-cc2499)
+  (written for the Pi variant), give a 5.5 × 2.1 mm plug and 12 V at 3–5 A.
+
+**Rejected power option:** the Talentcell 12V 6000mAh Li-ion pack (YB1206000). According to the manufacturer's answer
+on a seller page, its 12 V output is limited to 3 A, which is below the arm's 5 A rating, and its output falls from
+12.6 V to 9.0 V as it discharges. See D-010.
+
+**Mount references** (untested here): Elephant Robotics' Flat Base and G Base attach to the arm with LEGO connectors
+in its underside. A community design, the
+[myCobot Lego Base Plate](https://stlfinder.com/model/mycobot-lego-base-plate-6dBzxhvR/4921688) on Thingiverse, is an
+11 × 11 plate whose listing mentions four M4 nuts. Its fit with the 280 M5 has not been checked.
 
 Some variants may need a firmware flash before Python control works (general knowledge, untested here). Record the
 firmware version and the tool used if that happens. The measurements to take once it runs are in

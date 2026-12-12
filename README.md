@@ -17,12 +17,13 @@ This replaced the original legged-locomotion plan on 2026-11-17 (D-008 in [DECIS
 The deliverable is **a trained policy plus a measured finding about how it was trained**. The full brief and
 background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 
-## Current state (2026-11-17)
+## Current state (2026-12-12)
 
 **Pre-installation.** The repository, the documentation and the agent workflow are set up. Isaac Lab is not installed
 yet, and no environment, training run or checkpoint exists. The NVIDIA driver must be updated first (592.15 is
-installed; Isaac Lab 3.0.0 lists 595.97 for Windows). The myCobot 280 needs a power adapter and a cable before any
-hardware work.
+installed; Isaac Lab 3.0.0 lists 595.97 for Windows). The arm is a myCobot 280 M5 with no kit accessories. Before any
+hardware work it needs three things: the 12 V adapter that has been ordered, a USB-C data cable, and a 3D-printed desk
+mount (D-010).
 The authoritative, detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, and the next tasks are in **[TODO.md](TODO.md)**.
 
 ## Repository layout

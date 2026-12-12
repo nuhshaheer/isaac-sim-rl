@@ -4,7 +4,7 @@
 **Session ID:** 26450947-5053-47fa-be07-a70ad845306d
 **Agent:** Claude Code, VS Code extension (claude-opus-5-5)
 **Starting commit:** f23eb58 Set up isaac-sim-rl repository, handoff docs, and /catchup and /wrap workflow
-**Ending commit:** uncommitted: see Commit section
+**Ending commit:** 4f59560
 
 ## Starting state and objective
 

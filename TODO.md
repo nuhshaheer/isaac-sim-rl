@@ -1,6 +1,6 @@
 # TODO: isaac-sim-rl
 
-**Last updated:** 2026-11-17
+**Last updated:** 2026-12-12
 
 Prioritized task list. Keep it consistent with [PROJECT_STATUS.md](PROJECT_STATUS.md). `/wrap` updates it at the end of every session.
 Each task has a **Done when** line: the evidence that proves it is finished. Tasks marked **(user)** need the user's own action.
@@ -12,7 +12,7 @@ user's time in total. The breakdown is in the
 
 ## P0: Unblock installation and decisions
 
-- [ ] **Update the NVIDIA driver to 595.97 or later (user).** The current driver is 592.15 (still 592.15 on 2026-11-17). Note the old version for rollback.
+- [ ] **Update the NVIDIA driver to 595.97 or later (user).** The current driver is 592.15 (still 592.15 on 2026-12-12, by `audit_project.sh`). Note the old version for rollback.
   - Done when: `nvidia-smi` shows 595.97 or later, and the audit ENV section no longer warns about the driver.
 - [ ] **Decide the Isaac Lab version and physics backend (user + agent): D-005.** Recommended: Isaac Lab 3.0.0, with Newton
   (no Isaac Sim) for headless training first and Isaac Sim 6.2 added only if needed.
@@ -24,17 +24,26 @@ user's time in total. The breakdown is in the
 
 ## P0-hardware: Get the myCobot 280 ready (user; can run alongside P1 and P2)
 
-- [ ] **Identify the myCobot 280 variant and check for a gripper (user).** The variant (M5Stack, Raspberry Pi, Jetson
-  Nano or Arduino) is printed on the base or its label.
-  - Done when: the variant, the power rating printed on the base, and whether a gripper exists are recorded in
-    [docs/environment_setup.md](docs/environment_setup.md) section 9.
-- [ ] **Get the matching power adapter and a USB data cable (user).** Match the voltage, current and plug size printed on
-  the base or in Elephant Robotics' docs for that variant. Do not guess: the wrong voltage can damage the servos.
-  - Done when: the arm powers on and the computer sees it on a serial (COM) port, or on the network for the Raspberry Pi version.
+- [ ] **Receive the power adapter, and get a USB-C data cable (user).** A 12 V adapter was ordered on 2026-12-07,
+  after the agent recommended 12V DC, 5A (60W), 5.5 × 2.1 mm, center-positive, UL or ETL listed (D-010).
+  - When it arrives, record its model and rating in [docs/environment_setup.md](docs/environment_setup.md) section 9.
+  - Check that the plug goes in snugly. A loose plug suggests a 2.5 mm pin socket; a plug that will not go in suggests
+    the 6.5 × 2.0 mm size from Elephant Robotics' parameters page. In either case, stop and re-check.
+  - The cable must carry data, not only charge. Try one the user already has first, such as a phone cable.
+  - Done when: the arm powers on and appears as a serial (COM) port in Device Manager, with the port name and the
+    cable used recorded in environment_setup.md section 9.
+- [ ] **Build a desk mount for the arm (user): D-010.** The plan is a 3D-printed plate that the arm attaches to with
+  the user's blue LEGO Technic friction pins, clamped or fixed to the desk.
+  - A Thingiverse "myCobot Lego Base Plate" design exists (untested here); measure the holes on the arm's underside first.
+  - Print a small test strip with holes of about 4.8, 4.9 and 5.0 mm to tune the pin fit.
+  - Keep the power socket, the USB-C port and the M5Stack buttons reachable.
+  - Done when: the arm is fixed down and does not lift or flex when moved slowly to full reach in several directions,
+    and the mount design and the test are recorded in environment_setup.md section 9.
 
 ## P1: Install and smoke-test Isaac Lab
 
-- [ ] **Re-check the current Isaac Lab release and requirements** before installing. The docs' facts date from 2026-10-29.
+- [ ] **Re-check the current Isaac Lab release and requirements** before installing. The docs' facts date from
+  2026-10-29. This is read-only web research, so an agent can do it without approval, and before the driver update.
   - Done when: environment_setup.md section 2 names the release to install, with the date checked.
 - [ ] **Install `uv`** (ask the user first; it installs to the user account). See [docs/environment_setup.md](docs/environment_setup.md) section 5.
   - Done when: `uv --version` works in a new terminal, and the version is recorded in environment_setup.md.
@@ -94,7 +103,8 @@ user's time in total. The breakdown is in the
 - [ ] Decide whether to use Weights & Biases (needs an API key kept in an ignored `.env`) or TensorBoard only.
 - [ ] Decide whether to move this repo out of OneDrive.
 - [ ] Decide how to publish the final policy (Git LFS for one small exported policy, or a GitHub Release asset).
-- [ ] Later tasks on the arm, such as grasping or lifting, if a gripper is available.
+- [ ] Later tasks on the arm, such as grasping or lifting. These would need a gripper, which the user does not have and
+  considers too expensive for now (2026-12-07).
 - [ ] Optional: sim-to-real on the mecanum robot (Project 1). Building a physical legged robot (the brief's original
   Phase 2) is dropped under D-008.
 
@@ -107,3 +117,10 @@ user's time in total. The breakdown is in the
   reported ahead 0 and behind 0, and `gh repo view` reported pushedAt 2026-10-29T15:16:31Z.
 - [x] 2026-11-17: docs updated for the GitHub account rename (`nuhshaheer-2007` → `nuhshaheer`).
 - [x] 2026-11-17: project switched from legged locomotion to the myCobot 280 arm (D-008).
+- [x] 2026-11-17: the 2026-11-17 session committed (`4f59560`) and pushed by the user. Evidence: `git_sync.sh` on
+  2026-12-07 reported ahead 0 and behind 0, and `git branch -r --contains 4f59560` lists `origin/main`.
+- [x] 2026-12-07: **identified the myCobot 280 variant and checked for a gripper (user).** It is the 280 M5; the base
+  label reads "12V 60W"; there is no gripper and no other kit accessory. Evidence: the user's statements, recorded in
+  [docs/environment_setup.md](docs/environment_setup.md) section 9.
+- [x] 2026-12-07: chose the arm's power supply: a 12 V 5 A wall adapter rather than the Talentcell battery pack the
+  user had found (D-010). The user ordered an adapter.

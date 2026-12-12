@@ -194,3 +194,33 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
   - WSL2: not evaluated.
 - **Evidence:** C: had 278 GB free on 2026-10-29 ([docs/environment_setup.md](docs/environment_setup.md) section 1),
   enough for a Linux partition if one is needed.
+
+### D-010: Real-arm power and mounting: a 12 V 5 A wall adapter and a 3D-printed LEGO Technic mount
+
+- **Date:** 2026-12-07
+- **Status:** Accepted for the power supply (the user ordered an adapter on 2026-12-07). The mount is Tentative until
+  it is built and tested.
+- **Question:** The user's myCobot 280 M5 came with none of its kit accessories. How should it be powered and held down?
+- **Decision:**
+  - **Power:** a mains wall adapter rated 12V DC, 5A (60W), with a 5.5 × 2.1 mm center-positive barrel plug, UL or ETL
+    listed. A higher current rating is acceptable; a lower one is not. Not a battery pack.
+  - **Mount:** a 3D-printed plate that the arm attaches to with the user's blue LEGO Technic friction pins, clamped or
+    fixed to the desk. The official G Base, which clamps to the desk edge, is the fallback.
+  - **No gripper:** the reach task does not need one.
+- **Rationale:**
+  - The base label reads "12V 60W" (the user, 2026-12-07), which matches Elephant Robotics' spec sheet (DC 12V, 5A, 60W).
+    The label settles the contradiction in Elephant Robotics' parameters page, which also mentions an 8.4 V adapter.
+  - The battery pack the user had found, the Talentcell YB1206000, supplies at most 3 A at 12 V according to the
+    manufacturer's answer on a seller page, below the arm's 5 A rating. Its output also falls from 12.6 V to 9.0 V as
+    it drains. A sagging supply would add an uncontrolled variable to the real-arm measurements that set the simulated
+    control rate and the randomization ranges (D-008, step 4).
+  - The arm sits next to the laptop, so a battery would bring no portability benefit.
+  - The user can 3D print and has spare LEGO Technic pins, and the official bases also attach with LEGO connectors.
+    Building the mount saves the cost of a base.
+- **Alternatives:**
+  - The Talentcell battery pack: rejected for the reasons above.
+  - The official G Base (about $66–70 in search-result snippets on 2026-12-07; not checked on the listing): kept as the
+    fallback.
+  - The official Flat Base: considered; it was not checked whether it can be fixed to the desk.
+- **Evidence:** the user's statements in the 2026-12-07 session. The specification sources are listed in
+  [docs/environment_setup.md](docs/environment_setup.md) section 9. The socket size and polarity are not confirmed yet.

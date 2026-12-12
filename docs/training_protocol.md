@@ -147,10 +147,12 @@ produced a run folder, also record it in the experiment log.
 
 ## 17. Real-arm protocol: myCobot 280 (Planned, untested here)
 
-Blocked until the arm has a power adapter and a cable (TODO P0-hardware).
+Blocked until the arm (the 280 M5 variant) has its ordered 12 V adapter, a USB-C data cable and a desk mount
+(TODO P0-hardware, D-010).
 
-- **Control:** Elephant Robotics' `pymycobot` Python library, over USB serial (or the network for the Raspberry Pi
-  variant). Position commands only; no torque control (general knowledge, untested here).
+- **Control:** Elephant Robotics' `pymycobot` Python library, over USB serial through the base's Type-C port. Position
+  commands only; no torque control (general knowledge, untested here).
+- **Power:** a 12 V 5 A wall adapter, not a battery, so that the supply voltage is the same in every measurement (D-010).
 - **Measure before designing the simulated task**, and record each value with its command and date:
   - the highest command rate the arm reliably follows
   - the delay between sending a command and the arm moving
@@ -160,4 +162,6 @@ Blocked until the arm has a power adapter and a cable (TODO P0-hardware).
   the centre of the randomization ranges (section 7).
 - **Safety:** low speed settings, joint limits tighter than the hardware limits, a workspace clear of objects and people,
   and an easy way to cut power. Run every new policy in simulation first.
+  - The arm has no factory base. It must be fixed to the desk, and the mount must be checked by moving slowly to full
+    reach in several directions before any faster motion.
 - **Record:** each real-arm test gets an EXP entry with the checkpoint, the target list, the speed settings and the measured errors.
