@@ -70,7 +70,8 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
 ## 5. Design constraints
 
 - **Fact (from the brief):** nothing is to be bought for Phase 1. Since D-008, the expected purchases for the
-  myCobot 280, which the user already owns, are a 12 V power adapter (ordered 2026-12-07) and possibly a USB-C data cable.
+  myCobot 280, which the user already owns, are a 12 V power adapter (arrived 2026-12-12), possibly a USB-C data cable, and now a
+  replacement servo (one failed on 2026-12-12).
   The mount is to be 3D-printed rather than bought (D-010).
 - **Fact (the user, 2026-12-07):** the user is cost-conscious about hardware; a gripper is considered too expensive for now.
 - **Fact:** the work happens on one Windows 11 laptop (details in [docs/environment_setup.md](docs/environment_setup.md)).
@@ -96,6 +97,8 @@ All verified on 2026-10-29:
   [docs/environment_setup.md](docs/environment_setup.md) section 9.
   - **Hypothesis:** its hobby-grade, position-controlled servos limit accuracy and command rate, so the simulated task
     must be designed around measured values. Untested here.
+  - **Fact (the user, 2026-12-12):** on the arm's first power-up one servo overheated and a capacitor inside it
+    burst. The cause is not determined (see PROJECT_STATUS.md section 11).
 
 ## 7. Research and technical references
 
@@ -116,6 +119,10 @@ All verified on 2026-10-29:
   parameters page gives 12V 5A in the table but mentions an "8.4V 5A" adapter and a 6.5 × 2.0 mm socket in the text,
   while most guides say 5.5 × 2.1 mm. The label on the unit settled the voltage. For electrical ratings, trust the label
   on the device over the docs, and do not guess.
+- Hardware lesson (2026-12-12): on the arm's first power-up, a servo's capacitor burst. The adapter's label and plug
+  fit had not been reported as checked before it was connected, so whether the adapter caused the failure cannot yet
+  be ruled out. For every new power supply: read its label and check the plug fit before connecting, stay at the
+  wall plug, and unplug at the first sign of heat, a burning smell or a blinking supply light.
 - Setup lesson (2026-10-29): the brief assumed a CUDA PyTorch build was installed, but only a CPU build exists (`torch 2.13.0+cpu`
   in Python 3.11). The GPU itself is present. Do not infer the environment from notes; check it with commands.
 

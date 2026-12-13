@@ -24,14 +24,32 @@ user's time in total. The breakdown is in the
 
 ## P0-hardware: Get the myCobot 280 ready (user; can run alongside P1 and P2)
 
-- [ ] **Receive the power adapter, and get a USB-C data cable (user).** A 12 V adapter was ordered on 2026-12-07,
-  after the agent recommended 12V DC, 5A (60W), 5.5 × 2.1 mm, center-positive, UL or ETL listed (D-010).
-  - When it arrives, record its model and rating in [docs/environment_setup.md](docs/environment_setup.md) section 9.
-  - Check that the plug goes in snugly. A loose plug suggests a 2.5 mm pin socket; a plug that will not go in suggests
-    the 6.5 × 2.0 mm size from Elephant Robotics' parameters page. In either case, stop and re-check.
+- [ ] **Find why the servo's capacitor burst, before the arm gets power again (user + agent).** On the first
+  power-up (2026-12-12) one servo overheated and a capacitor inside it burst ([PROJECT_STATUS.md](PROJECT_STATUS.md)
+  section 11). Keep the arm unpowered.
+  - Read the voltage printed on the burst capacitor; a close-up photo is fine. The user read "25 or 250", and 25 V is
+    the likely reading. A rating of 16 V or more rules out overvoltage from a 12 V supply. A rating of 10 V or less
+    means stop and check the arm's real supply voltage.
+  - Read the adapter's label: the polarity symbol, the plug size, the model number and any UL or ETL mark. A
+    center-negative label makes the adapter the likely cause, and the other servos may also be damaged.
+  - Optional: with a multimeter, check that the adapter on its own reads about +12 V, center positive. Check whether
+    its green light is steady when it is not connected to the arm.
+  - Note which joint failed, and whether the arm was bought new or used (for a warranty claim).
+  - Done when: the cause is classified (servo defect, reversed polarity, overvoltage or unknown), with its evidence, in
+    [docs/environment_setup.md](docs/environment_setup.md) section 9 and PROJECT_STATUS section 11.
+- [ ] **Replace the failed servo (user).** Contact Elephant Robotics support with the photos and the serial number on
+  the base, and ask for a replacement servo for that joint (whether they sell spares is untested here). Replace the
+  whole servo, not only the capacitor: the heat and smell suggest more damage on its board (hypothesis).
+  - Done when: the new servo is fitted, and its source and part number are recorded in environment_setup.md section 9.
+- [ ] **Power the arm up again safely, and get a USB-C data cable (user).** Only after the two tasks above.
+  - Before connecting, with the adapter unplugged from the wall: confirm its label (12V, center-positive) and check the
+    plug fit. A loose plug suggests a 2.5 mm plug on a 2.1 mm pin; a plug that will not go in suggests the
+    6.5 × 2.0 mm socket from Elephant Robotics' parameters page. In either case, stop.
+  - Stay at the wall plug, and unplug at once on heat, a burning smell or a blinking adapter light.
   - The cable must carry data, not only charge. Try one the user already has first, such as a phone cable.
-  - Done when: the arm powers on and appears as a serial (COM) port in Device Manager, with the port name and the
-    cable used recorded in environment_setup.md section 9.
+  - Done when: the arm powers on with no heat, appears as a serial (COM) port in Device Manager, and reports all six
+    joint angles over USB, with the port name, the cable used and the joint check recorded in environment_setup.md
+    section 9.
 - [ ] **Build a desk mount for the arm (user): D-010.** The plan is a 3D-printed plate that the arm attaches to with
   the user's blue LEGO Technic friction pins, clamped or fixed to the desk.
   - A Thingiverse "myCobot Lego Base Plate" design exists (untested here); measure the holes on the arm's underside first.
@@ -124,3 +142,5 @@ user's time in total. The breakdown is in the
   [docs/environment_setup.md](docs/environment_setup.md) section 9.
 - [x] 2026-12-07: chose the arm's power supply: a 12 V 5 A wall adapter rather than the Talentcell battery pack the
   user had found (D-010). The user ordered an adapter.
+- [x] 2026-12-12: the 12 V adapter arrived: SANSUN brand, 12V 5A (the user's statement). Its model number, polarity
+  and plug size are not recorded yet (see the P0-hardware tasks).

@@ -67,7 +67,7 @@ The choice is still Open in D-005.
 | `uv` is not installed | Easy | Section 5, step 3 |
 | The repo is in OneDrive and its path has spaces | Risk | Install Isaac Lab at `C:\dev\IsaacLab` (D-006, Tentative) |
 | Windows rather than Linux | Proposed as acceptable | Windows 11 first; a Linux dual boot only if a D-009 trigger occurs (D-009, Tentative) |
-| The myCobot 280 M5 has no accessories: the adapter is ordered but has not arrived, and there is no USB-C data cable and no base | **Blocks hardware work** (not installation) | Section 9 (user) |
+| The myCobot 280 M5 has a failed servo (a capacitor burst on the first power-up, 2026-12-12), and there is no USB-C data cable and no base | **Blocks hardware work** (not installation) | Section 9 (user) |
 
 ## 4. Python environment manager
 
@@ -148,15 +148,45 @@ None are verified yet. The planned training and evaluation entry points are in [
 | Robot | Elephant Robotics myCobot 280, a 6-DOF desktop arm | the user, 2026-11-17 |
 | Variant | **myCobot 280 M5** (M5Stack) | the user, 2026-12-07 |
 | Power rating on the base label | **"12V 60W"**, which implies 5 A. It matches Elephant Robotics' M5 spec sheet (DC 12V, 5A, 60W) | the user read the label, 2026-12-07 |
-| Polarity symbol on the label | **not reported**; center-positive is assumed (the usual case, untested here) | to be checked by the user |
+| Polarity symbol on the arm's label | **not reported**; center-positive is assumed (the usual case, untested here). Compare it with the adapter's symbol before the arm is powered again | to be checked by the user |
 | DC power socket size | **not measured.** The user sees a round socket, which does not distinguish the sizes. Most guides give 5.5 × 2.1 mm; Elephant Robotics' parameters page gives 6.5 mm outer and 2.0 mm inner | sources below; confirm by plug fit when the adapter arrives |
 | Kit accessories | **none**: no power adapter, no cables, no base and no gripper | the user, 2026-12-07 |
 | Gripper | **none.** Not needed for the reach task; the user considers one too expensive for now | the user, 2026-12-07 |
-| Power adapter | **ordered 2026-12-07, not yet arrived; the model was not recorded.** Recommended spec: 12V DC, 5A (60W), 5.5 × 2.1 mm, center-positive, UL or ETL listed (D-010) | the user, 2026-12-07 |
+| Servos | **one failed on the first power-up (2026-12-12)**: it overheated and a capacitor inside it burst. Which joint is not recorded. The other five are untested | the user, 2026-12-12; see "First power-up" below |
+| Power adapter | **arrived 2026-12-12: SANSUN brand, 12V 5A.** The model number, polarity symbol, plug size and safety marks are **not recorded yet**, and the plug fit was not reported. Recommended spec: 12V DC, 5A (60W), 5.5 × 2.1 mm, center-positive, UL or ETL listed (D-010) | the user: ordered 2026-12-07; arrived 2026-12-12 (the user wrote "san sun") |
 | USB cable | **still needed**: a USB-C data cable (not charge-only), from the base's Type-C port to the laptop | official parameters page (Type-C for PC communication) |
 | Mount | **none yet.** Planned: a 3D-printed plate with the user's blue LEGO Technic friction pins, fixed to the desk (D-010, Tentative) | the user, 2026-12-07 |
 | Control software | `pymycobot` (Elephant Robotics' Python library) over USB serial through the base's Type-C port | general knowledge, untested here |
 | Simulation model | a URDF from Elephant Robotics | general knowledge, untested here |
+
+**First power-up, 2026-12-12 (failed).** From the user's reports in the 2026-12-12 session, in order:
+
+1. The user connected the newly arrived SANSUN adapter to the arm. Whether the adapter's label and the plug fit had
+   been checked first was not reported.
+2. The M5Stack screen in the base stayed black. Whether its side power button was pressed was not reported.
+3. The adapter's green light began blinking once it was connected to the arm, according to the user. A green light
+   also blinked near the end-effector flange (probably the Atom module; not confirmed).
+4. One motor got hot, and there was a smell of hot plastic. The agent told the user to unplug at the wall.
+5. The user opened that link's cover. Their photos, seen by the agent, show a servo with brown fibrous debris around
+   its white connector, and a small silver electrolytic capacitor with its can split open, which the user removed.
+   The debris is most likely the paper from inside the capacitor (hypothesis).
+6. The user reads the capacitor's marking as "25 or 250" µF. Because 250 µF is not a standard value, "25" is probably
+   the voltage rating, 25 V (hypothesis; a close-up photo would confirm it).
+
+The cause is **not determined**. The candidates, and how to tell them apart:
+
+| Finding | Likely cause | Consequence |
+|---|---|---|
+| Capacitor rated 16 V or more, adapter center-positive 12 V | a defect or earlier damage in that servo | replace that servo; the other five are probably fine |
+| Capacitor rated 10 V or less | the servo was not built for 12 V | stop: check the arm's real supply voltage before powering it with any adapter |
+| Adapter center-negative | reversed polarity | the adapter caused it; the other servos may also be damaged |
+
+A blinking light on a switch-mode adapter under load often means its overload or short-circuit protection is cutting
+out and retrying, which would fit a shorted capacitor (general knowledge, untested here). The user believes only that
+servo is damaged; this is not verified. The arm stays **unpowered** until the cause is found and the servo replaced.
+
+How the 280 M5 powers on is not confirmed. M5Stack Basic modules have a power button on their left side (general
+knowledge); web searches on 2026-12-12 did not find Elephant Robotics' own power-on steps for the 280 M5.
 
 **From Elephant Robotics' documentation** (read 2026-12-07, untested here):
 

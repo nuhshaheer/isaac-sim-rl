@@ -4,13 +4,14 @@
 > History lives in [docs/sessions/SESSION_LOG.md](docs/sessions/SESSION_LOG.md) and runs in
 > [docs/experiment_log.md](docs/experiment_log.md).
 
-**Last updated:** 2026-12-12, by session [2026-12-12-mycobot-power-and-mount](docs/sessions/2026-12-12-mycobot-power-and-mount.md)
-**Code revision:** `4f59560` on `main` (the D-008 arm-switch commit), which is on GitHub (`origin/main`, ahead 0 and
-behind 0 by `git_sync.sh` on 2026-12-07). This session's documentation edits are uncommitted.
+**Last updated:** 2026-12-12, by session [2026-12-12-mycobot-first-power-up-servo-failure](docs/sessions/2026-12-12-mycobot-first-power-up-servo-failure.md)
+**Code revision:** `3c435a0` on `main` (the D-010 hardware-documentation commit), which is on GitHub (`origin/main`,
+ahead 0 and behind 0 by `git_sync.sh` on 2026-12-12). This session's documentation edits are uncommitted.
 **Stage:** Phase 1, build step 1 ("Install Isaac Lab"). **Not started.** No simulator, project code, training run,
 checkpoint or evaluation exists yet. On 2026-11-17 the project switched from legged locomotion to the user's myCobot 280
-robot arm (D-008). Hardware bring-up has started on the purchasing side: the arm is identified as the 280 **M5** and a
-12 V power adapter has been ordered (D-010).
+robot arm (D-008). **Hardware bring-up is Blocked by a failed servo:** the 12 V adapter (D-010) arrived on 2026-12-12,
+and on the first power-up one servo overheated and a capacitor inside it burst (section 11). The cause is not
+determined, and the arm must not be powered again until it is.
 
 ## Status labels used in this project
 
@@ -57,7 +58,9 @@ robot arm (D-008). Hardware bring-up has started on the purchasing side: the arm
   label on the base reads **"12V 60W"** (the user, 2026-12-07), matching Elephant Robotics' spec sheet (DC 12V, 5A, 60W).
   The user has none of the kit's accessories: no power adapter, no cables, no base and no gripper. **No gripper is
   needed** for the reach task. Hardware work is **Blocked** until the following are in place:
-  - the ordered 12 V adapter arrives (model not recorded)
+  - the cause of the 2026-12-12 servo failure is found, and the failed servo is replaced (section 11)
+  - the adapter's polarity and plug fit are confirmed. It arrived on 2026-12-12: SANSUN brand, 12V 5A, according to
+    the user; the model number is not recorded
   - a USB-C data cable is found or bought
   - a desk mount exists (planned: 3D-printed, with LEGO Technic pins; D-010)
 
@@ -109,7 +112,8 @@ The rendering and physics configuration is undecided (D-005).
 | `git push` / `git clean` / `git reset --hard` deny rules in `.claude/settings.json` | Implemented, unverified | the JSON is valid; enforcement deliberately not tested, because that would mean running `git push` |
 | Isaac Lab installation | Planned | — |
 | myCobot 280 M5 identified (variant, power rating, accessories) | Verified | the user's statements and the base label "12V 60W" (2026-12-07); see environment_setup.md section 9 |
-| myCobot 280 hardware bring-up | Blocked | 12 V adapter ordered, not yet arrived; USB-C data cable and desk mount still needed (D-010) |
+| 12 V power adapter received | Verified | SANSUN brand, 12V 5A (the user, 2026-12-12). Model number, polarity and plug size not recorded yet |
+| myCobot 280 hardware bring-up | Blocked | On the first power-up (2026-12-12) one servo overheated and a capacitor in it burst; the cause is not determined (section 11). A USB-C data cable and a desk mount are still needed (D-010) |
 | Stock arm task, myCobot environment, sim-to-real test, research experiment | Planned | — |
 
 ## 9. Training runs completed
@@ -125,8 +129,11 @@ The rendering and physics configuration is undecided (D-005).
 | Item | Status | Notes |
 |---|---|---|
 | NVIDIA driver 592.15 is older than the 595.97 that Isaac Lab 3.0.0 / Isaac Sim 6.2 list for Windows | **Blocked** (installation) | Needs a user-side driver update. Still 592.15 on 2026-12-12 (audit). One user report (not official) describes Isaac Sim 5.1 GUI crashes on an RTX 5070 Ti with driver 595.79; record before and after versions |
-| The myCobot 280 M5 has no accessories: the ordered adapter has not arrived, and there is no USB-C data cable and no base | **Blocked** (hardware bring-up) | The user ordered a 12 V adapter on 2026-12-07; the model was not recorded. When it arrives, check that the plug fits snugly and record the model. A USB-C data cable is still needed, possibly one the user already has. A mount must be built (D-010) |
-| The DC socket size and polarity are not confirmed | Risk | Elephant Robotics' parameters page gives the socket as 6.5 mm outer and 2.0 mm inner; most guides give 5.5 × 2.1 mm. The user sees a round socket, which does not distinguish the sizes. Polarity was not read from the label; center-positive is assumed (the usual case, untested here) |
+| **One servo failed on the first power-up (2026-12-12): it overheated and an electrolytic capacitor inside it burst** | **Blocked** (hardware bring-up) | From the user's reports, in order: the new adapter was connected to the arm (whether its label and plug fit had been checked was not reported); the base screen stayed black; the adapter's green light began blinking once it was connected; a green light blinked near the end-effector flange; one motor got hot and there was a smell of hot plastic. The user then opened that link and found a burst capacitor, with brown fibrous debris around the servo's connector (photos seen by the agent; the debris is most likely the capacitor's paper, a hypothesis). The user reads its marking as "25 or 250" µF; "25" is probably the voltage rating, 25 V, since 250 µF is not a standard value (hypothesis, unconfirmed). **Cause not determined.** Candidates: a defect or earlier damage in that servo; reversed adapter polarity; overvoltage (unlikely if the capacitor is rated 25 V). Not yet known: which joint, the adapter's polarity symbol, and whether the arm was bought new or used. The user thinks only that servo is damaged (not verified). **Do not power the arm** until the cause is found and the servo replaced. Details: environment_setup.md section 9 |
+| The adapter's polarity, plug size and model number are not recorded, and the plug fit was not reported | **Blocked** (finding the cause of the servo failure) | The adapter arrived on 2026-12-12: SANSUN brand, 12V 5A (the user). Many generic 12V 5A adapters ship with a 5.5 × 2.5 mm plug (web search, 2026-12-12), which is loose on a 2.1 mm pin. If its label shows center-negative, the adapter is the likely cause, and the other servos may also be damaged |
+| No USB-C data cable and no base | **Blocked** (hardware bring-up) | A USB-C data cable is still needed, possibly one the user already has. A mount must be built (D-010) |
+| The arm's DC socket size and polarity are not confirmed | Risk | Elephant Robotics' parameters page gives the socket as 6.5 mm outer and 2.0 mm inner; most guides give 5.5 × 2.1 mm. The user sees a round socket, which does not distinguish the sizes. Polarity was not read from the arm's label; center-positive is assumed (the usual case, untested here) |
+| How the 280 M5 powers on is not confirmed | Unknown | The agent suggested the power button on the left side of the M5Stack Basic in the base (general M5Stack knowledge). Elephant Robotics' power-on steps for the 280 M5 were not found by web search on 2026-12-12. Whether the button was pressed on 2026-12-12 was not reported |
 | Elephant Robotics' docs contradict themselves on the voltage (12V 5A in the specs table, "8.4V 5A" adapter in the socket text) | Resolved for this unit | The base label of the user's arm reads "12V 60W" (2026-12-07). Trust the label over the docs for any future replacement |
 | The arm has no base, so it can tip over when it reaches out | Risk | Fix it to the desk before any fast motion. Test slowly at full reach first (D-010; training_protocol.md section 17) |
 | myCobot 280 servos: position control only, limited accuracy and command rate | Risk | Untested here. Measure command rate, latency and repeatability before designing the sim's control rate (TODO P3) |
@@ -153,6 +160,7 @@ Training outputs will live outside Git (D-003) and be recorded in the experiment
 - D-008 build order (Tentative): the switch to the arm is Accepted; the step order awaits the user's confirmation.
 - D-009 (Tentative): Windows 11 first, Linux dual boot only if needed.
 - D-010: real-arm power and mounting. The 12 V 5 A wall adapter is Accepted; the 3D-printed mount is Tentative.
+  The adapter arrived on 2026-12-12; whether it played a part in the servo failure is not determined.
 - Open, not yet a decision:
   - whether the reach task includes target orientation
   - the reach metrics and success thresholds
@@ -167,14 +175,23 @@ See [TODO.md](TODO.md) for details and verification criteria.
 1. **User:** update the NVIDIA driver to at least 595.97 and record the before and after versions.
 2. **User:** decide D-005 (Isaac Lab 3.0.0 with Newton is recommended), confirm D-006, and confirm or change the D-008
    build order and D-009.
-3. **User (hardware):** when the adapter arrives, check the plug fit and record the model. Find or buy a USB-C data
-   cable. Build the 3D-printed mount (D-010). Then confirm the arm powers on and appears as a COM port.
+3. **User (hardware): keep the arm unpowered.** Find why the servo's capacitor burst:
+   - read the voltage printed on the capacitor (a close-up photo is fine)
+   - read the polarity symbol, plug size and model number on the adapter's label
+   - say which joint failed, and whether the arm was bought new or used
+
+   Then replace the failed servo (ask Elephant Robotics support), get a USB-C data cable and build the mount (D-010).
+   Only then power the arm again, and confirm it appears as a COM port.
 4. **Agent, no approval needed:** re-check the current Isaac Lab release and requirements (read-only web research).
 5. With approval: install `uv`, clone Isaac Lab at `C:\dev\IsaacLab`, run `uv run isaaclab train --help`, then the
    Cartpole smoke test (EXP-001).
 6. Confirm a stock Franka reach task exists in Isaac Lab 3.0, and find the largest number of environments that fits in 8 GB VRAM.
 
 ## 15. Last documented update
+
+- 2026-12-12 (second session): catch-up. The SANSUN 12V 5A adapter arrived. On the arm's first power-up one servo
+  overheated and a capacitor in it burst; the cause is not determined, and the arm stays unpowered. Stale commit
+  references fixed. No installation or training; the driver is still 592.15.
 
 - 2026-12-07 to 2026-12-12: catch-up and hardware-purchasing session.
   - The arm was identified as the myCobot 280 M5, with "12V 60W" on its base label.

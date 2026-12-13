@@ -1,6 +1,6 @@
 # Training and Evaluation Protocol
 
-**Status (2026-11-17): no training pipeline exists yet.** Nothing here has been run on this machine. Since 2026-11-17 the
+**Status (2026-12-12): no training pipeline exists yet.** Nothing here has been run on this machine. Since 2026-11-17 the
 task is reaching with a 6-DOF arm, the user's myCobot 280, instead of legged locomotion (D-008).
 Each section is labeled **Planned** (the intended procedure, from Isaac Lab documentation or standard practice) or
 **Verified** (run and recorded). When a step is exercised, replace the plan with what actually worked, and cite the
@@ -12,7 +12,7 @@ experiment ID.
 |---|---|
 | Simulator / Isaac Lab install | Planned (see [environment_setup.md](environment_setup.md)) |
 | Task / environment | Planned: a stock Franka reach task first, then a myCobot 280 reach task written in this repo (D-008) |
-| Real robot | Planned: the myCobot 280, blocked until it has a power adapter and cable (section 17) |
+| Real robot | Planned: the myCobot 280. Blocked: a servo failed on the first power-up (2026-12-12), and there is no data cable or mount yet (section 17) |
 | Training entry point | Planned |
 | Evaluation entry point | Planned |
 | Project code in this repo | None |
@@ -147,8 +147,9 @@ produced a run folder, also record it in the experiment log.
 
 ## 17. Real-arm protocol: myCobot 280 (Planned, untested here)
 
-Blocked until the arm (the 280 M5 variant) has its ordered 12 V adapter, a USB-C data cable and a desk mount
-(TODO P0-hardware, D-010).
+Blocked. On the first power-up (2026-12-12) one servo overheated and a capacitor inside it burst; the cause is not
+determined (PROJECT_STATUS section 11, [environment_setup.md](environment_setup.md) section 9). The arm also needs a
+USB-C data cable and a desk mount (TODO P0-hardware, D-010).
 
 - **Control:** Elephant Robotics' `pymycobot` Python library, over USB serial through the base's Type-C port. Position
   commands only; no torque control (general knowledge, untested here).
@@ -160,6 +161,10 @@ Blocked until the arm (the 280 M5 variant) has its ordered 12 V adapter, a USB-C
   - the joint limits the firmware enforces, compared with the URDF
 - **Use the measurements:** set the policy's control rate and the action delay in simulation from them, and use them as
   the centre of the randomization ranges (section 7).
+- **Power-up checks** (added after the 2026-12-12 servo failure): before connecting any adapter, read its label
+  (12V, center-positive) and check the plug fit with the adapter unplugged from the wall. Stay at the wall plug, and
+  unplug at once on heat, a burning smell or a blinking adapter light. Do not leave a black-screened arm powered while
+  troubleshooting.
 - **Safety:** low speed settings, joint limits tighter than the hardware limits, a workspace clear of objects and people,
   and an easy way to cut power. Run every new policy in simulation first.
   - The arm has no factory base. It must be fixed to the desk, and the mount must be checked by moving slowly to full

@@ -224,3 +224,7 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
   - The official Flat Base: considered; it was not checked whether it can be fixed to the desk.
 - **Evidence:** the user's statements in the 2026-12-07 session. The specification sources are listed in
   [docs/environment_setup.md](docs/environment_setup.md) section 9. The socket size and polarity are not confirmed yet.
+- **Follow-up (2026-12-12):** the adapter arrived (SANSUN brand, 12V 5A, according to the user). On the arm's first
+  power-up one servo overheated and a capacitor inside it burst. Whether the adapter played a part is not determined
+  (PROJECT_STATUS.md section 11). The decision itself, a 12 V 5 A wall adapter, is unchanged; this particular adapter
+  must not be used again until its polarity and plug fit are confirmed.

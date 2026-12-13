@@ -21,9 +21,10 @@ background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 
 **Pre-installation.** The repository, the documentation and the agent workflow are set up. Isaac Lab is not installed
 yet, and no environment, training run or checkpoint exists. The NVIDIA driver must be updated first (592.15 is
-installed; Isaac Lab 3.0.0 lists 595.97 for Windows). The arm is a myCobot 280 M5 with no kit accessories. Before any
-hardware work it needs three things: the 12 V adapter that has been ordered, a USB-C data cable, and a 3D-printed desk
-mount (D-010).
+installed; Isaac Lab 3.0.0 lists 595.97 for Windows). The arm is a myCobot 280 M5 with no kit accessories. Its 12 V
+adapter arrived on 2026-12-12, but on the first power-up one servo overheated and a capacitor in it burst. The arm stays
+unpowered until the cause is found and the servo replaced. It also needs a USB-C data cable and a 3D-printed desk mount
+(D-010).
 The authoritative, detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, and the next tasks are in **[TODO.md](TODO.md)**.
 
 ## Repository layout
