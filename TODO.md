@@ -1,6 +1,6 @@
 # TODO: isaac-sim-rl
 
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-16
 
 Prioritized task list. Keep it consistent with [PROJECT_STATUS.md](PROJECT_STATUS.md). `/wrap` updates it at the end of every session.
 Each task has a **Done when** line: the evidence that proves it is finished. Tasks marked **(user)** need the user's own action.
@@ -12,7 +12,7 @@ user's time in total. The breakdown is in the
 
 ## P0: Unblock installation and decisions
 
-- [ ] **Update the NVIDIA driver to 595.97 or later (user).** The current driver is 592.15 (still 592.15 on 2026-12-12, by `audit_project.sh`). Note the old version for rollback.
+- [ ] **Update the NVIDIA driver to 595.97 or later (user).** The current driver is 592.15 (still 592.15 on 2026-12-16, by `audit_project.sh`). Note the old version for rollback.
   - Done when: `nvidia-smi` shows 595.97 or later, and the audit ENV section no longer warns about the driver.
 - [ ] **Decide the Isaac Lab version and physics backend (user + agent): D-005.** Recommended: Isaac Lab 3.0.0, with Newton
   (no Isaac Sim) for headless training first and Isaac Sim 6.2 added only if needed.
@@ -24,39 +24,32 @@ user's time in total. The breakdown is in the
 
 ## P0-hardware: Get the myCobot 280 ready (user; can run alongside P1 and P2)
 
-- [ ] **Find why the servo's capacitor burst, before the arm gets power again (user + agent).** On the first
-  power-up (2026-12-12) one servo overheated and a capacitor inside it burst ([PROJECT_STATUS.md](PROJECT_STATUS.md)
-  section 11). Keep the arm unpowered.
-  - Read the voltage printed on the burst capacitor; a close-up photo is fine. The user read "25 or 250", and 25 V is
-    the likely reading. A rating of 16 V or more rules out overvoltage from a 12 V supply. A rating of 10 V or less
-    means stop and check the arm's real supply voltage.
-  - Read the adapter's label: the polarity symbol, the plug size, the model number and any UL or ETL mark. A
-    center-negative label makes the adapter the likely cause, and the other servos may also be damaged.
-  - Optional: with a multimeter, check that the adapter on its own reads about +12 V, center positive. Check whether
-    its green light is steady when it is not connected to the arm.
-  - Note which joint failed, and whether the arm was bought new or used (for a warranty claim).
-  - Done when: the cause is classified (servo defect, reversed polarity, overvoltage or unknown), with its evidence, in
-    [docs/environment_setup.md](docs/environment_setup.md) section 9 and PROJECT_STATUS section 11.
-- [ ] **Replace the failed servo (user).** Contact Elephant Robotics support with the photos and the serial number on
-  the base, and ask for a replacement servo for that joint (whether they sell spares is untested here). Replace the
-  whole servo, not only the capacitor: the heat and smell suggest more damage on its board (hypothesis).
-  - Done when: the new servo is fitted, and its source and part number are recorded in environment_setup.md section 9.
-- [ ] **Power the arm up again safely, and get a USB-C data cable (user).** Only after the two tasks above.
-  - Before connecting, with the adapter unplugged from the wall: confirm its label (12V, center-positive) and check the
-    plug fit. A loose plug suggests a 2.5 mm plug on a 2.1 mm pin; a plug that will not go in suggests the
-    6.5 × 2.0 mm socket from Elephant Robotics' parameters page. In either case, stop.
-  - Stay at the wall plug, and unplug at once on heat, a burning smell or a blinking adapter light.
-  - The cable must carry data, not only charge. Try one the user already has first, such as a phone cable.
-  - Done when: the arm powers on with no heat, appears as a serial (COM) port in Device Manager, and reports all six
-    joint angles over USB, with the port name, the cable used and the joint check recorded in environment_setup.md
-    section 9.
-- [ ] **Build a desk mount for the arm (user): D-010.** The plan is a 3D-printed plate that the arm attaches to with
-  the user's blue LEGO Technic friction pins, clamped or fixed to the desk.
+Two arms, both myCobot 280 M5 (PROJECT_STATUS section 4). **Arm B** (given to the user on 2026-12-16) works and is
+the project's real arm. **Arm A** (the first) has a failed joint 3 servo and stays unpowered.
+
+- [ ] **Build a desk mount for arm B (user): D-010.** This now gates every motion larger than turning joint 6. The
+  plan is a 3D-printed plate that the arm attaches to with the user's blue LEGO Technic friction pins, clamped or
+  fixed to the desk. The user wants to avoid damaging arm B (2026-12-16).
   - A Thingiverse "myCobot Lego Base Plate" design exists (untested here); measure the holes on the arm's underside first.
   - Print a small test strip with holes of about 4.8, 4.9 and 5.0 mm to tune the pin fit.
   - Keep the power socket, the USB-C port and the M5Stack buttons reachable.
   - Done when: the arm is fixed down and does not lift or flex when moved slowly to full reach in several directions,
     and the mount design and the test are recorded in environment_setup.md section 9.
+- [ ] **Get a joint 3 servo for arm A and fit it (user).** Contact Elephant Robotics support with the photos of the
+  burst capacitor and arm A's serial number, and ask for a **joint 3** servo for the **280 M5** (whether they sell
+  spares is untested here). On arm B, joints 1–3 run at about 12 V and joints 4–6 at about 7.5 V, so the two groups
+  are probably different servo types (hypothesis): order the one for joint 3. Replace the whole servo, not only the
+  capacitor: the heat and smell suggest more damage on its board (hypothesis).
+  - Done when: the new servo is fitted, and its source and part number are recorded in environment_setup.md section 9.
+- [ ] **Power arm A up again after the repair (user + agent).** Use the same checks and menu steps as arm B
+  (environment_setup.md section 9): stay at the wall plug, select USB UART, then run `hardware/mycobot/read_arm_state.py`.
+  - Done when: arm A powers on with no heat and `read_arm_state.py` reports six joint angles, all servo temperatures
+    and voltages, and error information 0, recorded in environment_setup.md section 9.
+- [ ] **Record both arms' serial numbers (user).** Read them from the base labels.
+  - Done when: they are in environment_setup.md section 9.
+- [ ] **Optional: read the voltage printed on arm A's burst capacitor (user).** It would confirm the classified cause.
+  A rating of 16 V or more fits a servo fault; 10 V or less would contradict it.
+  - Done when: the rating is recorded in environment_setup.md section 9.
 
 ## P1: Install and smoke-test Isaac Lab
 
@@ -100,8 +93,12 @@ user's time in total. The breakdown is in the
   template, and decide where its logs go (not OneDrive).
   - Done when: the task registers, a smoke test runs, and the result is recorded.
 - [ ] **Write the reach environment and reward, train and evaluate in simulation.** Same evidence standard as P2.
-- [ ] **Drive the real arm from Python** (`pymycobot`, untested here) **and measure it:** the command rate it accepts, the
-  delay between command and motion, and how repeatably it reaches the same position. Needs P0-hardware.
+- [ ] **Measure the real arm from Python** (arm B, `pymycobot` 4.0.8 in `C:\dev\mycobot-venv`, D-011): the command
+  rate it accepts, the delay between command and motion, and how repeatably it reaches the same position. Reading the
+  state and moving joint 6 already work (2026-12-16, training_protocol.md section 17). Anything beyond joint 6 needs
+  the desk mount (P0-hardware).
+  - First, optional and allowed before the mount: repeat the joint 6 move of `hardware/mycobot/nudge_j6.py` five times,
+    with the user present, and report the mean and spread of the error. One move stopped 0.60° and 0.70° short.
   - Done when: the measurements and the commands used are in training_protocol.md section 17.
 - [ ] **Run a simulation-trained policy on the real arm**, slowly, inside safe joint and workspace limits.
   - Done when: an EXP entry records the real-arm test with its conditions and measured reach error.
@@ -144,3 +141,14 @@ user's time in total. The breakdown is in the
   user had found (D-010). The user ordered an adapter.
 - [x] 2026-12-12: the 12 V adapter arrived: SANSUN brand, 12V 5A (the user's statement). Its model number, polarity
   and plug size are not recorded yet (see the P0-hardware tasks).
+- [x] 2026-12-16: **found why arm A's servo capacitor burst (user + agent).** Classified as **most likely a fault
+  inside arm A's joint 3 servo**, not the adapter. Evidence, in environment_setup.md section 9 and PROJECT_STATUS
+  section 11: the adapter measured +12.24 V unloaded; arm B, the same model, runs normally on it; the failed joint 3
+  is a 12 V servo on arm B. The capacitor's printed voltage is still unread (optional task above).
+- [x] 2026-12-16: **powered a myCobot up safely and got a USB-C data cable (user).** Done on arm B, a second
+  280 M5 given to the user. Evidence: no heat and a steady adapter light (the user); it appears as COM5 (CH9102,
+  `Get-CimInstance Win32_PnPEntity`); with a USB-C cable the user already had, `hardware/mycobot/read_arm_state.py`
+  read all six joint angles, servo temperatures and voltages, and error information 0. Recorded in
+  environment_setup.md section 9.
+- [x] 2026-12-16: **first commanded motion of a real arm.** `hardware/mycobot/nudge_j6.py` turned arm B's joint 6 by
+  10° and back at speed 15; the arm's readings and the user's eyes agree. Recorded in training_protocol.md section 17.

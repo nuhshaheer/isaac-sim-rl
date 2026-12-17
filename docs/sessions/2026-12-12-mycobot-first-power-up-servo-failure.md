@@ -4,7 +4,7 @@
 **Session ID:** fba59439-bb8f-4af9-ac9c-9c9042b8ac52
 **Agent:** Claude Code, VS Code extension (claude-opus-5-5)
 **Starting commit:** 3c435a0 Record myCobot 280 M5 hardware facts, power and mount plan (D-010); fix stale commit references
-**Ending commit:** uncommitted: see Commit section
+**Ending commit:** b78e4ff
 
 ## Starting state and objective
 

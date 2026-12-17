@@ -17,14 +17,16 @@ This replaced the original legged-locomotion plan on 2026-11-17 (D-008 in [DECIS
 The deliverable is **a trained policy plus a measured finding about how it was trained**. The full brief and
 background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 
-## Current state (2026-12-12)
+## Current state (2026-12-16)
 
 **Pre-installation.** The repository, the documentation and the agent workflow are set up. Isaac Lab is not installed
 yet, and no environment, training run or checkpoint exists. The NVIDIA driver must be updated first (592.15 is
-installed; Isaac Lab 3.0.0 lists 595.97 for Windows). The arm is a myCobot 280 M5 with no kit accessories. Its 12 V
-adapter arrived on 2026-12-12, but on the first power-up one servo overheated and a capacitor in it burst. The arm stays
-unpowered until the cause is found and the servo replaced. It also needs a USB-C data cable and a 3D-printed desk mount
-(D-010).
+installed; Isaac Lab 3.0.0 lists 595.97 for Windows).
+
+**Real arm:** the user has two myCobot 280 M5 arms. Arm B, given to the user on 2026-12-16, works. It connects over
+USB as COM5, reports its joints through `pymycobot`, and has turned joint 6 by 10° and back on command. It needs a
+3D-printed desk mount before any larger motion (D-010). Arm A's joint 3 servo failed on its first power-up
+(2026-12-12), most likely from a fault inside that servo, and it needs a replacement.
 The authoritative, detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, and the next tasks are in **[TODO.md](TODO.md)**.
 
 ## Repository layout
@@ -37,6 +39,7 @@ isaac-sim-rl/
 ├── PROJECT_BACKGROUND.md   # motivation, task definition, constraints, references, original brief
 ├── DECISIONS.md            # numbered technical decisions (D-NNN) with status and rationale
 ├── TODO.md                 # prioritized tasks with "Done when" criteria
+├── hardware/mycobot/       # real-arm scripts (pymycobot): read_arm_state.py, nudge_j6.py
 ├── docs/
 │   ├── environment_setup.md    # verified machine facts + planned Isaac Lab install procedure
 │   ├── training_protocol.md    # training/evaluation protocol (planned → verified as it is exercised)
@@ -51,7 +54,9 @@ isaac-sim-rl/
     └── scripts/                # git_sync.sh, check_docs.sh, audit_project.sh (Bash)
 ```
 
-Project code, such as the custom task package and its configs, will be added when Phase 1 reaches build step 3.
+The only project code so far is `hardware/mycobot/`: two small `pymycobot` scripts for the real arm, a read-only state
+check and a joint 6 first-motion test (D-011). The custom task package and its configs will be added when Phase 1
+reaches build step 3.
 Isaac Lab itself and all training outputs live outside this repository: the plan is `C:\dev\IsaacLab`
 (see D-003 and D-006 in [DECISIONS.md](DECISIONS.md)).
 

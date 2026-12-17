@@ -20,7 +20,7 @@ a session log says what an agent did, while this file says what each run was and
 | ID | Date | Objective | Status | Run folder | Headline result (source) |
 |---|---|---|---|---|---|
 
-*No experiments have been run as of 2026-12-12. The next one is planned as EXP-001: the Isaac Lab Cartpole smoke test (see [TODO.md](../TODO.md)).*
+*No experiments have been run as of 2026-12-16. The next one is planned as EXP-001: the Isaac Lab Cartpole smoke test (see [TODO.md](../TODO.md)). The real-arm hardware checks of 2026-12-16 (state readout and a joint 6 move, no policy) are not experiments; they are recorded in [training_protocol.md](training_protocol.md) section 17 and [environment_setup.md](environment_setup.md) section 9.*
 
 ## Entry template
 

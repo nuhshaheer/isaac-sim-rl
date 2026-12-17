@@ -205,7 +205,7 @@ fi
 # ============================================================================== ARTIFACTS
 echo "== ARTIFACTS"
 # Files Git would publish: tracked files plus untracked files that are not ignored.
-artifact_re='\.(pt|pth|ckpt|onnx|jit|safetensors|h5|hdf5|npz|npy|pkl|mp4|avi|mkv|gif|usd|usdc|usdz|zip|tar|gz|7z)$'
+artifact_re='\.(pt|pth|ckpt|onnx|jit|safetensors|h5|hdf5|npz|npy|pkl|mp4|avi|mkv|mov|gif|jpg|jpeg|png|heic|webp|usd|usdc|usdz|zip|tar|gz|7z)$'
 n_flagged=0
 while IFS= read -r -d '' f; do
   [ -f "$f" ] || continue

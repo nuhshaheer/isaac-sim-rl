@@ -3,7 +3,7 @@
 How to reproduce the development and simulation environment. Every value is marked as either
 **verified on this machine** (with the date and command) or **from official docs, untested here**.
 
-**Status (still true on 2026-12-12): Isaac Lab, Isaac Sim and the RL libraries are NOT installed.** Section 5 is the planned,
+**Status (still true on 2026-12-16): Isaac Lab, Isaac Sim and the RL libraries are NOT installed.** Section 5 is the planned,
 untested procedure. Replace it with the verified procedure as each step is performed.
 
 ## 1. Machine (verified 2026-10-29)
@@ -28,15 +28,17 @@ untested procedure. Replace it with the verified procedure as each step is perfo
 | Isaac Sim / Isaac Lab / omni | **not installed**: `isaacsim`, `isaaclab`, `omni` are not importable from any interpreter above, and none of `C:\isaacsim`, `C:\isaac-sim`, `C:\IsaacLab`, `~\isaacsim`, `~\IsaacLab` or the Omniverse folders exist | `importlib.util.find_spec`; `ls` |
 | RL libraries | **none**: `rsl_rl`, `skrl`, `rl_games`, `stable_baselines3`, `gymnasium` are not importable anywhere | `importlib.util.find_spec` |
 | Claude Code | 2.1.312 (VS Code extension) | `CLAUDE_CODE_EXECPATH` |
+| Real-arm control venv (2026-12-16) | `C:\dev\mycobot-venv`, created with `py -3.12 -m venv` (Python 3.12.2); `pip install pymycobot` installed `pymycobot` 4.0.8, `pyserial` 3.5, `numpy` 2.5.5, `bleak` 3.1.0, `requests` 2.34.2 and `winrt-*` Bluetooth packages. D-011 (Tentative) | pip output |
+| myCobot USB-serial driver (2026-12-16) | already installed: "USB-Enhanced-SERIAL CH9102 (COM5)", manufacturer wch.cn, status OK, device ID `USB\VID_1A86&PID_55D4\5901000968` (arm B) | `Get-CimInstance Win32_PnPEntity` |
 
 To refresh this table, run `bash .claude/scripts/audit_project.sh` (ENV section) and copy any values that changed.
 
 **Re-checked 2026-11-17** with `audit_project.sh` and `ls`: the driver is still 592.15, `uv` is still not installed,
 `ISAACLAB_PATH` is unset, and `C:\dev` exists but `C:\dev\IsaacLab` does not. The other rows were not re-checked.
 
-**Re-checked 2026-12-07 and 2026-12-12** with `audit_project.sh`, `nvidia-smi`, `which uv` and `ls`. Unchanged: the
-driver (592.15), `uv` (not installed), `ISAACLAB_PATH` (unset) and `C:\dev\IsaacLab` (does not exist). Changed: the
-Windows build, now 10.0.26300.
+**Re-checked 2026-12-07, 2026-12-12 and 2026-12-16** with `audit_project.sh` (and on the first two dates also
+`nvidia-smi`, `which uv` and `ls`). Unchanged: the driver (592.15), `uv` (not installed), `ISAACLAB_PATH` (unset) and
+`C:\dev\IsaacLab` (does not exist). Changed: the Windows build, now 10.0.26300.
 
 ## 2. Target software stack (from official docs, untested here)
 
@@ -67,7 +69,7 @@ The choice is still Open in D-005.
 | `uv` is not installed | Easy | Section 5, step 3 |
 | The repo is in OneDrive and its path has spaces | Risk | Install Isaac Lab at `C:\dev\IsaacLab` (D-006, Tentative) |
 | Windows rather than Linux | Proposed as acceptable | Windows 11 first; a Linux dual boot only if a D-009 trigger occurs (D-009, Tentative) |
-| The myCobot 280 M5 has a failed servo (a capacitor burst on the first power-up, 2026-12-12), and there is no USB-C data cable and no base | **Blocks hardware work** (not installation) | Section 9 (user) |
+| Arm B (the second myCobot 280 M5) works but has no desk mount; arm A has a failed joint 3 servo | **Blocks real-arm motion beyond joint 6** (not installation) | Section 9 (user) |
 
 ## 4. Python environment manager
 
@@ -139,27 +141,46 @@ https://forums.developer.nvidia.com/t/isaac-sim-5-1-gui-crash-access-violation-o
 
 ## 8. Launch commands
 
-None are verified yet. The planned training and evaluation entry points are in [training_protocol.md](training_protocol.md) section 2.
+No Isaac Lab command is verified yet. The planned training and evaluation entry points are in
+[training_protocol.md](training_protocol.md) section 2.
+
+**Real arm (verified on arm B, 2026-12-16), from PowerShell at the repository root,** with the arm powered and its
+base menu set to USB UART (section 9):
+
+```powershell
+# list serial ports (arm B appears as COM5; Windows may assign another number)
+[System.IO.Ports.SerialPort]::GetPortNames()
+# read-only state check: firmware versions, power, joint angles, servo temperatures and voltages, errors
+C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\read_arm_state.py COM5
+# first-motion test: turns joint 6 by +10 degrees at speed 15, then back (only joint 6; COM5 is hard-coded)
+C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\nudge_j6.py
+```
+
+On 2026-12-16 both scripts were run from their scratchpad copies, which are identical to the files in
+`hardware/mycobot/`.
 
 ## 9. Robot hardware: Elephant Robotics myCobot 280
 
 | Item | Value | Source |
 |---|---|---|
-| Robot | Elephant Robotics myCobot 280, a 6-DOF desktop arm | the user, 2026-11-17 |
-| Variant | **myCobot 280 M5** (M5Stack) | the user, 2026-12-07 |
-| Power rating on the base label | **"12V 60W"**, which implies 5 A. It matches Elephant Robotics' M5 spec sheet (DC 12V, 5A, 60W) | the user read the label, 2026-12-07 |
-| Polarity symbol on the arm's label | **not reported**; center-positive is assumed (the usual case, untested here). Compare it with the adapter's symbol before the arm is powered again | to be checked by the user |
-| DC power socket size | **not measured.** The user sees a round socket, which does not distinguish the sizes. Most guides give 5.5 × 2.1 mm; Elephant Robotics' parameters page gives 6.5 mm outer and 2.0 mm inner | sources below; confirm by plug fit when the adapter arrives |
+| Robots | **two** Elephant Robotics myCobot 280 arms, 6-DOF desktop arms. **Arm A**: the user's first (2026-11-17). **Arm B**: given to the user on 2026-12-16 ("they said i could have it"); the user wants to avoid damaging it. Serial numbers not recorded | the user |
+| Variant | both **myCobot 280 M5** (M5Stack) | the user: arm A 2026-12-07, arm B 2026-12-16 |
+| Power rating on the base label | arm A **"12V 60W"**; arm B **"DC 12 V 60 W"**. Both imply 5 A and match Elephant Robotics' M5 spec sheet (DC 12V, 5A, 60W) | the user read the labels, 2026-12-07 and 2026-12-16 |
+| Polarity symbol on the arms' labels | **not reported** for either. Center-positive is supported for arm B by its working on an adapter measured at +12.24 V | the user; inference |
+| DC power socket size | **not measured.** The SANSUN plug powers arm B, so it makes contact; its fit was not described. Most guides give 5.5 × 2.1 mm; Elephant Robotics' parameters page gives 6.5 mm outer and 2.0 mm inner | sources below |
 | Kit accessories | **none**: no power adapter, no cables, no base and no gripper | the user, 2026-12-07 |
 | Gripper | **none.** Not needed for the reach task; the user considers one too expensive for now | the user, 2026-12-07 |
-| Servos | **one failed on the first power-up (2026-12-12)**: it overheated and a capacitor inside it burst. Which joint is not recorded. The other five are untested | the user, 2026-12-12; see "First power-up" below |
-| Power adapter | **arrived 2026-12-12: SANSUN brand, 12V 5A.** The model number, polarity symbol, plug size and safety marks are **not recorded yet**, and the plug fit was not reported. Recommended spec: 12V DC, 5A (60W), 5.5 × 2.1 mm, center-positive, UL or ETL listed (D-010) | the user: ordered 2026-12-07; arrived 2026-12-12 (the user wrote "san sun") |
-| USB cable | **still needed**: a USB-C data cable (not charge-only), from the base's Type-C port to the laptop | official parameters page (Type-C for PC communication) |
+| Servos | **Arm A:** the **joint 3** servo failed on the first power-up (2026-12-12): it overheated and a capacitor inside it burst; the other five are untested. **Arm B:** all six enabled and healthy (2026-12-16); joints 1–3 read 12.3, 12.2, 12.2 V and joints 4–6 read 7.4, 7.5, 7.6 V | the user (joint 3: 2026-12-16); `get_servo_voltages` on arm B |
+| Power adapter | **SANSUN brand, label 12V 5A**, arrived 2026-12-12. Measured **+12.24 V** unloaded with the user's multimeter (2026-12-16; probe orientation not stated). Powers arm B normally with a steady light. Model number, polarity symbol and safety marks not read. Recommended spec: 12V DC, 5A (60W), 5.5 × 2.1 mm, center-positive, UL or ETL listed (D-010) | the user: ordered 2026-12-07; arrived 2026-12-12 (the user wrote "san sun"); measured 2026-12-16 |
+| USB cable | **solved:** a USB-C cable the user already had carries data (the user was unsure; COM5 appearing proved it). It goes into the USB-C port on the base | `GetPortNames()` before and after connecting, 2026-12-16 |
+| Serial port | arm B: **COM5**, "USB-Enhanced-SERIAL CH9102 (COM5)", wch.cn driver already installed, `VID_1A86&PID_55D4`. Windows may assign another number to another arm or USB port | `Get-CimInstance Win32_PnPEntity`, 2026-12-16 |
+| Firmware | arm B: `get_system_version` 7.2, `get_basic_version` 2.4, `get_transponder_mode` 0 | `read_arm_state.py`, 2026-12-16 |
+| Firmware joint limits | arm B: J1 ±168°, J2 ±140°, J3 ±150°, J4 ±150°, J5 ±165°, J6 ±180° | `get_joint_min_angle` / `get_joint_max_angle` for joints 1–6, 2026-12-16 |
 | Mount | **none yet.** Planned: a 3D-printed plate with the user's blue LEGO Technic friction pins, fixed to the desk (D-010, Tentative) | the user, 2026-12-07 |
-| Control software | `pymycobot` (Elephant Robotics' Python library) over USB serial through the base's Type-C port | general knowledge, untested here |
+| Control software | **verified on arm B:** `pymycobot` 4.0.8, class `MyCobot280(port, 115200)`, over USB serial through the base's USB-C port, from `C:\dev\mycobot-venv` (D-011). Opening the port sends nothing; `get_*` and `is_*` calls only query | 2026-12-16; library source read with `inspect.getsource` |
 | Simulation model | a URDF from Elephant Robotics | general knowledge, untested here |
 
-**First power-up, 2026-12-12 (failed).** From the user's reports in the 2026-12-12 session, in order:
+**First power-up of arm A, 2026-12-12 (failed).** From the user's reports in the 2026-12-12 session, in order:
 
 1. The user connected the newly arrived SANSUN adapter to the arm. Whether the adapter's label and the plug fit had
    been checked first was not reported.
@@ -173,7 +194,8 @@ None are verified yet. The planned training and evaluation entry points are in [
 6. The user reads the capacitor's marking as "25 or 250" µF. Because 250 µF is not a standard value, "25" is probably
    the voltage rating, 25 V (hypothesis; a close-up photo would confirm it).
 
-The cause is **not determined**. The candidates, and how to tell them apart:
+On 2026-12-12 the cause was not determined. The candidates, and how to tell them apart (the 2026-12-16
+classification follows below):
 
 | Finding | Likely cause | Consequence |
 |---|---|---|
@@ -182,11 +204,54 @@ The cause is **not determined**. The candidates, and how to tell them apart:
 | Adapter center-negative | reversed polarity | the adapter caused it; the other servos may also be damaged |
 
 A blinking light on a switch-mode adapter under load often means its overload or short-circuit protection is cutting
-out and retrying, which would fit a shorted capacitor (general knowledge, untested here). The user believes only that
-servo is damaged; this is not verified. The arm stays **unpowered** until the cause is found and the servo replaced.
+out and retrying, which would fit a shorted capacitor (general knowledge, untested here). The user believed only that
+servo was damaged. Arm A stays **unpowered** until its joint 3 servo is replaced.
 
-How the 280 M5 powers on is not confirmed. M5Stack Basic modules have a power button on their left side (general
-knowledge); web searches on 2026-12-12 did not find Elephant Robotics' own power-on steps for the 280 M5.
+How the 280 M5 powers on: arm B turned on as soon as the adapter was plugged in, with a click (2026-12-16); no button
+press was reported. M5Stack Basic modules also have a power button on their left side (general knowledge).
+
+**Cause of arm A's failure (classified 2026-12-16): most likely a fault inside the joint 3 servo.** This is the first
+row of the table above, except that the capacitor's rating is still unread. Evidence:
+
+- The SANSUN adapter reads +12.24 V with nothing connected (the user's multimeter). That rules out overvoltage.
+  Together with arm B's positive servo voltages below, it also rules out reversed polarity (inference).
+- Arm B, the same model with the same rating, runs normally on the same adapter. Its servos report a positive
+  12.2–12.3 V (joints 1–3), stay at 26–31 °C, and report error information 0.
+- The failed joint is joint 3 (the user). On arm B, joint 3 is one of the 12 V servos, so arm A's joint 3 was most
+  likely fed its normal voltage.
+
+Not confirmed: the capacitor's printed voltage, the multimeter probe orientation, and that arm A is wired like arm B.
+Arm A stays unpowered until a joint 3 servo is fitted. The user believes the servo was already faulty before it
+reached them (2026-12-16); the evidence fits that.
+
+**Second arm (arm B), first power-up and USB connection, 2026-12-16 (worked).** In order:
+
+1. The user plugged the SANSUN adapter into arm B. There was a click, then the screen turned on (the user). The click
+   is probably the servos switching on (hypothesis). Over the next minutes it stayed cool and the adapter light
+   stayed steady (the user).
+2. The screen showed it trying to connect to Wi-Fi, then that the Wi-Fi connection failed. The user pressed Exit.
+3. The screen then showed the **"MyCobot / Basic Transponder"** menu: **USB UART**, **WLAN Server** (selected),
+   **Bluetooth**, **EXIT**, with the three buttons labelled **DOWN**, **UP**, **OK** (the user's photo, seen by the
+   agent).
+4. Before the cable: `[System.IO.Ports.SerialPort]::GetPortNames()` listed no ports. After the user connected a USB-C
+   cable to the base: COM5, "USB-Enhanced-SERIAL CH9102 (COM5)", status OK.
+5. With **WLAN Server** still selected, every `pymycobot` query returned −1. With `debug=True` the library wrote
+   `fe fe 02 20 fa` (the get-angles request) three times and read nothing back; `in_waiting` was 0.
+6. The user pressed **UP** (to USB UART), then **OK**. The screen showed "connect test Atom:ok" and an exit button,
+   which was left alone.
+7. `hardware/mycobot/read_arm_state.py COM5` then returned: system version 7.2, basic version 2.4, transponder mode 0,
+   power on 1, all servos enabled 1, angles [47.37, -137.28, 136.66, 42.89, 152.75, 63.54], servo temperatures
+   [26, 28, 27, 31, 28, 27] °C, servo voltages [12.3, 12.2, 12.2, 7.4, 7.5, 7.6] V, error information 0.
+8. `hardware/mycobot/nudge_j6.py` moved joint 6 by 10° and back. Results are in
+   [training_protocol.md](training_protocol.md) section 17.
+
+**Procedure for the next power-up** (from the above): plug in the adapter and stay at the wall plug; press Exit on
+the Wi-Fi screen; press UP until the cursor is on USB UART, then OK, and wait for "Atom:ok"; connect the USB-C cable;
+check the port with `GetPortNames()`; run `read_arm_state.py` before any motion.
+
+**Power-off procedure** (suggested by the agent on 2026-12-16; not confirmed that the user did it this way): fold the
+arm, rest a hand on it, unplug the adapter at the wall, then unplug the USB-C cable. If the screen stays on, a quick
+double-press of the M5Stack's left power button turns it off (general M5Stack knowledge, untested here).
 
 **From Elephant Robotics' documentation** (read 2026-12-07, untested here):
 

@@ -1,6 +1,7 @@
 # Training and Evaluation Protocol
 
-**Status (2026-12-12): no training pipeline exists yet.** Nothing here has been run on this machine. Since 2026-11-17 the
+**Status (2026-12-16): no training pipeline exists yet.** No simulation or training has been run on this machine;
+only the real-arm checks in section 17 have. Since 2026-11-17 the
 task is reaching with a 6-DOF arm, the user's myCobot 280, instead of legged locomotion (D-008).
 Each section is labeled **Planned** (the intended procedure, from Isaac Lab documentation or standard practice) or
 **Verified** (run and recorded). When a step is exercised, replace the plan with what actually worked, and cite the
@@ -12,10 +13,10 @@ experiment ID.
 |---|---|
 | Simulator / Isaac Lab install | Planned (see [environment_setup.md](environment_setup.md)) |
 | Task / environment | Planned: a stock Franka reach task first, then a myCobot 280 reach task written in this repo (D-008) |
-| Real robot | Planned: the myCobot 280. Blocked: a servo failed on the first power-up (2026-12-12), and there is no data cable or mount yet (section 17) |
+| Real robot | **Verified (connection and one small move):** arm B, a myCobot 280 M5, reads its state and moved joint 6 over USB with `pymycobot` (2026-12-16, section 17). Larger motion is Blocked until a desk mount exists. Arm A has a failed joint 3 servo |
 | Training entry point | Planned |
 | Evaluation entry point | Planned |
-| Project code in this repo | None |
+| Project code in this repo | Real-arm helper scripts only: `hardware/mycobot/read_arm_state.py` (read-only) and `hardware/mycobot/nudge_j6.py` (joint 6 first-motion test). No RL code |
 
 ## 2. Entry points (Planned, from Isaac Lab 3.0.0 docs, untested here)
 
@@ -145,14 +146,35 @@ produced a run folder, also record it in the experiment log.
 - None measured yet. The expected limitations are the VRAM ceiling (section 5) and the myCobot 280's hobby-grade servos
   (section 17). The sim-to-real gap is now in scope: measuring it is the proposed research question (D-008).
 
-## 17. Real-arm protocol: myCobot 280 (Planned, untested here)
+## 17. Real-arm protocol: myCobot 280 (partly Verified on arm B, 2026-12-16)
 
-Blocked. On the first power-up (2026-12-12) one servo overheated and a capacitor inside it burst; the cause is not
-determined (PROJECT_STATUS section 11, [environment_setup.md](environment_setup.md) section 9). The arm also needs a
-USB-C data cable and a desk mount (TODO P0-hardware, D-010).
+The connection and one small move are Verified on **arm B**, a second 280 M5 (2026-12-16). Larger motion is Blocked
+until a desk mount exists (TODO P0-hardware, D-010). **Arm A** has a failed joint 3 servo, most likely a fault inside
+that servo (PROJECT_STATUS section 11, [environment_setup.md](environment_setup.md) section 9).
 
-- **Control:** Elephant Robotics' `pymycobot` Python library, over USB serial through the base's Type-C port. Position
-  commands only; no torque control (general knowledge, untested here).
+- **Control (Verified):** Elephant Robotics' `pymycobot` 4.0.8 (`MyCobot280("COM5", 115200)`), over USB serial
+  through the base's USB-C port, from `C:\dev\mycobot-venv` (D-011). The base menu must be set to **USB UART**
+  (environment_setup.md section 9). The commands are in environment_setup.md section 8. Position commands only;
+  no torque control (general knowledge, untested here).
+- **Measured so far** (arm B, 2026-12-16; output of `hardware/mycobot/read_arm_state.py`, `nudge_j6.py` and
+  `get_joint_min_angle` / `get_joint_max_angle`):
+  - firmware: system 7.2, basic 2.4
+  - firmware joint limits: J1 ±168°, J2 ±140°, J3 ±150°, J4 ±150°, J5 ±165°, J6 ±180°
+  - servo supply: joints 1–3 at 12.2–12.3 V, joints 4–6 at 7.4–7.6 V
+  - servo temperatures at rest: 26–31 °C, unchanged by the joint 6 test
+  - folded rest pose: [47.37, -137.28, 136.66, 42.89, 152.75, 63.54]°
+  - **joint 6 single-move test** (`nudge_j6.py`: `send_angle(6, target, 15)`, then a 4 s wait before reading):
+
+    | Step | Target | Reported | Error (reported − target) |
+    |---|---|---|---|
+    | start | — | 63.54° | — |
+    | +10° | 73.54° | 72.94° | −0.60° (short) |
+    | back | 63.54° | 64.24° | +0.70° (short) |
+
+    The other five joints read exactly the same before and after. The user saw the flange turn both ways. One trial
+    only: this is not yet a repeatability measurement. The arm stopped short in the direction of travel both times;
+    a deadband, backlash or reading before it settled are possible causes (hypotheses).
+  - Not measured yet: the command rate, the command-to-motion delay, and repeatability.
 - **Power:** a 12 V 5 A wall adapter, not a battery, so that the supply voltage is the same in every measurement (D-010).
 - **Measure before designing the simulated task**, and record each value with its command and date:
   - the highest command rate the arm reliably follows
@@ -164,9 +186,12 @@ USB-C data cable and a desk mount (TODO P0-hardware, D-010).
 - **Power-up checks** (added after the 2026-12-12 servo failure): before connecting any adapter, read its label
   (12V, center-positive) and check the plug fit with the adapter unplugged from the wall. Stay at the wall plug, and
   unplug at once on heat, a burning smell or a blinking adapter light. Do not leave a black-screened arm powered while
-  troubleshooting.
+  troubleshooting. Then select USB UART on the base menu and run `read_arm_state.py` before any motion
+  (environment_setup.md section 9).
 - **Safety:** low speed settings, joint limits tighter than the hardware limits, a workspace clear of objects and people,
   and an easy way to cut power. Run every new policy in simulation first.
   - The arm has no factory base. It must be fixed to the desk, and the mount must be checked by moving slowly to full
     reach in several directions before any faster motion.
-- **Record:** each real-arm test gets an EXP entry with the checkpoint, the target list, the speed settings and the measured errors.
+- **Record:** each real-arm policy test gets an EXP entry with the checkpoint, the target list, the speed settings and
+  the measured errors. Hardware checks without a policy, such as the 2026-12-16 joint 6 test, are recorded in this
+  section and in environment_setup.md section 9.

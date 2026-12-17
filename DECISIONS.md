@@ -228,3 +228,31 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
   power-up one servo overheated and a capacitor inside it burst. Whether the adapter played a part is not determined
   (PROJECT_STATUS.md section 11). The decision itself, a 12 V 5 A wall adapter, is unchanged; this particular adapter
   must not be used again until its polarity and plug fit are confirmed.
+- **Follow-up (2026-12-16):** the SANSUN adapter measured +12.24 V unloaded (the user's multimeter) and runs a second
+  280 M5, arm B, normally: no heat, a steady adapter light, and servo voltages of 12.2–12.3 V. So it most likely did
+  not cause the 2026-12-12 failure, which is classified as a fault inside arm A's joint 3 servo (PROJECT_STATUS.md
+  section 11). It is cleared for use with the power-up checks in [docs/training_protocol.md](docs/training_protocol.md)
+  section 17. Its polarity symbol and model number are still unread. The mount is still Tentative and not built; it
+  now gates every arm B motion larger than turning joint 6.
+
+### D-011: Real-arm control from a separate Python 3.12 venv with `pymycobot`
+
+- **Date:** 2026-12-16
+- **Status:** Tentative. Created this session with the user's approval; revisit when the policy-deployment script is written.
+- **Question:** Where should the Python code that talks to the real myCobot run, before Isaac Lab is installed?
+- **Decision:**
+  - A dedicated venv at `C:\dev\mycobot-venv`, made with the python.org Python 3.12.2 (`py -3.12 -m venv`), holding
+    Elephant Robotics' `pymycobot` (4.0.8 on 2026-12-16).
+  - The scripts that use it live in this repo under `hardware/mycobot/`, and are run with that venv's `python.exe -I`.
+- **Rationale:**
+  - Python 3.12 matches Isaac Lab 3.0's Python. The policy-deployment script will probably need PyTorch and
+    `pymycobot` together, so matching versions now avoids a mismatch then.
+  - A separate venv keeps the user's other Pythons (conda, pixi, python.org) unchanged (environment_setup.md section 4)
+    and lives outside OneDrive (D-006's reasoning).
+- **Alternatives:**
+  - Python 3.14, the py launcher's default: the user asked about it on 2026-12-16; the agent recommended 3.12 instead,
+    and the user did not object. 3.14 is very new, packages may not support it yet, and it does not match Isaac Lab.
+  - Installing `pymycobot` into Isaac Lab's uv environment: not possible yet, since Isaac Lab is not installed. Revisit
+    once it is, for the deployment script.
+  - The conda `base` environment: rejected, to avoid changing an environment other projects use.
+- **Evidence:** the pip output and the `read_arm_state.py` run of 2026-12-16 (session log 2026-12-16).

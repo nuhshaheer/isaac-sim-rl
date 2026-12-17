@@ -70,8 +70,8 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
 ## 5. Design constraints
 
 - **Fact (from the brief):** nothing is to be bought for Phase 1. Since D-008, the expected purchases for the
-  myCobot 280, which the user already owns, are a 12 V power adapter (arrived 2026-12-12), possibly a USB-C data cable, and now a
-  replacement servo (one failed on 2026-12-12).
+  myCobot 280, which the user already owns, are a 12 V power adapter (arrived 2026-12-12) and a replacement joint 3
+  servo for arm A (failed 2026-12-12). No USB-C cable had to be bought: one the user had carries data (2026-12-16).
   The mount is to be 3D-printed rather than bought (D-010).
 - **Fact (the user, 2026-12-07):** the user is cost-conscious about hardware; a gripper is considered too expensive for now.
 - **Fact:** the work happens on one Windows 11 laptop (details in [docs/environment_setup.md](docs/environment_setup.md)).
@@ -98,7 +98,13 @@ All verified on 2026-10-29:
   - **Hypothesis:** its hobby-grade, position-controlled servos limit accuracy and command rate, so the simulated task
     must be designed around measured values. Untested here.
   - **Fact (the user, 2026-12-12):** on the arm's first power-up one servo overheated and a capacitor inside it
-    burst. The cause is not determined (see PROJECT_STATUS.md section 11).
+    burst. On 2026-12-16 the user said it was joint 3, and the cause was classified as most likely a fault inside
+    that servo (see PROJECT_STATUS.md section 11).
+- **Fact (the user, 2026-12-16):** the user was given a second myCobot 280 M5 (arm B, "DC 12 V 60 W"), and now owns
+  it. It works, and it is the project's real arm. The user wants to avoid damaging it, so real-arm work stays small,
+  slow and simulation-first.
+  - **Fact (arm B readings, 2026-12-16):** joints 1–3 run at about 12 V and joints 4–6 at about 7.5 V; the firmware
+    limits are J1 ±168°, J2 ±140°, J3 ±150°, J4 ±150°, J5 ±165°, J6 ±180°. Details are in environment_setup.md section 9.
 
 ## 7. Research and technical references
 
@@ -123,6 +129,12 @@ All verified on 2026-10-29:
   fit had not been reported as checked before it was connected, so whether the adapter caused the failure cannot yet
   be ruled out. For every new power supply: read its label and check the plug fit before connecting, stay at the
   wall plug, and unplug at the first sign of heat, a burning smell or a blinking supply light.
+- Hardware lesson (2026-12-16): the 280 M5's base boots into its Wi-Fi mode ("WLAN Server" selected in the "Basic
+  Transponder" menu). In that mode USB commands get no reply at all: `pymycobot` returns −1, and the debug log shows
+  the request going out and zero bytes coming back. A COM port appearing proves only the cable and the driver. Select
+  **USB UART** on the base before blaming the cable, the driver or the baud rate.
+- Hardware lesson (2026-12-16): a second, healthy unit of the same model is the quickest way to clear or convict a
+  power supply. The same adapter running arm B normally was stronger evidence than any label reading.
 - Setup lesson (2026-10-29): the brief assumed a CUDA PyTorch build was installed, but only a CPU build exists (`torch 2.13.0+cpu`
   in Python 3.11). The GPU itself is present. Do not infer the environment from notes; check it with commands.
 
