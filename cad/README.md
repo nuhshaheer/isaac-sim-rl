@@ -4,7 +4,7 @@
 
 | Folder | Contents | Status |
 |---|---|---|
-| [`lego/`](lego/) | LEGO Technic reference parts used to design the arm's mount | Added 2026-12-18 |
+| `lego/` | LEGO Technic reference parts used to design the arm's mount | Local only: downloaded, not made for this project, so Git ignores them |
 | `mount/` | The desk mount for the myCobot 280 M5 (D-010) | Planned: the user is designing it |
 | `tip/` | The pointer tip for the joint 6 flange (D-012) | Planned: the user is designing it |
 
@@ -14,6 +14,9 @@
 |---|---|---|
 | `technic-friction-pin.stl` | Technic friction pin (connector) | 6.1 × 6.2 × 15.9 |
 | `technic-beam-1x5.stl` | Technic beam, 1 × 5 holes (about 8 mm hole pitch) | 39.4 × 7.4 × 7.9 |
+
+The user downloaded both files for free (2026-12-18). Their source and licence are not recorded, so they are not in this
+repository.
 
 The sizes were read from the STL files' bounding boxes. Both are binary STL. The arm's underside has a 5 × 5 grid of
 Technic pin holes; the joint 6 flange has a 3 × 3 grid of Technic holes and 4 brass threaded inserts

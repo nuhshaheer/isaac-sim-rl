@@ -41,6 +41,9 @@ events.out.tfevents.*
 # --- The user's reference photos of the arms (kept locally, not published; see hardware/mycobot/photos) ---
 hardware/mycobot/photos/
 
+# --- LEGO reference parts the user downloaded, not made by the user, licence unknown (kept locally, not published) ---
+cad/lego/
+
 # --- Generated datasets and recordings ---
 *.hdf5
 *.h5

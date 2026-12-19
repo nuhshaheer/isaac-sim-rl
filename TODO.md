@@ -18,9 +18,10 @@ The agent then records the result. The user wants to learn every step.
 
 - [ ] **Restart VS Code** so that its shells see `ISAACLAB_PATH` (set with `setx` on 2026-12-18).
   - Done when: `bash .claude/scripts/audit_project.sh` reports the Isaac Lab checkout without passing the variable by hand.
-- [ ] **Confirm the two LEGO STLs may be published (user).** They are now in `cad/lego/`. If they were downloaded
-  rather than made by the user, check their licence before committing them.
-  - Done when: they are committed, or listed in `.gitignore` with a reason.
+- [ ] **Take the two LEGO STLs off GitHub (user).** The user downloaded them and did not make them (2026-12-18), so
+  they should not be published. They are untracked and `cad/lego/` is in `.gitignore`; the local copies stay. They
+  were pushed in commit `a00f256`, so GitHub has them until the user pushes the removal.
+  - Done when: `git ls-tree -r origin/main cad/lego` prints nothing after a `git fetch`.
 
 ## P0-hardware: Get the myCobot 280 ready (user; can run alongside P1 and P2)
 
@@ -34,7 +35,7 @@ the project's real arm. **Arm A** (the first) has a failed joint 3 servo and sta
   - The underside (the user's photo, 2026-12-18) has a 5 × 5 grid of Technic pin holes in the middle and 8 plain round
     holes, two near each corner. Still to measure: the plain holes' diameter and spacing. They may be for screws (the
     Thingiverse plate lists four M4 nuts; untested here).
-  - Reference parts in [cad/lego/](cad/lego/) (2026-12-18): `technic-friction-pin.stl` (6.1 × 6.2 × 15.9 mm) and
+  - Reference parts in `cad/lego/` (local only, ignored by Git; 2026-12-18): `technic-friction-pin.stl` (6.1 × 6.2 × 15.9 mm) and
     `technic-beam-1x5.stl` (39.4 × 7.4 × 7.9 mm, so about 8 mm hole pitch). Sizes from the STL bounding boxes, in mm.
     Save the mount design in `cad/mount/` (see [cad/README.md](cad/README.md)).
   - Print a small test strip with holes of about 4.8, 4.9 and 5.0 mm to tune the pin fit.
