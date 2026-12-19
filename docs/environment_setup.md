@@ -46,10 +46,10 @@ To refresh this table, run `bash .claude/scripts/audit_project.sh` (ENV section)
 (`LongPathsEnabled` = 1), C: had 281 GB free (`df -h` at the wrap) and `git` was 2.54.0.windows.1 (`git --version`). `ISAACLAB_PATH` was set
 to `C:\dev\IsaacLab` for the user with `setx`; the agent's shell, started earlier, did not see it.
 
-## 2. Target software stack (from official docs, untested here)
+## 2. Target software stack (from official docs; installed versions are in section 1)
 
 Isaac Lab **v3.0.0** (GA; GitHub release dated 20 Oct 2026) is the current release and NVIDIA's recommended baseline for new projects.
-The choice is still Open in D-005.
+It was chosen and installed on 2026-12-18 (D-005, Accepted).
 
 **Re-checked 2026-12-18** (read-only, with `gh api` against `isaac-sim/IsaacLab`; nothing installed):
 
@@ -95,16 +95,16 @@ The choice is still Open in D-005.
 | NVIDIA driver | **Windows: 580.88 or newer; Linux: 580.65.06 or newer** (at tag `v3.0.0`). The 595.97 (Windows) and 595.58.03 (Linux) recorded on 2026-10-29 are the `main` branch's values, not 3.0.0's | `docs/source/isaaclab/installation.rst` at `v3.0.0` and at `main`, read 2026-12-18 |
 | Isaac Sim hardware | minimum RTX 4080 with 16 GB VRAM and 32 GB RAM; Windows 10 not supported | Isaac Sim 6.2 requirements |
 
-## 3. Gaps between this machine and the target stack
+## 3. Gaps between this machine and the target stack (updated 2026-12-18)
 
 | Gap | Severity | Action |
 |---|---|---|
-| Driver 592.15 vs the driver minimum | **Probably not a blocker for 3.0.0** (2026-12-18): 592.15 is above 3.0.0's 580.88, but below the 595.97 that `main` lists | Install 3.0.0 with the current driver. Update the driver only if the install or the smoke test fails with a CUDA or driver error, or before moving to a later release. Record the old version (592.15) for rollback |
-| 8 GB VRAM is below Isaac Sim's 16 GB minimum | Risk | Prefer headless Newton training. Measure the VRAM use against the number of environments. Treat Isaac Sim GUI and rendering as optional |
+| Driver 592.15 vs the driver minimum | **Resolved for 3.0.0:** 592.15 is above 3.0.0's 580.88, and EXP-001 to EXP-006 trained on it. It is below the 595.97 that `main` lists | Update only after a CUDA or driver error, or before moving to a later release. 592.15 is the rollback version |
+| 8 GB VRAM is below Isaac Sim's 16 GB minimum | **Not a limit for the Franka reach:** 4096 environments peaked at 792 MiB (EXP-005) | Measure again for the myCobot task. Treat Isaac Sim GUI and rendering as optional |
 | RAM is 31.7 GB against a 32 GB minimum | Minor | Close heavy apps during simulation |
-| `uv` is not installed | Easy | Section 5, step 3 |
-| The repo is in OneDrive and its path has spaces | Risk | Install Isaac Lab at `C:\dev\IsaacLab` (D-006, Tentative) |
-| Windows rather than Linux | Proposed as acceptable | Windows 11 first; a Linux dual boot only if a D-009 trigger occurs (D-009, Tentative) |
+| `uv` | **Resolved:** 0.14.0 installed 2026-12-18 | None |
+| The repo is in OneDrive and its path has spaces | Mitigated | Isaac Lab and its logs are at `C:\dev\IsaacLab` (D-006, Accepted) |
+| Windows rather than Linux | Accepted | Windows 11 first; a Linux dual boot only if a D-009 trigger occurs (D-009, Accepted) |
 | Arm B (the second myCobot 280 M5) works but has no desk mount; arm A has a failed joint 3 servo | **Blocks real-arm motion beyond joint 6** (not installation) | Section 9 (user) |
 
 ## 4. Python environment manager
@@ -168,7 +168,7 @@ ran steps 3–5 in their own PowerShell and the agent ran step 6 (EXP-001).
 
 | Variable | Purpose | Status |
 |---|---|---|
-| `ISAACLAB_PATH` | Location of the Isaac Lab checkout, read by `audit_project.sh` | Set 2026-12-18 for the user (`setx ISAACLAB_PATH C:\dev\IsaacLab`). Terminals and VS Code started earlier do not see it until restarted; pass `ISAACLAB_PATH="C:/dev/IsaacLab"` by hand there |
+| `ISAACLAB_PATH` | Location of the Isaac Lab checkout, read by `audit_project.sh` | Set 2026-12-18 for the user (`setx ISAACLAB_PATH C:\dev\IsaacLab`). VS Code's shells see it since its restart (checked 2026-12-18) |
 | `PYTHONUTF8`, `PYTHONIOENCODING` | Set to `1` and `utf-8` before redirecting Isaac Lab output to a file; otherwise start-up fails with `UnicodeEncodeError` (EXP-001) | Verified 2026-12-18; set per command, not globally |
 | `OMNI_KIT_ACCEPT_EULA` | May be needed for a non-interactive Isaac Sim EULA acceptance | Unverified |
 | `WANDB_API_KEY` | Only if Weights & Biases is adopted. Keep it in an ignored `.env` file or the user environment; **never commit it** | Not used |
@@ -199,7 +199,8 @@ cd C:\dev\IsaacLab
 uv run --locked isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct --num_envs 64 --max_iterations 10 --seed 42 --run_name exp001_smoke physics=newton_mjwarp
 ```
 
-Runs are headless unless `--viz` is given. `play` (evaluation) is not verified yet. All flags are in
+Runs are headless unless `--viz` is given. The viewer, `--viz newton_gl`, works on this laptop (EXP-006). The Franka reach task
+also trains (EXP-002 to EXP-006). `play` (evaluation) is not verified yet. All flags are in
 [training_protocol.md](training_protocol.md) section 2.
 
 **Real arm (verified on arm B, 2026-12-16), from PowerShell at the repository root,** with the arm powered and its

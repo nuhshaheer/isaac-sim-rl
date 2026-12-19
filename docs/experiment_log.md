@@ -20,6 +20,11 @@ a session log says what an agent did, while this file says what each run was and
 | ID | Date | Objective | Status | Run folder | Headline result (source) |
 |---|---|---|---|---|---|
 | EXP-001 | 2026-12-18 | Cartpole smoke test: does Isaac Lab 3.0 with Newton train on this laptop? | trained-not-evaluated | `2026-12-18_19-44-22_exp001_smoke` | The pipeline works: 10 of 10 iterations, exit code 0, 111 s wall clock; whole-GPU VRAM peaked at 1286 MiB (console log; nvidia-smi samples). Attempt 1 failed on a text-encoding error |
+| EXP-002 | 2026-12-18 | Franka reach speed and memory test, 512 environments | trained-not-evaluated | `2026-12-18_21-28-54_exp002_speed_512` | 20 of 20 iterations; about 18,600 steps/s (mean of iterations 1–19, TensorBoard `Perf/total_fps`); whole-GPU VRAM peaked at 280 MiB (the user's nvidia-smi samples) |
+| EXP-003 | 2026-12-18 | Franka reach speed and memory test, 1024 environments | trained-not-evaluated | `2026-12-18_21-39-10_exp003_speed_1024` | 20 of 20 iterations; about 36,300 steps/s (mean of iterations 1–19, TensorBoard `Perf/total_fps`); whole-GPU VRAM peaked at 360 MiB (the user's nvidia-smi samples) |
+| EXP-004 | 2026-12-18 | Franka reach speed and memory test, 2048 environments | trained-not-evaluated | `2026-12-18_21-40-36_exp004_speed_2048` | 20 of 20 iterations; about 72,800 steps/s (mean of iterations 1–19, TensorBoard `Perf/total_fps`); whole-GPU VRAM peaked at 528 MiB (the user's nvidia-smi samples) |
+| EXP-005 | 2026-12-18 | Franka reach speed and memory test, 4096 environments | trained-not-evaluated | `2026-12-18_21-41-56_exp005_speed_4096` | 20 of 20 iterations; about 123,000 steps/s (mean of iterations 1–19, TensorBoard `Perf/total_fps`); whole-GPU VRAM peaked at 792 MiB (the user's nvidia-smi samples) |
+| EXP-006 | 2026-12-18 | Franka reach with the 3D viewer open, 1024 environments | trained-not-evaluated | `2026-12-18_21-34-34_viewer_1024` | The viewer works. 100 of 100 iterations; training success rate rose from 0 to about 0.21 (mean of the last 10 iterations, TensorBoard `Metrics/success_rate`); about 21,800 steps/s |
 
 *The real-arm hardware checks of 2026-12-16 (state readout and a joint 6 move, no policy) are not experiments; they are recorded in [training_protocol.md](training_protocol.md) section 17 and [environment_setup.md](environment_setup.md) section 9.*
 
@@ -115,3 +120,170 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
     not a throughput estimate for 4096.
 - **Follow-up:** an `Isaac-Reach-Franka` smoke run to measure speed and VRAM at a few environment counts
   (TODO P2), then a short baseline run.
+
+### EXP-002: Franka reach speed and memory test, 512 environments
+- **Status:** trained-not-evaluated. This was a speed and memory test, not meant to be evaluated.
+- **Dates:** started 2026-12-18 21:28:54 −05:00 (`run.json`); ended about 21:30 (checkpoint file time)
+- **Objective:** measure training speed and VRAM for `Isaac-Reach-Franka` at 512 environments (TODO P2). First run of an
+  arm task on this machine, and the first run typed by the user.
+- **Code revision:** isaac-sim-rl `7b6df14`, clean; Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`, clean (`git/IsaacLab.diff` in the run folder)
+- **Task / environment:** `Isaac-Reach-Franka`, 512 environments, physics `newton_mjwarp`, device `cuda:0`, no terrain
+- **Config:** task defaults except `--num_envs 512`, `--max_iterations 20`, `--seed 42` and the run name. From
+  `params/env.yaml`: physics step 1/120 s, decimation 4, episode length 12.0 s. Dumped config: `params/` in the run folder
+- **Algorithm and hyperparameters:** RSL-RL 5.5.1 PPO, task defaults (`FrankaReachPPORunnerCfg`), including
+  `num_steps_per_env` 24
+- **Command:** run by the user in PowerShell, from `C:\dev\IsaacLab`:
+  `uv run --locked isaaclab train --rl_library rsl_rl --task=Isaac-Reach-Franka --num_envs 512 --max_iterations 20 --seed 42 --run_name exp002_speed_512 physics=newton_mjwarp`
+- **Seed(s):** 42
+- **Compute:**
+  - RTX 5070 Laptop GPU (8 GB), driver 592.15. Package versions as in EXP-001 (same checkout and lock file)
+  - Whole-GPU VRAM: 0 MiB before the run and a peak of 280 MiB (`nvidia-smi -l 1` in a second window, pasted by the
+    user; samples one second apart can miss short peaks)
+  - Speed, iterations 1–19 (`Perf/total_fps`): mean 18,551 steps/s, range 14,513–24,400. Mean time per iteration:
+    0.389 s collecting and 0.287 s learning
+  - Iteration 0 took 60.47 s (203 steps/s), so it is left out of the average
+  - "Ready in 20.1s", then "Training time: 74.44 seconds" (the user's console output)
+- **Duration:** 20 of 20 iterations; 245,760 environment steps
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\reach_franka\2026-12-18_21-28-54_exp002_speed_512`
+- **Checkpoint location:** `model_0.pt` and `model_19.pt` in the run folder
+- **Training metrics** (console output):
+  - iteration 0: mean reward −0.12, mean episode length 13.43, position error 0.2454 m, success rate 0.0000
+  - iteration 19: mean reward −2.86, mean episode length 353.67, position error 0.2131 m, success rate 0.0000
+- **Evaluation:** not evaluated (not intended)
+- **Results:** none: not evaluated. The speed and memory measurement succeeded
+- **Failures / anomalies:** none
+- **Interpretation and limitations:**
+  - The falling mean reward does not show the policy getting worse. The logged episodes grew from 13 to 354 steps (the
+    limit is 360), and most reward terms are penalties added at every step. Reward per step stayed about the same:
+    −0.0089 at iteration 0 and −0.0081 at iteration 19 (calculated from the numbers above)
+  - Position error moved between 0.20 and 0.28 m with no clear trend. Twenty iterations is too few to learn the task
+- **Follow-up:** the same test at 1024, 2048 and 4096 environments
+
+### EXP-003: Franka reach speed and memory test, 1024 environments
+- **Status:** trained-not-evaluated. This was a speed and memory test, not meant to be evaluated.
+- **Dates:** started 2026-12-18 21:39:10 −05:00 (run-folder name); training took 17.17 s
+- **Objective:** as EXP-002, at 1024 environments (TODO P2)
+- **Code revision:** isaac-sim-rl `7b6df14`, dirty with documentation edits only; Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`, clean
+- **Task / environment:** `Isaac-Reach-Franka`, 1024 environments, physics `newton_mjwarp`, device `cuda:0`, no viewer
+- **Config:** as EXP-002 except `--num_envs 1024`. Dumped config: `params/` in the run folder
+- **Algorithm and hyperparameters:** RSL-RL 5.5.1 PPO, task defaults (`FrankaReachPPORunnerCfg`)
+- **Command:** run by the user in PowerShell, from `C:\dev\IsaacLab`:
+  `uv run --locked isaaclab train --rl_library rsl_rl --task=Isaac-Reach-Franka --num_envs 1024 --max_iterations 20 --seed 42 --run_name exp003_speed_1024 physics=newton_mjwarp`
+- **Seed(s):** 42
+- **Compute:**
+  - RTX 5070 Laptop GPU (8 GB), driver 592.15. Package versions as in EXP-001
+  - Whole-GPU VRAM: 0 MiB before the run and a peak of 360 MiB (`nvidia-smi -l 1`, pasted by the user)
+  - Speed, iterations 1–19 (`Perf/total_fps`): mean 36,257 steps/s, range 29,120–43,455. Mean time per iteration:
+    0.401 s collecting and 0.283 s learning
+  - Iteration 0 took 3.38 s, against 60.47 s in EXP-002. The compiled GPU code was probably cached (hypothesis)
+  - "Ready in 9.0s", then "Training time: 17.17 seconds" (the user's console output)
+- **Duration:** 20 of 20 iterations; 491,520 environment steps
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\reach_franka\2026-12-18_21-39-10_exp003_speed_1024`
+- **Checkpoint location:** `model_0.pt` and `model_19.pt` in the run folder
+- **Training metrics** (console output), iteration 19: mean reward −2.69, mean episode length 354.60, success rate 0.0167
+- **Evaluation:** not evaluated (not intended)
+- **Results:** none: not evaluated. The speed and memory measurement succeeded
+- **Failures / anomalies:** none
+- **Interpretation and limitations:** 1.95 times EXP-002's speed for twice the environments, with nearly the same time per
+  iteration, so the GPU was not yet the limit at 512. Twenty iterations is too few to learn the task
+- **Follow-up:** 2048 (EXP-004) and 4096 (EXP-005) environments
+
+### EXP-004: Franka reach speed and memory test, 2048 environments
+- **Status:** trained-not-evaluated. This was a speed and memory test, not meant to be evaluated.
+- **Dates:** started 2026-12-18 21:40:36 −05:00 (run-folder name); training took 18.22 s
+- **Objective:** as EXP-002, at 2048 environments (TODO P2)
+- **Code revision:** isaac-sim-rl `7b6df14`, dirty with documentation edits only; Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`, clean
+- **Task / environment:** `Isaac-Reach-Franka`, 2048 environments, physics `newton_mjwarp`, device `cuda:0`, no viewer
+- **Config:** as EXP-002 except `--num_envs 2048`. Dumped config: `params/` in the run folder
+- **Algorithm and hyperparameters:** RSL-RL 5.5.1 PPO, task defaults (`FrankaReachPPORunnerCfg`)
+- **Command:** run by the user in PowerShell, from `C:\dev\IsaacLab`:
+  `uv run --locked isaaclab train --rl_library rsl_rl --task=Isaac-Reach-Franka --num_envs 2048 --max_iterations 20 --seed 42 --run_name exp004_speed_2048 physics=newton_mjwarp`
+- **Seed(s):** 42
+- **Compute:**
+  - RTX 5070 Laptop GPU (8 GB), driver 592.15. Package versions as in EXP-001
+  - Whole-GPU VRAM: 0 MiB before the run and a peak of 528 MiB (`nvidia-smi -l 1`, pasted by the user)
+  - Speed, iterations 1–19 (`Perf/total_fps`): mean 72,770 steps/s, range 65,362–77,177. Mean time per iteration:
+    0.402 s collecting and 0.275 s learning. Iteration 0 took 4.56 s
+  - "Ready in 9.6s", then "Training time: 18.22 seconds" (the user's console output)
+- **Duration:** 20 of 20 iterations; 983,040 environment steps
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\reach_franka\2026-12-18_21-40-36_exp004_speed_2048`
+- **Checkpoint location:** `model_0.pt` and `model_19.pt` in the run folder
+- **Training metrics** (console output), iteration 19: mean reward −2.57, mean episode length 353.60, success rate 0.0324
+- **Evaluation:** not evaluated (not intended)
+- **Results:** none: not evaluated. The speed and memory measurement succeeded
+- **Failures / anomalies:** none
+- **Interpretation and limitations:** 2.01 times EXP-003's speed, with the same time per iteration. The agent's
+  documentation checks overlapped part of this run; no iteration was unusually slow, so it was not repeated
+- **Follow-up:** EXP-005
+
+### EXP-005: Franka reach speed and memory test, 4096 environments
+- **Status:** trained-not-evaluated. This was a speed and memory test, not meant to be evaluated.
+- **Dates:** started 2026-12-18 21:41:56 −05:00 (run-folder name); training took 20.9 s
+- **Objective:** as EXP-002, at 4096 environments (TODO P2)
+- **Code revision:** isaac-sim-rl `7b6df14`, dirty with documentation edits only; Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`, clean
+- **Task / environment:** `Isaac-Reach-Franka`, 4096 environments, physics `newton_mjwarp`, device `cuda:0`, no viewer
+- **Config:** as EXP-002 except `--num_envs 4096`. Dumped config: `params/` in the run folder
+- **Algorithm and hyperparameters:** RSL-RL 5.5.1 PPO, task defaults (`FrankaReachPPORunnerCfg`)
+- **Command:** run by the user in PowerShell, from `C:\dev\IsaacLab`:
+  `uv run --locked isaaclab train --rl_library rsl_rl --task=Isaac-Reach-Franka --num_envs 4096 --max_iterations 20 --seed 42 --run_name exp005_speed_4096 physics=newton_mjwarp`
+- **Seed(s):** 42
+- **Compute:**
+  - RTX 5070 Laptop GPU (8 GB), driver 592.15. Package versions as in EXP-001
+  - Whole-GPU VRAM: 0 MiB before the run and a peak of 792 MiB (`nvidia-smi -l 1`, pasted by the user)
+  - Speed, iterations 1–19 (`Perf/total_fps`): mean 122,990 steps/s, range 107,137–145,755. Mean time per iteration:
+    0.520 s collecting and 0.284 s learning. Iteration 0 took 4.78 s
+  - "Ready in 9.3s", then "Training time: 20.9 seconds" (the user's console output)
+- **Duration:** 20 of 20 iterations; 1,966,080 environment steps
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\reach_franka\2026-12-18_21-41-56_exp005_speed_4096`
+- **Checkpoint location:** `model_0.pt` and `model_19.pt` in the run folder
+- **Training metrics** (console output), iteration 19: mean reward −2.48, mean episode length 354.28, success rate 0.0245
+- **Evaluation:** not evaluated (not intended)
+- **Results:** none: not evaluated. The speed and memory measurement succeeded
+- **Failures / anomalies:** none
+- **Interpretation and limitations:** 1.69 times EXP-004's speed for twice the environments. Collecting took
+  longer (0.520 s against 0.402 s), so the GPU is starting to fill up. Memory is far from the limit
+- **Follow-up:** one full training run at 4096 environments
+
+### EXP-006: Franka reach with the 3D viewer open, 1024 environments
+- **Status:** trained-not-evaluated. The user ran it to watch training in the viewer.
+- **Dates:** started 2026-12-18 21:34:34, last checkpoint 21:37:09 −05:00 (run-folder name and file time). It ran before
+  EXP-003; the IDs follow the run names
+- **Objective:** check that `--viz newton_gl` works on this machine, and let the user see the task
+- **Code revision:** isaac-sim-rl `7b6df14`, dirty with documentation edits only; Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`, clean
+- **Task / environment:** `Isaac-Reach-Franka`, 1024 environments (16 drawn), physics `newton_mjwarp`, device `cuda:0`,
+  viewer `newton_gl`
+- **Config:** task defaults except the flags in the command. Dumped config: `params/` in the run folder
+- **Algorithm and hyperparameters:** RSL-RL 5.5.1 PPO, task defaults (`FrankaReachPPORunnerCfg`)
+- **Command:** run by the user in PowerShell, from `C:\dev\IsaacLab`. This is the command the agent gave; the user did
+  not paste it back, but the run folder confirms the task, 1024 environments, 100 iterations and the seed:
+  `uv run --locked isaaclab train --rl_library rsl_rl --task=Isaac-Reach-Franka --num_envs 1024 --max_iterations 100 --seed 42 --run_name viewer_1024 --viz newton_gl --max_visible_envs 16 physics=newton_mjwarp`
+- **Seed(s):** 42
+- **Compute:**
+  - RTX 5070 Laptop GPU (8 GB), driver 592.15. Package versions as in EXP-001
+  - Whole-GPU VRAM: 884 MiB in one sample during the run; the peak was not recorded
+  - Speed, iterations 1–99 (`Perf/total_fps`): mean 21,772 steps/s, about 40% below EXP-003. Mean collection time was
+    0.859 s against 0.401 s without the viewer; learning time was the same
+- **Duration:** 100 of 100 iterations; 2,457,600 environment steps
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\reach_franka\2026-12-18_21-34-34_viewer_1024`
+- **Checkpoint location:** `model_0.pt`, `model_50.pt` and `model_99.pt` in the run folder
+- **Training metrics** (TensorBoard events):
+
+  | Metric | Iteration 0 | 25 | 50 | 75 | 99 | Mean of the last 10 |
+  |---|---|---|---|---|---|---|
+  | `Train/mean_reward` | −0.12 | −2.57 | −2.10 | −1.78 | −1.69 | −1.79 |
+  | `Metrics/success_rate` | 0.000 | 0.056 | 0.080 | 0.201 | 0.209 | 0.215 |
+  | `Metrics/ee_pose/position_error` (m) | 0.259 | 0.226 | 0.244 | 0.201 | 0.197 | 0.210 |
+  | `Metrics/ee_pose/orientation_error` (rad) | 1.758 | 1.013 | 0.545 | 0.343 | 0.351 | 0.384 |
+- **Evaluation:** not evaluated
+- **Results:** none: not evaluated. The viewer works (the user's screenshot)
+- **Failures / anomalies:** none
+- **Interpretation and limitations:**
+  - The policy had started to learn: the orientation error fell a lot, the position error only a little, and the reward
+    was still rising when the run stopped. These are training metrics with exploration noise, from one seed
+  - Its speed must not be compared with the runs that had no viewer
+- **Follow-up:** a full training run once the speed table is complete

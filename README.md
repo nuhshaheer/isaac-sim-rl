@@ -21,8 +21,8 @@ background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 
 | Part | Status |
 |---|---|
-| Isaac Lab 3.0 (`release/3.0.0`, Newton physics, no Isaac Sim) on Windows 11, RTX 5070 Laptop GPU (8 GB) | **Installed and smoke-tested**: the Cartpole test EXP-001 trained 10 of 10 iterations |
-| Stock Franka reach pipeline test | Next |
+| Isaac Lab 3.0 (`release/3.0.0`, Newton physics, no Isaac Sim) on Windows 11, RTX 5070 Laptop GPU (8 GB) | **Installed and working** (EXP-001) |
+| Stock Franka reach pipeline test | Speed-tested: about 123,000 steps per second with 4096 robots (EXP-005). The full training run is next |
 | myCobot 280 M5 simulation model | Official URDF found and reviewed; needs masses and fixes before import |
 | myCobot environment, reward, training | Planned |
 | Real arm (arm B) | Works over USB (`pymycobot`); has moved joint 6. Needs a desk mount before larger motion |
@@ -41,7 +41,7 @@ isaac-sim-rl/
 ├── PROJECT_BACKGROUND.md   # motivation, task definition, constraints, references, original brief
 ├── DECISIONS.md            # numbered technical decisions (D-NNN) with status and rationale
 ├── TODO.md                 # prioritized tasks with "Done when" criteria
-├── cad/                    # 3D models: LEGO Technic reference parts now; the desk mount and pointer tip to come
+├── cad/                    # 3D models: the desk mount and pointer tip to come (downloaded LEGO parts stay local)
 ├── hardware/mycobot/       # real-arm scripts (pymycobot): read_arm_state.py, nudge_j6.py
 │   └── photos/             # reference photos of the arm, kept locally (git-ignored)
 ├── docs/
@@ -80,7 +80,7 @@ See [docs/training_protocol.md](docs/training_protocol.md), which lists the conf
 `C:\dev\IsaacLab`:
 
 ```powershell
-# train (verified with Cartpole, EXP-001); runs without a window unless --viz is given
+# train (verified, EXP-001 to EXP-006); runs without a window unless --viz newton_gl is given
 uv run --locked isaaclab train --rl_library rsl_rl --task <TASK_ID> --num_envs <N> --max_iterations <N> --seed <N> physics=newton_mjwarp
 # watch a trained policy (untested here)
 uv run isaaclab play --rl_library rsl_rl --task <TASK_ID> --viz newton_gl

@@ -98,7 +98,8 @@ All verified on 2026-10-29:
 - The GPU is an NVIDIA GeForce RTX 5070 Laptop GPU with **8 GB VRAM**, compute capability 12.0 (Blackwell). Isaac Sim 6.2
   documents 16 GB VRAM (RTX 4080) as its minimum and says GPUs under 16 GB "may be insufficient" for complex scenes.
   - **Hypothesis:** headless, Kit-less Newton training without cameras needs much less VRAM, so 8 GB should be enough
-    for a moderate number of environments on proprioceptive tasks such as arm reaching. This is untested and must be measured.
+    for a moderate number of environments on proprioceptive tasks such as arm reaching. Confirmed for the stock Franka reach
+    on 2026-12-18: 4096 environments peaked at 792 MiB (EXP-005). Not measured for the myCobot task.
 - RAM is 31.7 GB, at Isaac Sim's documented 32 GB minimum.
 - The CPU is an i9-14900HX with 24 cores and 32 threads. This is not expected to be a bottleneck for GPU-parallel training (hypothesis).
 - The laptop also has an Intel UHD integrated GPU.
@@ -107,7 +108,8 @@ All verified on 2026-10-29:
 - The driver is 592.15. The `v3.0.0` installation docs ask for 580.88 or newer on Windows, so no update is needed.
   (The 595.97 figure recorded earlier came from the docs on the `main` branch; corrected 2026-12-18.)
 - **Fact (EXP-001, 2026-12-18):** a 64-environment Cartpole run used 1025 → 1286 MiB of GPU memory in total, as sampled
-  by `nvidia-smi` (the baseline includes other programs). The arm tasks' memory use is not measured yet.
+  by `nvidia-smi` (the baseline includes other programs). The Franka reach's memory use and speed are in
+  training_protocol.md section 5 (EXP-002 to EXP-005).
 - **Fact (the user, 2026-11-17 and 2026-12-07):** the user owns an Elephant Robotics **myCobot 280 M5**, whose base
   label reads "12V 60W". None of the kit's accessories are present: no adapter, cables, base or gripper. Details are in
   [docs/environment_setup.md](docs/environment_setup.md) section 9.
@@ -141,7 +143,13 @@ All verified on 2026-10-29:
 
 ## 8. Previous approaches and lessons learned
 
-- No project policy has been trained yet. The pipeline was smoke-tested on Cartpole (EXP-001, 2026-12-18).
+- No project policy has been trained yet. The pipeline was smoke-tested on Cartpole (EXP-001) and speed-tested on the stock
+  Franka reach (EXP-002 to EXP-006), all on 2026-12-18.
+- Training lesson (2026-12-18): a falling mean reward at the start of a run is not always a worse policy. In the Franka reach
+  most reward terms are penalties at every step, and the logged episodes grow from about 13 to 360 steps, so the total falls
+  while the reward per step stays about the same (EXP-002).
+- Publishing lesson (2026-12-18): two downloaded LEGO models were committed and pushed, then removed at the user's request.
+  Check where a file came from before committing it; `cad/lego/` is now ignored by Git.
 - Setup lesson (2026-12-18): Isaac Lab's documentation website shows the `main` branch, whose requirements differ
   from the release in use (its driver minimum was 595.97, the `v3.0.0` tag's is 580.88). Read the docs from the
   checkout or the tag that is installed.
@@ -167,8 +175,8 @@ All verified on 2026-10-29:
 
 ## 9. Known simulation limitations and assumptions
 
-- **Hypothesis:** GPU-parallel physics is generally not bit-for-bit deterministic across runs, even with the same seed.
-  Comparisons must therefore use several seeds and report the spread. Check this on the first repeated short run.
+- **Fact (observed 2026-12-18):** two runs with the same seed and environment count drifted apart from iteration 2 (EXP-003 and
+  EXP-006; one had the viewer open). Comparisons must therefore use several seeds and report the spread.
 - **Fact:** a policy that trains well in simulation can still fail on hardware because of the sim-to-real gap. Since
   D-008 this gap is in scope: the real myCobot 280 will be used to measure it. Simulation results alone do not show
   real-world performance.

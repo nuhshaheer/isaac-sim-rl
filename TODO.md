@@ -16,12 +16,7 @@ The agent then records the result. The user wants to learn every step.
 
 ## P0: Housekeeping (user, a few minutes)
 
-- [ ] **Restart VS Code** so that its shells see `ISAACLAB_PATH` (set with `setx` on 2026-12-18).
-  - Done when: `bash .claude/scripts/audit_project.sh` reports the Isaac Lab checkout without passing the variable by hand.
-- [ ] **Take the two LEGO STLs off GitHub (user).** The user downloaded them and did not make them (2026-12-18), so
-  they should not be published. They are untracked and `cad/lego/` is in `.gitignore`; the local copies stay. They
-  were pushed in commit `a00f256`, so GitHub has them until the user pushes the removal.
-  - Done when: `git ls-tree -r origin/main cad/lego` prints nothing after a `git fetch`.
+Nothing open (2026-12-18).
 
 ## P0-hardware: Get the myCobot 280 ready (user; can run alongside P1 and P2)
 
@@ -84,23 +79,22 @@ the project's real arm. **Arm A** (the first) has a failed joint 3 servo and sta
 
 The user runs these; the agent walks them through each command and its output.
 
-- [ ] **Franka reach speed and memory test (user).** Run `Isaac-Reach-Franka` (Newton by default) for a few iterations
-  at a few environment counts, for example 512, 1024, 2048 and 4096.
-  - Read the steps per second from the training printout, and the VRAM from `nvidia-smi`.
-  - Keep each run under about 5 minutes. Set `PYTHONUTF8=1` first if the output is saved to a file.
-  - `--task Isaac-Reach-Franka --help` lists the task's presets: record them.
-  - Done when: training_protocol.md section 5 has a table of environment count, peak VRAM and steps per second, each
-    with its EXP ID, and an estimate of a full run's duration.
-- [ ] **Explain and record the Franka reach task's design (agent, then the user reads it).** Its observations,
-  actions, rewards, terminations and timestep, from `isaaclab_tasks/core/reach/reach_env_cfg.py` and
-  `config/franka/franka_reach_env_cfg.py`. They are the template for the myCobot task.
-  - Done when: training_protocol.md sections 3 to 6 describe them and cite the files at `0e073af84`.
-- [ ] **Train the Franka reach once (user; needs the user's go-ahead if longer than about 5 minutes).** Fewer than
-  the default 1000 iterations is fine: stop when the reward curve flattens. Watch it in TensorBoard.
+- [ ] **Train the Franka reach once in full, as EXP-007 (user).** This is the first task for the next session. The user
+  has seen the commands and chose to run them next time (2026-12-18). Plug the laptop in and keep it from sleeping.
+  - Window 1, from `C:\dev\IsaacLab`:
+    `uv run --locked isaaclab train --rl_library rsl_rl --task=Isaac-Reach-Franka --num_envs 4096 --max_iterations 1000 --seed 42 --run_name exp007_full physics=newton_mjwarp`
+  - Window 2, from `C:\dev\IsaacLab`: `uv run --locked tensorboard --logdir logs/rsl_rl/reach_franka`, then
+    http://localhost:6006
+  - Estimated at about 13.4 minutes (training_protocol.md section 5). Stopping early with Ctrl+C is fine once the reward is
+    flat, but not before about iteration 250: the penalties jump at about iteration 188, so the reward may dip there
+    (training_protocol.md section 4).
   - Done when: an EXP entry has status `trained-not-evaluated` or better, with the reward curve described from the
     TensorBoard events and the checkpoint paths.
-- [ ] **Watch and measure the trained Franka policy (user).** `uv run isaaclab play --rl_library rsl_rl --task
-  Isaac-Reach-Franka --viz newton_gl` (untested here). Read its position-error metric.
+- [ ] **Read through the Franka reach task's design with the agent (user).** The agent recorded it in training_protocol.md
+  sections 3 to 6 on 2026-12-18. It is the template for the myCobot task.
+  - Done when: the user has gone through the observations, actions, rewards and terminations, and any questions are answered.
+- [ ] **Watch and measure the trained Franka policy (user).** `uv run --locked isaaclab play --rl_library rsl_rl
+  --task=Isaac-Reach-Franka --viz newton_gl` (untested here; check how it picks the checkpoint with `--help` first). Read its position-error metric.
   - Done when: the EXP entry records the play command, what was seen, and the metric with its source.
 - [ ] **Define the evaluation metrics and success thresholds for D-012** (reach error and collision rate) before the
   first myCobot evaluation.
@@ -232,3 +226,12 @@ The user runs these; the agent walks them through each command and its output.
   was found and read. Recorded in environment_setup.md sections 2 and 9.
 - [x] 2026-12-16: **first commanded motion of a real arm.** `hardware/mycobot/nudge_j6.py` turned arm B's joint 6 by
   10° and back at speed 15; the arm's readings and the user's eyes agree. Recorded in training_protocol.md section 17.
+- [x] 2026-12-18: **Franka reach speed and memory test (user).** 512, 1024, 2048 and 4096 environments, 20 iterations
+  each (EXP-002 to EXP-005). 4096 gave 122,990 steps/s at a peak of 792 MiB. Estimated full run: about 13.4 minutes.
+  Evidence: the table in training_protocol.md section 5 and the experiment entries.
+- [x] 2026-12-18: **restarted VS Code (user).** Evidence: `ISAACLAB_PATH` was set in the agent's shell, and the audit found the
+  checkout without it being passed by hand.
+- [x] 2026-12-18: **took the two downloaded LEGO STLs off GitHub (user).** Evidence: after a fetch, `git ls-tree -r
+  origin/main cad` and GitHub's API list only `cad/README.md`, and no commit on `origin/main` touches `cad/lego`.
+- [x] 2026-12-18: **recorded the Franka reach task's design (agent)** in training_protocol.md sections 3 to 6, from the config
+  files at `0e073af84`. The user still has to read through it (P2).

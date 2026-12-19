@@ -147,6 +147,8 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 - **Alternatives:** skrl, RL-Games and Stable-Baselines3, all of which Isaac Lab supports.
 - **Evidence:** documentation only; it has not been run here. This becomes Accepted once the first real task (now the
   arm reach task, D-008) trains with it.
+- **Follow-up (2026-12-18):** RSL-RL 5.5.1 has now run Cartpole (EXP-001) and the Franka reach (EXP-002 to EXP-006) here. In
+  EXP-006's 100 iterations the training success rate rose from 0 to about 0.21. It stays Tentative until the full Franka run.
 
 ### D-008: Use the myCobot 280 robot arm instead of legged locomotion
 
