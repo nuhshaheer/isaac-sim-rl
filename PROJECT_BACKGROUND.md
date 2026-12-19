@@ -22,6 +22,11 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
 - **Fact (D-008, 2026-11-17):** the robot is the user's Elephant Robotics myCobot 280. The task is reaching: move the end
   effector to a target position. It is trained with PPO in Isaac Lab, first on a stock arm task (a Franka reach task),
   then on a myCobot environment and reward function written for this project, then tested on the real arm.
+- **Fact (D-012, the user, 2026-12-18):** the task is narrowed to pointing: the arm moves a 3D-printed tip to a target
+  position while avoiding a box in the way. The target and box positions are given to the policy as numbers, so no
+  camera is needed. A gripper is deferred. On the real arm, collisions with the box are counted by eye. The baseline to
+  beat is the arm's built-in inverse kinematics (`send_coords` in `pymycobot`), which reaches points but knows nothing
+  about the box.
 - **Open:** quantitative success criteria are not defined yet. Candidate metrics, to be finalized before the first real
   evaluation:
   - the end-effector position error at the end of an episode (and orientation error, if included)
@@ -61,9 +66,10 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
 
 ## 4. Environment and framework choices
 
-- The simulator is NVIDIA Isaac Lab (D-008, Accepted; carried over from D-001, now Superseded). The version and backend
-  are Open (D-005); the leaning is Isaac Lab 3.0.0 with Newton for headless training.
-- The operating system is proposed as Windows 11 first, with a Linux dual boot only if needed (D-009, Tentative).
+- The simulator is NVIDIA Isaac Lab (D-008, Accepted; carried over from D-001, now Superseded). **Fact (D-005,
+  Accepted 2026-12-18):** Isaac Lab 3.0 from the `release/3.0.0` branch, pinned to the installed commit, with Newton
+  physics and no Isaac Sim. It is installed at `C:\dev\IsaacLab`, outside OneDrive (D-006).
+- The operating system is Windows 11 first, with a Linux dual boot only if needed (D-009, Accepted 2026-12-18).
 - The PPO library is RSL-RL (D-007, Tentative).
 - Training outputs stay out of Git and are recorded in the experiment log (D-003, Accepted).
 
@@ -77,6 +83,13 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
 - **Fact:** the work happens on one Windows 11 laptop (details in [docs/environment_setup.md](docs/environment_setup.md)).
 - **Fact:** agents never push to GitHub. The user reviews and pushes every change (D-002).
 - **Fact:** results must be reproducible from recorded commands, revisions, configurations and seeds (D-003).
+- **Fact (the user, 2026-12-18):** the user designs all CAD (the mount or base, and the pointer tip) and asks for help
+  when needed.
+- **Fact (the user, 2026-12-18):** the user wants to learn every step, so they run the tests, training and evaluations
+  themselves from their own PowerShell, with the agent explaining each command and its output. The agent does not
+  launch these runs unless asked (CLAUDE.md, Compute section).
+- **Fact (the user, 2026-12-18):** no extra sensors for now. The user has an Arduino Mega 2560 but chose not to use it
+  as a contact sensor, since collisions are easy to see.
 
 ## 6. Hardware and compute limitations
 
@@ -91,7 +104,10 @@ All verified on 2026-10-29:
 - The laptop also has an Intel UHD integrated GPU.
   - **Hypothesis:** GUI and rendering apps may need to be pinned to the NVIDIA GPU in Windows graphics settings.
     Headless training should not be affected.
-- The driver is 592.15, older than the 595.97 Isaac Lab 3.0.0 lists for Windows. It must be updated before installation.
+- The driver is 592.15. The `v3.0.0` installation docs ask for 580.88 or newer on Windows, so no update is needed.
+  (The 595.97 figure recorded earlier came from the docs on the `main` branch; corrected 2026-12-18.)
+- **Fact (EXP-001, 2026-12-18):** a 64-environment Cartpole run used 1025 → 1286 MiB of GPU memory in total, as sampled
+  by `nvidia-smi` (the baseline includes other programs). The arm tasks' memory use is not measured yet.
 - **Fact (the user, 2026-11-17 and 2026-12-07):** the user owns an Elephant Robotics **myCobot 280 M5**, whose base
   label reads "12V 60W". None of the kit's accessories are present: no adapter, cables, base or gripper. Details are in
   [docs/environment_setup.md](docs/environment_setup.md) section 9.
@@ -109,18 +125,29 @@ All verified on 2026-10-29:
 ## 7. Research and technical references
 
 - Isaac Lab repository and releases: https://github.com/isaac-sim/IsaacLab · https://github.com/isaac-sim/IsaacLab/releases
-- Isaac Lab installation (3.0): https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html
+- Isaac Lab installation (3.0): https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html. This
+  website shows the `main` branch; for the installed version read `docs/source/isaaclab/installation.rst` at the
+  `v3.0.0` tag or in `C:\dev\IsaacLab`.
 - Isaac Sim 6.2 requirements: https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/requirements.html
 - PPO: arXiv:1707.06347 · massively parallel locomotion: arXiv:2109.11978 · Orbit: arXiv:2301.04195
 - Domain randomization: arXiv:1703.06907 · dynamics randomization for sim-to-real: arXiv:1710.06537
 - Elephant Robotics myCobot 280 M5 documentation:
   - product parameters: https://docs.elephantrobotics.com/docs/mycobot_280_m5_en/1-ProductInformation/2.ProductParameter/2-ProductParameters.html
   - spec sheet: https://www.elephantrobotics.com/en/mycobot-280-m5-new-specificatons-en/
-  - the URDF and `pymycobot`: still to be located and recorded when the hardware work starts
+  - the official URDF (found 2026-12-18): https://github.com/elephantrobotics/mycobot_ros2, branch `humble`,
+    `mycobot_description/urdf/mycobot_280_m5/mycobot_280_m5.urdf` (read at commit `98fe056bdb9c`). It has no masses
+    or inertias and placeholder joint limits; the fixes needed are in environment_setup.md section 9
+  - `pymycobot` 4.0.8 (installed in `C:\dev\mycobot-venv`, D-011); `send_coords` is its built-in inverse kinematics
 
 ## 8. Previous approaches and lessons learned
 
-- None yet. Training has not started.
+- No project policy has been trained yet. The pipeline was smoke-tested on Cartpole (EXP-001, 2026-12-18).
+- Setup lesson (2026-12-18): Isaac Lab's documentation website shows the `main` branch, whose requirements differ
+  from the release in use (its driver minimum was 595.97, the `v3.0.0` tag's is 580.88). Read the docs from the
+  checkout or the tag that is installed.
+- Setup lesson (2026-12-18): on Windows, Isaac Lab crashes at start-up with `UnicodeEncodeError` when its output is
+  redirected to a file, because Python then writes in the cp1252 code page. Set `PYTHONUTF8=1` and
+  `PYTHONIOENCODING=utf-8` first (EXP-001 attempt 1 failed this way; attempt 2 passed).
 - Hardware lesson (2026-12-07): Elephant Robotics' own documentation contradicts itself on the 280 M5's supply. Its
   parameters page gives 12V 5A in the table but mentions an "8.4V 5A" adapter and a 6.5 × 2.0 mm socket in the text,
   while most guides say 5.5 × 2.1 mm. The label on the unit settled the voltage. For electrical ratings, trust the label

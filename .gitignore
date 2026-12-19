@@ -38,6 +38,9 @@ events.out.tfevents.*
 *.jit
 *.safetensors
 
+# --- The user's reference photos of the arms (kept locally, not published; see hardware/mycobot/photos) ---
+hardware/mycobot/photos/
+
 # --- Generated datasets and recordings ---
 *.hdf5
 *.h5

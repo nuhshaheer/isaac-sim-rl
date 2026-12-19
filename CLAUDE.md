@@ -4,9 +4,10 @@
 
 Reinforcement learning for a 6-DOF robot arm in NVIDIA Isaac Lab (Isaac Sim ecosystem). The goal is to learn RL and
 Isaac Lab by owning an RL training loop end to end. The robot is the user's Elephant Robotics myCobot 280, learning to
-reach target positions. This replaced the original legged-locomotion plan on 2026-11-17 (D-008). The plan is:
+point a 3D-printed tip at a target position while avoiding a box. The positions are given as numbers, with no camera
+(D-012). This replaced the original legged-locomotion plan on 2026-11-17 (D-008). The plan is:
 
-1. Train a PPO policy on a stock arm task (a Franka reach task).
+1. Check the pipeline once on a stock arm task (Isaac Lab's `Isaac-Reach-Franka`).
 2. Train on a myCobot 280 environment and reward function written in this repo.
 3. Run the policy on the real arm.
 4. Run one controlled experiment, such as a domain-randomization ablation (proposed: does it reduce the sim-to-real
@@ -74,9 +75,19 @@ Then check the documents against the code, logs and checkpoints. Documentation c
 
 The GPU is an RTX 5070 Laptop GPU with 8 GB VRAM. That is below Isaac Sim's documented 16 GB baseline, so be conservative.
 
+- **The user runs the tests and training themselves (stated 2026-12-18): "i want to be able to do the tests myself,
+  and you like walk me through them, i actually want to learn it all".** For every smoke test, training run,
+  evaluation or `play`:
+  - give the exact command for the user to type in their own PowerShell
+  - explain each part of it, say what output to expect and what to look for, and explain any jargon the first time
+  - ask the user to paste the output back, then explain the result and record it in the docs
+
+  Do not launch these runs yourself unless the user asks you to. Read-only checks, `--help` calls, reading configs
+  and recording results remain yours to do.
 - Before any GPU job, run `bash .claude/scripts/audit_project.sh` and check the JOBS section. Run one GPU job at a time.
-- **Allowed without asking:** syntax and import checks, unit tests, `--help` calls, and smoke tests that are headless,
-  use few environments and few iterations, and are expected to finish within about 5 minutes. Record the exact command.
+- **Allowed without asking** (for a run the user asked you to launch, or for checks): syntax and import checks, unit
+  tests, `--help` calls, and smoke tests that are headless, use few environments and few iterations, and are expected
+  to finish within about 5 minutes. Record the exact command.
 - **Ask the user first** for anything larger. Give the command, the expected duration and the expected VRAM use. Run
   approved long jobs in the background with output written to a log file, and record them in
   `docs/experiment_log.md` with status `running`.
@@ -120,12 +131,21 @@ session: the user must be at the arm, and it has no desk mount yet (D-010). For 
 - Target Isaac Lab 3.0 and Python 3.12. Follow Isaac Lab's own config-class and task-registration patterns, and match
   the style of surrounding code.
 - Keep project code, such as the custom task and its reward terms, in this repository. Isaac Lab itself stays in its own
-  checkout outside OneDrive (tentative, D-006).
+  checkout at `C:\dev\IsaacLab`, outside OneDrive (D-006).
+- 3D models go in `cad/` (the user designs them). Photos of the hardware go in `hardware/mycobot/photos/`, which Git
+  ignores.
 - Isaac Lab 3.0 changed quaternion order from WXYZ to XYZW. Check this when porting 2.x examples.
 - Note in PROJECT_STATUS.md and TODO.md any test or check added, or still missing, for new code.
 
 ## Environment notes
 
 - The OS is Windows 11. This repo is inside OneDrive and its path contains spaces, so always quote paths.
-- Isaac Lab and Isaac Sim are **not installed yet**. See [docs/environment_setup.md](docs/environment_setup.md).
-- Set `ISAACLAB_PATH` to the Isaac Lab checkout once it exists. `audit_project.sh` uses it to report versions and runs.
+- **Isaac Lab is installed** at `C:\dev\IsaacLab`: the `release/3.0.0` branch at `0e073af84`, with uv 0.14.0, Newton
+  physics and **no Isaac Sim** (D-005). See [docs/environment_setup.md](docs/environment_setup.md).
+  - Run it with `uv run --locked ...` from that folder (or `uv run --directory C:/dev/IsaacLab --locked ...`).
+  - Do not `git pull` it without recording the new commit.
+  - Read Isaac Lab's docs at the tag or branch in use, not the website, which shows `main`.
+- `ISAACLAB_PATH=C:\dev\IsaacLab` is set for the user. `audit_project.sh` uses it to report versions and runs. A shell
+  started before it was set needs `ISAACLAB_PATH="C:/dev/IsaacLab"` passed by hand.
+- When an Isaac Lab command's output is redirected to a file, set `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8` first.
+  Otherwise it crashes at start-up with a `UnicodeEncodeError` (EXP-001).

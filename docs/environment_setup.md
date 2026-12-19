@@ -3,8 +3,9 @@
 How to reproduce the development and simulation environment. Every value is marked as either
 **verified on this machine** (with the date and command) or **from official docs, untested here**.
 
-**Status (still true on 2026-12-16): Isaac Lab, Isaac Sim and the RL libraries are NOT installed.** Section 5 is the planned,
-untested procedure. Replace it with the verified procedure as each step is performed.
+**Status (2026-12-18): Isaac Lab 3.0 is installed and smoke-tested** at `C:\dev\IsaacLab` (`release/3.0.0` at
+`0e073af84`, Newton physics). **Isaac Sim is not installed** (D-005). Steps 1–6 of section 5 are Verified; step 7
+(Isaac Sim) is optional and untested.
 
 ## 1. Machine (verified 2026-10-29)
 
@@ -23,10 +24,11 @@ untested procedure. Replace it with the verified procedure as each step is perfo
 | Pythons present | 3.10.11, 3.11.0, 3.12.2 (python.org); 3.13.9 (Anaconda base); 3.14.3 (py launcher default) | each interpreter's `--version` |
 | conda | 25.11.1 (envs: `base`, `rena-viz`) | `conda --version`, `conda env list` |
 | pixi | installed (`~/.pixi/bin/pixi.exe`) | `ls ~/.pixi/bin` |
-| uv | **not installed** | `which uv` |
-| PyTorch | only `torch 2.13.0+cpu` in Python 3.11 (CPU build, `torch.cuda.is_available() == False`); none elsewhere | import check in each interpreter |
-| Isaac Sim / Isaac Lab / omni | **not installed**: `isaacsim`, `isaaclab`, `omni` are not importable from any interpreter above, and none of `C:\isaacsim`, `C:\isaac-sim`, `C:\IsaacLab`, `~\isaacsim`, `~\IsaacLab` or the Omniverse folders exist | `importlib.util.find_spec`; `ls` |
-| RL libraries | **none**: `rsl_rl`, `skrl`, `rl_games`, `stable_baselines3`, `gymnasium` are not importable anywhere | `importlib.util.find_spec` |
+| uv | **0.14.0** (`5fa93ac02 2026-12-17 x86_64-pc-windows-msvc`), installed 2026-12-18 by the user with the official installer (`irm https://astral.sh/uv/install.ps1 \| iex`) into `%USERPROFILE%\.local\bin`, which the installer added to the user PATH. Not installed before 2026-12-18 | the user's `uv --version`; the agent ran `uv.exe --version` by full path and read the user PATH, 2026-12-18 |
+| PyTorch | in the Isaac Lab environment (2026-12-18): **`2.11.0+cu130`**, CUDA 13.0, `torch.cuda.is_available()` True, device "NVIDIA GeForce RTX 5070 Laptop GPU" with capability (12, 0); a 1024 × 1024 matrix multiply on the GPU gave finite values. Elsewhere only `torch 2.13.0+cpu` in Python 3.11 (2026-10-29) | `uv run --locked python -c "import torch; ..."` in `C:\dev\IsaacLab`; import checks on 2026-10-29 |
+| Isaac Lab (2026-12-18) | **installed** at `C:\dev\IsaacLab`: branch `release/3.0.0` at `0e073af84d22439a71dcbb5078d37e354673c058` (`v3.0.0-10-g0e073af84`, commit date 2026-12-02), cloned by the user. Its uv environment `.venv` (Python 3.12.16, 4.4 GB) holds `isaaclab` 28.0.2, `isaaclab_rl` 1.5.1, `isaaclab_tasks` 25.2.0, `newton` 1.6.1, `warp-lang` 1.17.0 (CUDA Toolkit 12.9 inside its wheel; it sees `cuda:0`, sm_120), `rsl-rl-lib` 5.5.1 and `tensorboard` 2.21.0. Not installed: `isaacsim`, `skrl`, `rl-games`, `stable-baselines3`, `wandb` | the user's terminal output; `audit_project.sh` ENV with `ISAACLAB_PATH` set; `wp.init()` output |
+| Isaac Sim / omni | **not installed** (D-005); before 2026-12-18 none of `C:\isaacsim`, `C:\isaac-sim`, `C:\IsaacLab`, `~\isaacsim`, `~\IsaacLab` or the Omniverse folders existed | audit ENV; `importlib.util.find_spec`; `ls` (2026-10-29) |
+| RL libraries | in the Isaac Lab environment only: `rsl-rl-lib` 5.5.1. None in the other interpreters (2026-10-29) | audit ENV; `importlib.util.find_spec` |
 | Claude Code | 2.1.312 (VS Code extension) | `CLAUDE_CODE_EXECPATH` |
 | Real-arm control venv (2026-12-16) | `C:\dev\mycobot-venv`, created with `py -3.12 -m venv` (Python 3.12.2); `pip install pymycobot` installed `pymycobot` 4.0.8, `pyserial` 3.5, `numpy` 2.5.5, `bleak` 3.1.0, `requests` 2.34.2 and `winrt-*` Bluetooth packages. D-011 (Tentative) | pip output |
 | myCobot USB-serial driver (2026-12-16) | already installed: "USB-Enhanced-SERIAL CH9102 (COM5)", manufacturer wch.cn, status OK, device ID `USB\VID_1A86&PID_55D4\5901000968` (arm B) | `Get-CimInstance Win32_PnPEntity` |
@@ -40,10 +42,44 @@ To refresh this table, run `bash .claude/scripts/audit_project.sh` (ENV section)
 `nvidia-smi`, `which uv` and `ls`). Unchanged: the driver (592.15), `uv` (not installed), `ISAACLAB_PATH` (unset) and
 `C:\dev\IsaacLab` (does not exist). Changed: the Windows build, now 10.0.26300.
 
+**2026-12-18:** uv and Isaac Lab were installed (rows above). Before that: long paths still enabled
+(`LongPathsEnabled` = 1), C: had 281 GB free (`df -h` at the wrap) and `git` was 2.54.0.windows.1 (`git --version`). `ISAACLAB_PATH` was set
+to `C:\dev\IsaacLab` for the user with `setx`; the agent's shell, started earlier, did not see it.
+
 ## 2. Target software stack (from official docs, untested here)
 
 Isaac Lab **v3.0.0** (GA; GitHub release dated 20 Oct 2026) is the current release and NVIDIA's recommended baseline for new projects.
 The choice is still Open in D-005.
+
+**Re-checked 2026-12-18** (read-only, with `gh api` against `isaac-sim/IsaacLab`; nothing installed):
+
+- **Release to install: Isaac Lab 3.0.0.** It is still the newest release. The list of releases shows `v3.0.0`
+  (published 2026-10-20, tag commit `e3f7d9ff1f5d`), then `v3.0.0-EA`, betas and a prerelease demo, and no
+  3.0.1 or later.
+- **The branch `release/3.0.0` has bug fixes after the tag**, with no new tag. Its head on 2026-12-18 was `0e073af84`
+  (2026-12-03). The backports include "Fix MJWarp resets with sparse state imports" (`fe9e1121d`, 2026-11-10), which
+  is in the Newton MuJoCo-Warp solver this project plans to use, "Fix sensor timing drift" (`3dd3aa09d`) and two PhysX
+  fixes. The choice between the tag and this branch, pinned at a recorded commit, belongs to D-005.
+- **The driver minimum for 3.0.0 is lower than these docs said.** `docs/source/isaaclab/installation.rst` at tag
+  `v3.0.0` gives "580.65.06 or newer on Linux; 580.88 or newer on Windows" for the default Newton install, set by
+  PyTorch's CUDA 13.0 build. The same file on `main` gives 595.97 for Windows x86_64. The 595.97 in the table below
+  came from the docs website, which shows `main`, read on 2026-10-29. `main` has since moved well past 3.0.0. For
+  example, it dropped the `isaacsim` extra on 2026-12-12 and removed the `isaacsim_physx` selector on 2026-12-07,
+  per its commit log. **Read the docs at the tag, not the website.** The machine's driver 592.15 reports CUDA 13.1
+  (`nvidia-smi`), so it meets the 3.0.0 minimum (inference from the docs; untested here).
+- **Memory:** the 3.0.0 docs say "Isaac Sim's workstation memory requirements do not apply to a Newton-only
+  installation". The 16 GB VRAM and 32 GB RAM figures apply only to the optional `isaacsim` extra.
+- **URDF import without Isaac Sim:** the `importers` extra (`isaacsim-asset-isolated==6.2.0.0`) provides "Standalone
+  URDF and MJCF conversion without Isaac Sim" (installation.rst, optional extras table). `UrdfConverter`
+  (`source/isaaclab/isaaclab/sim/converters/urdf_converter.py`) uses it when Isaac Sim is absent, and
+  `scripts/tools/convert_urdf.py` converts from the command line. Untested here, including whether its wheel installs
+  on Windows.
+- **Stock reach task:** `Isaac-Reach-Franka` (no `-v0`) and `Isaac-Reach-Franka-OSC` are registered in
+  `source/isaaclab_tasks/isaaclab_tasks/core/reach/config/franka/__init__.py`. Its config has Newton presets and makes
+  the Newton MuJoCo solver the default physics variant (`franka_reach_env_cfg.py`). A UR10 reach config sits beside it.
+  Read from source only; not run.
+- The Windows steps at the tag match section 5: enable long paths, install uv, clone, then
+  `uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct physics=newton_mjwarp`.
 
 | Component | Version stated by Isaac Lab 3.0.0 | Source |
 |---|---|---|
@@ -56,14 +92,14 @@ The choice is still Open in D-005.
 | Isaac Sim (optional) | 6.2.0, installed through the `isaacsim` extra from pypi.nvidia.com | installation docs |
 | Supported OS | Ubuntu 22.04+ x86_64, Linux aarch64, **Windows 11 x86_64** | installation docs |
 | GPU | Turing or newer (compute capability 7.5+) | installation docs |
-| NVIDIA driver | **Windows x86_64: 595.97**; Linux x86_64: 595.58.03 | installation docs |
+| NVIDIA driver | **Windows: 580.88 or newer; Linux: 580.65.06 or newer** (at tag `v3.0.0`). The 595.97 (Windows) and 595.58.03 (Linux) recorded on 2026-10-29 are the `main` branch's values, not 3.0.0's | `docs/source/isaaclab/installation.rst` at `v3.0.0` and at `main`, read 2026-12-18 |
 | Isaac Sim hardware | minimum RTX 4080 with 16 GB VRAM and 32 GB RAM; Windows 10 not supported | Isaac Sim 6.2 requirements |
 
 ## 3. Gaps between this machine and the target stack
 
 | Gap | Severity | Action |
 |---|---|---|
-| Driver 592.15 is older than the required 595.97 | **Blocks installation** | Update with the NVIDIA app or from nvidia.com (user). Record the old version (592.15) for rollback |
+| Driver 592.15 vs the driver minimum | **Probably not a blocker for 3.0.0** (2026-12-18): 592.15 is above 3.0.0's 580.88, but below the 595.97 that `main` lists | Install 3.0.0 with the current driver. Update the driver only if the install or the smoke test fails with a CUDA or driver error, or before moving to a later release. Record the old version (592.15) for rollback |
 | 8 GB VRAM is below Isaac Sim's 16 GB minimum | Risk | Prefer headless Newton training. Measure the VRAM use against the number of environments. Treat Isaac Sim GUI and rendering as optional |
 | RAM is 31.7 GB against a 32 GB minimum | Minor | Close heavy apps during simulation |
 | `uv` is not installed | Easy | Section 5, step 3 |
@@ -73,38 +109,51 @@ The choice is still Open in D-005.
 
 ## 4. Python environment manager
 
-- **Planned:** uv, managed by Isaac Lab's checkout (`uv run ...` creates and uses `.venv` inside the checkout).
-  The existing conda, pixi and python.org interpreters are not used for this project. Do not install Isaac packages into
-  them, to avoid breaking other projects.
+- **Verified 2026-12-18:** uv, managed by Isaac Lab's checkout (`uv run --locked ...` from `C:\dev\IsaacLab` creates
+  and uses `C:\dev\IsaacLab\.venv`). The existing conda, pixi and python.org interpreters are not used for this project.
+  Do not install Isaac packages into them, to avoid breaking other projects. `pip` in those interpreters still works as
+  before; uv does not replace it.
 
-## 5. Installation procedure (PLANNED, UNTESTED; run in PowerShell)
+## 5. Installation procedure (steps 1–6 verified 2026-12-18; run in PowerShell)
 
-Each step lists what it does. After each step, record the outcome here and in the session log.
+Each step lists what it does. After each step, record the outcome here and in the session log. On 2026-12-18 the user
+ran steps 3–5 in their own PowerShell and the agent ran step 6 (EXP-001).
 
-1. **Update the NVIDIA driver to 595.97 or later** (user). Use the NVIDIA app, or download the driver from nvidia.com.
-   Then check with `nvidia-smi`.
+1. **NVIDIA driver:** 3.0.0 needs 580.88 or newer on Windows (section 2). The installed 592.15 meets that, so no
+   update is planned. Update with the NVIDIA app only if a later step fails with a CUDA or driver error, and record
+   the before and after versions.
 2. **Long paths:** already enabled (verified). No action is needed.
 3. **Install uv:** run `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`,
-   open a new terminal, then run `uv --version`.
-4. **Clone Isaac Lab outside OneDrive** (D-006):
+   open a new terminal, then run `uv --version`. **Verified 2026-12-18:** `uv 0.14.0 (5fa93ac02 2026-12-17
+   x86_64-pc-windows-msvc)`, installed to `C:\Users\nuhbm\.local\bin`. Isaac Lab's `pyproject.toml` pins no uv version.
+4. **Clone Isaac Lab outside OneDrive** (D-006), on the `release/3.0.0` branch (D-005):
    ```powershell
    New-Item -ItemType Directory -Force C:\dev
-   git clone --branch v3.0.0 https://github.com/isaac-sim/IsaacLab.git C:\dev\IsaacLab
+   git clone --branch release/3.0.0 https://github.com/isaac-sim/IsaacLab.git C:\dev\IsaacLab
+   git -C C:\dev\IsaacLab rev-parse HEAD   # record this commit; it was 0e073af84d22 on 2026-12-18
    setx ISAACLAB_PATH C:\dev\IsaacLab   # used by audit_project.sh; takes effect in new terminals
    ```
+   Do not `git pull` the checkout later without recording the new commit. For URDF conversion without Isaac Sim, add
+   the `importers` extra when it is first needed: `uv run --extra importers ...` (section 2; untested here).
+   **Verified 2026-12-18:** the clone succeeded, HEAD `0e073af84d22439a71dcbb5078d37e354673c058`, `setx` printed
+   SUCCESS.
 5. **Check the train CLI before running anything:**
    ```powershell
    cd C:\dev\IsaacLab
-   uv run isaaclab train --help
+   uv run --locked isaaclab train --help
    ```
    The first `uv run` downloads Python 3.12, PyTorch and the other dependencies, which takes several GB and some time.
    Record the flags for environment count, iteration limit, seed, headless mode, resume and checkpoint selection in
-   [training_protocol.md](training_protocol.md) section 2.
-6. **Cartpole smoke test** (from the Isaac Lab docs; add an iteration limit using the flag found in step 5):
+   [training_protocol.md](training_protocol.md) section 2. `--locked` makes uv use `uv.lock` exactly and fail rather
+   than change it. **Verified 2026-12-18:** CPython 3.12.16, `.venv` created, 156 packages installed in 10.37 s, top-level
+   usage printed; `uv.lock` was unchanged afterwards. The flags are recorded in training_protocol.md section 2.
+6. **Cartpole smoke test** (a 10-iteration test of the training pipeline on Isaac Lab's simplest task):
    ```powershell
-   uv run isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct physics=newton_mjwarp
+   $env:PYTHONUTF8 = "1"; $env:PYTHONIOENCODING = "utf-8"
+   uv run --locked isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct --num_envs 64 --max_iterations 10 --seed 42 --run_name exp001_smoke physics=newton_mjwarp
    ```
-   Record it as EXP-001 in [experiment_log.md](experiment_log.md), whether it succeeds or fails.
+   **Verified 2026-12-18 as EXP-001** (run by the agent from Git Bash, output redirected to a log). The UTF-8 variables
+   are needed only when the output is redirected to a file; see [experiment_log.md](experiment_log.md) EXP-001.
 7. **Optional: Isaac Sim 6.2** (only if D-005 needs it):
    ```powershell
    uv sync --extra isaacsim
@@ -113,13 +162,14 @@ Each step lists what it does. After each step, record the outcome here and in th
    The Isaac Sim install may require accepting the NVIDIA Omniverse EULA, for example by setting `OMNI_KIT_ACCEPT_EULA=YES`.
    This is unverified for 6.2.
 8. **Record versions:** in Git Bash, run `bash .claude/scripts/audit_project.sh`, then copy the Isaac Lab revision and
-   the package versions into sections 1 and 2.
+   the package versions into sections 1 and 2. **Done 2026-12-18** (section 1).
 
 ## 6. Environment variables
 
 | Variable | Purpose | Status |
 |---|---|---|
-| `ISAACLAB_PATH` | Location of the Isaac Lab checkout, read by `audit_project.sh` | Planned (`C:\dev\IsaacLab`) |
+| `ISAACLAB_PATH` | Location of the Isaac Lab checkout, read by `audit_project.sh` | Set 2026-12-18 for the user (`setx ISAACLAB_PATH C:\dev\IsaacLab`). Terminals and VS Code started earlier do not see it until restarted; pass `ISAACLAB_PATH="C:/dev/IsaacLab"` by hand there |
+| `PYTHONUTF8`, `PYTHONIOENCODING` | Set to `1` and `utf-8` before redirecting Isaac Lab output to a file; otherwise start-up fails with `UnicodeEncodeError` (EXP-001) | Verified 2026-12-18; set per command, not globally |
 | `OMNI_KIT_ACCEPT_EULA` | May be needed for a non-interactive Isaac Sim EULA acceptance | Unverified |
 | `WANDB_API_KEY` | Only if Weights & Biases is adopted. Keep it in an ignored `.env` file or the user environment; **never commit it** | Not used |
 
@@ -131,7 +181,8 @@ Never put tokens or credentials in this repository. `.gitignore` excludes `.env*
 |---|---|---|
 | Isaac Sim versions before 5.1 have problems on Blackwell (RTX 50) GPUs. A forum answer recommends 5.1 or later | NVIDIA forum (RTX 5050 laptop thread) | Not tested. Isaac Lab 3.0 uses Isaac Sim 6.2 |
 | One user reports Isaac Sim 5.1 GUI crashes (access violation) on an RTX 5070 Ti with driver 595.79, fixed by downgrading to 591.74 | NVIDIA forum, single report | Not tested. If the GUI crashes after the driver update, record the driver version and see this thread |
-| `isaaclab.sh` is deprecated in 3.0; use the `isaaclab` CLI through `uv run` | Isaac Lab 3.0 release notes | Not tested |
+| `isaaclab.sh` is deprecated in 3.0; use the `isaaclab` CLI through `uv run` | Isaac Lab 3.0 release notes | `uv run --locked isaaclab train ...` verified 2026-12-18 (EXP-001) |
+| Isaac Lab start-up crashes with `UnicodeEncodeError: 'charmap' codec` when stdout is redirected on Windows | EXP-001 attempt 1 | Worked around with `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8` (section 6) |
 | Quaternions are XYZW in 3.0 (they were WXYZ in 2.x); asset `.data.*` returns ProxyArray (`.torch` / `.warp`) | Isaac Lab 3.0 release notes | Applies when porting 2.x code |
 | Windows needs long-path support before cloning | Isaac Lab installation docs | Already enabled (verified) |
 
@@ -141,7 +192,14 @@ https://forums.developer.nvidia.com/t/isaac-sim-5-1-gui-crash-access-violation-o
 
 ## 8. Launch commands
 
-No Isaac Lab command is verified yet. The planned training and evaluation entry points are in
+**Isaac Lab training (verified 2026-12-18, EXP-001),** from `C:\dev\IsaacLab`:
+
+```powershell
+cd C:\dev\IsaacLab
+uv run --locked isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct --num_envs 64 --max_iterations 10 --seed 42 --run_name exp001_smoke physics=newton_mjwarp
+```
+
+Runs are headless unless `--viz` is given. `play` (evaluation) is not verified yet. All flags are in
 [training_protocol.md](training_protocol.md) section 2.
 
 **Real arm (verified on arm B, 2026-12-16), from PowerShell at the repository root,** with the arm powered and its
@@ -177,8 +235,35 @@ On 2026-12-16 both scripts were run from their scratchpad copies, which are iden
 | Firmware | arm B: `get_system_version` 7.2, `get_basic_version` 2.4, `get_transponder_mode` 0 | `read_arm_state.py`, 2026-12-16 |
 | Firmware joint limits | arm B: J1 ±168°, J2 ±140°, J3 ±150°, J4 ±150°, J5 ±165°, J6 ±180° | `get_joint_min_angle` / `get_joint_max_angle` for joints 1–6, 2026-12-16 |
 | Mount | **none yet.** Planned: a 3D-printed plate with the user's blue LEGO Technic friction pins, fixed to the desk (D-010, Tentative) | the user, 2026-12-07 |
+| Base underside | a 5 × 5 grid of Technic pin holes in the middle; 8 plain round holes, two near each corner (size and spacing not measured); the M5Stack bus header at the back edge, labelled SCK, MI, MO, SCL, SDA, G, 3V3, 5V | the user's photo, 2026-12-18 (`hardware/mycobot/photos/2026-12-18_base-underside.jpeg`, kept locally and ignored by Git; which arm was not stated) |
+| End flange (joint 6) | a 3 × 3 grid of Technic holes; 4 small Phillips screws between them, which probably hold the flange to the servo (hypothesis; do not remove); 4 brass threaded inserts around the rim, about 90° apart, whose holes measure **about 1.8 mm** across. Thread size not confirmed: the user thinks M2. The reading falls between the inner thread diameters of M2 (about 1.6 mm) and M2.5 (about 2.0 mm) (inference). Test-fit an M2 screw first, without forcing it | the user's photo, 2026-12-18 (`hardware/mycobot/photos/2026-12-18_end-flange.jpeg`, kept locally and ignored by Git); the user's calipers |
+| LEGO reference parts | [`cad/lego/technic-friction-pin.stl`](../cad/lego/), a Technic friction pin, 6.1 × 6.2 × 15.9 mm; `cad/lego/technic-beam-1x5.stl`, a 1 × 5 Technic beam, 39.4 × 7.4 × 7.9 mm (about 8 mm hole pitch). Both binary STL in mm. The user added them as `connector.stl` and `1x5 piece.stl` on 2026-12-18; they were moved and renamed at the user's request ("make a cad folder") | the user; bounding boxes measured with a standard-library STL reader |
+| Reference photos | `hardware/mycobot/photos/`, ignored by Git: `2026-12-16_armB_base-menu.jpeg` (was `WhatsApp Image 2026-12-16 at 22.44.06.jpeg`), `2026-12-18_base-underside.jpeg` (was `... 2026-12-18 at 18.26.24.jpeg`) and `2026-12-18_end-flange.jpeg` (was `... 18.26.33.jpeg`). Moved from the repo root on 2026-12-18 | `mv`, sizes unchanged (49,001, 359,319 and 408,641 bytes) |
 | Control software | **verified on arm B:** `pymycobot` 4.0.8, class `MyCobot280(port, 115200)`, over USB serial through the base's USB-C port, from `C:\dev\mycobot-venv` (D-011). Opening the port sends nothing; `get_*` and `is_*` calls only query | 2026-12-16; library source read with `inspect.getsource` |
-| Simulation model | a URDF from Elephant Robotics | general knowledge, untested here |
+| Simulation model | **Found (2026-12-18):** Elephant Robotics' official `mycobot_280_m5.urdf` in [`elephantrobotics/mycobot_ros2`](https://github.com/elephantrobotics/mycobot_ros2), branch `humble`, path `mycobot_description/urdf/mycobot_280_m5/`. The file was last changed in commit `98fe056bdb9c` (2026-01-21, "updated motion range parameters for all 280 series URDF files"). The same folder has Collada meshes (`joint1.dae` to `joint7.dae`, `G_base.dae`), a `mycobot_step.STEP` CAD file, and variants with the adaptive gripper, camera flange and pump. **Not imported yet.** What the file contains, and what must be fixed before training: see the note below this table | `gh api` tree and file download, 2026-12-18; the agent read the 207-line file |
+
+**The official URDF, read 2026-12-18** (`mycobot_280_m5.urdf` at commit `98fe056bdb9c`; not imported or run yet):
+
+- **Structure:** a fixed root link `g_base`, carrying the official G Base clamp mesh (which the user does not have),
+  then links `joint1` to `joint6` and `joint6_flange`, joined by six revolute joints. The robot is named
+  "firefighter", an apparent copy-paste. The joint names are offset by one: `joint2_to_joint1` is the firmware's
+  joint 1, and so on to `joint6output_to_joint6`, which is joint 6. The tip will attach to `joint6_flange` as a fixed
+  joint (D-012).
+- **Joint limits match arm B's firmware** (the "Firmware joint limits" row of the table above) for joints 1–4 and 6: ±2.9321 rad (±168.0°),
+  ±2.4434 (±140.0°), ±2.6179 (±150.0°), ±2.6179 (±150.0°) and ±3.14159 (±180°). **Joint 5 differs:** the URDF allows
+  −2.7052 / +2.7925 rad (−155.0° / +160.0°), and the firmware ±165°. The URDF's range is the tighter one.
+- **Must be fixed or checked before training:**
+  - **No link has an `<inertial>` element**, so the file has no masses or inertias. The whole arm weighs 800–850 g
+    (spec sheet), so per-link masses must be estimated and added, or set through the importer's density option.
+  - Every joint has `effort="1000.0"` and `velocity="0"`, which look like placeholders. A zero velocity limit could be
+    read as "cannot move", so set the actuator limits in the Isaac Lab config.
+  - The collision shapes are the full visual meshes. Check what the importer turns them into (for example convex
+    hulls): for D-012 they decide what counts as touching the box.
+  - The meshes are Collada (`.dae`) with `package://mycobot_description/...` paths. Whether the importer reads them
+    and resolves those paths is untested; converting the meshes to STL or OBJ with relative paths is the fallback.
+  - The file declares a `xacro` namespace and one unused `<xacro:property>`, but is otherwise plain URDF. Parsers
+    usually ignore unknown elements (untested).
+  - The zero pose and each joint's direction must be compared with the firmware's angles on arm B (TODO P3).
 
 **First power-up of arm A, 2026-12-12 (failed).** From the user's reports in the 2026-12-12 session, in order:
 

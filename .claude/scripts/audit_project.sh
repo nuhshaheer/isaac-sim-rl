@@ -22,9 +22,10 @@ set -u
 quick=0
 [ "${1:-}" = "--quick" ] && quick=1
 
-# Minimum NVIDIA driver for Isaac Lab 3.0.0 / Isaac Sim 6.2. Keep in sync with docs/environment_setup.md.
-MIN_DRIVER_WINDOWS=595.97
-MIN_DRIVER_LINUX=595.58.03
+# Minimum NVIDIA driver for Isaac Lab 3.0 with Newton (D-005), from docs/source/isaaclab/installation.rst at tag
+# v3.0.0. The main branch asks for 595.97 / 595.58.03. Keep in sync with docs/environment_setup.md section 2.
+MIN_DRIVER_WINDOWS=580.88
+MIN_DRIVER_LINUX=580.65.06
 WARN_MB=5     # publishable files larger than this are reported
 FAIL_MB=50    # GitHub warns at 50 MB and rejects files over 100 MB
 

@@ -79,10 +79,23 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 
 ### D-005: Isaac Lab version and physics backend
 
-- **Date:** 2026-10-29
-- **Status:** Open
+- **Date:** 2026-10-29 (decided 2026-12-18)
+- **Status:** Accepted (the user, 2026-12-18): Isaac Lab 3.0, the `release/3.0.0` branch pinned at a recorded commit,
+  with Newton physics and no Isaac Sim (option A).
 - **Question:** Which Isaac Lab and Isaac Sim versions, and which physics backend, should be used on this Windows laptop with
   an 8 GB Blackwell GPU?
+- **Decision (2026-12-18):**
+  - Clone the `release/3.0.0` branch rather than the `v3.0.0` tag, to get the fixes backported since the release,
+    including "Fix MJWarp resets with sparse state imports" (`fe9e1121d`). Its head on 2026-12-18 was `0e073af84`.
+    Record the commit actually cloned in environment_setup.md section 1 and in every experiment entry. Do not pull it
+    again without recording the new commit.
+  - Physics: Newton (`physics=newton_mjwarp`), without the `isaacsim` extra. Add the `importers` extra for URDF
+    conversion. Isaac Sim stays optional, and only if a need appears.
+  - Not `main`: it changes daily, has already dropped features 3.0.0 has (the `isaacsim` extra on 2026-12-12), and
+    lists driver 595.97.
+  - Driver: the 3.0.0 docs ask for 580.88 or newer on Windows, and the machine has 592.15. `audit_project.sh`'s
+    threshold follows this decision.
+  - Evidence: the 2026-12-18 re-check in [docs/environment_setup.md](docs/environment_setup.md) section 2.
 - **Options** (facts from official docs fetched 2026-10-29; none tested on this machine):
   - **A. Isaac Lab 3.0.0 with Newton, without Isaac Sim (Kit-less).** This is Isaac Lab 3.0's default. It uses
     Python 3.12, PyTorch 2.11 with CUDA 13.0, Warp 1.17, Newton 1.6.1 and RSL-RL 5.5.1, and it supports Windows 11.
@@ -106,7 +119,7 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 ### D-006: Install Isaac Lab and keep training logs outside OneDrive
 
 - **Date:** 2026-10-29
-- **Status:** Tentative
+- **Status:** Accepted (the user, 2026-12-18): `C:\dev\IsaacLab`.
 - **Question:** Where should Isaac Lab and its training outputs live?
 - **Decision (proposed):** clone Isaac Lab to `C:\dev\IsaacLab` (outside OneDrive, no spaces), and let training runs
   write to its `logs/` folder. This repo keeps only project code and documents. If project code later runs from this repo,
@@ -138,7 +151,8 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 ### D-008: Use the myCobot 280 robot arm instead of legged locomotion
 
 - **Date:** 2026-11-17
-- **Status:** Accepted for the switch to the arm. The build order below is Tentative until the user confirms it.
+- **Status:** Accepted for the switch to the arm, and for the build order (the user, 2026-12-18). Step 2, the stock
+  Franka reach task, is a one-time pipeline test, not a phase of its own. Step 3's task is refined by D-012.
 - **Supersedes:** [D-001](#d-001-use-isaac-lab-and-ppo-for-legged-locomotion-stock-task-first).
 - **Question:** Which robot and task should the project train, given that the user owns an Elephant Robotics myCobot 280
   and that the aim is to learn RL and Isaac Lab?
@@ -167,12 +181,14 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 - **Alternatives:** keep legged locomotion (D-001), turned down by the user.
 - **Evidence:** the user's statements in the 2026-11-17 session. The facts about Isaac Lab 3.0's arm tasks, the myCobot
   URDF and the `pymycobot` library are from general knowledge and untested here.
+- **Follow-up (2026-12-18):** the task is refined by [D-012](#d-012-task-point-a-tip-at-a-target-while-avoiding-a-box-with-positions-given-as-numbers):
+  pointing a tip at a target while avoiding a box. The rest of D-008 is unchanged.
 
 ### D-009: Operating system: Windows 11 first, Linux dual boot only if needed
 
 - **Date:** 2026-11-17
-- **Status:** Tentative. This is the agent's recommendation in answer to the user's question about a Linux dual boot;
-  the user has not confirmed it.
+- **Status:** Accepted (the user, 2026-12-18). It was the agent's recommendation in answer to the user's question
+  about a Linux dual boot. The switch triggers below still apply.
 - **Question:** Should Isaac Lab run on Windows 11, or on a Linux install dual-booted on this laptop?
 - **Decision (proposed):** install and train on Windows 11. Set up a Linux dual boot only if one of these happens:
   - the Cartpole or a later smoke test fails with an error specific to Windows
@@ -256,3 +272,47 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
     once it is, for the deployment script.
   - The conda `base` environment: rejected, to avoid changing an environment other projects use.
 - **Evidence:** the pip output and the `read_arm_state.py` run of 2026-12-16 (session log 2026-12-16).
+
+### D-012: Task: point a tip at a target while avoiding a box, with positions given as numbers
+
+- **Date:** 2026-12-18
+- **Status:** Accepted for the task (the user: "i think we can just to straight pointing around a box"). The details
+  under "Risks and plan" are Tentative.
+- **Refines:** [D-008](#d-008-use-the-mycobot-280-robot-arm-instead-of-legged-locomotion)'s task, "reaching". The rest
+  of D-008 is unchanged.
+- **Question:** Which task should the policy learn: plain pointing, pointing around an obstacle, or grasping with a gripper?
+- **Decision:**
+  - The policy moves a 3D-printed pointer tip on the joint 6 flange to a target position while avoiding a box on the
+    desk. The user designs the tip (TODO P0-hardware).
+  - The positions of the target and the box, and the box's size, are given to the policy as numbers, with no camera.
+    In simulation they are randomized every episode. On the real arm they are measured on a printed grid and typed in.
+  - The baseline is the arm's built-in `send_coords`, which works out the joint angles itself (inverse kinematics) and
+    does not plan around obstacles.
+  - Grasping, and the user's idea of a gripper driven by joint 6, are deferred (TODO backlog).
+- **Rationale:**
+  - Plain pointing is already solved by the arm's built-in inverse kinematics. With a box in the way, the policy has to
+    learn something the built-in command cannot do.
+  - Numbers instead of a camera keep training in Newton without rendering, which should suit 8 GB of VRAM (hypothesis).
+    They also keep perception out of the RL problem.
+  - Grasping would add gripper hardware, contact simulation, finger joints tied to joint 6, and a stall load on the
+    small wrist servo.
+- **Alternatives:**
+  - Plain pointing first: the agent's suggestion. The user chose to go straight to the box.
+  - Grasping with a gripper driven by joint 6: deferred.
+  - A camera on the end effector: rejected for now. The view moves with the arm, training from images needs rendering
+    and Isaac Sim (16 GB VRAM listed as minimum), and the payload is 250 g. A fixed overhead camera reading ArUco
+    markers is a later option; it would only replace typing the positions in.
+- **Risks and plan (Tentative):**
+  - Give the environment a switch that removes the box. Train with the box removed first, as a check that the pipeline
+    learns at all. This is a config option, not a separate project.
+  - A collision penalty can teach a policy to freeze rather than risk the box. A curriculum that starts with the box
+    out of the way may be needed (general RL experience; hypothesis).
+  - Detecting collisions in Isaac Lab 3.0 with Newton (contact sensors, or the distance to the box) is untested here.
+    The URDF's collision shapes must be checked.
+  - Evaluation needs a collision rate as well as the reach error. On the real arm, collisions are counted by eye (the
+    user, 2026-12-18: "We can visually see if it collides").
+  - On the real arm, use a soft box (cardboard or foam), so that a collision cannot damage the arm.
+- **Evidence:** the user's statements in the 2026-12-18 session. In the installed `pymycobot` 4.0.8, `MyCobot280`
+  inherits `send_coords(coords, speed, mode)` from `CommandGenerator`, at
+  `C:\dev\mycobot-venv\Lib\site-packages\pymycobot\generate.py` line 191, with coordinates in mm and degrees
+  (`grep` and `sed`, 2026-12-18). It has not been run on the arm.

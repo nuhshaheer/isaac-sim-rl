@@ -1,26 +1,26 @@
 # TODO: isaac-sim-rl
 
-**Last updated:** 2026-12-16
+**Last updated:** 2026-12-18
 
 Prioritized task list. Keep it consistent with [PROJECT_STATUS.md](PROJECT_STATUS.md). `/wrap` updates it at the end of every session.
 Each task has a **Done when** line: the evidence that proves it is finished. Tasks marked **(user)** need the user's own action.
 
-The plan follows D-008 (2026-11-17): a 6-DOF arm (the user's myCobot 280) learning to reach targets, in place of legged
-locomotion. **Rough effort estimate** (the agent's guess on 2026-11-17, not measured): about 50–110 hours of the
-user's time in total. The breakdown is in the
+The plan follows D-008 (2026-11-17): a 6-DOF arm, the user's myCobot 280, instead of legged locomotion. D-012
+(2026-12-18) sets the task: point a tip at a target while avoiding a box. **Rough effort estimate** (the agent's
+guess on 2026-11-17, not measured): about 50–110 hours of the user's time in total. The breakdown is in the
 [2026-11-17 session log](docs/sessions/2026-11-17-catchup-and-mycobot-arm-pivot.md).
 
-## P0: Unblock installation and decisions
+**How tests are run (the user, 2026-12-18):** the user types the commands for tests and training runs in their own
+PowerShell. The agent walks them through each one: what each part does, what output to expect and how to read it.
+The agent then records the result. The user wants to learn every step.
 
-- [ ] **Update the NVIDIA driver to 595.97 or later (user).** The current driver is 592.15 (still 592.15 on 2026-12-16, by `audit_project.sh`). Note the old version for rollback.
-  - Done when: `nvidia-smi` shows 595.97 or later, and the audit ENV section no longer warns about the driver.
-- [ ] **Decide the Isaac Lab version and physics backend (user + agent): D-005.** Recommended: Isaac Lab 3.0.0, with Newton
-  (no Isaac Sim) for headless training first and Isaac Sim 6.2 added only if needed.
-  - Done when: D-005 is `Accepted` in [DECISIONS.md](DECISIONS.md) with its rationale.
-- [ ] **Confirm the install location (user): D-006.** The proposal is `C:\dev\IsaacLab`, outside OneDrive, with no spaces in the path.
-  - Done when: D-006 is `Accepted` or revised.
-- [ ] **Confirm or change the D-008 build order and D-009, Windows first (user).**
-  - Done when: both entries in DECISIONS.md are `Accepted` or revised.
+## P0: Housekeeping (user, a few minutes)
+
+- [ ] **Restart VS Code** so that its shells see `ISAACLAB_PATH` (set with `setx` on 2026-12-18).
+  - Done when: `bash .claude/scripts/audit_project.sh` reports the Isaac Lab checkout without passing the variable by hand.
+- [ ] **Confirm the two LEGO STLs may be published (user).** They are now in `cad/lego/`. If they were downloaded
+  rather than made by the user, check their licence before committing them.
+  - Done when: they are committed, or listed in `.gitignore` with a reason.
 
 ## P0-hardware: Get the myCobot 280 ready (user; can run alongside P1 and P2)
 
@@ -31,10 +31,32 @@ the project's real arm. **Arm A** (the first) has a failed joint 3 servo and sta
   plan is a 3D-printed plate that the arm attaches to with the user's blue LEGO Technic friction pins, clamped or
   fixed to the desk. The user wants to avoid damaging arm B (2026-12-16).
   - A Thingiverse "myCobot Lego Base Plate" design exists (untested here); measure the holes on the arm's underside first.
+  - The underside (the user's photo, 2026-12-18) has a 5 × 5 grid of Technic pin holes in the middle and 8 plain round
+    holes, two near each corner. Still to measure: the plain holes' diameter and spacing. They may be for screws (the
+    Thingiverse plate lists four M4 nuts; untested here).
+  - Reference parts in [cad/lego/](cad/lego/) (2026-12-18): `technic-friction-pin.stl` (6.1 × 6.2 × 15.9 mm) and
+    `technic-beam-1x5.stl` (39.4 × 7.4 × 7.9 mm, so about 8 mm hole pitch). Sizes from the STL bounding boxes, in mm.
+    Save the mount design in `cad/mount/` (see [cad/README.md](cad/README.md)).
   - Print a small test strip with holes of about 4.8, 4.9 and 5.0 mm to tune the pin fit.
   - Keep the power socket, the USB-C port and the M5Stack buttons reachable.
   - Done when: the arm is fixed down and does not lift or flex when moved slowly to full reach in several directions,
     and the mount design and the test are recorded in environment_setup.md section 9.
+- [ ] **Design and print an end-effector pointer tip (user).** A pointed tip on the joint 6 flange gives the reach task
+  a well-defined target point, and pointing it at a printed grid on the desk measures the real reach error (the
+  sim-to-real gap). The user does the CAD (2026-12-18). What the simulation needs from it:
+  - the mesh as STL or OBJ, with its units stated (URDFs use metres)
+  - the tip point's offset (x, y, z) from the centre of the flange face: this becomes the end-effector frame
+  - its printed mass (slicer estimate), well under the arm's 250 g payload
+  - a mounting with no play, since play becomes reach error. The flange has 4 brass threaded inserts around its rim and
+    a 3 × 3 grid of Technic holes (environment_setup.md section 9). The inserts' holes measure about 1.8 mm across
+    (the user's calipers, 2026-12-18), and the user thinks they take M2 screws. That reading falls between the inner
+    thread diameters of M2 (about 1.6 mm) and M2.5 (about 2.0 mm) (inference). **Test-fit an M2 screw first and do not
+    force it**; if it does not bite, try M2.5. Also measure the insert circle: centre to centre across two opposite inserts.
+  - Suggestion: put the tip point on joint 6's axis (the centre of the flange), so turning joint 6 does not move it.
+    Then the reach policy can leave joint 6 fixed.
+  - Save the design in `cad/tip/` ([cad/README.md](cad/README.md)).
+  - Done when: the tip is printed and fitted, and its STL, units, mass, tip offset and screw size are recorded in
+    environment_setup.md section 9.
 - [ ] **Get a joint 3 servo for arm A and fit it (user).** Contact Elephant Robotics support with the photos of the
   burst capacitor and arm A's serial number, and ask for a **joint 3** servo for the **280 M5** (whether they sell
   spares is untested here). On arm B, joints 1–3 run at about 12 V and joints 4–6 at about 7.5 V, so the two groups
@@ -51,48 +73,62 @@ the project's real arm. **Arm A** (the first) has a failed joint 3 servo and sta
   A rating of 16 V or more fits a servo fault; 10 V or less would contradict it.
   - Done when: the rating is recorded in environment_setup.md section 9.
 
-## P1: Install and smoke-test Isaac Lab
+## P1: Isaac Lab (installed 2026-12-18; see Done)
 
-- [ ] **Re-check the current Isaac Lab release and requirements** before installing. The docs' facts date from
-  2026-10-29. This is read-only web research, so an agent can do it without approval, and before the driver update.
-  - Done when: environment_setup.md section 2 names the release to install, with the date checked.
-- [ ] **Install `uv`** (ask the user first; it installs to the user account). See [docs/environment_setup.md](docs/environment_setup.md) section 5.
-  - Done when: `uv --version` works in a new terminal, and the version is recorded in environment_setup.md.
-- [ ] **Clone Isaac Lab and set `ISAACLAB_PATH`.**
-  - Done when: the audit ENV section reports the checkout at the chosen tag and the package versions, and
-    environment_setup.md section 1 is updated with them.
-- [ ] **Run the Cartpole smoke test** (`Isaac-Cartpole-Direct`, headless, small iteration count). First check the
-  real flag names with `uv run isaaclab train --help`.
-  - Done when: the run completes, a checkpoint and TensorBoard events exist, and the run is recorded as EXP-001 with its
-    command, duration, VRAM use and the exact flags that worked. A failure is also a valid result: record it.
-- [ ] **(Optional) Verify Isaac Sim 6.2 starts on this GPU** (`uv sync --extra isaacsim`, then the `create_empty.py` tutorial).
+- [ ] **(Optional, low priority) Verify Isaac Sim 6.2 starts on this GPU.** D-005 leaves Isaac Sim out unless a need
+  appears; it lists 16 GB VRAM as its minimum.
   - Done when: the result (works or fails, with the error) is recorded in environment_setup.md section 7.
 
-## P2: Stock arm task (build step 2)
+## P2: Stock Franka reach test (build step 2, a one-time pipeline test; D-008)
 
-- [ ] **Confirm a stock arm reach task in Isaac Lab 3.0.** List the available manipulation task IDs and check for a Franka
-  reach task with a Newton preset (Isaac Lab 2.x had `Isaac-Reach-Franka-v0`). Record the choice as a decision.
-  - Done when: a decision entry exists, and the task's observations, actions, rewards, terminations and timestep are
-    copied into [docs/training_protocol.md](docs/training_protocol.md) sections 3 to 6 with the config file paths.
-- [ ] **Find the largest number of environments that fits in 8 GB VRAM** for that task (short runs, doubling the count).
-  - Done when: the measured VRAM per environment count is in training_protocol.md section 5.
-- [ ] **Define the reach evaluation metrics and success thresholds**, for example the final end-effector position error
-  and the fraction of episodes within a tolerance.
+The user runs these; the agent walks them through each command and its output.
+
+- [ ] **Franka reach speed and memory test (user).** Run `Isaac-Reach-Franka` (Newton by default) for a few iterations
+  at a few environment counts, for example 512, 1024, 2048 and 4096.
+  - Read the steps per second from the training printout, and the VRAM from `nvidia-smi`.
+  - Keep each run under about 5 minutes. Set `PYTHONUTF8=1` first if the output is saved to a file.
+  - `--task Isaac-Reach-Franka --help` lists the task's presets: record them.
+  - Done when: training_protocol.md section 5 has a table of environment count, peak VRAM and steps per second, each
+    with its EXP ID, and an estimate of a full run's duration.
+- [ ] **Explain and record the Franka reach task's design (agent, then the user reads it).** Its observations,
+  actions, rewards, terminations and timestep, from `isaaclab_tasks/core/reach/reach_env_cfg.py` and
+  `config/franka/franka_reach_env_cfg.py`. They are the template for the myCobot task.
+  - Done when: training_protocol.md sections 3 to 6 describe them and cite the files at `0e073af84`.
+- [ ] **Train the Franka reach once (user; needs the user's go-ahead if longer than about 5 minutes).** Fewer than
+  the default 1000 iterations is fine: stop when the reward curve flattens. Watch it in TensorBoard.
+  - Done when: an EXP entry has status `trained-not-evaluated` or better, with the reward curve described from the
+    TensorBoard events and the checkpoint paths.
+- [ ] **Watch and measure the trained Franka policy (user).** `uv run isaaclab play --rl_library rsl_rl --task
+  Isaac-Reach-Franka --viz newton_gl` (untested here). Read its position-error metric.
+  - Done when: the EXP entry records the play command, what was seen, and the metric with its source.
+- [ ] **Define the evaluation metrics and success thresholds for D-012** (reach error and collision rate) before the
+  first myCobot evaluation.
   - Done when: training_protocol.md section 12 is no longer Tentative.
-- [ ] **Train the baseline stock policy** (ask the user before launching anything longer than about 5 minutes).
-  - Done when: an EXP entry has status `trained-not-evaluated` or better, with checkpoint paths.
-- [ ] **Evaluate the baseline** with the documented protocol.
-  - Done when: the EXP entry has status `evaluated` with metrics and the evaluation command.
 
 ## P3: myCobot 280 environment and real arm (build steps 3 and 4)
 
 - [ ] **Get the myCobot 280 URDF and import it into Isaac Lab 3.0.** Record its source and revision, and check its joint
   limits against Elephant Robotics' specifications for the user's variant.
+  - Proposal (2026-12-18, not yet a decision): start from Elephant Robotics' official 280 M5 URDF rather than
+    building one from CAD, and add the pointer tip as one fixed link. The desk mount does not go in the URDF: in
+    simulation the base is fixed to the world.
+  - **Found and read (2026-12-18):** `mycobot_description/urdf/mycobot_280_m5/mycobot_280_m5.urdf` in
+    `elephantrobotics/mycobot_ros2` (branch `humble`, commit `98fe056bdb9c`). Before importing, fix: no masses or
+    inertias; placeholder `velocity="0"` limits; the G Base mesh on the root link; Collada meshes with `package://`
+    paths. The joint names are offset by one. Details are in environment_setup.md section 9. Convert with the
+    `importers` extra (no Isaac Sim needed, per the 3.0.0 docs).
+  - Check each joint's zero and direction against arm B with small moves (needs the mount): the firmware's angles may
+    not match the URDF's convention.
   - Done when: the arm loads in simulation, its joints move within their limits, and the import steps are recorded.
 - [ ] **Scaffold the custom task package in this repo.** Check whether Isaac Lab 3.0 still provides an external-project
   template, and decide where its logs go (not OneDrive).
   - Done when: the task registers, a smoke test runs, and the result is recorded.
-- [ ] **Write the reach environment and reward, train and evaluate in simulation.** Same evidence standard as P2.
+- [ ] **Write the pointing-around-a-box environment and reward (D-012), train and evaluate in simulation.** Same
+  evidence standard as P2.
+  - Include a switch that removes the box, and train with it removed first, as a pipeline check.
+  - The target's and the box's positions and the box's size are in the observation, randomized every episode.
+  - Evaluation reports a collision rate as well as the reach error.
+  - Done when: an EXP entry has status `evaluated`, with both metrics for the box-removed and box-present settings.
 - [ ] **Measure the real arm from Python** (arm B, `pymycobot` 4.0.8 in `C:\dev\mycobot-venv`, D-011): the command
   rate it accepts, the delay between command and motion, and how repeatably it reaches the same position. Reading the
   state and moving joint 6 already work (2026-12-16, training_protocol.md section 17). Anything beyond joint 6 needs
@@ -120,6 +156,22 @@ the project's real arm. **Arm A** (the first) has a failed joint 3 servo and sta
 - [ ] Decide how to publish the final policy (Git LFS for one small exported policy, or a GitHub Release asset).
 - [ ] Later tasks on the arm, such as grasping or lifting. These would need a gripper, which the user does not have and
   considers too expensive for now (2026-12-07).
+  - Idea (the user, 2026-12-18): a 3D-printed gripper driven by joint 6. The flange spins a gear that opens and closes
+    the fingers. Notes from the discussion (untested):
+    - The gripper body must be fixed to the part that does not spin, the wrist housing behind the flange. Otherwise
+      the whole gripper just turns with the flange.
+    - The arm loses wrist rotation.
+    - Holding a grip pushes the small wrist servo against a stall, which heats it. Use springy fingers and watch
+      `get_servo_temps`.
+    - In simulation the fingers would need joints tied to joint 6 by the gear ratio (mimic joints; support in
+      Isaac Lab 3.0 is untested here).
+    - Grasping is much harder RL than reaching (contacts and objects), so it comes after the reach task works on the real arm.
+- [ ] Optional: use the user's **Arduino Mega 2560** (stated 2026-12-18). It is not needed for D-012's task. Real-arm
+  collisions with the box will be counted by eye (the user, 2026-12-18), so a contact sensor is not planned. Possible use:
+  - driving a separate hobby servo for a future gripper, so that joint 6 keeps its wrist rotation (power the servo
+    from its own supply, not the Arduino's 5 V pin)
+  - Do not wire it to the arm's M5Stack bus header (SCK, MI, MO, SCL, SDA, G, 3V3, 5V): the Mega's pins are 5 V
+    logic, and M5Stack (ESP32) pins are 3.3 V and not 5 V tolerant (general knowledge, untested here).
 - [ ] Optional: sim-to-real on the mecanum robot (Project 1). Building a physical legged robot (the brief's original
   Phase 2) is dropped under D-008.
 
@@ -150,5 +202,32 @@ the project's real arm. **Arm A** (the first) has a failed joint 3 servo and sta
   `Get-CimInstance Win32_PnPEntity`); with a USB-C cable the user already had, `hardware/mycobot/read_arm_state.py`
   read all six joint angles, servo temperatures and voltages, and error information 0. Recorded in
   environment_setup.md section 9.
+- [x] 2026-12-18: **organized the repo for GitHub (user's request).** Added `cad/` with a README; moved the user's
+  STLs to `cad/lego/` with descriptive names; moved the three photos to `hardware/mycobot/photos/`, which `.gitignore`
+  now excludes. Evidence: `ls`, `git status`, and the audit's ARTIFACTS section after the move.
+- [x] 2026-12-18: **NVIDIA driver: no update needed.** Isaac Lab 3.0.0 asks for 580.88 or newer on Windows (its
+  installation docs at the tag), and EXP-001 trained on 592.15. Evidence: `audit_project.sh` "PASS: NVIDIA driver
+  592.15 meets the documented minimum 580.88", and EXP-001. Update only on a CUDA or driver error; 592.15 is the
+  rollback version.
+- [x] 2026-12-18: **chose the task (user): D-012.** Point a tip at a target while avoiding a box, with the positions
+  given as numbers. Grasping, a wrist camera and an Arduino contact sensor were deferred.
+- [x] 2026-12-18: **Cartpole smoke test passed (EXP-001).** 10 of 10 iterations, exit code 0, 111 s, with
+  checkpoints, TensorBoard events and the config written to
+  `C:\dev\IsaacLab\logs\rsl_rl\cartpole_direct\2026-12-18_19-44-22_exp001_smoke`. Peak whole-GPU VRAM was 1286 MiB.
+  Attempt 1 failed on a text-encoding error (output redirected to a file); setting `PYTHONUTF8=1` fixed it.
+  Recorded in docs/experiment_log.md.
+- [x] 2026-12-18: **cloned Isaac Lab (user)** at `C:\dev\IsaacLab`, `release/3.0.0` at `0e073af84d22`
+  (`v3.0.0-10-g0e073af84`), set `ISAACLAB_PATH`, and ran `uv run --locked isaaclab train --help` (156 packages,
+  `.venv` 4.4 GB). Evidence: the user's terminal output, and `audit_project.sh` ENV with `ISAACLAB_PATH` set.
+- [x] 2026-12-18: **installed uv 0.14.0 (user)**, with the official installer. Evidence: `uv --version` in a new
+  terminal (the user), and `%USERPROFILE%\.local\bin\uv.exe --version` run by the agent. Recorded in
+  environment_setup.md section 1.
+- [x] 2026-12-18: **decided D-005, D-006, D-008's build order and D-009 (user).** Isaac Lab `release/3.0.0` pinned
+  at a recorded commit, with Newton and no Isaac Sim; installed at `C:\dev\IsaacLab`; Windows 11 first; the stock
+  Franka reach task trained once as a pipeline test. All four are `Accepted` in DECISIONS.md.
+- [x] 2026-12-18: **re-checked the current Isaac Lab release and requirements** (read-only, `gh api`). The release
+  to install is 3.0.0, still the newest. Its Windows driver minimum is 580.88, not 595.97. The `importers` extra
+  converts URDFs without Isaac Sim, and `Isaac-Reach-Franka` exists with a Newton default. The official 280 M5 URDF
+  was found and read. Recorded in environment_setup.md sections 2 and 9.
 - [x] 2026-12-16: **first commanded motion of a real arm.** `hardware/mycobot/nudge_j6.py` turned arm B's joint 6 by
   10° and back at speed 15; the arm's readings and the user's eyes agree. Recorded in training_protocol.md section 17.

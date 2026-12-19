@@ -4,30 +4,32 @@ Reinforcement learning development, simulation environments, training, and evalu
 
 ## Objective
 
-The goal is to learn RL and Isaac Lab by owning a reinforcement learning training loop end to end. The project trains a
-reaching policy for a 6-DOF robot arm, an Elephant Robotics **myCobot 280**, with **PPO** in **NVIDIA Isaac Lab**.
-This replaced the original legged-locomotion plan on 2026-11-17 (D-008 in [DECISIONS.md](DECISIONS.md)).
+The goal is to learn RL and Isaac Lab by owning a reinforcement learning training loop end to end. A 6-DOF desktop
+robot arm, an Elephant Robotics **myCobot 280 M5**, learns with **PPO** in **NVIDIA Isaac Lab** to **point a 3D-printed
+tip at a target while avoiding a box** (D-012 in [DECISIONS.md](DECISIONS.md)). This replaced the original
+legged-locomotion plan (D-008).
 
-1. Train on a stock arm task (a Franka reach task).
-2. Train on a myCobot 280 environment and reward function written in this repo.
-3. Run the policy on the real arm.
-4. Run one controlled experiment, such as a domain-randomization ablation (proposed: does it reduce the sim-to-real
-   gap?), reward shaping or sample efficiency.
+1. Check the pipeline once on a stock arm task (Isaac Lab's Franka reach).
+2. Train the myCobot 280 environment and reward written in this repo.
+3. Run the policy on the real arm, and compare it with the arm's built-in move command, which does not avoid obstacles.
+4. Run one controlled experiment. Proposed: does domain randomization reduce the sim-to-real gap?
 
 The deliverable is **a trained policy plus a measured finding about how it was trained**. The full brief and
 background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 
-## Current state (2026-12-16)
+## Current state (2026-12-18)
 
-**Pre-installation.** The repository, the documentation and the agent workflow are set up. Isaac Lab is not installed
-yet, and no environment, training run or checkpoint exists. The NVIDIA driver must be updated first (592.15 is
-installed; Isaac Lab 3.0.0 lists 595.97 for Windows).
+| Part | Status |
+|---|---|
+| Isaac Lab 3.0 (`release/3.0.0`, Newton physics, no Isaac Sim) on Windows 11, RTX 5070 Laptop GPU (8 GB) | **Installed and smoke-tested**: the Cartpole test EXP-001 trained 10 of 10 iterations |
+| Stock Franka reach pipeline test | Next |
+| myCobot 280 M5 simulation model | Official URDF found and reviewed; needs masses and fixes before import |
+| myCobot environment, reward, training | Planned |
+| Real arm (arm B) | Works over USB (`pymycobot`); has moved joint 6. Needs a desk mount before larger motion |
+| Desk mount and pointer tip | Being designed ([cad/](cad/)) |
 
-**Real arm:** the user has two myCobot 280 M5 arms. Arm B, given to the user on 2026-12-16, works. It connects over
-USB as COM5, reports its joints through `pymycobot`, and has turned joint 6 by 10° and back on command. It needs a
-3D-printed desk mount before any larger motion (D-010). Arm A's joint 3 servo failed on its first power-up
-(2026-12-12), most likely from a fault inside that servo, and it needs a replacement.
-The authoritative, detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, and the next tasks are in **[TODO.md](TODO.md)**.
+The authoritative, detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, the next tasks are in
+**[TODO.md](TODO.md)**, and every training run is in **[docs/experiment_log.md](docs/experiment_log.md)**.
 
 ## Repository layout
 
@@ -39,9 +41,11 @@ isaac-sim-rl/
 ├── PROJECT_BACKGROUND.md   # motivation, task definition, constraints, references, original brief
 ├── DECISIONS.md            # numbered technical decisions (D-NNN) with status and rationale
 ├── TODO.md                 # prioritized tasks with "Done when" criteria
+├── cad/                    # 3D models: LEGO Technic reference parts now; the desk mount and pointer tip to come
 ├── hardware/mycobot/       # real-arm scripts (pymycobot): read_arm_state.py, nudge_j6.py
+│   └── photos/             # reference photos of the arm, kept locally (git-ignored)
 ├── docs/
-│   ├── environment_setup.md    # verified machine facts + planned Isaac Lab install procedure
+│   ├── environment_setup.md    # machine facts, the verified Isaac Lab install, robot hardware
 │   ├── training_protocol.md    # training/evaluation protocol (planned → verified as it is exercised)
 │   ├── experiment_log.md       # index + records of every training/evaluation run (EXP-NNN)
 │   └── sessions/
@@ -55,29 +59,34 @@ isaac-sim-rl/
 ```
 
 The only project code so far is `hardware/mycobot/`: two small `pymycobot` scripts for the real arm, a read-only state
-check and a joint 6 first-motion test (D-011). The custom task package and its configs will be added when Phase 1
-reaches build step 3.
-Isaac Lab itself and all training outputs live outside this repository: the plan is `C:\dev\IsaacLab`
-(see D-003 and D-006 in [DECISIONS.md](DECISIONS.md)).
+check and a joint 6 first-motion test (D-011). The custom task package and its configs will be added when the myCobot task is built (build step 3 of D-008).
+Isaac Lab itself and all training outputs live outside this repository, in `C:\dev\IsaacLab` (D-003 and D-006 in
+[DECISIONS.md](DECISIONS.md)).
 
 ## Environment setup
 
 See [docs/environment_setup.md](docs/environment_setup.md).
 
-- **Verified:** the machine facts (Windows 11, i9-14900HX, 31.7 GB RAM, RTX 5070 Laptop GPU with 8 GB VRAM,
-  driver 592.15). Isaac Sim, Isaac Lab, uv and the RL libraries are not installed.
-- **Untested here:** the installation procedure (uv plus Isaac Lab v3.0.0), taken from the official docs.
+- **Verified:** Windows 11, i9-14900HX, 31.7 GB RAM, RTX 5070 Laptop GPU with 8 GB VRAM, driver 592.15. Isaac Lab
+  `release/3.0.0` at `0e073af84` in `C:\dev\IsaacLab`, with uv 0.14.0, Python 3.12.16, PyTorch 2.11.0 (CUDA 13.0),
+  Newton 1.6.1 and RSL-RL 5.5.1. Isaac Sim is not installed (D-005).
+- Installed by: the official uv installer, then
+  `git clone --branch release/3.0.0 https://github.com/isaac-sim/IsaacLab.git C:\dev\IsaacLab` and
+  `uv run --locked isaaclab train --help` (environment_setup.md section 5).
 
 ## Training and evaluation workflow
 
-See [docs/training_protocol.md](docs/training_protocol.md). Every command there is currently **Planned (untested here)**.
-The documented Isaac Lab 3.0.0 entry points are:
+See [docs/training_protocol.md](docs/training_protocol.md), which lists the confirmed training flags. From
+`C:\dev\IsaacLab`:
 
 ```powershell
-cd C:\dev\IsaacLab
-uv run isaaclab train --rl_library rsl_rl --task <TASK_ID> physics=newton_mjwarp   # untested here
-uv run isaaclab play  --rl_library rsl_rl --task <TASK_ID> --viz newton_gl         # untested here
+# train (verified with Cartpole, EXP-001); runs without a window unless --viz is given
+uv run --locked isaaclab train --rl_library rsl_rl --task <TASK_ID> --num_envs <N> --max_iterations <N> --seed <N> physics=newton_mjwarp
+# watch a trained policy (untested here)
+uv run isaaclab play --rl_library rsl_rl --task <TASK_ID> --viz newton_gl
 ```
+
+Runs are written to `C:\dev\IsaacLab\logs\rsl_rl\<experiment>\<timestamp>_<run_name>\`.
 
 Every run is recorded in [docs/experiment_log.md](docs/experiment_log.md). Checkpoints are not stored in Git.
 

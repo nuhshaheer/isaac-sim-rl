@@ -31,10 +31,24 @@ uv run isaaclab play --rl_library rsl_rl --task <TASK_ID> --viz newton_gl
 
 - `physics=` selects the backend preset. The documented values are `newton_mjwarp`, `ovphysx` (needs `--extra ovphysx`)
   and `isaacsim_physx` (needs `--extra isaacsim`).
-- **Still to be confirmed with `uv run isaaclab train --help`:** the flags for the number of environments, the
-  iteration limit, the seed, headless mode, video recording, resume and checkpoint selection. In Isaac Lab 2.x these
-  were `--num_envs`, `--max_iterations`, `--seed`, `--headless`, `--video`, `--resume`, `--load_run` and
-  `--checkpoint`; 3.0 may differ. That list is from memory of 2.x, not verified. Record the confirmed flags here.
+- **Confirmed flags (Verified 2026-12-18, EXP-001):** from
+  `uv run --locked isaaclab train --rl_library rsl_rl --help` at `release/3.0.0` `0e073af84`. The first four were
+  used in EXP-001.
+  - `--num_envs`, `--max_iterations`, `--seed`, `--task`
+  - `--run_name` (a suffix to the timestamped run folder) and `--experiment_name`
+  - `--checkpoint`: a path, `latest` or `best`, or a W&B run
+  - `--logger` (`tensorboard`, `neptune`, `wandb`), `--video`, `--device`
+  - `--viz` / `--visualizer`: opens a viewer, for example `newton_gl`
+  - **There is no `--headless`:** training runs without a window unless `--viz` is given.
+  - Presets are Hydra-style arguments without dashes, at the end: `physics=NAME`, `renderer=NAME` and
+    `presets=A,B`. `--task=X --help` lists the task's presets.
+  - `--resume_optimizer_state` / `--no-resume_optimizer_state` controls the optimizer when continuing from a checkpoint.
+  - The 2.x flags `--headless`, `--resume` and `--load_run` do not appear in the 3.0 help.
+- **Windows: redirecting output to a file.** Set `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8` first, or the run dies
+  at start-up with a `UnicodeEncodeError` (EXP-001, attempt 1).
+- **Run folder (Verified, EXP-001):** `logs/rsl_rl/<experiment_name>/<YYYY-MM-DD_HH-MM-SS>_<run_name>/` under the
+  directory the command runs from (`C:\dev\IsaacLab`). It holds `model_<iter>.pt`, `events.out.tfevents.*`,
+  `params/env.yaml`, `params/agent.yaml`, `run.json` and `git/IsaacLab.diff`.
 
 ## 3. Task, observation and action spaces (Planned)
 

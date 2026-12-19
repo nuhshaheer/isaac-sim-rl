@@ -4,7 +4,7 @@
 **Session ID:** ad1a5fa5-3ced-43bf-b1c4-00b19f5d65ea
 **Agent:** Claude Code, VS Code extension (claude-opus-5-5)
 **Starting commit:** b78e4ff Record adapter arrival and servo failure on the myCobot 280 M5's first power-up; fix stale commit references
-**Ending commit:** uncommitted: see Commit section
+**Ending commit:** 227d6f2
 
 ## Starting state and objective
 
