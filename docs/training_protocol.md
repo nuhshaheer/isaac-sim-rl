@@ -13,7 +13,7 @@ experiment ID.
 |---|---|
 | Simulator / Isaac Lab install | **Verified** (EXP-001; [environment_setup.md](environment_setup.md)) |
 | Task / environment | Stock Franka reach: **Verified** to run (EXP-002 to EXP-006). The myCobot pointing task (D-012): Planned |
-| Real robot | **Verified (connection and one small move):** arm B, a myCobot 280 M5, reads its state and moved joint 6 over USB with `pymycobot` (2026-12-16, section 17). Larger motion is Blocked until a desk mount exists. Arm A has a failed joint 3 servo |
+| Real robot | **Verified (connection and one small move):** arm B, a myCobot 280 M5, reads its state and moved joint 6 over USB with `pymycobot` (2026-12-16, section 17). Larger motion is Blocked until the desk mount is built and tested. Arm A has a failed joint 3 servo |
 | Training entry point | **Verified** for short runs of up to 100 iterations (section 2) |
 | Evaluation entry point | Planned: `play` has not been run |
 | Project code in this repo | Real-arm helper scripts only: `hardware/mycobot/read_arm_state.py` (read-only) and `hardware/mycobot/nudge_j6.py` (joint 6 first-motion test). No RL code |
@@ -213,7 +213,7 @@ produced a run folder, also record it in the experiment log.
 ## 17. Real-arm protocol: myCobot 280 (partly Verified on arm B, 2026-12-16)
 
 The connection and one small move are Verified on **arm B**, a second 280 M5 (2026-12-16). Larger motion is Blocked
-until a desk mount exists (TODO P0-hardware, D-010). **Arm A** has a failed joint 3 servo, most likely a fault inside
+until the desk mount is built and tested (TODO P0-hardware, D-010). **Arm A** has a failed joint 3 servo, most likely a fault inside
 that servo (PROJECT_STATUS section 11, [environment_setup.md](environment_setup.md) section 9).
 
 - **Control (Verified):** Elephant Robotics' `pymycobot` 4.0.8 (`MyCobot280("COM5", 115200)`), over USB serial

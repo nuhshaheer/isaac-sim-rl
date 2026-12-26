@@ -252,6 +252,15 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
   section 11). It is cleared for use with the power-up checks in [docs/training_protocol.md](docs/training_protocol.md)
   section 17. Its polarity symbol and model number are still unread. The mount is still Tentative and not built; it
   now gates every arm B motion larger than turning joint 6.
+- **Follow-up (2026-12-25 and 2026-12-26):** the mount is designed (`cad/mount/`). It stays Tentative until it is tested on the arm.
+  - The user asked for a copy of Elephant Robotics' G Shape Base and offered two options: holes for separate pins, or pins
+    printed as part of the base. The agent recommended separate pins, because printed pins snap along the print layers and a
+    broken one would mean reprinting the base. The user accepted the design by printing it.
+  - It follows the official G Base mesh (150 × 110 × 32 mm, two identical halves, the same pin grid and bolt positions), with
+    4 mm plates instead of 2.5 mm, because filament prints flex more than the original's resin (general knowledge, untested here).
+  - Two halves let each one print flat without supports. The simpler alternative, one solid plate of about 8 mm with the
+    clamps on its ends, was offered; the clamps would sit nearer the arm.
+  - The pin holes are 5.0 mm (the user, 2026-12-26). The first version had 4.9 mm.
 
 ### D-011: Real-arm control from a separate Python 3.12 venv with `pymycobot`
 

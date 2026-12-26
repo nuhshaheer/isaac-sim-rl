@@ -17,7 +17,7 @@ legged-locomotion plan (D-008).
 The deliverable is **a trained policy plus a measured finding about how it was trained**. The full brief and
 background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 
-## Current state (2026-12-18)
+## Current state (2026-12-26)
 
 | Part | Status |
 |---|---|
@@ -25,8 +25,9 @@ background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 | Stock Franka reach pipeline test | Speed-tested: about 123,000 steps per second with 4096 robots (EXP-005). The full training run is next |
 | myCobot 280 M5 simulation model | Official URDF found and reviewed; needs masses and fixes before import |
 | myCobot environment, reward, training | Planned |
-| Real arm (arm B) | Works over USB (`pymycobot`); has moved joint 6. Needs a desk mount before larger motion |
-| Desk mount and pointer tip | Being designed ([cad/](cad/)) |
+| Real arm (arm B) | Works over USB (`pymycobot`); has moved joint 6. Must be fixed to the desk before larger motion |
+| Desk mount | Designed and printing; not tested on the arm ([cad/](cad/)) |
+| Pointer tip | Planned |
 
 The authoritative, detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, the next tasks are in
 **[TODO.md](TODO.md)**, and every training run is in **[docs/experiment_log.md](docs/experiment_log.md)**.
@@ -41,7 +42,7 @@ isaac-sim-rl/
 ├── PROJECT_BACKGROUND.md   # motivation, task definition, constraints, references, original brief
 ├── DECISIONS.md            # numbered technical decisions (D-NNN) with status and rationale
 ├── TODO.md                 # prioritized tasks with "Done when" criteria
-├── cad/                    # 3D models: the desk mount and pointer tip to come (downloaded LEGO parts stay local)
+├── cad/                    # 3D models: the desk mount; the pointer tip to come (downloaded LEGO parts stay local)
 ├── hardware/mycobot/       # real-arm scripts (pymycobot): read_arm_state.py, nudge_j6.py
 │   └── photos/             # reference photos of the arm, kept locally (git-ignored)
 ├── docs/

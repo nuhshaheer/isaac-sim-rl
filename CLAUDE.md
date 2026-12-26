@@ -126,14 +126,14 @@ The GPU is an RTX 5070 Laptop GPU with 8 GB VRAM. That is below Isaac Sim's docu
 
 The only project code so far is `hardware/mycobot/`: real-arm scripts that use `pymycobot` from the venv
 `C:\dev\mycobot-venv` (D-011). Never send a motion command to the real arm without the user's go-ahead in the current
-session: the user must be at the arm, and it has no desk mount yet (D-010). For the RL code still to come:
+session: the user must be at the arm, and it is not fixed to the desk yet (D-010). For the RL code still to come:
 
 - Target Isaac Lab 3.0 and Python 3.12. Follow Isaac Lab's own config-class and task-registration patterns, and match
   the style of surrounding code.
 - Keep project code, such as the custom task and its reward terms, in this repository. Isaac Lab itself stays in its own
   checkout at `C:\dev\IsaacLab`, outside OneDrive (D-006).
-- 3D models go in `cad/` (the user designs them). Photos of the hardware go in `hardware/mycobot/photos/`, which Git
-  ignores.
+- 3D models go in `cad/`. The user designs them, unless they ask the agent to, as they did for the desk mount. Photos
+  of the hardware go in `hardware/mycobot/photos/`, which Git ignores.
 - Isaac Lab 3.0 changed quaternion order from WXYZ to XYZW. Check this when porting 2.x examples.
 - Note in PROJECT_STATUS.md and TODO.md any test or check added, or still missing, for new code.
 

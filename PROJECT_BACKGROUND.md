@@ -84,7 +84,7 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
 - **Fact:** agents never push to GitHub. The user reviews and pushes every change (D-002).
 - **Fact:** results must be reproducible from recorded commands, revisions, configurations and seeds (D-003).
 - **Fact (the user, 2026-12-18):** the user designs all CAD (the mount or base, and the pointer tip) and asks for help
-  when needed.
+  when needed. On 2026-12-25 they asked the agent to design the desk mount; the pointer tip is still theirs.
 - **Fact (the user, 2026-12-18):** the user wants to learn every step, so they run the tests, training and evaluations
   themselves from their own PowerShell, with the agent explaining each command and its output. The agent does not
   launch these runs unless asked (CLAUDE.md, Compute section).
@@ -170,6 +170,9 @@ All verified on 2026-10-29:
   **USB UART** on the base before blaming the cable, the driver or the baud rate.
 - Hardware lesson (2026-12-16): a second, healthy unit of the same model is the quickest way to clear or convict a
   power supply. The same adapter running arm B normally was stronger evidence than any label reading.
+- CAD lesson (2026-12-25): for a part that must fit bought hardware, measure the manufacturer's own 3D file. The G Base mesh gave
+  the pin grid and bolt positions directly, while the product page's size (174.8 × 166 × 31 mm) did not match it
+  (150 × 110 × 32 mm). For press fits, print a small strip with several hole sizes before the full part.
 - Setup lesson (2026-10-29): the brief assumed a CUDA PyTorch build was installed, but only a CPU build exists (`torch 2.13.0+cpu`
   in Python 3.11). The GPU itself is present. Do not infer the environment from notes; check it with commands.
 

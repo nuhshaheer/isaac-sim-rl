@@ -95,7 +95,7 @@ It was chosen and installed on 2026-12-18 (D-005, Accepted).
 | NVIDIA driver | **Windows: 580.88 or newer; Linux: 580.65.06 or newer** (at tag `v3.0.0`). The 595.97 (Windows) and 595.58.03 (Linux) recorded on 2026-10-29 are the `main` branch's values, not 3.0.0's | `docs/source/isaaclab/installation.rst` at `v3.0.0` and at `main`, read 2026-12-18 |
 | Isaac Sim hardware | minimum RTX 4080 with 16 GB VRAM and 32 GB RAM; Windows 10 not supported | Isaac Sim 6.2 requirements |
 
-## 3. Gaps between this machine and the target stack (updated 2026-12-18)
+## 3. Gaps between this machine and the target stack (updated 2026-12-26)
 
 | Gap | Severity | Action |
 |---|---|---|
@@ -105,7 +105,7 @@ It was chosen and installed on 2026-12-18 (D-005, Accepted).
 | `uv` | **Resolved:** 0.14.0 installed 2026-12-18 | None |
 | The repo is in OneDrive and its path has spaces | Mitigated | Isaac Lab and its logs are at `C:\dev\IsaacLab` (D-006, Accepted) |
 | Windows rather than Linux | Accepted | Windows 11 first; a Linux dual boot only if a D-009 trigger occurs (D-009, Accepted) |
-| Arm B (the second myCobot 280 M5) works but has no desk mount; arm A has a failed joint 3 servo | **Blocks real-arm motion beyond joint 6** (not installation) | Section 9 (user) |
+| Arm B (the second myCobot 280 M5) works but is not fixed to the desk yet (the mount is designed and printing, 2026-12-26); arm A has a failed joint 3 servo | **Blocks real-arm motion beyond joint 6** (not installation) | Section 9 (user) |
 
 ## 4. Python environment manager
 
@@ -235,8 +235,8 @@ On 2026-12-16 both scripts were run from their scratchpad copies, which are iden
 | Serial port | arm B: **COM5**, "USB-Enhanced-SERIAL CH9102 (COM5)", wch.cn driver already installed, `VID_1A86&PID_55D4`. Windows may assign another number to another arm or USB port | `Get-CimInstance Win32_PnPEntity`, 2026-12-16 |
 | Firmware | arm B: `get_system_version` 7.2, `get_basic_version` 2.4, `get_transponder_mode` 0 | `read_arm_state.py`, 2026-12-16 |
 | Firmware joint limits | arm B: J1 ±168°, J2 ±140°, J3 ±150°, J4 ±150°, J5 ±165°, J6 ±180° | `get_joint_min_angle` / `get_joint_max_angle` for joints 1–6, 2026-12-16 |
-| Mount | **none yet.** Planned: a 3D-printed plate with the user's blue LEGO Technic friction pins, fixed to the desk (D-010, Tentative) | the user, 2026-12-07 |
-| Base underside | a 5 × 5 grid of Technic pin holes in the middle; 8 plain round holes, two near each corner (size and spacing not measured); the M5Stack bus header at the back edge, labelled SCK, MI, MO, SCL, SDA, G, 3V3, 5V | the user's photo, 2026-12-18 (`hardware/mycobot/photos/2026-12-18_base-underside.jpeg`, kept locally and ignored by Git; which arm was not stated) |
+| Mount | **Designed and printing, not assembled or tested** (D-010, Tentative). A 3D-printed base in two identical halves, 150 × 110 × 32 mm, with a 5 × 5 grid of 5.0 mm holes for the user's blue LEGO Technic friction pins, joined by four M3 × 25 mm bolts. Files, parameters and assembly: [cad/README.md](../cad/README.md) | `cad/mount/`; the user reported it printing, 2026-12-26 |
+| Base underside | a 5 × 5 grid of Technic pin holes in the middle; 8 plain round holes, two near each corner, at about ±22.2 mm and ±28.2 mm from the centre and about 4.9 mm across (**estimated** from the photo, scaled by the 8 mm pin pitch; not measured with calipers); the M5Stack bus header at the back edge, labelled SCK, MI, MO, SCL, SDA, G, 3V3, 5V | the user's photo, 2026-12-18 (`hardware/mycobot/photos/2026-12-18_base-underside.jpeg`, kept locally and ignored by Git; which arm was not stated) |
 | End flange (joint 6) | a 3 × 3 grid of Technic holes; 4 small Phillips screws between them, which probably hold the flange to the servo (hypothesis; do not remove); 4 brass threaded inserts around the rim, about 90° apart, whose holes measure **about 1.8 mm** across. Thread size not confirmed: the user thinks M2. The reading falls between the inner thread diameters of M2 (about 1.6 mm) and M2.5 (about 2.0 mm) (inference). Test-fit an M2 screw first, without forcing it | the user's photo, 2026-12-18 (`hardware/mycobot/photos/2026-12-18_end-flange.jpeg`, kept locally and ignored by Git); the user's calipers |
 | LEGO reference parts | `cad/lego/technic-friction-pin.stl`, a Technic friction pin, 6.1 × 6.2 × 15.9 mm; `cad/lego/technic-beam-1x5.stl`, a 1 × 5 Technic beam, 39.4 × 7.4 × 7.9 mm (about 8 mm hole pitch). Both binary STL in mm. The user added them as `connector.stl` and `1x5 piece.stl` on 2026-12-18; they were moved and renamed at the user's request ("make a cad folder"). The user downloaded them and did not make them, so they are kept locally and ignored by Git | the user; bounding boxes measured with a standard-library STL reader |
 | Reference photos | `hardware/mycobot/photos/`, ignored by Git: `2026-12-16_armB_base-menu.jpeg` (was `WhatsApp Image 2026-12-16 at 22.44.06.jpeg`), `2026-12-18_base-underside.jpeg` (was `... 2026-12-18 at 18.26.24.jpeg`) and `2026-12-18_end-flange.jpeg` (was `... 18.26.33.jpeg`). Moved from the repo root on 2026-12-18 | `mv`, sizes unchanged (49,001, 359,319 and 408,641 bytes) |
@@ -359,6 +359,19 @@ double-press of the M5Stack's left power button turns it off (general M5Stack kn
 **Rejected power option:** the Talentcell 12V 6000mAh Li-ion pack (YB1206000). According to the manufacturer's answer
 on a seller page, its 12 V output is limited to 3 A, which is below the arm's 5 A rating, and its output falls from
 12.6 V to 9.0 V as it discharges. See D-010.
+
+**CAD and printing tools (2026-12-25):** SolidCraft v0.64.0 for the design, and Bambu Studio 02.07.01.62 with the user's Bambu
+Lab P1S (0.4 mm nozzle) for the print. SolidCraft's agent connection can save only to its own temporary folder unless it is
+started with `--allow-path DIR`, so the agent copied the files into `cad/mount/`.
+
+**The official G Base, measured from its mesh (2026-12-25):** `G_base.dae` at commit `98fe056bdb9c` (the same folder as the
+URDF above) is 150 × 110 × 32 mm, in two 16 mm halves with 2.5 mm plates and 10 mm corner radii. It has:
+
+- a 5 × 5 pin grid at 8.0 mm pitch, with holes of about 4.75 mm and 6.5 mm recesses about 0.7 mm deep
+- bolts at (±61, ±38) mm, and inserts at (±65, ±46), (±47, ±40) and (±22, ±22) mm
+- four small holes at (±35, 0) and (−23.4, ±14.5) mm, whose purpose is not known
+
+The product page gives 174.8 × 166 × 31 mm instead. That size may include the clamps or packaging (a guess).
 
 **Mount references** (untested here): Elephant Robotics' Flat Base and G Base attach to the arm with LEGO connectors
 in its underside. A community design, the

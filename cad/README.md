@@ -5,7 +5,7 @@
 | Folder | Contents | Status |
 |---|---|---|
 | `lego/` | LEGO Technic reference parts used to design the arm's mount | Local only: downloaded, not made for this project, so Git ignores them |
-| `mount/` | The desk mount for the myCobot 280 M5 (D-010) | Planned: the user is designing it |
+| `mount/` | The desk mount for the myCobot 280 M5 (D-010) | Designed 2026-12-25 and printing (2026-12-26). Not assembled or tested on the arm |
 | `tip/` | The pointer tip for the joint 6 flange (D-012) | Planned: the user is designing it |
 
 ## `lego/`
@@ -21,6 +21,47 @@ repository.
 The sizes were read from the STL files' bounding boxes. Both are binary STL. The arm's underside has a 5 × 5 grid of
 Technic pin holes; the joint 6 flange has a 3 × 3 grid of Technic holes and 4 brass threaded inserts
 ([docs/environment_setup.md](../docs/environment_setup.md) section 9).
+
+## `mount/`
+
+A base with a top plate, a bottom plate and a 24 mm gap between them for the desk clamp. It is two identical halves, so that
+each prints flat without supports. The sizes follow Elephant Robotics' own G Base mesh
+([docs/environment_setup.md](../docs/environment_setup.md) section 9).
+
+| File | What it is |
+|---|---|
+| `mycobot-base.sc` | The parametric design (SolidCraft). Edit this one |
+| `base-half_print-2x.stl` | One half, 150 × 110 × 16 mm. Print it twice, with the flat outer face on the bed |
+| `pin-fit-test.stl` | A test strip with 4.8, 4.9, 5.0 and 5.1 mm pin holes. The notched corner marks the 4.8 mm end |
+| `mycobot-base_P1S_5.0mm.3mf` | The Bambu Studio project for a P1S with a 0.4 mm nozzle: plate 1 is the test strip, plate 2 both halves |
+
+**Main parameters (mm):**
+
+| Parameter | Value | Meaning |
+|---|---|---|
+| `L`, `W`, `H` | 150, 110, 32 | assembled size; each half is `H`/2 |
+| `t` | 4 | plate thickness (the original has 2.5) |
+| `pitch` | 8 | spacing of the 5 × 5 pin grid |
+| `pin_d` | 5.0 | pin hole diameter, chosen by the user on 2026-12-26 (first version: 4.9) |
+| `rec_d`, `rec_h` | 6.5, 0.9 | the shallow ring that the pin's collar sits in |
+| `bolt_x`, `bolt_y`, `bolt_d` | 61, 38, 3.5 | position and diameter of the four M3 bolt holes |
+| `ins_d`, `ins_h` | 4, 6 | eight holes per half for M3 heat-set inserts (optional) |
+| `arm_x`, `arm_d` | 22, 4.4 | four holes that line up with plain holes in the arm's base (position estimated from a photo) |
+
+**Print settings in the project:** 0.20 mm layers, 4 walls, 40% gyroid infill, no supports, Generic PLA, Textured PEI plate.
+Bambu Studio estimates 6 h 24 min and 177 g for plate 2.
+
+**Assembly** (not tried yet). It needs four M3 × 25 mm socket-head bolts, four M3 nuts and a 2.5 mm hex key:
+
+1. Stand one half with its posts up. Flip the other end to end and set it on top, so the posts touch. Every corner must have a
+   round recess on one side and a hexagon on the other.
+2. Push a nut into each hexagon, put a bolt in from each round side, and tighten them a little at a time.
+3. Push real LEGO Technic friction pins into the top plate from the side with the shallow rings: at least 8, including the
+   grid's corners. Press the arm onto them.
+4. Clamp the bottom plate to the desk, then test slowly at full reach before any larger motion (D-010).
+
+**To change a size:** open `mycobot-base.sc`, change the parameter, export the half as STL and replace the part in the Bambu
+Studio project. The `.stl` and `.3mf` files do not update by themselves.
 
 ## What the simulation needs from the tip
 

@@ -1,6 +1,6 @@
 # TODO: isaac-sim-rl
 
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-26
 
 Prioritized task list. Keep it consistent with [PROJECT_STATUS.md](PROJECT_STATUS.md). `/wrap` updates it at the end of every session.
 Each task has a **Done when** line: the evidence that proves it is finished. Tasks marked **(user)** need the user's own action.
@@ -23,20 +23,19 @@ Nothing open (2026-12-18).
 Two arms, both myCobot 280 M5 (PROJECT_STATUS section 4). **Arm B** (given to the user on 2026-12-16) works and is
 the project's real arm. **Arm A** (the first) has a failed joint 3 servo and stays unpowered.
 
-- [ ] **Build a desk mount for arm B (user): D-010.** This now gates every motion larger than turning joint 6. The
-  plan is a 3D-printed plate that the arm attaches to with the user's blue LEGO Technic friction pins, clamped or
-  fixed to the desk. The user wants to avoid damaging arm B (2026-12-16).
-  - A Thingiverse "myCobot Lego Base Plate" design exists (untested here); measure the holes on the arm's underside first.
-  - The underside (the user's photo, 2026-12-18) has a 5 × 5 grid of Technic pin holes in the middle and 8 plain round
-    holes, two near each corner. Still to measure: the plain holes' diameter and spacing. They may be for screws (the
-    Thingiverse plate lists four M4 nuts; untested here).
-  - Reference parts in `cad/lego/` (local only, ignored by Git; 2026-12-18): `technic-friction-pin.stl` (6.1 × 6.2 × 15.9 mm) and
-    `technic-beam-1x5.stl` (39.4 × 7.4 × 7.9 mm, so about 8 mm hole pitch). Sizes from the STL bounding boxes, in mm.
-    Save the mount design in `cad/mount/` (see [cad/README.md](cad/README.md)).
-  - Print a small test strip with holes of about 4.8, 4.9 and 5.0 mm to tune the pin fit.
-  - Keep the power socket, the USB-C port and the M5Stack buttons reachable.
+- [ ] **Assemble and test the desk mount for arm B (user): D-010.** This gates every motion larger than turning joint 6.
+  The design is done (2026-12-25, `cad/mount/`) and the user reported it printing on 2026-12-26. The user wants to avoid
+  damaging arm B (2026-12-16).
+  - Print: plate 2 of `cad/mount/mycobot-base_P1S_5.0mm.3mf`, two identical halves (sliced estimate: 6 h 24 min, 177 g).
+  - Join: four M3 × 25 mm socket-head bolts and four M3 nuts. Flip one half end to end, so that every bolt hole has a round
+    recess on one side and a hexagon on the other. The user has not confirmed having the bolts; epoxy on the posts is the
+    fallback.
+  - Attach: push LEGO Technic friction pins in from the side with the shallow rings, at least 8 of them including the grid's
+    corners. Use real pins, not printed ones.
+  - Clamp the bottom plate to the desk. The gap between the plates is 24 mm high.
+  - Check that the power socket, the USB-C port and the M5Stack buttons are reachable.
   - Done when: the arm is fixed down and does not lift or flex when moved slowly to full reach in several directions,
-    and the mount design and the test are recorded in environment_setup.md section 9.
+    and the test is recorded in environment_setup.md section 9.
 - [ ] **Design and print an end-effector pointer tip (user).** A pointed tip on the joint 6 flange gives the reach task
   a well-defined target point, and pointing it at a printed grid on the desk measures the real reach error (the
   sim-to-real gap). The user does the CAD (2026-12-18). What the simulation needs from it:
@@ -79,8 +78,9 @@ the project's real arm. **Arm A** (the first) has a failed joint 3 servo and sta
 
 The user runs these; the agent walks them through each command and its output.
 
-- [ ] **Train the Franka reach once in full, as EXP-007 (user).** This is the first task for the next session. The user
-  has seen the commands and chose to run them next time (2026-12-18). Plug the laptop in and keep it from sleeping.
+- [ ] **Train the Franka reach once in full, as EXP-007 (user).** This is the first task for the next session. The commands
+  were given on 2026-12-18 and explained again on 2026-12-26; it has not been run. Plug the laptop in, keep it from sleeping, and close
+  SolidCraft, which uses the GPU.
   - Window 1, from `C:\dev\IsaacLab`:
     `uv run --locked isaaclab train --rl_library rsl_rl --task=Isaac-Reach-Franka --num_envs 4096 --max_iterations 1000 --seed 42 --run_name exp007_full physics=newton_mjwarp`
   - Window 2, from `C:\dev\IsaacLab`: `uv run --locked tensorboard --logdir logs/rsl_rl/reach_franka`, then
@@ -121,6 +121,8 @@ The user runs these; the agent walks them through each command and its output.
 - [ ] **Write the pointing-around-a-box environment and reward (D-012), train and evaluate in simulation.** Same
   evidence standard as P2.
   - Include a switch that removes the box, and train with it removed first, as a pipeline check.
+  - The desk mount raises the arm by 32 mm, so in the arm's base frame the desk is at z = −0.032 m (from the mount design;
+    measure it once assembled). Place the desk and the box accordingly.
   - The target's and the box's positions and the box's size are in the observation, randomized every episode.
   - Evaluation reports a collision rate as well as the reach error.
   - Done when: an EXP entry has status `evaluated`, with both metrics for the box-removed and box-present settings.
@@ -235,3 +237,6 @@ The user runs these; the agent walks them through each command and its output.
   origin/main cad` and GitHub's API list only `cad/README.md`, and no commit on `origin/main` touches `cad/lego`.
 - [x] 2026-12-18: **recorded the Franka reach task's design (agent)** in training_protocol.md sections 3 to 6, from the config
   files at `0e073af84`. The user still has to read through it (P2).
+- [x] 2026-12-25: **designed the desk mount (agent, at the user's request).** Two identical halves, 150 × 110 × 32 mm assembled,
+  with a 5 × 5 pin grid at 8 mm. Evidence: the CAD checks and slicing results in the 2026-12-25 session log. On 2026-12-26 the
+  user chose 5.0 mm pin holes.
