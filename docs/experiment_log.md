@@ -25,6 +25,7 @@ a session log says what an agent did, while this file says what each run was and
 | EXP-004 | 2026-12-18 | Franka reach speed and memory test, 2048 environments | trained-not-evaluated | `2026-12-18_21-40-36_exp004_speed_2048` | 20 of 20 iterations; about 72,800 steps/s (mean of iterations 1–19, TensorBoard `Perf/total_fps`); whole-GPU VRAM peaked at 528 MiB (the user's nvidia-smi samples) |
 | EXP-005 | 2026-12-18 | Franka reach speed and memory test, 4096 environments | trained-not-evaluated | `2026-12-18_21-41-56_exp005_speed_4096` | 20 of 20 iterations; about 123,000 steps/s (mean of iterations 1–19, TensorBoard `Perf/total_fps`); whole-GPU VRAM peaked at 792 MiB (the user's nvidia-smi samples) |
 | EXP-006 | 2026-12-18 | Franka reach with the 3D viewer open, 1024 environments | trained-not-evaluated | `2026-12-18_21-34-34_viewer_1024` | The viewer works. 100 of 100 iterations; training success rate rose from 0 to about 0.21 (mean of the last 10 iterations, TensorBoard `Metrics/success_rate`); about 21,800 steps/s |
+| EXP-007 | 2026-12-26 | Full Franka reach training run, 4096 environments, 1000 iterations | trained-not-evaluated | `2026-12-26_18-36-07_exp007_full` | 1000 of 1000 iterations in about 18.5 min; training success rate 1.00 (mean of the last 50 iterations, TensorBoard `Metrics/success_rate`), first above 0.99 by iteration 150. Final position error 0.047 m, just inside the task's 0.05 m tolerance |
 
 *The real-arm hardware checks of 2026-12-16 (state readout and a joint 6 move, no policy) are not experiments; they are recorded in [training_protocol.md](training_protocol.md) section 17 and [environment_setup.md](environment_setup.md) section 9.*
 
@@ -287,3 +288,48 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
     was still rising when the run stopped. These are training metrics with exploration noise, from one seed
   - Its speed must not be compared with the runs that had no viewer
 - **Follow-up:** a full training run once the speed table is complete
+
+### EXP-007: Franka reach, full training run
+- **Status:** trained-not-evaluated
+- **Dates:** started 2026-12-26 18:36:07, ended 18:55:00 −05:00 (`run.json` and checkpoint file times)
+- **Objective:** train the stock Franka reach once in full, as the one-time pipeline test (D-008, build step 2)
+- **Code revision:** isaac-sim-rl `5b05acc`, dirty (documentation and `hardware/mycobot/mount_reach_test.py` only; no code used by
+  the run); Isaac Lab `release/3.0.0` at `0e073af84d22439a71dcbb5078d37e354673c058`, clean (`git/IsaacLab.diff`)
+- **Task / environment:** `Isaac-Reach-Franka`, 4096 environments, physics `newton_mjwarp`, no terrain
+- **Config:** task defaults with `--num_envs 4096`, `--max_iterations 1000` (both also the task's defaults) and `--seed 42`. Dumped
+  config: `params/` in the run folder
+- **Algorithm and hyperparameters:** RSL-RL 5.5.1 PPO, task defaults (`FrankaReachPPORunnerCfg`)
+- **Command:** run by the user in PowerShell, from `C:\dev\IsaacLab`. This is the command the agent gave; the user did not paste
+  it back, but the run folder confirms the task, environments, iterations, seed and run name:
+  `uv run --locked isaaclab train --rl_library rsl_rl --task=Isaac-Reach-Franka --num_envs 4096 --max_iterations 1000 --seed 42 --run_name exp007_full physics=newton_mjwarp`
+- **Seed(s):** 42
+- **Compute:**
+  - RTX 5070 Laptop GPU (8 GB), driver 592.15. Package versions as in EXP-001. VRAM not recorded
+  - Speed (`Perf/total_fps`): mean 93,934 steps/s over iterations 1–999, against 122,990 in EXP-005. It was about 78,000 at the
+    sampled iterations 400 to 800; the cause is not known. 1110 s between the first and last logged iterations
+- **Duration:** 1000 of 1000 iterations; 98,304,000 environment steps
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\reach_franka\2026-12-26_18-36-07_exp007_full`
+- **Checkpoint location:** final `model_999.pt`, plus one every 50 iterations from `model_0.pt`, in the run folder
+- **Training metrics** (TensorBoard events; training conditions, with exploration noise):
+
+  | Metric | Iteration 0 | 50 | 100 | 150 | 200 | 300 | 500 | 999 | Mean of the last 50 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | `Train/mean_reward` | −0.17 | −1.91 | −0.90 | −0.11 | −0.28 | 0.01 | 0.09 | 0.08 | 0.11 |
+  | `Metrics/success_rate` | 0.000 | 0.169 | 0.733 | 0.992 | 0.993 | 1.000 | 1.000 | 1.000 | 1.000 |
+  | `Metrics/ee_pose/position_error` (m) | 0.240 | 0.248 | 0.099 | 0.051 | 0.046 | 0.044 | 0.044 | 0.047 | 0.047 |
+  | `Metrics/ee_pose/orientation_error` (rad) | 1.694 | 0.395 | 0.203 | 0.175 | 0.188 | 0.187 | 0.186 | 0.184 | 0.184 |
+  | `Train/mean_episode_length` (steps) | 19.6 | 325 | 194 | 61 | 66 | 45 | 38 | 37 | 34 |
+- **Reward curve:** it fell to −2.80 at iteration 15, rose to −0.06 at iteration 185, dipped after the penalties increased at
+  iteration 188 (−0.28 at iteration 200), was positive by iteration 250, and changed little after about iteration 500
+- **Evaluation:** not evaluated. On 2026-12-26 the user watched the policy in the viewer and reported "it worked, the arms reach the
+  target then snap back" (an episode restarts on success). This is qualitative. The command given to the user, from `C:\dev\IsaacLab`:
+  `uv run --locked isaaclab play --rl_library rsl_rl --task=Isaac-Reach-Franka --num_envs 16 --checkpoint logs/rsl_rl/reach_franka/2026-12-26_18-36-07_exp007_full/model_999.pt --viz newton_gl physics=newton_mjwarp`
+- **Results:** none: not evaluated
+- **Failures / anomalies:** none; every logged value is finite
+- **Interpretation and limitations:**
+  - The pipeline learns the task. The success rate had levelled off by about iteration 250; later iterations mainly made the arm
+    faster (shorter episodes) and smoother (smaller action-rate penalty)
+  - The position error stays near 0.047 m because an episode ends as soon as the hand is within 0.05 m and 0.2 rad. The policy is
+    not asked to get closer, so this is not its best possible accuracy. The myCobot task needs a tighter tolerance
+  - One seed, training metrics only
+- **Follow-up:** the myCobot environment (TODO P3); optionally a measured evaluation of this checkpoint

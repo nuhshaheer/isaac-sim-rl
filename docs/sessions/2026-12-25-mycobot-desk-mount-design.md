@@ -4,7 +4,7 @@
 **Session ID:** 278cc6f8-0747-483e-8878-1cb58b229b36
 **Agent:** Claude Code (claude-opus-5-6), VS Code extension
 **Starting commit:** c328a22 Speed-test the Franka reach task up to 4096 environments (EXP-002 to EXP-006) and record its design
-**Ending commit:** uncommitted: see Commit section
+**Ending commit:** 5b05acc
 
 ## Starting state and objective
 

@@ -16,26 +16,16 @@ The agent then records the result. The user wants to learn every step.
 
 ## P0: Housekeeping (user, a few minutes)
 
-Nothing open (2026-12-18).
+Nothing open (2026-12-26).
 
 ## P0-hardware: Get the myCobot 280 ready (user; can run alongside P1 and P2)
 
 Two arms, both myCobot 280 M5 (PROJECT_STATUS section 4). **Arm B** (given to the user on 2026-12-16) works and is
 the project's real arm. **Arm A** (the first) has a failed joint 3 servo and stays unpowered.
 
-- [ ] **Assemble and test the desk mount for arm B (user): D-010.** This gates every motion larger than turning joint 6.
-  The design is done (2026-12-25, `cad/mount/`) and the user reported it printing on 2026-12-26. The user wants to avoid
-  damaging arm B (2026-12-16).
-  - Print: plate 2 of `cad/mount/mycobot-base_P1S_5.0mm.3mf`, two identical halves (sliced estimate: 6 h 24 min, 177 g).
-  - Join: four M3 × 25 mm socket-head bolts and four M3 nuts. Flip one half end to end, so that every bolt hole has a round
-    recess on one side and a hexagon on the other. The user has not confirmed having the bolts; epoxy on the posts is the
-    fallback.
-  - Attach: push LEGO Technic friction pins in from the side with the shallow rings, at least 8 of them including the grid's
-    corners. Use real pins, not printed ones.
-  - Clamp the bottom plate to the desk. The gap between the plates is 24 mm high.
-  - Check that the power socket, the USB-C port and the M5Stack buttons are reachable.
-  - Done when: the arm is fixed down and does not lift or flex when moved slowly to full reach in several directions,
-    and the test is recorded in environment_setup.md section 9.
+- [ ] **Add weights low on the table (user, optional).** It stands on carpet and shook very slightly on one move (2026-12-26). Do it
+  before measuring accuracy.
+  - Done when: the table does not visibly move during a slow full-reach route.
 - [ ] **Design and print an end-effector pointer tip (user).** A pointed tip on the joint 6 flange gives the reach task
   a well-defined target point, and pointing it at a printed grid on the desk measures the real reach error (the
   sim-to-real gap). The user does the CAD (2026-12-18). What the simulation needs from it:
@@ -78,31 +68,19 @@ the project's real arm. **Arm A** (the first) has a failed joint 3 servo and sta
 
 The user runs these; the agent walks them through each command and its output.
 
-- [ ] **Train the Franka reach once in full, as EXP-007 (user).** This is the first task for the next session. The commands
-  were given on 2026-12-18 and explained again on 2026-12-26; it has not been run. Plug the laptop in, keep it from sleeping, and close
-  SolidCraft, which uses the GPU.
-  - Window 1, from `C:\dev\IsaacLab`:
-    `uv run --locked isaaclab train --rl_library rsl_rl --task=Isaac-Reach-Franka --num_envs 4096 --max_iterations 1000 --seed 42 --run_name exp007_full physics=newton_mjwarp`
-  - Window 2, from `C:\dev\IsaacLab`: `uv run --locked tensorboard --logdir logs/rsl_rl/reach_franka`, then
-    http://localhost:6006
-  - Estimated at about 13.4 minutes (training_protocol.md section 5). Stopping early with Ctrl+C is fine once the reward is
-    flat, but not before about iteration 250: the penalties jump at about iteration 188, so the reward may dip there
-    (training_protocol.md section 4).
-  - Done when: an EXP entry has status `trained-not-evaluated` or better, with the reward curve described from the
-    TensorBoard events and the checkpoint paths.
 - [ ] **Read through the Franka reach task's design with the agent (user).** The agent recorded it in training_protocol.md
   sections 3 to 6 on 2026-12-18. It is the template for the myCobot task.
   - Done when: the user has gone through the observations, actions, rewards and terminations, and any questions are answered.
-- [ ] **Watch and measure the trained Franka policy (user).** `uv run --locked isaaclab play --rl_library rsl_rl
-  --task=Isaac-Reach-Franka --viz newton_gl` (untested here; check how it picks the checkpoint with `--help` first). Read its position-error metric.
-  - Done when: the EXP entry records the play command, what was seen, and the metric with its source.
+- [ ] **Measure the trained Franka policy (user, optional).** The user watched it on 2026-12-26 (EXP-007); no evaluation numbers
+  exist. Find out first how `play` can report success and error with fixed seeds and episodes.
+  - Done when: the EXP-007 entry has an evaluation command, its conditions and the metrics with their source.
 - [ ] **Define the evaluation metrics and success thresholds for D-012** (reach error and collision rate) before the
-  first myCobot evaluation.
+  first myCobot evaluation. The stock task accepts 5 cm, which is far too loose for pointing (EXP-007).
   - Done when: training_protocol.md section 12 is no longer Tentative.
 
 ## P3: myCobot 280 environment and real arm (build steps 3 and 4)
 
-- [ ] **Get the myCobot 280 URDF and import it into Isaac Lab 3.0.** Record its source and revision, and check its joint
+- [ ] **Get the myCobot 280 URDF and import it into Isaac Lab 3.0.** This is the first task for the next session. Record its source and revision, and check its joint
   limits against Elephant Robotics' specifications for the user's variant.
   - Proposal (2026-12-18, not yet a decision): start from Elephant Robotics' official 280 M5 URDF rather than
     building one from CAD, and add the pointer tip as one fixed link. The desk mount does not go in the URDF: in
@@ -112,8 +90,8 @@ The user runs these; the agent walks them through each command and its output.
     inertias; placeholder `velocity="0"` limits; the G Base mesh on the root link; Collada meshes with `package://`
     paths. The joint names are offset by one. Details are in environment_setup.md section 9. Convert with the
     `importers` extra (no Isaac Sim needed, per the 3.0.0 docs).
-  - Check each joint's zero and direction against arm B with small moves (needs the mount): the firmware's angles may
-    not match the URDF's convention.
+  - Check each joint's zero and direction against arm B with small moves. Partly done (2026-12-26): joint 1 and joint 2 turn as the
+    URDF says, and the flange positions agree within 10 mm. Find out why the upright height differs by about 10 mm.
   - Done when: the arm loads in simulation, its joints move within their limits, and the import steps are recorded.
 - [ ] **Scaffold the custom task package in this repo.** Check whether Isaac Lab 3.0 still provides an external-project
   template, and decide where its logs go (not OneDrive).
@@ -122,15 +100,15 @@ The user runs these; the agent walks them through each command and its output.
   evidence standard as P2.
   - Include a switch that removes the box, and train with it removed first, as a pipeline check.
   - The desk mount raises the arm by 32 mm, so in the arm's base frame the desk is at z = −0.032 m (from the mount design;
-    measure it once assembled). Place the desk and the box accordingly.
+    not measured on the assembled mount yet). Place the desk and the box accordingly.
   - The target's and the box's positions and the box's size are in the observation, randomized every episode.
   - Evaluation reports a collision rate as well as the reach error.
   - Done when: an EXP entry has status `evaluated`, with both metrics for the box-removed and box-present settings.
 - [ ] **Measure the real arm from Python** (arm B, `pymycobot` 4.0.8 in `C:\dev\mycobot-venv`, D-011): the command
   rate it accepts, the delay between command and motion, and how repeatably it reaches the same position. Reading the
-  state and moving joint 6 already work (2026-12-16, training_protocol.md section 17). Anything beyond joint 6 needs
-  the desk mount (P0-hardware).
-  - First, optional and allowed before the mount: repeat the joint 6 move of `hardware/mycobot/nudge_j6.py` five times,
+  state and moving joint 6 already work (2026-12-16, training_protocol.md section 17). Slow moves in front of the arm
+  are allowed since the mount test (environment_setup.md section 9).
+  - First, optional: repeat the joint 6 move of `hardware/mycobot/nudge_j6.py` five times,
     with the user present, and report the mean and spread of the error. One move stopped 0.60° and 0.70° short.
   - Done when: the measurements and the commands used are in training_protocol.md section 17.
 - [ ] **Run a simulation-trained policy on the real arm**, slowly, inside safe joint and workspace limits.
@@ -240,3 +218,8 @@ The user runs these; the agent walks them through each command and its output.
 - [x] 2026-12-25: **designed the desk mount (agent, at the user's request).** Two identical halves, 150 × 110 × 32 mm assembled,
   with a 5 × 5 pin grid at 8 mm. Evidence: the CAD checks and slicing results in the 2026-12-25 session log. On 2026-12-26 the
   user chose 5.0 mm pin holes.
+- [x] 2026-12-26: **assembled and tested the desk mount for arm B (user).** Slow full reach forward, left (45°) and right (25°).
+  Evidence: the user's output of `mount_reach_test.py` and their observations, in environment_setup.md section 9.
+- [x] 2026-12-26: **trained the Franka reach once in full (user), EXP-007.** 1000 of 1000 iterations; the curves and checkpoint paths
+  are in docs/experiment_log.md.
+- [x] 2026-12-26: **watched the trained Franka policy with `play` (user).** Evidence: the user's statement, in EXP-007.

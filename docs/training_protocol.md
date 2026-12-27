@@ -1,7 +1,7 @@
 # Training and Evaluation Protocol
 
-**Status (2026-12-18): the stock pipeline trains; no project task exists yet.** Isaac Lab's Cartpole and Franka reach tasks
-have run on this machine (EXP-001 to EXP-006). No full training run and no evaluation has been done. Since 2026-11-17 the
+**Status (2026-12-26): the stock pipeline trains; no project task exists yet.** Isaac Lab's Cartpole and Franka reach tasks
+have run on this machine, including one full Franka run (EXP-007). No measured evaluation has been done. Since 2026-11-17 the
 project's robot is the user's myCobot 280 (D-008), and its task is pointing around a box (D-012).
 Each section is labeled **Planned** (the intended procedure, from Isaac Lab documentation or standard practice) or
 **Verified** (run and recorded). When a step is exercised, replace the plan with what actually worked, and cite the
@@ -12,22 +12,22 @@ experiment ID.
 | Component | Status |
 |---|---|
 | Simulator / Isaac Lab install | **Verified** (EXP-001; [environment_setup.md](environment_setup.md)) |
-| Task / environment | Stock Franka reach: **Verified** to run (EXP-002 to EXP-006). The myCobot pointing task (D-012): Planned |
-| Real robot | **Verified (connection and one small move):** arm B, a myCobot 280 M5, reads its state and moved joint 6 over USB with `pymycobot` (2026-12-16, section 17). Larger motion is Blocked until the desk mount is built and tested. Arm A has a failed joint 3 servo |
-| Training entry point | **Verified** for short runs of up to 100 iterations (section 2) |
-| Evaluation entry point | Planned: `play` has not been run |
-| Project code in this repo | Real-arm helper scripts only: `hardware/mycobot/read_arm_state.py` (read-only) and `hardware/mycobot/nudge_j6.py` (joint 6 first-motion test). No RL code |
+| Task / environment | Stock Franka reach: **Trained in full** (EXP-007). The myCobot pointing task (D-012): Planned |
+| Real robot | **Verified (connection and slow moves in front of the arm):** arm B, a myCobot 280 M5, is on its desk mount and is driven over USB with `pymycobot` (2026-12-26, section 17). Arm A has a failed joint 3 servo |
+| Training entry point | **Verified**, up to a full 1000-iteration run (EXP-007; section 2) |
+| Evaluation entry point | `play` is **Verified** for watching a policy (EXP-007). Measured evaluation: Planned |
+| Project code in this repo | Real-arm helper scripts only, in `hardware/mycobot/`: `read_arm_state.py` (read-only), `nudge_j6.py` (joint 6 first-motion test) and `mount_reach_test.py` (slow full-reach test and fold). No RL code |
 
-## 2. Entry points (training Verified; play Planned)
+## 2. Entry points (Verified)
 
-Run from the Isaac Lab checkout (`C:\dev\IsaacLab`, per D-006). `train` is Verified (EXP-001 to EXP-006); `play` is untested
-here:
+Run from the Isaac Lab checkout (`C:\dev\IsaacLab`, per D-006). `train` is Verified (EXP-001 to EXP-007), and so
+is `play` (EXP-007):
 
 ```powershell
 # train
 uv run isaaclab train --rl_library rsl_rl --task <TASK_ID> physics=newton_mjwarp
 # play / visualize a trained policy
-uv run isaaclab play --rl_library rsl_rl --task <TASK_ID> --viz newton_gl
+uv run --locked isaaclab play --rl_library rsl_rl --task=<TASK_ID> --num_envs 16 --checkpoint <path to model_N.pt> --viz newton_gl physics=newton_mjwarp
 ```
 
 - `physics=` selects the backend preset. The documented values are `newton_mjwarp`, `ovphysx` (needs `--extra ovphysx`)
@@ -88,8 +88,9 @@ This is the template for the myCobot task. Sources, in `C:\dev\IsaacLab` at `0e0
 
 - **The penalties jump during training.** The curriculum raises `action_rate` 50 times and `joint_vel` 10 times once the
   environment has taken 4500 steps (`modify_reward_weight`). At 24 steps per iteration that is about **iteration 188**
-  (calculated). Expect a dip in the reward there in a full run. No run so far has reached it.
+  (calculated), and EXP-007 confirmed it: the reward dipped from −0.06 to −0.28 and recovered by about iteration 250.
 - **Terminations:** success (within 0.05 m and 0.2 rad of the target) ends the episode at once; otherwise it ends after 12 s.
+  A trained policy therefore stops just inside the tolerance (0.047 m in EXP-007). Use a tighter tolerance for the myCobot.
 - **Reading the reward early in a run:** it falls at first because the logged episodes get longer and most terms are
   penalties at every step, not because the policy gets worse (EXP-002, EXP-006).
 
@@ -119,6 +120,8 @@ When a reward is changed in this project's own task, record the old and new valu
   4096. VRAM is not the limit for this task.
 - **Estimated full run** (calculated, not measured): the task's default 1000 iterations at 4096 environments is
   98,304,000 steps, or about 13.4 minutes at 0.805 s per iteration, plus start-up.
+- **Measured full run (EXP-007):** about 18.5 minutes (1110 s between the first and last logged iterations), at a mean of 93,934
+  steps/s. That is slower than the estimate; the cause is not known.
 - With the viewer open (`--viz newton_gl`, 16 of 1024 environments drawn), speed was 21,772 steps/s (EXP-006).
 
 ## 6. Simulation timestep and control frequency (stock Franka reach)
@@ -143,7 +146,7 @@ real-arm measurements in section 17, not on guesses.
 - **Tentative:** comparisons between conditions in the research experiment use at least 3 seeds per condition, and
   report the mean and spread. Increase the number of seeds if the variance is high.
 
-## 9. Run outputs and naming (Verified, EXP-001 to EXP-006)
+## 9. Run outputs and naming (Verified, EXP-001 to EXP-007)
 
 - Isaac Lab writes each run to `logs/rsl_rl/<experiment_name>/<YYYY-MM-DD_HH-MM-SS>_<run_name>/` under the working
   directory. The contents are listed in section 2. Start each `--run_name` with the experiment ID, for example `exp007_full`.
@@ -182,7 +185,7 @@ real-arm measurements in section 17, not on guesses.
 - Videos are qualitative evidence only.
 - The metric definitions and success thresholds are **Open** until the stock task is confirmed (TODO P2).
 
-## 13. Logging and visualization (Planned)
+## 13. Logging and visualization
 
 - TensorBoard, from `C:\dev\IsaacLab`: `uv run --locked tensorboard --logdir logs/rsl_rl/reach_franka`, then open
   http://localhost:6006. The program starts (`tensorboard --version` gave 2.21.0, 2026-12-18); its web page is untested here.
@@ -210,10 +213,11 @@ produced a run folder, also record it in the experiment log.
 - None measured yet. The expected limitations are the VRAM ceiling (section 5) and the myCobot 280's hobby-grade servos
   (section 17). The sim-to-real gap is now in scope: measuring it is the proposed research question (D-008).
 
-## 17. Real-arm protocol: myCobot 280 (partly Verified on arm B, 2026-12-16)
+## 17. Real-arm protocol: myCobot 280 (partly Verified on arm B)
 
-The connection and one small move are Verified on **arm B**, a second 280 M5 (2026-12-16). Larger motion is Blocked
-until the desk mount is built and tested (TODO P0-hardware, D-010). **Arm A** has a failed joint 3 servo, most likely a fault inside
+The connection, joint 6 moves (2026-12-16) and slow full-reach moves in front of the arm (2026-12-26) are Verified on **arm B**. The
+mount test's results and what it did not cover are in [environment_setup.md](environment_setup.md) section 9. To fold the arm from
+upright before powering off, run `mount_reach_test.py --fold`. **Arm A** has a failed joint 3 servo, most likely a fault inside
 that servo (PROJECT_STATUS section 11, [environment_setup.md](environment_setup.md) section 9).
 
 - **Control (Verified):** Elephant Robotics' `pymycobot` 4.0.8 (`MyCobot280("COM5", 115200)`), over USB serial
@@ -254,7 +258,7 @@ that servo (PROJECT_STATUS section 11, [environment_setup.md](environment_setup.
   (environment_setup.md section 9).
 - **Safety:** low speed settings, joint limits tighter than the hardware limits, a workspace clear of objects and people,
   and an easy way to cut power. Run every new policy in simulation first.
-  - The arm has no factory base. It must be fixed to the desk, and the mount must be checked by moving slowly to full
+  - The arm has no factory base. It must be fixed to the desk, and any changed mount must be checked by moving slowly to full
     reach in several directions before any faster motion.
 - **Record:** each real-arm policy test gets an EXP entry with the checkpoint, the target list, the speed settings and
   the measured errors. Hardware checks without a policy, such as the 2026-12-16 joint 6 test, are recorded in this

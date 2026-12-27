@@ -70,7 +70,7 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
   Accepted 2026-12-18):** Isaac Lab 3.0 from the `release/3.0.0` branch, pinned to the installed commit, with Newton
   physics and no Isaac Sim. It is installed at `C:\dev\IsaacLab`, outside OneDrive (D-006).
 - The operating system is Windows 11 first, with a Linux dual boot only if needed (D-009, Accepted 2026-12-18).
-- The PPO library is RSL-RL (D-007, Tentative).
+- The PPO library is RSL-RL (D-007, Accepted 2026-12-26).
 - Training outputs stay out of Git and are recorded in the experiment log (D-003, Accepted).
 
 ## 5. Design constraints
@@ -143,8 +143,11 @@ All verified on 2026-10-29:
 
 ## 8. Previous approaches and lessons learned
 
-- No project policy has been trained yet. The pipeline was smoke-tested on Cartpole (EXP-001) and speed-tested on the stock
-  Franka reach (EXP-002 to EXP-006), all on 2026-12-18.
+- No policy for the project's own task has been trained yet. The pipeline was proven on the stock Franka reach (EXP-007, 2026-12-26).
+- Training lesson (2026-12-26): a policy learns what is rewarded, not what was meant. The Franka reach ends an episode within 5 cm of
+  the target, so the trained policy stops at about 4.7 cm (EXP-007). Set the tolerance to the accuracy that is wanted.
+- Hardware lesson (2026-12-26): from the folded pose, opening joint 3 alone would swing the forearm into the table (calculated).
+  Alternate joints 2 and 3. Fold no further than joint 2's ±140° limit.
 - Training lesson (2026-12-18): a falling mean reward at the start of a run is not always a worse policy. In the Franka reach
   most reward terms are penalties at every step, and the logged episodes grow from about 13 to 360 steps, so the total falls
   while the reward per step stays about the same (EXP-002).

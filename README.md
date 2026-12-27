@@ -22,11 +22,11 @@ background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 | Part | Status |
 |---|---|
 | Isaac Lab 3.0 (`release/3.0.0`, Newton physics, no Isaac Sim) on Windows 11, RTX 5070 Laptop GPU (8 GB) | **Installed and working** (EXP-001) |
-| Stock Franka reach pipeline test | Speed-tested: about 123,000 steps per second with 4096 robots (EXP-005). The full training run is next |
+| Stock Franka reach pipeline test | **Trained** in full: training success rate 1.00 after 1000 iterations (EXP-007). Not formally evaluated |
 | myCobot 280 M5 simulation model | Official URDF found and reviewed; needs masses and fixes before import |
 | myCobot environment, reward, training | Planned |
-| Real arm (arm B) | Works over USB (`pymycobot`); has moved joint 6. Must be fixed to the desk before larger motion |
-| Desk mount | Designed and printing; not tested on the arm ([cad/](cad/)) |
+| Real arm (arm B) | Works over USB (`pymycobot`); moved slowly to full reach in front of its mount |
+| Desk mount | Built and tested for slow moves ([cad/](cad/)) |
 | Pointer tip | Planned |
 
 The authoritative, detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, the next tasks are in
@@ -43,7 +43,7 @@ isaac-sim-rl/
 ├── DECISIONS.md            # numbered technical decisions (D-NNN) with status and rationale
 ├── TODO.md                 # prioritized tasks with "Done when" criteria
 ├── cad/                    # 3D models: the desk mount; the pointer tip to come (downloaded LEGO parts stay local)
-├── hardware/mycobot/       # real-arm scripts (pymycobot): read_arm_state.py, nudge_j6.py
+├── hardware/mycobot/       # real-arm scripts (pymycobot): read_arm_state.py, nudge_j6.py, mount_reach_test.py
 │   └── photos/             # reference photos of the arm, kept locally (git-ignored)
 ├── docs/
 │   ├── environment_setup.md    # machine facts, the verified Isaac Lab install, robot hardware
@@ -59,8 +59,8 @@ isaac-sim-rl/
     └── scripts/                # git_sync.sh, check_docs.sh, audit_project.sh (Bash)
 ```
 
-The only project code so far is `hardware/mycobot/`: two small `pymycobot` scripts for the real arm, a read-only state
-check and a joint 6 first-motion test (D-011). The custom task package and its configs will be added when the myCobot task is built (build step 3 of D-008).
+The only project code so far is `hardware/mycobot/`: three small `pymycobot` scripts for the real arm: a read-only state
+check, a joint 6 first-motion test and a slow full-reach test (D-011). The custom task package and its configs will be added when the myCobot task is built (build step 3 of D-008).
 Isaac Lab itself and all training outputs live outside this repository, in `C:\dev\IsaacLab` (D-003 and D-006 in
 [DECISIONS.md](DECISIONS.md)).
 
@@ -81,10 +81,10 @@ See [docs/training_protocol.md](docs/training_protocol.md), which lists the conf
 `C:\dev\IsaacLab`:
 
 ```powershell
-# train (verified, EXP-001 to EXP-006); runs without a window unless --viz newton_gl is given
+# train (verified, EXP-001 to EXP-007); runs without a window unless --viz newton_gl is given
 uv run --locked isaaclab train --rl_library rsl_rl --task <TASK_ID> --num_envs <N> --max_iterations <N> --seed <N> physics=newton_mjwarp
-# watch a trained policy (untested here)
-uv run isaaclab play --rl_library rsl_rl --task <TASK_ID> --viz newton_gl
+# watch a trained policy (verified, EXP-007)
+uv run --locked isaaclab play --rl_library rsl_rl --task <TASK_ID> --num_envs 16 --checkpoint <model_N.pt> --viz newton_gl physics=newton_mjwarp
 ```
 
 Runs are written to `C:\dev\IsaacLab\logs\rsl_rl\<experiment>\<timestamp>_<run_name>\`.

@@ -126,7 +126,7 @@ The GPU is an RTX 5070 Laptop GPU with 8 GB VRAM. That is below Isaac Sim's docu
 
 The only project code so far is `hardware/mycobot/`: real-arm scripts that use `pymycobot` from the venv
 `C:\dev\mycobot-venv` (D-011). Never send a motion command to the real arm without the user's go-ahead in the current
-session: the user must be at the arm, and it is not fixed to the desk yet (D-010). For the RL code still to come:
+session: the user must be at the arm. Its desk mount is tested only for slow moves in front of the arm (D-010). For the RL code still to come:
 
 - Target Isaac Lab 3.0 and Python 3.12. Follow Isaac Lab's own config-class and task-registration patterns, and match
   the style of surrounding code.

@@ -5,7 +5,7 @@
 | Folder | Contents | Status |
 |---|---|---|
 | `lego/` | LEGO Technic reference parts used to design the arm's mount | Local only: downloaded, not made for this project, so Git ignores them |
-| `mount/` | The desk mount for the myCobot 280 M5 (D-010) | Designed 2026-12-25 and printing (2026-12-26). Not assembled or tested on the arm |
+| `mount/` | The desk mount for the myCobot 280 M5 (D-010) | Built, and tested slowly at full reach on arm B (2026-12-26) |
 | `tip/` | The pointer tip for the joint 6 flange (D-012) | Planned: the user is designing it |
 
 ## `lego/`
@@ -51,7 +51,7 @@ each prints flat without supports. The sizes follow Elephant Robotics' own G Bas
 **Print settings in the project:** 0.20 mm layers, 4 walls, 40% gyroid infill, no supports, Generic PLA, Textured PEI plate.
 Bambu Studio estimates 6 h 24 min and 177 g for plate 2.
 
-**Assembly** (not tried yet). It needs four M3 × 25 mm socket-head bolts, four M3 nuts and a 2.5 mm hex key:
+**Assembly** (done by the user, 2026-12-26; the bolt size used was not stated). It needs four M3 × 25 mm socket-head bolts, four M3 nuts and a 2.5 mm hex key:
 
 1. Stand one half with its posts up. Flip the other end to end and set it on top, so the posts touch. Every corner must have a
    round recess on one side and a hexagon on the other.

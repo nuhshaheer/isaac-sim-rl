@@ -138,7 +138,7 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 ### D-007: RL library: RSL-RL for PPO
 
 - **Date:** 2026-10-29
-- **Status:** Tentative
+- **Status:** Accepted (2026-12-26): its condition, the full Franka reach run, was met by EXP-007
 - **Question:** Which PPO implementation should be used?
 - **Decision (proposed):** RSL-RL, the library Isaac Lab's own documentation uses in its training examples
   (`isaaclab train --rl_library rsl_rl ...`). Isaac Lab 3.0.0 pins version 5.5.1.
@@ -149,6 +149,7 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
   arm reach task, D-008) trains with it.
 - **Follow-up (2026-12-18):** RSL-RL 5.5.1 has now run Cartpole (EXP-001) and the Franka reach (EXP-002 to EXP-006) here. In
   EXP-006's 100 iterations the training success rate rose from 0 to about 0.21. It stays Tentative until the full Franka run.
+- **Follow-up (2026-12-26):** EXP-007 trained the Franka reach in full, with a training success rate of 1.00 over its last 50 iterations.
 
 ### D-008: Use the myCobot 280 robot arm instead of legged locomotion
 
@@ -216,8 +217,8 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 ### D-010: Real-arm power and mounting: a 12 V 5 A wall adapter and a 3D-printed LEGO Technic mount
 
 - **Date:** 2026-12-07
-- **Status:** Accepted for the power supply (the user ordered an adapter on 2026-12-07). The mount is Tentative until
-  it is built and tested.
+- **Status:** Accepted for the power supply (the user ordered an adapter on 2026-12-07). The mount is Accepted since
+  2026-12-26, when it was built and passed a slow full-reach test.
 - **Question:** The user's myCobot 280 M5 came with none of its kit accessories. How should it be powered and held down?
 - **Decision:**
   - **Power:** a mains wall adapter rated 12V DC, 5A (60W), with a 5.5 × 2.1 mm center-positive barrel plug, UL or ETL
@@ -261,6 +262,9 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
   - Two halves let each one print flat without supports. The simpler alternative, one solid plate of about 8 mm with the
     clamps on its ends, was offered; the clamps would sit nearer the arm.
   - The pin holes are 5.0 mm (the user, 2026-12-26). The first version had 4.9 mm.
+- **Follow-up (2026-12-26, later):** the user bolted the halves, attached arm B with 8 pins, clamped the base to a table and ran a slow
+  full-reach test forward, left and right. It held; the table shook very slightly on one move. Sideways at ±90°, backwards and
+  faster moves are untested (environment_setup.md section 9).
 
 ### D-011: Real-arm control from a separate Python 3.12 venv with `pymycobot`
 

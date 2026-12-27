@@ -99,13 +99,13 @@ It was chosen and installed on 2026-12-18 (D-005, Accepted).
 
 | Gap | Severity | Action |
 |---|---|---|
-| Driver 592.15 vs the driver minimum | **Resolved for 3.0.0:** 592.15 is above 3.0.0's 580.88, and EXP-001 to EXP-006 trained on it. It is below the 595.97 that `main` lists | Update only after a CUDA or driver error, or before moving to a later release. 592.15 is the rollback version |
+| Driver 592.15 vs the driver minimum | **Resolved for 3.0.0:** 592.15 is above 3.0.0's 580.88, and EXP-001 to EXP-007 trained on it. It is below the 595.97 that `main` lists | Update only after a CUDA or driver error, or before moving to a later release. 592.15 is the rollback version |
 | 8 GB VRAM is below Isaac Sim's 16 GB minimum | **Not a limit for the Franka reach:** 4096 environments peaked at 792 MiB (EXP-005) | Measure again for the myCobot task. Treat Isaac Sim GUI and rendering as optional |
 | RAM is 31.7 GB against a 32 GB minimum | Minor | Close heavy apps during simulation |
 | `uv` | **Resolved:** 0.14.0 installed 2026-12-18 | None |
 | The repo is in OneDrive and its path has spaces | Mitigated | Isaac Lab and its logs are at `C:\dev\IsaacLab` (D-006, Accepted) |
 | Windows rather than Linux | Accepted | Windows 11 first; a Linux dual boot only if a D-009 trigger occurs (D-009, Accepted) |
-| Arm B (the second myCobot 280 M5) works but is not fixed to the desk yet (the mount is designed and printing, 2026-12-26); arm A has a failed joint 3 servo | **Blocks real-arm motion beyond joint 6** (not installation) | Section 9 (user) |
+| Arm B is on its desk mount, tested for slow moves in front of the arm only (2026-12-26); arm A has a failed joint 3 servo | Limits real-arm motion to slow moves over the table | Section 9 |
 
 ## 4. Python environment manager
 
@@ -200,7 +200,7 @@ uv run --locked isaaclab train --rl_library rsl_rl --task Isaac-Cartpole-Direct 
 ```
 
 Runs are headless unless `--viz` is given. The viewer, `--viz newton_gl`, works on this laptop (EXP-006). The Franka reach task
-also trains (EXP-002 to EXP-006). `play` (evaluation) is not verified yet. All flags are in
+also trains (EXP-002 to EXP-007). `play` works for watching a trained policy (EXP-007). All flags are in
 [training_protocol.md](training_protocol.md) section 2.
 
 **Real arm (verified on arm B, 2026-12-16), from PowerShell at the repository root,** with the arm powered and its
@@ -213,9 +213,11 @@ base menu set to USB UART (section 9):
 C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\read_arm_state.py COM5
 # first-motion test: turns joint 6 by +10 degrees at speed 15, then back (only joint 6; COM5 is hard-coded)
 C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\nudge_j6.py
+# mount test (verified 2026-12-26): --plan prints the route without moving; no option runs it; --fold folds from upright
+C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\mount_reach_test.py --plan
 ```
 
-On 2026-12-16 both scripts were run from their scratchpad copies, which are identical to the files in
+On 2026-12-16 the first two scripts were run from their scratchpad copies, which are identical to the files in
 `hardware/mycobot/`.
 
 ## 9. Robot hardware: Elephant Robotics myCobot 280
@@ -235,7 +237,7 @@ On 2026-12-16 both scripts were run from their scratchpad copies, which are iden
 | Serial port | arm B: **COM5**, "USB-Enhanced-SERIAL CH9102 (COM5)", wch.cn driver already installed, `VID_1A86&PID_55D4`. Windows may assign another number to another arm or USB port | `Get-CimInstance Win32_PnPEntity`, 2026-12-16 |
 | Firmware | arm B: `get_system_version` 7.2, `get_basic_version` 2.4, `get_transponder_mode` 0 | `read_arm_state.py`, 2026-12-16 |
 | Firmware joint limits | arm B: J1 ±168°, J2 ±140°, J3 ±150°, J4 ±150°, J5 ±165°, J6 ±180° | `get_joint_min_angle` / `get_joint_max_angle` for joints 1–6, 2026-12-16 |
-| Mount | **Designed and printing, not assembled or tested** (D-010, Tentative). A 3D-printed base in two identical halves, 150 × 110 × 32 mm, with a 5 × 5 grid of 5.0 mm holes for the user's blue LEGO Technic friction pins, joined by four M3 × 25 mm bolts. Files, parameters and assembly: [cad/README.md](../cad/README.md) | `cad/mount/`; the user reported it printing, 2026-12-26 |
+| Mount | **Assembled and tested slowly at full reach in front of the arm, 2026-12-26** ("Mount test" below; D-010). A 3D-printed base in two identical halves, 150 × 110 × 32 mm, with a 5 × 5 grid of 5.0 mm holes for the user's blue LEGO Technic friction pins, joined by four M3 × 25 mm bolts. Files, parameters and assembly: [cad/README.md](../cad/README.md) | `cad/mount/`; the user reported it printing, 2026-12-26 |
 | Base underside | a 5 × 5 grid of Technic pin holes in the middle; 8 plain round holes, two near each corner, at about ±22.2 mm and ±28.2 mm from the centre and about 4.9 mm across (**estimated** from the photo, scaled by the 8 mm pin pitch; not measured with calipers); the M5Stack bus header at the back edge, labelled SCK, MI, MO, SCL, SDA, G, 3V3, 5V | the user's photo, 2026-12-18 (`hardware/mycobot/photos/2026-12-18_base-underside.jpeg`, kept locally and ignored by Git; which arm was not stated) |
 | End flange (joint 6) | a 3 × 3 grid of Technic holes; 4 small Phillips screws between them, which probably hold the flange to the servo (hypothesis; do not remove); 4 brass threaded inserts around the rim, about 90° apart, whose holes measure **about 1.8 mm** across. Thread size not confirmed: the user thinks M2. The reading falls between the inner thread diameters of M2 (about 1.6 mm) and M2.5 (about 2.0 mm) (inference). Test-fit an M2 screw first, without forcing it | the user's photo, 2026-12-18 (`hardware/mycobot/photos/2026-12-18_end-flange.jpeg`, kept locally and ignored by Git); the user's calipers |
 | LEGO reference parts | `cad/lego/technic-friction-pin.stl`, a Technic friction pin, 6.1 × 6.2 × 15.9 mm; `cad/lego/technic-beam-1x5.stl`, a 1 × 5 Technic beam, 39.4 × 7.4 × 7.9 mm (about 8 mm hole pitch). Both binary STL in mm. The user added them as `connector.stl` and `1x5 piece.stl` on 2026-12-18; they were moved and renamed at the user's request ("make a cad folder"). The user downloaded them and did not make them, so they are kept locally and ignored by Git | the user; bounding boxes measured with a standard-library STL reader |
@@ -372,6 +374,27 @@ URDF above) is 150 × 110 × 32 mm, in two 16 mm halves with 2.5 mm plates and 1
 - four small holes at (±35, 0) and (−23.4, ±14.5) mm, whose purpose is not known
 
 The product page gives 174.8 × 166 × 31 mm instead. That size may include the clamps or packaging (a guess).
+
+**Mount test on arm B, 2026-12-26 (run by the user, slow moves only).** `hardware/mycobot/mount_reach_test.py`, speed 15, one joint
+at a time in steps of at most 20°.
+
+- **Setup (the user):** the two halves are bolted, with 8 LEGO pins; whether the grid's corners are filled was not stated. The
+  base is flush with a short side of a 30 × 15 in (762 × 381 mm) table and centred on it, held by two clamps on that side (photo).
+  The arm's centre is therefore 190.5 mm from each long edge and about 55 mm from the clamped edge, if the base's 150 mm side
+  runs along that edge (calculated, not measured). The table stands on carpet.
+- **Route:** upright, full reach forward (joint 2 at −90°, flange 280 mm out), joint 1 to +45° (left) and −25° (right), and back.
+  All moves completed; `--fold` then returned the arm to its rest pose.
+- **Observed (the user):** "the grey part is secure" before the test; afterwards "the table shook very slightly on one move. we
+  should be good". The user may add weights to the bottom of the table.
+- **Readings:** servos 25–29 °C; voltages 12.2–12.3 V (joints 1–3) and 7.4–7.6 V (joints 4–6).
+- **Joint error at rest (reported − target), single readings:** joint 1 +0.61° at 0°, −0.53° at 45°, +0.75° at −25°; joint 2 −0.79°
+  at −90°. After the fold, up to 0.88° (joint 3).
+- **Model check:** the firmware's flange position and the URDF's agreed within 6.2 mm (folded) and 9.7 mm (upright). At
+  upright nearly all of it was height (420.3 against 410.6 mm); the cause is not known. Joint 1 positive turns left and joint 2 negative
+  leans forward, as in the URDF.
+- **Error information 2** means joint 2 is past its limit (`pymycobot` docstring). The arm had been folded to −141.76° (limit ±140°).
+  The code stayed at 2 after the joint was back in range and did not block any move.
+- **Not tested:** straight sideways (±90°), backwards over the clamps, higher speeds, or a payload.
 
 **Mount references** (untested here): Elephant Robotics' Flat Base and G Base attach to the arm with LEGO connectors
 in its underside. A community design, the
