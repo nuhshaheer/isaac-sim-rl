@@ -309,7 +309,8 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
     sampled iterations 400 to 800; the cause is not known. 1110 s between the first and last logged iterations
 - **Duration:** 1000 of 1000 iterations; 98,304,000 environment steps
 - **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\reach_franka\2026-12-26_18-36-07_exp007_full`
-- **Checkpoint location:** final `model_999.pt`, plus one every 50 iterations from `model_0.pt`, in the run folder
+- **Checkpoint location:** final `model_999.pt`, plus one every 50 iterations from `model_0.pt`, in the run folder. An
+  `exported` subfolder holds `policy.pt` and `policy.onnx`, written at 18:56, by `play` (`play_rsl_rl.py` lines 146–148)
 - **Training metrics** (TensorBoard events; training conditions, with exploration noise):
 
   | Metric | Iteration 0 | 50 | 100 | 150 | 200 | 300 | 500 | 999 | Mean of the last 50 |

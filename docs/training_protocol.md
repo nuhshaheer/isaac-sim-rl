@@ -16,7 +16,7 @@ experiment ID.
 | Real robot | **Verified (connection and slow moves in front of the arm):** arm B, a myCobot 280 M5, is on its desk mount and is driven over USB with `pymycobot` (2026-12-26, section 17). Arm A has a failed joint 3 servo |
 | Training entry point | **Verified**, up to a full 1000-iteration run (EXP-007; section 2) |
 | Evaluation entry point | `play` is **Verified** for watching a policy (EXP-007). Measured evaluation: Planned |
-| Project code in this repo | Real-arm helper scripts only, in `hardware/mycobot/`: `read_arm_state.py` (read-only), `nudge_j6.py` (joint 6 first-motion test) and `mount_reach_test.py` (slow full-reach test and fold). No RL code |
+| Project code in this repo | Real-arm helper scripts in `hardware/mycobot/`: `read_arm_state.py` (read-only), `nudge_j6.py` (joint 6 first-motion test) and `mount_reach_test.py` (slow full-reach test and fold). The corrected robot model with its build and check scripts, in `assets/mycobot_280_m5/` (not imported yet). No RL code |
 
 ## 2. Entry points (Verified)
 
@@ -166,6 +166,7 @@ real-arm measurements in section 17, not on guesses.
 - **Verified:** checkpoints are `model_<iteration>.pt` in the run folder, saved every 50 iterations (`save_interval`) and at the
   end (EXP-006 saved `model_0.pt`, `model_50.pt` and `model_99.pt`).
 - Verify the resume procedure on a short run before relying on it for a long one, and record the exact command.
+- `play` exports the policy to `exported/policy.pt` and `exported/policy.onnx` in the run folder (seen in EXP-007).
 - If a policy is exported for deployment (for example JIT or ONNX), record the export command and output path.
 
 ## 12. Evaluation protocol (Tentative; finalize before the first real evaluation)

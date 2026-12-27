@@ -23,7 +23,7 @@ background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 |---|---|
 | Isaac Lab 3.0 (`release/3.0.0`, Newton physics, no Isaac Sim) on Windows 11, RTX 5070 Laptop GPU (8 GB) | **Installed and working** (EXP-001) |
 | Stock Franka reach pipeline test | **Trained** in full: training success rate 1.00 after 1000 iterations (EXP-007). Not formally evaluated |
-| myCobot 280 M5 simulation model | Official URDF found and reviewed; needs masses and fixes before import |
+| myCobot 280 M5 simulation model | Corrected URDF built and checked ([assets/mycobot_280_m5/](assets/mycobot_280_m5/)); not imported into Isaac Lab yet |
 | myCobot environment, reward, training | Planned |
 | Real arm (arm B) | Works over USB (`pymycobot`); moved slowly to full reach in front of its mount |
 | Desk mount | Built and tested for slow moves ([cad/](cad/)) |
@@ -42,6 +42,7 @@ isaac-sim-rl/
 ├── PROJECT_BACKGROUND.md   # motivation, task definition, constraints, references, original brief
 ├── DECISIONS.md            # numbered technical decisions (D-NNN) with status and rationale
 ├── TODO.md                 # prioritized tasks with "Done when" criteria
+├── assets/mycobot_280_m5/  # simulation model of the arm: corrected URDF, meshes, build and check scripts
 ├── cad/                    # 3D models: the desk mount; the pointer tip to come (downloaded LEGO parts stay local)
 ├── hardware/mycobot/       # real-arm scripts (pymycobot): read_arm_state.py, nudge_j6.py, mount_reach_test.py
 │   └── photos/             # reference photos of the arm, kept locally (git-ignored)
@@ -59,7 +60,7 @@ isaac-sim-rl/
     └── scripts/                # git_sync.sh, check_docs.sh, audit_project.sh (Bash)
 ```
 
-The only project code so far is `hardware/mycobot/`: three small `pymycobot` scripts for the real arm: a read-only state
+The project code so far is the model's two scripts in `assets/mycobot_280_m5/` (D-013) and `hardware/mycobot/`: three small `pymycobot` scripts for the real arm: a read-only state
 check, a joint 6 first-motion test and a slow full-reach test (D-011). The custom task package and its configs will be added when the myCobot task is built (build step 3 of D-008).
 Isaac Lab itself and all training outputs live outside this repository, in `C:\dev\IsaacLab` (D-003 and D-006 in
 [DECISIONS.md](DECISIONS.md)).

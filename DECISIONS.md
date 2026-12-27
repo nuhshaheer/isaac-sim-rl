@@ -331,3 +331,18 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
   inherits `send_coords(coords, speed, mode)` from `CommandGenerator`, at
   `C:\dev\mycobot-venv\Lib\site-packages\pymycobot\generate.py` line 191, with coordinates in mm and degrees
   (`grep` and `sed`, 2026-12-18). It has not been run on the arm.
+
+### D-013: Simulation model: a scripted, corrected copy of the official 280 M5 URDF
+
+- **Date:** 2026-12-26
+- **Status:** Tentative. The user approved making the corrected copy; it becomes Accepted once it imports and moves in Isaac Lab.
+- **Question:** Where should the simulated myCobot come from, and how should the official file's problems be fixed?
+- **Decision:**
+  - Generate `assets/mycobot_280_m5/` from Elephant Robotics' official files (commit `98fe056bdb9c`) with `build_urdf.py`, and test it
+    with `check_urdf.py`. Fix problems in the script, never in the generated files.
+  - Use STL meshes, one convex hull per link for collisions, and names that match the firmware's joint numbers.
+  - Estimate masses from hull volumes and the 0.85 kg total. Speed and torque limits are estimates until measured.
+- **Rationale:** the official geometry agrees with arm B within 10 mm (2026-12-26). A script makes every change visible and repeatable.
+- **Alternatives:** modelling the arm from CAD (more work, no known benefit); editing the URDF by hand (changes are easily lost).
+- **Evidence:** the fixes and their reasons are in [assets/mycobot_280_m5/README.md](assets/mycobot_280_m5/README.md); check results are in
+  the session log 2026-12-26-mycobot-urdf.

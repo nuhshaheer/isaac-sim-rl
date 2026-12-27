@@ -80,16 +80,15 @@ The user runs these; the agent walks them through each command and its output.
 
 ## P3: myCobot 280 environment and real arm (build steps 3 and 4)
 
-- [ ] **Get the myCobot 280 URDF and import it into Isaac Lab 3.0.** This is the first task for the next session. Record its source and revision, and check its joint
-  limits against Elephant Robotics' specifications for the user's variant.
-  - Proposal (2026-12-18, not yet a decision): start from Elephant Robotics' official 280 M5 URDF rather than
-    building one from CAD, and add the pointer tip as one fixed link. The desk mount does not go in the URDF: in
+- [ ] **Import the corrected myCobot 280 URDF into Isaac Lab 3.0 (user, walked through by the agent).** This is the first task for the
+  next session. The corrected copy is built and checked: [assets/mycobot_280_m5/](assets/mycobot_280_m5/README.md) (D-013).
+  - Next: close TensorBoard, then run the `convert_urdf.py` command in environment_setup.md section 8. The arm should stand upright with
+    all seven parts connected.
+  - Then (agent): check masses, limits and collision shapes in the USD, and write a script that moves each joint through its range.
+  - Later: add the pointer tip as one fixed link. The desk mount does not go in the URDF: in
     simulation the base is fixed to the world.
   - **Found and read (2026-12-18):** `mycobot_description/urdf/mycobot_280_m5/mycobot_280_m5.urdf` in
-    `elephantrobotics/mycobot_ros2` (branch `humble`, commit `98fe056bdb9c`). Before importing, fix: no masses or
-    inertias; placeholder `velocity="0"` limits; the G Base mesh on the root link; Collada meshes with `package://`
-    paths. The joint names are offset by one. Details are in environment_setup.md section 9. Convert with the
-    `importers` extra (no Isaac Sim needed, per the 3.0.0 docs).
+    `elephantrobotics/mycobot_ros2` (branch `humble`, commit `98fe056bdb9c`). Its problems were fixed in the corrected copy on 2026-12-26.
   - Check each joint's zero and direction against arm B with small moves. Partly done (2026-12-26): joint 1 and joint 2 turn as the
     URDF says, and the flange positions agree within 10 mm. Find out why the upright height differs by about 10 mm.
   - Done when: the arm loads in simulation, its joints move within their limits, and the import steps are recorded.
@@ -104,6 +103,8 @@ The user runs these; the agent walks them through each command and its output.
   - The target's and the box's positions and the box's size are in the observation, randomized every episode.
   - Evaluation reports a collision rate as well as the reach error.
   - Done when: an EXP entry has status `evaluated`, with both metrics for the box-removed and box-present settings.
+- [ ] **Replace the model's estimated masses, speed and torque limits with measured or better-sourced values.**
+  - Done when: each value in `build_urdf.py` or the Isaac Lab config names its source, or is covered by a randomization range.
 - [ ] **Measure the real arm from Python** (arm B, `pymycobot` 4.0.8 in `C:\dev\mycobot-venv`, D-011): the command
   rate it accepts, the delay between command and motion, and how repeatably it reaches the same position. Reading the
   state and moving joint 6 already work (2026-12-16, training_protocol.md section 17). Slow moves in front of the arm

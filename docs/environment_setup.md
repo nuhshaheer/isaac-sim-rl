@@ -203,6 +203,17 @@ Runs are headless unless `--viz` is given. The viewer, `--viz newton_gl`, works 
 also trains (EXP-002 to EXP-007). `play` works for watching a trained policy (EXP-007). All flags are in
 [training_protocol.md](training_protocol.md) section 2.
 
+**myCobot URDF import (untested here; the user has not run it yet, 2026-12-26).** It installs the `importers` extra (9 packages in a
+dry run), writes a USD to `C:\dev\mycobot-usd` and opens a still preview without physics. `--help` was checked:
+
+```powershell
+cd C:\dev\IsaacLab
+uv run --locked --extra importers python scripts/tools/convert_urdf.py "C:\Users\nuhbm\OneDrive\Desktop\nuhs projects\3 - RL in Isaac Lab\assets\mycobot_280_m5\mycobot_280_m5.urdf" C:\dev\mycobot-usd --fix_base --viz newton_gl
+```
+
+The URDF itself is rebuilt and checked with the two scripts in [assets/mycobot_280_m5/](../assets/mycobot_280_m5/README.md) (verified
+2026-12-26, with Isaac Lab's Python).
+
 **Real arm (verified on arm B, 2026-12-16), from PowerShell at the repository root,** with the arm powered and its
 base menu set to USB UART (section 9):
 
@@ -255,6 +266,8 @@ On 2026-12-16 the first two scripts were run from their scratchpad copies, which
 - **Joint limits match arm B's firmware** (the "Firmware joint limits" row of the table above) for joints 1–4 and 6: ±2.9321 rad (±168.0°),
   ±2.4434 (±140.0°), ±2.6179 (±150.0°), ±2.6179 (±150.0°) and ±3.14159 (±180°). **Joint 5 differs:** the URDF allows
   −2.7052 / +2.7925 rad (−155.0° / +160.0°), and the firmware ±165°. The URDF's range is the tighter one.
+- **Corrected on 2026-12-26** in [assets/mycobot_280_m5/](../assets/mycobot_280_m5/README.md) (D-013). One more problem was found then:
+  six of the seven link meshes are tagged `Y_UP`, but fit together only if the tag is ignored. The list below describes the official file.
 - **Must be fixed or checked before training:**
   - **No link has an `<inertial>` element**, so the file has no masses or inertias. The whole arm weighs 800–850 g
     (spec sheet), so per-link masses must be estimated and added, or set through the importer's density option.

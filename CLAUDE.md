@@ -124,7 +124,8 @@ The GPU is an RTX 5070 Laptop GPU with 8 GB VRAM. That is below Isaac Sim's docu
 
 ## Coding conventions
 
-The only project code so far is `hardware/mycobot/`: real-arm scripts that use `pymycobot` from the venv
+The project code so far is the robot model in `assets/mycobot_280_m5/` (generated: edit `build_urdf.py`, then run it and
+`check_urdf.py`; D-013) and `hardware/mycobot/`: real-arm scripts that use `pymycobot` from the venv
 `C:\dev\mycobot-venv` (D-011). Never send a motion command to the real arm without the user's go-ahead in the current
 session: the user must be at the arm. Its desk mount is tested only for slow moves in front of the arm (D-010). For the RL code still to come:
 

@@ -4,11 +4,11 @@
 > History lives in [docs/sessions/SESSION_LOG.md](docs/sessions/SESSION_LOG.md) and runs in
 > [docs/experiment_log.md](docs/experiment_log.md).
 
-**Last updated:** 2026-12-26, by session [2026-12-26-mount-test-and-full-franka-run](docs/sessions/2026-12-26-mount-test-and-full-franka-run.md)
-**Code revision:** `5b05acc` on `main`, which is on GitHub (`origin/main`, ahead 0 and behind 0 by `git_sync.sh` on
+**Last updated:** 2026-12-26, by session [2026-12-26-mycobot-urdf](docs/sessions/2026-12-26-mycobot-urdf.md)
+**Code revision:** `c9cbdfe` on `main`, which is on GitHub (`origin/main`, ahead 0 and behind 0 by `git_sync.sh` on
 2026-12-26). The changes of the session above come after it; its log says whether they are committed.
 **Stage:** Phase 1, build step 2 (the stock Franka reach pipeline test) is **trained and watched, not formally evaluated**. Build
-step 3, the myCobot 280 environment, is next.
+step 3, the myCobot 280 environment, has started: the corrected robot model is built, and its import into Isaac Lab is next.
 - **Trained, not evaluated:** the full Franka reach run (EXP-007) finished 1000 of 1000 iterations with a training success rate of
   1.00 (mean of the last 50 iterations). `play` works, and the user saw the arms reach their targets.
 - **Verified:** Isaac Lab 3.0 (`release/3.0.0` at `0e073af84`, Newton physics, no Isaac Sim) trains on this laptop.
@@ -87,7 +87,9 @@ step 3, the myCobot 280 environment, is next.
     confirmed by test-fitting a screw.
 
   Details are in [docs/environment_setup.md](docs/environment_setup.md) section 9.
-- **Simulation asset (found, not imported):** Elephant Robotics' official `mycobot_280_m5.urdf`, in
+- **Simulation asset (corrected copy built 2026-12-26; not imported into Isaac Lab yet):** [assets/mycobot_280_m5/](assets/mycobot_280_m5/README.md)
+  (D-013). It passes `check_urdf.py` and loads in Newton's own URDF reader on the CPU. Its masses, speed and torque limits are estimates.
+- **Its source:** Elephant Robotics' official `mycobot_280_m5.urdf`, in
   `elephantrobotics/mycobot_ros2`, branch `humble`, commit `98fe056bdb9c`. It was read on 2026-12-18.
   - Its joint limits match arm B's firmware except joint 5: the URDF allows −155°/+160°, the firmware ±165°.
   - It has **no masses or inertias**, placeholder `velocity="0"` limits, and the G Base mesh on its root link.
@@ -168,6 +170,8 @@ closed for real training.
 | 2026-12-18 speed-test session committed and pushed | Verified | commit `c328a22`; `git_sync.sh` on 2026-12-25 and 2026-12-26: `RESULT: up-to-date`, ahead 0, behind 0 |
 | Pointer tip (D-012) | Planned (the user's CAD) | requirements in TODO P0-hardware |
 | 2026-12-25 mount design session committed and pushed | Verified | commit `5b05acc`; `git_sync.sh` on 2026-12-26: `RESULT: up-to-date`, ahead 0, behind 0 |
+| 2026-12-26 mount test and Franka session committed and pushed | Verified | commit `c9cbdfe`; `git_sync.sh` on 2026-12-26: `RESULT: up-to-date`, ahead 0, behind 0 |
+| Corrected myCobot 280 M5 URDF, `build_urdf.py` and `check_urdf.py` in `assets/mycobot_280_m5/` | Verified as a file; import into Isaac Lab unverified | `check_urdf.py`: 0 failures, 2026-12-26. Newton 1.6.1 `add_urdf` on the CPU: 6 joints, 0.85 kg, correct joint limits |
 | Full Franka reach training run (EXP-007) | Trained, not evaluated | TensorBoard events and 21 checkpoints in the run folder |
 | `play` with a trained checkpoint and the viewer | Verified (watched, not measured) | the user, 2026-12-26: "it worked, the arms reach the target then snap back" |
 | myCobot environment, sim-to-real test, research experiment | Planned | — |
@@ -215,11 +219,13 @@ are training metrics from one seed, not an evaluation.
 | The arm could tip over when it reaches out | Mitigated (2026-12-26) | It is on the clamped mount. The user wants to avoid damaging arm B (2026-12-16) |
 | myCobot 280 servos: position control only, limited accuracy and command rate | Risk | Partly measured: one joint 6 move (row above). Command rate, latency and repeatability are still to be measured before designing the sim's control rate (TODO P3) |
 | Arm B's servos run at two voltages: joints 1–3 read 12.2–12.3 V, joints 4–6 read 7.4–7.6 V | Fact to account for | `get_servo_voltages`, 2026-12-16. The wrist servos are probably a lower-voltage type fed through a converter inside the arm (hypothesis). A replacement servo must match its joint's group |
-| Importing the myCobot URDF into Isaac Lab 3.0 | Risk | Untested here. The `importers` extra converts URDFs without Isaac Sim (3.0.0 docs), but whether it installs on Windows, and whether it reads the Collada meshes and `package://` paths, is untested |
+| Importing the myCobot URDF into Isaac Lab 3.0 | Risk (partly reduced) | Not run yet. The `importers` extra resolves on Windows in a dry run (9 packages, 2026-12-26) but is not installed. The mesh format and `package://` problems are avoided in the corrected copy |
 | D-012: a collision penalty can teach the policy to freeze; collision detection with Newton is untested | Risk | Plan in D-012: train with the box removed first, then add it, with a curriculum if needed |
 | Isaac Lab 3.0 may not ship a Franka reach task with a Newton preset | Resolved (2026-12-18) | `Isaac-Reach-Franka` runs on Newton (EXP-002 to EXP-006) |
 | The Isaac Lab and Isaac Sim facts in the docs were fetched on 2026-10-29 | Resolved (2026-12-18) | Re-checked: 3.0.0 is still the newest release, and `release/3.0.0` has later bug fixes but no new tag. The website docs show `main`, which has moved past 3.0.0, so read the docs at the tag |
-| The official myCobot 280 M5 URDF has no masses, placeholder velocity limits and a G Base mesh on its root | Fact to fix before training | Read 2026-12-18; details in environment_setup.md section 9 |
+| The official myCobot 280 M5 URDF has no masses, placeholder limits, a G Base mesh, and a wrong `Y_UP` tag on six of seven meshes | Resolved in the corrected copy (2026-12-26) | Fixes are listed in [assets/mycobot_280_m5/README.md](assets/mycobot_280_m5/README.md) |
+| The simulated masses, speed limit (3.14 rad/s) and torque limits (5 and 1.5 N·m) are estimates | Risk (sim-to-real) | No published speed or torque was found (2026-12-26). Replace them with measurements on arm B (TODO P3) |
+| Newton's own URDF reader ignores the velocity limit | Fact to account for | It loaded as 1,000,000 rad/s (2026-12-26). Set the limit in the Isaac Lab config, and check what the USD importer does |
 | 8 GB VRAM | Low risk so far | The Franka reach peaked at 792 MiB with 4096 environments (EXP-005, `nvidia-smi` samples one second apart). Measure again for the myCobot task. Isaac Sim's 16 GB minimum does not apply to the Newton-only install |
 | 31.7 GB RAM vs Isaac Sim's 32 GB minimum | Low risk | Applies only if Isaac Sim is added. Avoid other heavy apps during simulation |
 | The repo is in OneDrive and its path has spaces | Risk (mitigated) | Isaac Lab and its logs live at `C:\dev\IsaacLab` (D-006, Accepted). Project code that runs from this repo must write its logs outside OneDrive |
@@ -239,7 +245,7 @@ regenerated with the commands in their entries.
   EXP-006 (`2026-12-18_21-34-34_viewer_1024`) holds `model_0.pt`, `model_50.pt` and `model_99.pt`; the last is only
   partly trained.
 - EXP-007 (`2026-12-26_18-36-07_exp007_full`, same folder) holds 21 checkpoints. `model_999.pt` is the project's first fully
-  trained policy.
+  trained policy. Its `exported` subfolder holds `policy.pt` and `policy.onnx`, written at 18:56 on 2026-12-26, after training ended.
 
 The real-arm readings of 2026-12-16 are hardware checks, not experiments; they are recorded in environment_setup.md
 section 9 and the 2026-12-16 session log.
@@ -255,6 +261,7 @@ section 9 and the 2026-12-16 session log.
 - D-007 (the RL library, RSL-RL) and D-010 (real-arm power and mounting) are Accepted since 2026-12-26: the full Franka run trained,
   and the mount passed its slow reach test.
 - D-011 (Tentative): real-arm control from a separate Python 3.12 venv, `C:\dev\mycobot-venv`, with `pymycobot`.
+- D-013 (Tentative): the simulation model is a scripted, corrected copy of the official URDF. It becomes Accepted once it moves in Isaac Lab.
 - Open, not yet a decision:
   - whether the reach task includes target orientation
   - the reach metrics and success thresholds
@@ -266,8 +273,8 @@ section 9 and the 2026-12-16 session log.
 
 See [TODO.md](TODO.md) for details and verification criteria.
 
-1. **Agent, then the user: the myCobot URDF (TODO P3).** Prepare a corrected copy (masses, velocity limits, mesh paths, no base
-   mesh), explain each fix, then walk the user through importing it with the `importers` extra.
+1. **User, with the agent: import the corrected myCobot URDF (TODO P3).** The command is in
+   [docs/environment_setup.md](docs/environment_setup.md) section 8. Then check the USD and move each joint through its range.
 2. **Together:** define the metrics and thresholds for D-012, with a tolerance much tighter than the stock 5 cm (TODO P2).
 3. **User (CAD and hardware):** test-fit an M2 screw in a flange insert and design the pointer tip (D-012); add weights low on the
    table; ask Elephant Robotics for a joint 3 servo for arm A, which stays unpowered.
@@ -275,6 +282,10 @@ See [TODO.md](TODO.md) for details and verification criteria.
 5. Optional: a measured evaluation of EXP-007 (TODO P2).
 
 ## 15. Last documented update
+
+- 2026-12-26 (second session): catch-up and the corrected myCobot URDF.
+  - The agent built the corrected copy with a build script and a check script (D-013). The user has not run the import yet.
+  - No training, evaluation or arm motion.
 
 - 2026-12-26: mount test and the full Franka run.
   - The user assembled the mount and ran a slow full-reach test on arm B with a new script, then folded and powered off the arm.

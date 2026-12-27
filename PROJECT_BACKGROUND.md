@@ -146,6 +146,8 @@ All verified on 2026-10-29:
 - No policy for the project's own task has been trained yet. The pipeline was proven on the stock Franka reach (EXP-007, 2026-12-26).
 - Training lesson (2026-12-26): a policy learns what is rewarded, not what was meant. The Franka reach ends an episode within 5 cm of
   the target, so the trained policy stops at about 4.7 cm (EXP-007). Set the tolerance to the accuracy that is wanted.
+- Simulation lesson (2026-12-26): a mesh file's axis tag can be wrong. Six of the myCobot's seven Collada meshes say `Y_UP`, but the arm
+  only fits together if the tag is ignored. Render an assembled robot before trusting a converter.
 - Hardware lesson (2026-12-26): from the folded pose, opening joint 3 alone would swing the forearm into the table (calculated).
   Alternate joints 2 and 3. Fold no further than joint 2's ±140° limit.
 - Training lesson (2026-12-18): a falling mean reward at the start of a run is not always a worse policy. In the Franka reach
