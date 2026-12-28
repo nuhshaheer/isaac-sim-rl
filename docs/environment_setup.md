@@ -3,7 +3,7 @@
 How to reproduce the development and simulation environment. Every value is marked as either
 **verified on this machine** (with the date and command) or **from official docs, untested here**.
 
-**Status (2026-12-18): Isaac Lab 3.0 is installed and smoke-tested** at `C:\dev\IsaacLab` (`release/3.0.0` at
+**Status (2026-12-28): Isaac Lab 3.0 is installed and trains this repo's own tasks** (EXP-008 to EXP-015). It is at `C:\dev\IsaacLab` (`release/3.0.0` at
 `0e073af84`, Newton physics). **Isaac Sim is not installed** (D-005). Steps 1–6 of section 5 are Verified; step 7
 (Isaac Sim) is optional and untested.
 
@@ -95,12 +95,12 @@ It was chosen and installed on 2026-12-18 (D-005, Accepted).
 | NVIDIA driver | **Windows: 580.88 or newer; Linux: 580.65.06 or newer** (at tag `v3.0.0`). The 595.97 (Windows) and 595.58.03 (Linux) recorded on 2026-10-29 are the `main` branch's values, not 3.0.0's | `docs/source/isaaclab/installation.rst` at `v3.0.0` and at `main`, read 2026-12-18 |
 | Isaac Sim hardware | minimum RTX 4080 with 16 GB VRAM and 32 GB RAM; Windows 10 not supported | Isaac Sim 6.2 requirements |
 
-## 3. Gaps between this machine and the target stack (updated 2026-12-26)
+## 3. Gaps between this machine and the target stack (updated 2026-12-28)
 
 | Gap | Severity | Action |
 |---|---|---|
-| Driver 592.15 vs the driver minimum | **Resolved for 3.0.0:** 592.15 is above 3.0.0's 580.88, and EXP-001 to EXP-007 trained on it. It is below the 595.97 that `main` lists | Update only after a CUDA or driver error, or before moving to a later release. 592.15 is the rollback version |
-| 8 GB VRAM is below Isaac Sim's 16 GB minimum | **Not a limit for the Franka reach:** 4096 environments peaked at 792 MiB (EXP-005) | Measure again for the myCobot task. Treat Isaac Sim GUI and rendering as optional |
+| Driver 592.15 vs the driver minimum | **Resolved for 3.0.0:** 592.15 is above 3.0.0's 580.88, and EXP-001 to EXP-015 trained on it. It is below the 595.97 that `main` lists | Update only after a CUDA or driver error, or before moving to a later release. 592.15 is the rollback version |
+| 8 GB VRAM is below Isaac Sim's 16 GB minimum | **Not a limit for the Franka reach:** 4096 environments peaked at 792 MiB (EXP-005) | The buzz wire game also trains with 4096 (3146 MiB in one start-up sample, EXP-010); record its peak once. Treat Isaac Sim GUI and rendering as optional |
 | RAM is 31.7 GB against a 32 GB minimum | Minor | Close heavy apps during simulation |
 | `uv` | **Resolved:** 0.14.0 installed 2026-12-18 | None |
 | The repo is in OneDrive and its path has spaces | Mitigated | Isaac Lab and its logs are at `C:\dev\IsaacLab` (D-006, Accepted) |
@@ -184,6 +184,8 @@ Never put tokens or credentials in this repository. `.gitignore` excludes `.env*
 | `isaaclab.sh` is deprecated in 3.0; use the `isaaclab` CLI through `uv run` | Isaac Lab 3.0 release notes | `uv run --locked isaaclab train ...` verified 2026-12-18 (EXP-001) |
 | Isaac Lab start-up crashes with `UnicodeEncodeError: 'charmap' codec` when stdout is redirected on Windows | EXP-001 attempt 1 | Worked around with `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8` (section 6) |
 | Quaternions are XYZW in 3.0 (they were WXYZ in 2.x); asset `.data.*` returns ProxyArray (`.torch` / `.warp`) | Isaac Lab 3.0 release notes | Applies when porting 2.x code |
+| `quat_from_matrix` returns NaN for slightly inexact rotations, and `isaaclab train` switches on TF32, which makes GPU matrix products inexact | EXP-011, 2026-12-27 | Worked around: `sim/ring_task/arm_errors.py` uses quaternions, and `sim/check_track_game.py` tests with TF32 |
+| With Newton, only what a scene config (`InteractiveSceneCfg`) declares is simulated; prims spawned by hand are not | `joint_range_test.py`, first attempt, 2026-12-27 | Our scripts use a scene config (section 8) |
 | Windows needs long-path support before cloning | Isaac Lab installation docs | Already enabled (verified) |
 
 Forum threads:
@@ -203,13 +205,52 @@ Runs are headless unless `--viz` is given. The viewer, `--viz newton_gl`, works 
 also trains (EXP-002 to EXP-007). `play` works for watching a trained policy (EXP-007). All flags are in
 [training_protocol.md](training_protocol.md) section 2.
 
-**myCobot URDF import (untested here; the user has not run it yet, 2026-12-26).** It installs the `importers` extra (9 packages in a
+**myCobot URDF import (verified 2026-12-27, run by the user).** It installs the `importers` extra (9 packages in a
 dry run), writes a USD to `C:\dev\mycobot-usd` and opens a still preview without physics. `--help` was checked:
 
 ```powershell
 cd C:\dev\IsaacLab
 uv run --locked --extra importers python scripts/tools/convert_urdf.py "C:\Users\nuhbm\OneDrive\Desktop\nuhs projects\3 - RL in Isaac Lab\assets\mycobot_280_m5\mycobot_280_m5.urdf" C:\dev\mycobot-usd --fix_base --viz newton_gl
 ```
+
+The viewer showed the arm upright and in one piece (the user's screenshot). The USD holds 0.85 kg, the URDF's joint, speed and torque limits
+and one convex hull per link (read with `pxr`, 2026-12-27).
+
+**Joint range test (verified 2026-12-27, run by the user).** The arm stands on the desk mount and table, and each joint swings through most
+of its range. `sim/route_check.py` checks the route for collisions without a simulator:
+
+```powershell
+cd C:\dev\IsaacLab
+uv run --locked python "C:\Users\nuhbm\OneDrive\Desktop\nuhs projects\3 - RL in Isaac Lab\sim\joint_range_test.py" --viz newton_gl
+```
+
+- Result with the converter's default gains (stiffness 100 N·m/rad, damping 1 N·m·s/rad; not matched to arm B): every joint reached every
+  target. The largest errors at rest were 0.00, 0.36, 0.13, 0.03, 0.00 and 0.00 degrees (joints 1 to 6), and at most 0.67 degrees while moving.
+- The first attempt failed with "No articulations matching pattern". With Newton, Isaac Lab 3.0 simulates only what is declared in a scene
+  config (`InteractiveSceneCfg`); prims spawned by hand are not imported.
+
+**Our own tasks (verified 2026-12-27, EXP-008 to EXP-015).** The training commands are in [training_protocol.md](training_protocol.md) section 3 and
+the scoring command in its section 12. The random goals and tracks are not in Git. Make them once, from the repository root (fixed seeds):
+
+```powershell
+C:\dev\IsaacLab\.venv\Scripts\python.exe sim\make_goals.py
+C:\dev\IsaacLab\.venv\Scripts\python.exe sim\make_tracks.py
+```
+
+**Track-following test (verified 2026-12-27, run by the user).** The arm replays joint angles calculated in advance and carries the ring
+along the buzz wire track (D-014) and back at 20 mm/s. This is a fixed plan, not a trained policy. `sim/buzz_track.py` designs the track and
+the plan:
+
+```powershell
+cd C:\dev\IsaacLab
+uv run --locked python "C:\Users\nuhbm\OneDrive\Desktop\nuhs projects\3 - RL in Isaac Lab\sim\follow_track_test.py" --viz newton_gl
+```
+
+- Result, the same in both directions: 0 touches, smallest gap 20.6 mm. The largest joint error was 0.34 degrees going and 0.35 coming back.
+  The fastest joint speeds were 26, 26, 43, 50, 25 and 54 degrees/s (joints 1 to 6; limit 180).
+- The simulator's flange position matched `sim/arm_model.py` to 0.00 mm.
+- Touches are calculated from the ring-to-track distance; the ring and track do not collide in the simulator. The motors use the same
+  unmatched default gains as above, so this does not show how closely arm B would follow the track.
 
 The URDF itself is rebuilt and checked with the two scripts in [assets/mycobot_280_m5/](../assets/mycobot_280_m5/README.md) (verified
 2026-12-26, with Isaac Lab's Python).
@@ -226,6 +267,9 @@ C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\read_arm_state.py COM
 C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\nudge_j6.py
 # mount test (verified 2026-12-26): --plan prints the route without moving; no option runs it; --fold folds from upright
 C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\mount_reach_test.py --plan
+# delay tests (run on arm B, 2026-12-28; results in section 9): the first never moves the arm, the second turns joint 6
+C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\read_speed_test.py COM5
+C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\delay_test.py COM5
 ```
 
 On 2026-12-16 the first two scripts were run from their scratchpad copies, which are identical to the files in
@@ -241,7 +285,7 @@ On 2026-12-16 the first two scripts were run from their scratchpad copies, which
 | Polarity symbol on the arms' labels | **not reported** for either. Center-positive is supported for arm B by its working on an adapter measured at +12.24 V | the user; inference |
 | DC power socket size | **not measured.** The SANSUN plug powers arm B, so it makes contact; its fit was not described. Most guides give 5.5 × 2.1 mm; Elephant Robotics' parameters page gives 6.5 mm outer and 2.0 mm inner | sources below |
 | Kit accessories | **none**: no power adapter, no cables, no base and no gripper | the user, 2026-12-07 |
-| Gripper | **none.** Not needed for the reach task; the user considers one too expensive for now | the user, 2026-12-07 |
+| Gripper | **none.** Not needed for the buzz wire game; the user considers one too expensive for now | the user, 2026-12-07 |
 | Servos | **Arm A:** the **joint 3** servo failed on the first power-up (2026-12-12): it overheated and a capacitor inside it burst; the other five are untested. **Arm B:** all six enabled and healthy (2026-12-16); joints 1–3 read 12.3, 12.2, 12.2 V and joints 4–6 read 7.4, 7.5, 7.6 V | the user (joint 3: 2026-12-16); `get_servo_voltages` on arm B |
 | Power adapter | **SANSUN brand, label 12V 5A**, arrived 2026-12-12. Measured **+12.24 V** unloaded with the user's multimeter (2026-12-16; probe orientation not stated). Powers arm B normally with a steady light. Model number, polarity symbol and safety marks not read. Recommended spec: 12V DC, 5A (60W), 5.5 × 2.1 mm, center-positive, UL or ETL listed (D-010) | the user: ordered 2026-12-07; arrived 2026-12-12 (the user wrote "san sun"); measured 2026-12-16 |
 | USB cable | **solved:** a USB-C cable the user already had carries data (the user was unsure; COM5 appearing proved it). It goes into the USB-C port on the base | `GetPortNames()` before and after connecting, 2026-12-16 |
@@ -256,13 +300,44 @@ On 2026-12-16 the first two scripts were run from their scratchpad copies, which
 | Control software | **verified on arm B:** `pymycobot` 4.0.8, class `MyCobot280(port, 115200)`, over USB serial through the base's USB-C port, from `C:\dev\mycobot-venv` (D-011). Opening the port sends nothing; `get_*` and `is_*` calls only query | 2026-12-16; library source read with `inspect.getsource` |
 | Simulation model | **Found (2026-12-18):** Elephant Robotics' official `mycobot_280_m5.urdf` in [`elephantrobotics/mycobot_ros2`](https://github.com/elephantrobotics/mycobot_ros2), branch `humble`, path `mycobot_description/urdf/mycobot_280_m5/`. The file was last changed in commit `98fe056bdb9c` (2026-01-21, "updated motion range parameters for all 280 series URDF files"). The same folder has Collada meshes (`joint1.dae` to `joint7.dae`, `G_base.dae`), a `mycobot_step.STEP` CAD file, and variants with the adaptive gripper, camera flange and pump. **Not imported yet.** What the file contains, and what must be fixed before training: see the note below this table | `gh api` tree and file download, 2026-12-18; the agent read the 207-line file |
 
-**The official URDF, read 2026-12-18** (`mycobot_280_m5.urdf` at commit `98fe056bdb9c`; not imported or run yet):
+**The mount's place on the table (the user, 2026-12-27):** "now its on the table in the middle of the longer side". The table is 18.2 mm thick. The
+simulation places the arm's centre 55 mm from the clamped edge (`sim/arm_model.py`; calculated, not measured). The mount test below was done in the
+earlier place, on the short side, and has not been repeated.
+
+**Delay of arm B, measured 2026-12-28** (run by the user; console output; first version of `delay_test.py`, 5 turns there and back):
+
+- **Reading speed** (`read_speed_test.py`, arm standing still, 200 readings): median 13.0 ms, 95% within 13.3 ms, slowest 79.3 ms, about 75 per second,
+  none failed. The angles did not change at all (spread 0.00 degrees on every joint).
+- **From order to movement** (`delay_test.py`, joint 6, 10 degrees, speed 15, which gave 26 to 27 degrees per second): the movement began after a
+  median of 125 ms (92 to 177 ms, 7 turns, calculated from a line through the readings). It was clearly seen (0.5 degrees) after a median of 237 ms
+  (157 to 874 ms, 8 turns).
+- **Odd turns:** turn 3 showed no movement in either direction (the order was lost, or never sent because the reading before it failed: that
+  version did not tell the two apart), and one turn was seen only after 874 ms.
+- Joint 6 ended 0.61 degrees from where it started.
+- Motor temperatures 22 to 23 degrees C.
+
+**Second delay test, 2026-12-28** (run by the user; 10 turns there and back; every reading is in
+`hardware/mycobot/measurements/delay_test_2026-12-28_00-42-20.csv`, 4138 readings; the numbers below were calculated from that file):
+
+- **Order to first visible movement:** median 146 ms, 140 to 225 ms (18 turns; for turns whose start was not watched, found by matching the curve of
+  the 6 that were). That is 4 to 7 decisions of the policy. It includes about 13 ms for the reading itself. Measured with single orders from
+  standing still; a stream of 30 orders per second may behave differently (not measured).
+- **Lost questions:** in 13 of 20 turns a question sent within 70 ms of the order got no answer. The library waits about 215 ms before it asks
+  again, so the program was blind for that time. This explains why the movement was "clearly seen" so late. An own reader with a shorter wait
+  should avoid most of it (not tried).
+- **While moving**, the angles were new at every reading, 13 ms apart. The earlier idea that the arm refreshes its angles in steps was wrong.
+- **It stops short:** every turn that could be read ended 0.59 to 0.62 degrees before its target, in both directions. So the miss depends on the
+  direction of the movement. The simulation uses a random miss that stays the same during a try.
+- **One silence:** in the last turn the arm answered nothing for 3.0 s, although it did complete the movement. Not explained. A program that plays
+  the game must stop the arm when readings stay away.
+
+**The official URDF, read 2026-12-18** (`mycobot_280_m5.urdf` at commit `98fe056bdb9c`; only our corrected copy was imported, section 8):
 
 - **Structure:** a fixed root link `g_base`, carrying the official G Base clamp mesh (which the user does not have),
   then links `joint1` to `joint6` and `joint6_flange`, joined by six revolute joints. The robot is named
   "firefighter", an apparent copy-paste. The joint names are offset by one: `joint2_to_joint1` is the firmware's
-  joint 1, and so on to `joint6output_to_joint6`, which is joint 6. The tip will attach to `joint6_flange` as a fixed
-  joint (D-012).
+  joint 1, and so on to `joint6output_to_joint6`, which is joint 6. In the simulation the
+  ring's stick points straight out of this flange (D-014).
 - **Joint limits match arm B's firmware** (the "Firmware joint limits" row of the table above) for joints 1–4 and 6: ±2.9321 rad (±168.0°),
   ±2.4434 (±140.0°), ±2.6179 (±150.0°), ±2.6179 (±150.0°) and ±3.14159 (±180°). **Joint 5 differs:** the URDF allows
   −2.7052 / +2.7925 rad (−155.0° / +160.0°), and the firmware ±165°. The URDF's range is the tighter one.
@@ -274,7 +349,7 @@ On 2026-12-16 the first two scripts were run from their scratchpad copies, which
   - Every joint has `effort="1000.0"` and `velocity="0"`, which look like placeholders. A zero velocity limit could be
     read as "cannot move", so set the actuator limits in the Isaac Lab config.
   - The collision shapes are the full visual meshes. Check what the importer turns them into (for example convex
-    hulls): for D-012 they decide what counts as touching the box.
+    hulls).
   - The meshes are Collada (`.dae`) with `package://mycobot_description/...` paths. Whether the importer reads them
     and resolves those paths is untested; converting the meshes to STL or OBJ with relative paths is the fallback.
   - The file declares a `xacro` namespace and one unused `<xacro:property>`, but is otherwise plain URDF. Parsers

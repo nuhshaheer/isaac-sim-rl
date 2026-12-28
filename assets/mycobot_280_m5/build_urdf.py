@@ -1,9 +1,28 @@
-"""Build the corrected myCobot 280 M5 URDF from Elephant Robotics' official files. README.md explains each fix.
+"""Robot model builder: make the arm's simulation file from the manufacturer's files, with their mistakes corrected.
 
-  C:/dev/IsaacLab/.venv/Scripts/python.exe -I build_urdf.py SOURCE_DIR
+What this program does
+    1. Reads Elephant Robotics' own description of the arm and the 3D shape of each part.
+    2. Corrects the problems in it. README.md, in this folder, lists each one and the reason.
+    3. Writes mycobot_280_m5.urdf and the shapes in meshes/, next to this program.
 
-SOURCE_DIR holds mycobot_280_m5.urdf and joint1.dae to joint7.dae from mycobot_ros2, commit 98fe056bdb9c.
-Writes mycobot_280_m5.urdf and meshes/ beside this script.
+Why
+    The simulated arm must match the real one, or what it learns will not work in real life. Making the corrections in a
+    program means that they can be read and repeated. So never edit the .urdf file by hand: change this program instead.
+
+How to run it (PowerShell, from the project's main folder)
+    C:/dev/IsaacLab/.venv/Scripts/python.exe -I assets/mycobot_280_m5/build_urdf.py SOURCE_DIR
+    SOURCE_DIR is a folder with mycobot_280_m5.urdf and joint1.dae to joint7.dae from mycobot_ros2, commit 98fe056bdb9c.
+    Run check_urdf.py afterwards.
+
+Words used below
+    URDF     A text file that describes a robot: its parts, how they are joined, their weights and their limits.
+    Link     One solid part of the arm. A joint connects two links.
+    Mesh     A 3D shape made of small triangles.
+    Hull     A part's shape as if it were shrink-wrapped. Simple shapes make collisions fast to calculate.
+    Inertia  How hard it is to start or stop something turning. It depends on the weight and where that weight sits.
+
+Units
+    Metres, kilograms, radians and newton-metres.
 """
 import sys
 import xml.etree.ElementTree as ET
@@ -29,15 +48,22 @@ JOINTS = {"joint2_to_joint1": 1, "joint3_to_joint2": 2, "joint4_to_joint3": 3,
 
 
 def fmt(values):
+    """Write numbers as text with spaces between them, the way a URDF file wants them."""
     return " ".join(f"{v:.8g}" for v in values)
 
 
 def main(src):
+    """Build the model.
+
+    Args:
+        src: The folder with the manufacturer's files.
+    """
     out = Path(__file__).resolve().parent
     (out / "meshes").mkdir(exist_ok=True)
     official = ET.parse(src / "mycobot_280_m5.urdf").getroot()
     robot = ET.Element("robot", name="mycobot_280_m5")
 
+    # Part 1: read each part, save its shape and hull, and move the hull into place for the weight sums.
     links = []
     for link in official.findall("link"):
         if link.get("name") not in LINKS:
@@ -57,6 +83,7 @@ def main(src):
         hull.apply_transform(transform)      # into the link's frame, for the mass properties
         links.append((name, colour, xyz, rpy, hull))
 
+    # Part 2: share the arm's total weight between the parts by size, and write each part to the new file.
     density = TOTAL_MASS / sum(hull.volume for *_, hull in links)
     for name, colour, xyz, rpy, hull in links:
         hull.density = density
@@ -75,6 +102,7 @@ def main(src):
                 ET.SubElement(ET.SubElement(part, "material", name=f"{name}_colour"), "color", rgba=colour)
         print(f"{name:10s} {hull.mass * 1000:6.1f} g")
 
+    # Part 3: write the six joints, named after the numbers that the real arm uses.
     for joint in official.findall("joint"):
         if joint.get("name") not in JOINTS:
             continue

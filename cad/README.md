@@ -6,7 +6,7 @@
 |---|---|---|
 | `lego/` | LEGO Technic reference parts used to design the arm's mount | Local only: downloaded, not made for this project, so Git ignores them |
 | `mount/` | The desk mount for the myCobot 280 M5 (D-010) | Built, and tested slowly at full reach on arm B (2026-12-26) |
-| `tip/` | The pointer tip for the joint 6 flange (D-012) | Planned: the user is designing it |
+| `ring/`, `track/` | The ring on its stick for the joint 6 flange, and the track (D-014). They replace the pointer tip | Planned: these folders do not exist yet |
 
 ## `lego/`
 
@@ -63,14 +63,15 @@ Bambu Studio estimates 6 h 24 min and 177 g for plate 2.
 **To change a size:** open `mycobot-base.sc`, change the parameter, export the half as STL and replace the part in the Bambu
 Studio project. The `.stl` and `.3mf` files do not update by themselves.
 
-## What the simulation needs from the tip
+## What the simulation needs from the ring and the track
 
-The tip becomes part of the robot model (URDF) used for training. When it is designed, record:
+The simulation already uses a ring and a track with the sizes at the top of [sim/buzz_track.py](../sim/buzz_track.py): a ring 50 mm wide inside, its centre
+80 mm from the model's `flange` frame (about 78.3 mm from the flange's outermost face), and a 6 mm thick track on two posts. When the real ones are designed, record:
 
-- the mesh, exported as STL or OBJ, with its units
-- where the point sits relative to the centre of the flange face (x, y, z); on joint 6's axis is best
-- its printed mass (the slicer's estimate), well under the arm's 250 g payload
+- the ring's inside width and thickness, and where its centre sits relative to the centre of the flange face (x, y, z)
+- the printed mass of the ring and stick, well under the arm's 250 g payload
 - the screws that hold it, and that it has no play
+- the track's shape: it must come from the same numbers as the simulated track, because the policy cannot see it
 
 The design rules and the "Done when" criteria are in [TODO.md](../TODO.md), P0-hardware.
 

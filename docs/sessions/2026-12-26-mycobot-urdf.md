@@ -4,7 +4,7 @@
 **Session ID:** b0564dce-9a5b-4b1e-b97a-073dbdfc014f
 **Agent:** Claude Code (claude-opus-5-6), VS Code extension
 **Starting commit:** c9cbdfe Test the desk mount at full reach on arm B and train the Franka reach in full (EXP-007)
-**Ending commit:** uncommitted: see Commit section
+**Ending commit:** a87871b
 
 ## Starting state and objective
 

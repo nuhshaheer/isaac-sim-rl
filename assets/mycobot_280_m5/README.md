@@ -26,7 +26,8 @@ Joint positions, axes and limits are unchanged. Joint 5 keeps the URDF's −155�
 
 `base_link` → joint1 → `link1` → joint2 → `link2` → joint3 → `link3` → joint4 → `link4` → joint5 → `link5` → joint6 → `flange`
 
-The `flange` frame is about 1.7 mm inside the outermost face of the flange mesh. Allow for this when adding the pointer tip.
+The `flange` frame is about 1.7 mm inside the outermost face of the flange mesh. Allow for this when designing
+the ring's stick (D-014).
 
 ## Still open
 

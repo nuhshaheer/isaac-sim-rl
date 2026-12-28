@@ -265,6 +265,8 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 - **Follow-up (2026-12-26, later):** the user bolted the halves, attached arm B with 8 pins, clamped the base to a table and ran a slow
   full-reach test forward, left and right. It held; the table shook very slightly on one move. Sideways at ±90°, backwards and
   faster moves are untested (environment_setup.md section 9).
+- **Follow-up (2026-12-27):** the user moved the mount to the middle of the table's longer side, because the arm is too short to use the long
+  direction. The slow test has not been repeated there.
 
 ### D-011: Real-arm control from a separate Python 3.12 venv with `pymycobot`
 
@@ -291,8 +293,8 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 ### D-012: Task: point a tip at a target while avoiding a box, with positions given as numbers
 
 - **Date:** 2026-12-18
-- **Status:** Accepted for the task (the user: "i think we can just to straight pointing around a box"). The details
-  under "Risks and plan" are Tentative.
+- **Status:** Superseded by [D-014](#d-014-task-buzz-wire-game-guide-a-ring-along-a-3d-printed-track) on 2026-12-27. It was Accepted
+  on 2026-12-18 (the user: "i think we can just to straight pointing around a box").
 - **Refines:** [D-008](#d-008-use-the-mycobot-280-robot-arm-instead-of-legged-locomotion)'s task, "reaching". The rest
   of D-008 is unchanged.
 - **Question:** Which task should the policy learn: plain pointing, pointing around an obstacle, or grasping with a gripper?
@@ -335,7 +337,7 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 ### D-013: Simulation model: a scripted, corrected copy of the official 280 M5 URDF
 
 - **Date:** 2026-12-26
-- **Status:** Tentative. The user approved making the corrected copy; it becomes Accepted once it imports and moves in Isaac Lab.
+- **Status:** Accepted (2026-12-27): its condition was met when the model imported into Isaac Lab and all six joints moved in simulation.
 - **Question:** Where should the simulated myCobot come from, and how should the official file's problems be fixed?
 - **Decision:**
   - Generate `assets/mycobot_280_m5/` from Elephant Robotics' official files (commit `98fe056bdb9c`) with `build_urdf.py`, and test it
@@ -346,3 +348,54 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 - **Alternatives:** modelling the arm from CAD (more work, no known benefit); editing the URDF by hand (changes are easily lost).
 - **Evidence:** the fixes and their reasons are in [assets/mycobot_280_m5/README.md](assets/mycobot_280_m5/README.md); check results are in
   the session log 2026-12-26-mycobot-urdf.
+
+### D-014: Task: buzz wire game, guide a ring along a 3D-printed track
+
+- **Date:** 2026-12-27
+- **Status:** Accepted for the task, the 3D-printed track and its curved layout (the user: "lets do a 3d printed track", "the curved
+  track works"). The sizes and the plan below are Tentative.
+- **Supersedes:** [D-012](#d-012-task-point-a-tip-at-a-target-while-avoiding-a-box-with-positions-given-as-numbers).
+- **Question:** Which task is more interesting than pointing a probe around a box, with the same arm and training setup?
+- **Decision:**
+  - The arm guides a closed ring, fixed to the joint 6 flange, along a track held in the air by a post at each end, without touching it.
+  - The track curves around the front of the arm and zigzags up and down and side to side.
+  - The policy is given the track's shape as numbers. There is no camera, so it cannot notice a track that has moved.
+  - The real track is 3D-printed from the same shape as the simulated one, with a conductor along it. An Arduino Mega detects touches.
+- **Starting values (Tentative; set at the top of `sim/buzz_track.py`):** a quarter circle at an average of 200 mm from the arm's centre;
+  385 mm of track, 95 to 125 mm above the table; waves of 20 mm sideways and 15 mm up and down, slopes up to 34 degrees; ring 50 mm wide
+  inside, its centre 80 mm from the flange. At 220 mm, the first choice, the outer bends were out of reach (`buzz_track.py`, 2026-12-27).
+- **Rationale:**
+  - The user found the pointing task not exciting enough.
+  - It needs the ring's orientation as well as its position, so joint 6 matters, and touches are a countable sim-to-real measure.
+- **Alternatives:** the box task with a straight or L-shaped probe; a run through hoops; pushing a puck; a gripper driven by the user's
+  SM-S2309S servo; a track running away from the arm (much shorter, see Evidence); tracing the track by hand; a camera (possible later).
+- **Risks and plan:**
+  - One known track could be solved by path planning. Train on many random shapes, and test on shapes not used in training.
+  - Order: move the ring to a point, follow a straight track, then gentle curves, then random shapes, then the real arm.
+  - Check in simulation that the arm can follow the track before printing it.
+- **Evidence:** an inverse-kinematics check of separate poses on the URDF (scratch script, 2026-12-27). At radius 220 mm every pose tested
+  from -90 to +90 degrees was reachable, level and at 30 degree slopes, 100 and 150 mm above the table. A track running away from the arm
+  was reachable only from about 80 to 240-260 mm when level, and less with slopes. Continuous motion and collisions were not checked.
+  At the 200 mm starting values, `buzz_track.py` found a continuous, collision-free plan, and the simulated arm followed it both ways with
+  0 touches and a smallest gap of 20.6 mm (`follow_track_test.py`, run by the user, 2026-12-27; docs/environment_setup.md section 8).
+
+### D-015: Experiment: does training with real-arm errors reduce touches?
+
+- **Date:** 2026-12-27
+- **Status:** Accepted (the user: "yeah start adding the real arm errors"). The error sizes are Tentative.
+- **Question:** What is the controlled experiment, and how is it kept fair?
+- **Decision:**
+  - Train two policies that differ only in the errors: `MyCobot-Buzz-Wire` (perfect arm) and `MyCobot-Buzz-Wire-Errors`. Same code revision,
+    reward, tracks, seed and number of iterations.
+  - Score both on the validation tracks, with and without errors. Later compare them on the real arm by counting touches.
+  - The test tracks stay unused until the final score.
+- **Rationale:** the first policy (EXP-010) made no touches on a perfect arm, so only errors can show a difference. Domain randomization is the
+  experiment proposed in CLAUDE.md.
+- **Alternatives:** comparing with EXP-010 directly was rejected, because the reward changed afterwards.
+- **Risks:** all sizes except the motor offset are guesses. One seed per policy is weak evidence; repeat with more seeds if the difference is small.
+- **First result (2026-12-28, one seed, short runs):** on arms with errors, 99.8% clean tries with practice on errors and 61.3% without (EXP-014,
+  EXP-015). Almost all of it comes from the delay of the readings, whose size is a guess.
+  Measured on arm B afterwards: 140 to 225 ms from order to visible movement, against 0 to 67 ms in these runs. So this result does not hold for
+  the real arm yet; correct the delay and train both again.
+- **Evidence:** EXP-010 in [docs/experiment_log.md](docs/experiment_log.md); the sizes are listed in
+  [docs/training_protocol.md](docs/training_protocol.md) section 3.

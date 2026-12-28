@@ -1,12 +1,34 @@
-"""Slow full-reach test of the desk mount (D-010) for a myCobot 280 M5. The user runs it, standing at the arm.
+"""Desk mount test: does the 3D-printed base hold the real arm when it stretches out as far as it can?
 
-  python -I mount_reach_test.py --plan    print and check every move; opens no port
-  python -I mount_reach_test.py           run it: one joint at a time, small steps, Enter before every step
-  python -I mount_reach_test.py --fold    fold the arm from upright to its rest pose, before powering off
+What this program does
+    It moves the real arm slowly through a fixed route, one joint and at most 20 degrees at a time:
+        folded -> upright -> joint 1 to 0 -> lean forward to full reach -> swing left and right -> back the same way
+    You press Enter before every step. At several points it asks whether the base, pins or clamps moved.
 
-Route: rest pose -> upright -> J1 to 0 -> lean forward to full reach -> swing left and right -> back the same way.
-Every pose is checked first with the link geometry of the official URDF (mycobot_ros2, commit 98fe056bdb9c).
-Any error, a "q", or Ctrl+C sends stop. The servos then stay on and hold the arm; they are never released here.
+Why
+    A stretched-out arm pulls hardest on the base. If the base lets go, it should happen slowly with you watching, and
+    not in the middle of a game (decision D-010).
+
+How to run it (PowerShell, from the project's main folder). WITHOUT --plan THE ARM MOVES: stand next to it.
+    C:\\dev\\mycobot-venv\\Scripts\\python.exe -I hardware\\mycobot\\mount_reach_test.py --plan
+        only prints and checks every move; it does not connect to the arm
+    ... mount_reach_test.py           runs the test
+    ... mount_reach_test.py --fold    folds the arm from upright to its resting pose, before switching it off
+
+How it stays safe
+    Every pose is checked beforehand with the arm's measurements from the official robot file (mycobot_ros2, commit
+    98fe056bdb9c): joint limits, height above the table, table edges, and the arm not hitting itself.
+    An error, a "q" or Ctrl+C stops the arm. The motors then stay on and hold it. They are never switched off here,
+    because the arm would drop.
+
+Words used below
+    J1 ... J6   The six joints, counted from the base.
+    Pose        The six joint angles at one moment. A route is a list of poses.
+    Flange      The round plate at the end of the arm.
+    Column      The upright part of the arm above the base.
+
+Units
+    Millimetres and degrees, as the arm's own software uses. (The programs in sim/ use metres and radians.)
 """
 import sys
 import time
@@ -30,12 +52,19 @@ MAX_TEMP_C = 55
 MAX_MODEL_ERR_MM = 25.0
 DOC_REST = [3.77, -141.76, 91.4, -112.06, -4.48, -154.51]   # arm B on the mount, 2026-12-26; used by --plan and --fold
 
-H = np.pi / 2
+H = np.pi / 2             # a quarter turn
+# Where each joint sits, seen from the one before it: (position in mm, turn in radians), from the official robot file.
 JOINTS = [((0, 0, 131.56), (0, 0, 0)), ((0, 0, 0), (0, H, -H)), ((-110.4, 0, 0), (0, 0, 0)),
           ((-96, 0, 64.62), (0, 0, -H)), ((0, -73.18, 0), (H, -H, 0)), ((0, 45.6, 0), (-H, 0, 0))]
 
 
 def transform(xyz, rpy):
+    """Combine a shift and a turn into one 4 x 4 grid of numbers (a matrix), so that they can be chained.
+
+    Args:
+        xyz: The shift in mm.
+        rpy: The turn around the x, y and z axes, in radians.
+    """
     (cr, cp, cy), (sr, sp, sy) = np.cos(rpy), np.sin(rpy)
     m = np.eye(4)
     m[:3, :3] = [[cy * cp, cy * sp * sr - sy * cr, cy * sp * cr + sy * sr],
@@ -46,7 +75,14 @@ def transform(xyz, rpy):
 
 
 def points(angles):
-    """Positions (mm) of the six joint centres; the last is the flange."""
+    """Work out where the six joints are for given joint angles.
+
+    Args:
+        angles: The six joint angles in degrees.
+
+    Returns:
+        The position of each joint's centre in mm. The last one is the flange.
+    """
     m, out = np.eye(4), []
     for (xyz, rpy), a in zip(JOINTS, np.radians(angles)):
         m = m @ transform(xyz, rpy) @ transform((0, 0, 0), (0, 0, a))
@@ -55,7 +91,14 @@ def points(angles):
 
 
 def column_gap(p):
-    """Smallest distance from the wrist and flange segments to the shoulder column's axis, below its top."""
+    """Measure how close the wrist comes to the arm's own column.
+
+    Args:
+        p: The joint positions from points().
+
+    Returns:
+        The smallest distance in mm from the wrist and flange to the line through the middle of the column.
+    """
     s = np.concatenate([p[3] + (p[4] - p[3]) * np.linspace(0, 1, 15)[:, None],
                         p[4] + (p[5] - p[4]) * np.linspace(0, 1, 15)[:, None]])
     dz = np.maximum(s[:, 2] - 131.56, 0)
@@ -63,6 +106,13 @@ def column_gap(p):
 
 
 def add_moves(poses, joint, goal):
+    """Add small steps to a route that turn one joint to a new angle.
+
+    Args:
+        poses: The route so far. The new steps are added to it.
+        joint: Which joint to turn, counted from 0.
+        goal: The angle to end at, in degrees.
+    """
     start = poses[-1][joint]
     n = int(np.ceil(abs(goal - start) / STEP_DEG))
     for k in range(1, n + 1):
@@ -72,7 +122,14 @@ def add_moves(poses, joint, goal):
 
 
 def build(rest):
-    """Return (upright, reach): two lists of poses. Each pose differs from the one before in one joint."""
+    """Make the route from the resting pose to full reach. Each step turns one joint only.
+
+    Args:
+        rest: The pose the arm starts in.
+
+    Returns:
+        Two routes: from resting to upright, and from upright to full reach.
+    """
     up = [list(rest)]
     n = int(np.ceil(max(abs(rest[1]), abs(rest[2])) / STEP_DEG))
     for k in range(1, n + 1):             # alternate, so the forearm stays about as upright as it started
@@ -86,13 +143,26 @@ def build(rest):
 
 
 def swing(pose, goal):
+    """Make a route that only turns joint 1, so the stretched arm swings sideways.
+
+    Args:
+        pose: Where to start.
+        goal: The angle for joint 1 to end at, in degrees.
+    """
     out = [list(pose)]
     add_moves(out, 0, goal)
     return out
 
 
 def check(poses):
-    """List every problem along the way, sampled every degree or so between poses."""
+    """Look for danger along a route, about every degree and not only at the steps themselves.
+
+    Args:
+        poses: The route.
+
+    Returns:
+        A list of problems in words. An empty list means that the route is safe.
+    """
     bad = []
     for i, (a, b) in enumerate(zip(poses, poses[1:])):
         for t in np.linspace(0, 1, 21):
@@ -110,7 +180,17 @@ def check(poses):
 
 
 def lifts_clear(a, b):
-    """True if this first move takes a slightly over-folded or low rest pose up and back inside the limits."""
+    """Check that the first move out of the resting pose is safe.
+
+    The folded arm may rest slightly past a limit or very low. That is fine as long as the first move only lifts it.
+
+    Args:
+        a: The resting pose.
+        b: The pose after the first move.
+
+    Returns:
+        True if the move only goes up, and ends inside all the limits.
+    """
     low = [points(np.array(a) + (np.array(b) - np.array(a)) * t)[2:, 2].min() for t in np.linspace(0, 1, 21)]
     over = np.abs(a) - LIMITS
     return bool(over.max() <= MAX_OVERFOLD_DEG and (np.abs(b) <= LIMITS).all() and low[0] >= MIN_REST_Z
@@ -118,7 +198,14 @@ def lifts_clear(a, b):
 
 
 def check_unfold(up):
-    """check(), except that a safe lift out of the rest pose may start past a limit or below MIN_Z."""
+    """Check the unfolding route like check() does, but allow a safe lift out of the resting pose.
+
+    Args:
+        up: The route from resting to upright.
+
+    Returns:
+        A list of problems, empty if there are none.
+    """
     if not lifts_clear(up[0], up[1]):
         return check(up)
     first = [b for b in check(up[:2]) if "joint limit" not in b and "above the arm's base" not in b]
@@ -126,22 +213,45 @@ def check_unfold(up):
 
 
 def fold_route(up):
-    """The unfold route backwards, ending 1 degree inside the limits even if the arm started past one."""
+    """Turn the unfolding route around, to fold the arm again.
+
+    It ends 1 degree inside the limits, even if the arm started slightly past one.
+
+    Args:
+        up: The route from resting to upright.
+    """
     lim = np.array(LIMITS) - 1.0
     return up[:0:-1] + [np.clip(up[0], -lim, lim).round(2).tolist()]
 
 
 def describe(a, b):
+    """Describe one step in words: which joint turns, and where the flange ends up.
+
+    Args:
+        a: The pose before the step.
+        b: The pose after it.
+    """
     j = next(k for k in range(6) if a[k] != b[k])
     f = points(b)[5]
     return f"J{j + 1} {a[j]:7.1f} -> {b[j]:7.1f}   flange x={f[0]:4.0f} y={f[1]:4.0f}, {f[2] + 32:3.0f} mm above table"
 
 
 def ask(text):
+    """Ask the person at the arm a question, and return the answer in small letters."""
     return input(text).strip().lower()
 
 
 def read(fn, valid, tries=5):
+    """Ask the arm for something, and try again if the answer makes no sense.
+
+    Args:
+        fn: The question to ask.
+        valid: A test that says whether an answer is usable.
+        tries: How often to try.
+
+    Raises:
+        RuntimeError: If no usable answer came. The arm is then stopped.
+    """
     for _ in range(tries):
         v = fn()
         if valid(v):
@@ -151,17 +261,29 @@ def read(fn, valid, tries=5):
 
 
 def six(v):
+    """Check that an answer is a list of six values, one per joint."""
     return isinstance(v, list) and len(v) == 6
 
 
 class Runner:
+    """Moves the real arm along a route, step by step, and watches it."""
     def __init__(self, mc):
+        """Remember the connection to the arm (mc)."""
         self.mc = mc
 
     def angles(self):
+        """Read the six joint angles, in degrees."""
         return read(self.mc.get_angles, six)
 
     def follow(self, poses):
+        """Move along a route. Wait for Enter before every step, and check after it.
+
+        Args:
+            poses: The route.
+
+        Raises:
+            RuntimeError: If you typed q, the arm did not arrive in time, or a motor is too hot.
+        """
         for a, b in zip(poses, poses[1:]):
             if ask(f"  {describe(a, b)}   [Enter = move, q = stop] ") != "":
                 raise RuntimeError("stopped by the user")
@@ -182,6 +304,11 @@ class Runner:
                 raise RuntimeError(f"servo too hot: {temps}")
 
     def report(self, label):
+        """Print the arm's condition, and ask whether the base, pins or clamps moved.
+
+        Args:
+            label: Which part of the test this is.
+        """
         time.sleep(1.0)
         print(f"\n== {label}\n   angles {self.angles()}")
         print(f"   temps {self.mc.get_servo_temps()}  voltages {self.mc.get_servo_voltages()}  "
@@ -194,6 +321,13 @@ class Runner:
 
 
 def run(mc):
+    """Do the whole test: check the start, then unfold, lean, swing and fold.
+
+    Nothing moves if the arm and the calculations disagree about where the flange is, or if any step looks unsafe.
+
+    Args:
+        mc: The connection to the arm.
+    """
     r = Runner(mc)
     rest = r.angles()
     print(f"start angles: {rest}\nerror information: {mc.get_error_information()}")
@@ -236,6 +370,11 @@ def run(mc):
 
 
 def fold(mc):
+    """Fold the arm from upright to its resting pose, so that it can be switched off safely.
+
+    Args:
+        mc: The connection to the arm.
+    """
     r = Runner(mc)
     now = r.angles()
     print(f"start angles: {now}")
@@ -253,6 +392,7 @@ def fold(mc):
 
 
 def plan():
+    """Print and check every step without connecting to the arm."""
     up, reach = build(DOC_REST)
     ok = True
     for name, path in (("unfold to upright", up), ("lean forward", reach), ("swing one side", swing(reach[-1], SWING[0])),
@@ -267,6 +407,7 @@ def plan():
 
 
 def main():
+    """Read what was typed after the command and start the right part. On any error, stop the arm."""
     if sys.argv[1:] == ["--plan"]:
         return plan()
     if sys.argv[1:] not in ([], ["--fold"]):

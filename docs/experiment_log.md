@@ -26,6 +26,14 @@ a session log says what an agent did, while this file says what each run was and
 | EXP-005 | 2026-12-18 | Franka reach speed and memory test, 4096 environments | trained-not-evaluated | `2026-12-18_21-41-56_exp005_speed_4096` | 20 of 20 iterations; about 123,000 steps/s (mean of iterations 1–19, TensorBoard `Perf/total_fps`); whole-GPU VRAM peaked at 792 MiB (the user's nvidia-smi samples) |
 | EXP-006 | 2026-12-18 | Franka reach with the 3D viewer open, 1024 environments | trained-not-evaluated | `2026-12-18_21-34-34_viewer_1024` | The viewer works. 100 of 100 iterations; training success rate rose from 0 to about 0.21 (mean of the last 10 iterations, TensorBoard `Metrics/success_rate`); about 21,800 steps/s |
 | EXP-007 | 2026-12-26 | Full Franka reach training run, 4096 environments, 1000 iterations | trained-not-evaluated | `2026-12-26_18-36-07_exp007_full` | 1000 of 1000 iterations in about 18.5 min; training success rate 1.00 (mean of the last 50 iterations, TensorBoard `Metrics/success_rate`), first above 0.99 by iteration 150. Final position error 0.047 m, just inside the task's 0.05 m tolerance |
+| EXP-008 | 2026-12-27 | Smoke test of this repo's own ring reach task (warm-up for the buzz wire game) | trained-not-evaluated | `2026-12-27_20-29-06_smoke` | 10 of 10 iterations in 11.66 s with 64 environments, no errors, all values finite (console). Nothing learned, as expected |
+| EXP-009 | 2026-12-27 | Smoke test of the buzz wire game with random tracks | trained-not-evaluated | `2026-12-27_20-45-31_smoke` | 10 of 10 iterations in 13.02 s with 64 environments, no errors, all values finite (console). Every try still ended in a touch, as expected. The reward was corrected afterwards |
+| EXP-010 | 2026-12-27 | Buzz wire game, first full training run, 4096 environments, 1500 iterations | evaluated | `2026-12-27_20-51-18_exp010_full` | 100% of 1000 tries without a touch on 100 validation tracks, for each of 4 checkpoints; median smallest gap 13.3 mm (`model_200`) to 9.3 mm (`model_1499`) (`score_validation_*.json`). Ideal simulation, no added errors |
+| EXP-011 | 2026-12-27 | Buzz wire game, perfect arm for the D-015 comparison, first attempt | failed | `2026-12-27_22-21-21_exp011_perfect` | Stopped at the start: NaN values in the policy's inputs (console). No checkpoints. Cause found and fixed the same evening |
+| EXP-012 | 2026-12-27 | Buzz wire game, perfect arm for the D-015 comparison, second attempt | trained-not-evaluated | `2026-12-27_22-38-28_exp012_perfect` | 1500 of 1500 iterations, but it did not learn the game well: mean reward −0.20, 0.49 trips per try and 8% of tries ending in a touch (training tracks, mean of the last 50 iterations, TensorBoard) |
+| EXP-013 | 2026-12-27 | Buzz wire game, perfect arm, short run with gentle penalties throughout | trained-not-evaluated | `2026-12-27_23-10-18_exp013_gentle` | It learned the game: mean reward 40.2, 4.57 trips per try, 0.4% of tries ending in a touch (training tracks, mean of iterations 350 to 399, TensorBoard) |
+| EXP-014 | 2026-12-27 | Buzz wire game, perfect arm, short run with penalties that become strict | evaluated | `2026-12-27_23-17-13_exp014_stricter` | It learned the game and kept playing when the penalties rose: 3.90 trips per try, 0.8% of tries ending in a touch (training tracks, mean of iterations 350 to 399, TensorBoard). Validation tracks: 98.0% clean on a perfect arm, 61.3% with real-arm errors (`score_validation_*.json`) |
+| EXP-015 | 2026-12-27 | Buzz wire game, arms with errors, short run | evaluated | `2026-12-27_23-56-36_exp015_errors_short` | It learned the game with real-arm errors about as well as the perfect arm did in EXP-014: 3.78 trips per try, 1.0% of tries ending in a touch (training tracks, mean of iterations 350 to 399, TensorBoard). Validation tracks: 100% clean on a perfect arm, 99.8% with real-arm errors (`score_validation_*.json`) |
 
 *The real-arm hardware checks of 2026-12-16 (state readout and a joint 6 move, no policy) are not experiments; they are recorded in [training_protocol.md](training_protocol.md) section 17 and [environment_setup.md](environment_setup.md) section 9.*
 
@@ -334,3 +342,285 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
     not asked to get closer, so this is not its best possible accuracy. The myCobot task needs a tighter tolerance
   - One seed, training metrics only
 - **Follow-up:** the myCobot environment (TODO P3); optionally a measured evaluation of this checkpoint
+
+### EXP-008: myCobot ring reach, smoke test
+- **Status:** trained-not-evaluated
+- **Dates:** started 2026-12-27 20:29:06 −05:00 (run-folder name); ended 2026-12-27 20:29 (checkpoint file time)
+- **Objective:** does this repo's first own task run in training? (D-014, warm-up without a track)
+- **Code revision:** isaac-sim-rl `a87871b`, dirty: `sim/` was not committed. Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Task / environment:** `MyCobot-Ring-Reach` (`sim/ring_task/`), 64 environments, physics Newton MJWarp, device `cuda:0`, viewer open
+- **Config:** task defaults except the flags in the command. Dumped config: `params/` in the run folder
+- **Algorithm and hyperparameters:** RSL-RL 5.5.1 PPO, `RingReachAgentCfg` in `sim/ring_task/agent_cfg.py`
+- **Command:** run by the user in PowerShell, from `C:\dev\IsaacLab`, with `PYTHONPATH` set to this repo's `sim` folder:
+  `uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Ring-Reach --num_envs 64 --max_iterations 10 --seed 42 --run_name smoke --viz newton`
+- **Seed(s):** 42
+- **Compute:** RTX 5070 Laptop GPU (8 GB), driver 592.15. VRAM not recorded. 1,663 steps/s at the last iteration, with the viewer open
+- **Duration:** 10 of 10 iterations, 15,360 environment steps, 11.66 s (console)
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_ring_reach\2026-12-27_20-29-06_smoke`
+- **Checkpoint location:** `model_0.pt` and `model_9.pt` in the run folder
+- **Training metrics** (the user's console output), first and last iteration: mean reward −0.27 and −2.89; mean episode length 13.21
+  and 105.76 steps; `distance_mm` 109.4 and 126.9; `tilt_deg` 48.6 and 55.7; `at_goal` 0 and 0
+- **Evaluation:** not evaluated
+- **Results:** none: not evaluated. The task trains without errors
+- **Failures / anomalies:** none; every printed value is finite
+- **Interpretation and limitations:** a pipeline check only; nothing was learned, as expected in 10 iterations. The reward fell while
+  the logged episodes were still getting longer, which adds up more penalties per episode
+- **Follow-up:** a smoke test of the game itself, `MyCobot-Buzz-Wire`
+
+### EXP-009: Buzz wire game, smoke test
+- **Status:** trained-not-evaluated
+- **Dates:** started 2026-12-27 20:45:31 −05:00 (run-folder name); ended the same evening after 13.02 s of training (console)
+- **Objective:** does the game itself, with random tracks, run in training? (D-014)
+- **Code revision:** isaac-sim-rl `a87871b`, dirty: `sim/` was not committed. Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Task / environment:** `MyCobot-Buzz-Wire` (`sim/ring_task/`), 64 environments, 600 training tracks, Newton MJWarp, `cuda:0`, viewer open
+- **Config:** task defaults except the flags in the command. Dumped config: `params/` in the run folder. The reward was changed after this run:
+  here reaching an end paid 3 points and there was no `too_fast` penalty
+- **Algorithm and hyperparameters:** RSL-RL 5.5.1 PPO, `BuzzWireAgentCfg` in `sim/ring_task/track_cfg.py`
+- **Command:** run by the user in PowerShell, from `C:\dev\IsaacLab`, with `PYTHONPATH` set to this repo's `sim` folder:
+  `uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire --num_envs 64 --max_iterations 10 --seed 42 --run_name smoke --viz newton_gl`
+- **Seed(s):** 42
+- **Compute:** RTX 5070 Laptop GPU (8 GB), driver 592.15. VRAM not recorded. 1,532 steps/s at the last iteration, with the viewer open
+- **Duration:** 10 of 10 iterations, 15,360 environment steps
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-27_20-45-31_smoke`
+- **Checkpoint location:** in the run folder
+- **Training metrics** (the user's console output), first and last iteration: mean reward −5.77 and −4.36; mean episode length 5.47 and
+  8.10 steps; `trips` 0.04 and 0.27; `touched` 1.00 and 1.00
+- **Evaluation:** not evaluated
+- **Results:** none: not evaluated. The game trains without errors, and the viewer shows a track for every arm (the user's screenshot)
+- **Failures / anomalies:** none; every printed value is finite
+- **Interpretation and limitations:** a pipeline check only. Every try still ended in a touch. Some tries start close to an end, so a trip
+  can be made in a few steps; `trips` alone is not proof of following the track
+- **Follow-up:** a full training run with the corrected reward
+
+### EXP-010: Buzz wire game, first full training run
+- **Status:** evaluated (validation tracks, simulation)
+- **Dates:** started 2026-12-27 20:51:18 −05:00 (run-folder name); last checkpoint 21:06:00 (file time)
+- **Objective:** can the arm learn to carry the ring along random tracks and back without touching? (D-014)
+- **Code revision:** isaac-sim-rl `a87871b`, dirty: `sim/` was not committed. Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Task / environment:** `MyCobot-Buzz-Wire` (`sim/ring_task/`), 4096 environments, 600 training tracks, Newton MJWarp, `cuda:0`, no viewer
+- **Config:** task defaults except the flags in the command, with the reward corrected after EXP-009 (`reached_end` 1 point, `too_fast` -0.5).
+  Dumped config: `params/` in the run folder
+- **Algorithm and hyperparameters:** RSL-RL 5.5.1 PPO, `BuzzWireAgentCfg` in `sim/ring_task/track_cfg.py`
+- **Command:** run by the user in PowerShell, from `C:\dev\IsaacLab`, with `PYTHONPATH` set to this repo's `sim` folder. This is the
+  command the agent gave; the user has not pasted it back:
+  `uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire --num_envs 4096 --max_iterations 1500 --seed 42 --run_name exp010_full`
+- **Seed(s):** 42
+- **Compute:** RTX 5070 Laptop GPU (8 GB), driver 592.15. Whole-GPU VRAM 3146 MiB in one sample during start-up (the user's `nvidia-smi`,
+  20:51:31), with SolidCraft open; the peak was not recorded
+- **Duration:** 1500 of 1500 iterations, 147,456,000 environment steps, 874 s between the first and last logged iterations. Mean speed over the
+  last 50 iterations: 171,960 steps/s
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-27_20-51-18_exp010_full`
+- **Checkpoint location:** final `model_1499.pt`, plus one every 50 iterations from `model_0.pt`, in the run folder
+- **Training metrics** (TensorBoard events; training tracks, with exploration noise):
+
+  | Metric | Iteration 0 | 50 | 100 | 200 | 500 | 1000 | 1499 | Mean of the last 50 |
+  |---|---|---|---|---|---|---|---|---|
+  | `Train/mean_reward` | −6.10 | 7.03 | 31.63 | 39.23 | 39.71 | 39.68 | 39.88 | 39.70 |
+  | `Episode_Termination/touch` | 0.827 | 0.341 | 0.005 | 0.002 | 0.008 | 0.006 | 0.005 | 0.0035 |
+  | `Metrics/track/trips` | 0.03 | 18.67 | 8.92 | 5.10 | 4.43 | 4.62 | 4.46 | 4.42 |
+  | `Metrics/track/smallest_gap_mm` | −1.4 | 1.6 | 9.2 | 11.9 | 10.3 | 9.1 | 8.1 | 8.2 |
+- **Evaluation:** 2026-12-27, about 21:13 to 21:17, run by the user with `sim/score_track_game.py`. 100 validation tracks, 10 tries each, 20 s per try,
+  start at the right-hand end with up to ±0.02 rad of random offset per joint, seed 0, best action (no exploration noise), 1000 environments,
+  `cuda:0`. Source: `score_validation_model_<N>.json` in the run folder. The test tracks have not been used
+- **Results:**
+
+  | Checkpoint | Clean tries | There and back | Trips | Speed (mm/s) | Median smallest gap (mm) | Fastest joint (deg/s) | Tracks with arm hits |
+  |---|---|---|---|---|---|---|---|
+  | `model_200.pt` | 100% | 100% | 4.48 | 52.5 | 13.3 | 23.3 | 0 |
+  | `model_500.pt` | 100% | 100% | 4.09 | 48.7 | 11.1 | 21.3 | 0 |
+  | `model_1000.pt` | 100% | 100% | 4.06 | 48.3 | 10.7 | 18.9 | 0 |
+  | `model_1499.pt` | 100% | 100% | 3.89 | 46.8 | 9.3 | 13.1 | 0 |
+
+  Arm hits: one try per track, one pose every 0.5 s, limit 5 mm; not a complete collision check
+
+  Viewer check (qualitative), run by the user with `isaaclab play` on 16 validation tracks, after being given the command for `model_200.pt`: the ring
+  follows the wire, the movement is smooth, and no part of the arm passed through the wire (the user's report and screenshot)
+- **Failures / anomalies:**
+  - Training: none; every logged value is finite
+  - A second scoring on 2026-12-27, run by the user after the real-arm errors were added to the code, crashed with `--errors 0` and with
+    `--errors 1`, and gave no scores (console output: `RuntimeError: The size of tensor a (4) must match the size of tensor b (1000)`).
+    Cause: `ArmErrors.real_target` used the errors of all arms when only some started a new try. Fixed; `sim/check_track_game.py` now
+    checks a restart of 3 arms out of 100 (0 failures, without physics)
+  - A third scoring on 2026-12-27, run by the user after that fix, gave 0% clean tries for `model_200` and `model_1499`, with `--errors 0` and
+    with `--errors 1` (console output). These are not valid scores of the policies. The code had changed what `joint_speeds` means: the
+    policies learned with the simulator's speed at the end of a decision (`joint_vel_rel`, `params/env.yaml`), and were now given the average
+    speed over the decision (`reported_speeds`). For this motor (stiffness 100, damping 1) the second is about 8 times larger (calculated)
+  - Evidence: a test without physics, with the joints placed exactly where the policy asks, 100 validation tracks, 300 decisions. With the
+    average speed all 100 arms touched within 31 decisions; with the calculated end-of-decision speed none touched. Same for both policies
+  - `score_validation_model_200.json` and `score_validation_model_1499.json` now hold those invalid zeros. The valid numbers are in the table
+    above. `sim/score_track_game.py` now refuses policies that learned with the old speed
+- **Interpretation and limitations:**
+  - It learned the task on the training tracks. The reward had almost levelled off by iteration 200
+  - Around iteration 40 it raced from end to end (about 22 trips per try) with almost no gap, then slowed down
+  - After iteration 200 the smallest gap shrank from about 12 to 8 mm while the reward hardly changed, so the last checkpoint may not be the best
+  - On the validation tracks no checkpoint touched in 1000 tries, so clean tries cannot rank them. `model_200` keeps the largest gap
+  - All are faster than the intended 40 mm/s
+  - The ring is not kept square to the track: the training `not_square` term averaged -0.066 at weight -0.5, a mean of 0.13 for 1 - cos(angle)
+  - One seed. Simulation only: no sensor noise, motors not matched to arm B, and the arm's own parts are not checked against the track
+- **Follow-up:** add real-arm errors (sensor noise, joint offsets, a misplaced track) and score again
+
+### EXP-011: Buzz wire game, perfect arm, first attempt
+- **Status:** failed
+- **Dates:** started 2026-12-27 22:21:21 −05:00 (run-folder name); stopped by an error soon after the start
+- **Objective:** the perfect-arm half of the comparison in D-015
+- **Code revision:** isaac-sim-rl `a87871b`, dirty: `sim/` was not committed. Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Task / environment:** `MyCobot-Buzz-Wire` (`sim/ring_task/`), 4096 environments, 600 training tracks, Newton MJWarp, `cuda:0`, no viewer
+- **Command:** run by the user in PowerShell, from `C:\dev\IsaacLab`, with `PYTHONPATH` set to this repo's `sim` folder:
+  `uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire --num_envs 4096 --max_iterations 1500 --seed 42 --run_name exp011_perfect`
+- **Seed(s):** 42
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-27_22-21-21_exp011_perfect`
+- **Checkpoint location:** none; it stopped before the first save
+- **Results:** none
+- **Failures / anomalies:** `ValueError: The observation group 'policy' returned by the environment contains NaN values` (console output).
+  Cause: the training command switches on TF32, a faster but less exact matrix multiplication on the GPU. `ArmErrors.believed_ring` multiplied
+  matrices, so its rotations were slightly inexact, and Isaac Lab's `quat_from_matrix` returns NaN for those. Reproduced with physics by the
+  agent, with the user's permission: with TF32 on, the ring's turn was NaN for 3279 of 4096 arms at the first step; with TF32 off, 5
+  iterations ran without an error. Writing the motor stiffness and damping at every restart was suspected first, and ruled out by a test
+- **Fix:** `believed_ring` now uses quaternions instead of matrices. Afterwards, 60 training iterations with TF32 on ran without NaN, for a
+  perfect arm and with `errors.size` 1 (nothing saved). `sim/check_track_game.py` now also checks with TF32: 0 failures on `cpu` and `cuda:0`
+- **Follow-up:** train again as `exp012_perfect`, then `exp013_errors`
+
+### EXP-012: Buzz wire game, perfect arm, second attempt
+- **Status:** trained-not-evaluated
+- **Dates:** started 2026-12-27 22:38:28 −05:00 (run-folder name); ended about 23:02:32 (time of the last file)
+- **Objective:** the perfect-arm half of the comparison in D-015
+- **Code revision:** isaac-sim-rl `a87871b`, dirty: `sim/` was not committed. Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Task / environment:** `MyCobot-Buzz-Wire` (`sim/ring_task/`), 4096 environments, 600 training tracks, Newton MJWarp, `cuda:0`, no viewer
+- **Config:** task defaults. Changed since EXP-010: `too_fast` −0.5 to −2.0, `not_square` −0.5 to −2.0, and joint speeds from the last two
+  readings. Dumped config: `params/` in the run folder
+- **Command:** given by the agent and run by the user in PowerShell; the user has not pasted it back:
+  `uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire --num_envs 4096 --max_iterations 1500 --seed 42 --run_name exp012_perfect`
+- **Seed(s):** 42
+- **Duration:** 1500 of 1500 iterations, 1435 s between the first and last logged iterations; 104,924 steps/s (mean of the last 50), against 171,960
+  in EXP-010
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-27_22-38-28_exp012_perfect`
+- **Checkpoint location:** `model_*.pt` in the run folder
+- **Training metrics** (TensorBoard events; training tracks, with exploration noise):
+
+  | Metric | Iteration 0 | 40 | 100 | 200 | 500 | 1000 | 1499 | Mean of the last 50 |
+  |---|---|---|---|---|---|---|---|---|
+  | `Train/mean_reward` | −6.57 | −5.07 | −4.96 | −5.67 | −5.80 | −3.38 | −0.002 | −0.20 |
+  | `Train/mean_episode_length` (decisions) | 4.80 | 1.50 | 4.98 | 281.66 | 430.31 | 366.62 | 573.72 | 568.41 |
+  | `Metrics/track/trips` | 0.03 | 0.02 | 0.13 | 0.28 | 0.71 | 0.84 | 0.46 | 0.49 |
+- **Evaluation:** not evaluated
+- **Results:** none: not evaluated. In training it mostly stays on the track without getting far
+- **Failures / anomalies:** it did not learn the game well. Every logged value is finite
+- **Interpretation and limitations:**
+  - Early on it ended its tries almost at once (1.5 decisions at iteration 40): touching cost less than playing on
+  - Likely cause: the stronger `too_fast` penalty. Calculated without physics, one decision with random movements (standard deviation 0.35) on top of
+    the right movement at 40 mm/s earns −2.90 points per second with the new weights and −1.22 with the old ones
+  - Confirmed by EXP-013 (one seed): with the gentle weights and the new joint speeds it learns as well as EXP-010
+- **Follow-up:** EXP-013 and EXP-014
+
+### EXP-013: Buzz wire game, short run with gentle penalties
+- **Status:** trained-not-evaluated
+- **Dates:** started 2026-12-27 23:10:18 −05:00 (run-folder name)
+- **Objective:** did the stronger penalties cause the failure of EXP-012, or the new way of measuring joint speeds?
+- **Code revision:** isaac-sim-rl `a87871b`, dirty: `sim/` was not committed. Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Task / environment:** `MyCobot-Buzz-Wire` (`sim/ring_task/`), 4096 environments, 600 training tracks, Newton MJWarp, `cuda:0`, no viewer
+- **Config:** `too_fast` −0.5 and `not_square` −0.5 throughout, as in EXP-010; joint speeds from the last two readings, as in EXP-012. Dumped
+  config: `params/` in the run folder
+- **Command:** run by the agent with the user's permission, from `C:\dev\IsaacLab`, with `PYTHONPATH` set to this repo's `sim` folder:
+  `uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire --num_envs 4096 --max_iterations 400 --seed 42 --run_name exp013_gentle env.curriculum.stricter.params.strict=-0.5`
+- **Seed(s):** 42
+- **Duration:** 400 of 400 iterations, exit code 0, 402 s between the first and last logged iterations
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-27_23-10-18_exp013_gentle`
+- **Checkpoint location:** `model_*.pt` in the run folder, the last is `model_399.pt`
+- **Training metrics** (TensorBoard events; training tracks, with exploration noise; mean of iterations 350 to 399):
+
+  | Metric | EXP-010 | EXP-012 | EXP-013 | EXP-014 |
+  |---|---|---|---|---|
+  | `Train/mean_reward` (weights differ) | 39.85 | −7.87 | 40.15 | 35.10 |
+  | `Metrics/track/trips` | 4.56 | 0.39 | 4.57 | 3.90 |
+  | `Episode_Termination/touch` | 0.0052 | 0.1845 | 0.0038 | 0.0077 |
+  | `Metrics/track/smallest_gap_mm` | 10.8 | 2.1 | 9.9 | 8.8 |
+  | `too_fast` divided by its weight | 0.21 | 0.03 | 0.22 | 0.07 |
+  | `not_square` divided by its weight | 0.11 | 0.18 | 0.07 | 0.07 |
+- **Evaluation:** not evaluated
+- **Results:** none: not evaluated. In training it learned as well as EXP-010 over the same iterations
+- **Failures / anomalies:** none; every logged value is finite
+- **Interpretation and limitations:** the new joint speeds do not prevent learning; the strict penalties from the start did. One seed
+- **Follow-up:** EXP-014
+
+### EXP-014: Buzz wire game, short run with penalties that become strict
+- **Status:** evaluated (validation tracks, simulation)
+- **Dates:** started 2026-12-27 23:17:13 −05:00 (run-folder name)
+- **Objective:** does the arm keep playing well when the penalties rise after it has learned the game?
+- **Code revision:** isaac-sim-rl `a87871b`, dirty: `sim/` was not committed. Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Task / environment:** `MyCobot-Buzz-Wire` (`sim/ring_task/`), 4096 environments, 600 training tracks, Newton MJWarp, `cuda:0`, no viewer
+- **Config:** task defaults. `too_fast` and `not_square` start at −0.5 and move to −2.0 between iterations 150 and 300 (`StricterCfg` in
+  `sim/ring_task/track_cfg.py`). Dumped config: `params/` in the run folder
+- **Command:** run by the agent with the user's permission, from `C:\dev\IsaacLab`, with `PYTHONPATH` set to this repo's `sim` folder:
+  `uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire --num_envs 4096 --max_iterations 400 --seed 42 --run_name exp014_stricter`
+- **Seed(s):** 42
+- **Duration:** 400 of 400 iterations, exit code 0, 448 s between the first and last logged iterations
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-27_23-17-13_exp014_stricter`
+- **Checkpoint location:** `model_*.pt` in the run folder, the last is `model_399.pt`
+- **Training metrics:** in the table of EXP-013
+- **Evaluation:** 2026-12-28, together with EXP-015; the numbers are in that entry
+- **Results:** 98.0% clean tries on a perfect arm and 61.3% with real-arm errors. In training it kept playing while the penalties rose
+- **Failures / anomalies:** on a perfect arm it touched in all 10 tries on validation tracks 7 and 24, about 4.8 s after the start. Every logged
+  value is finite
+- **Interpretation and limitations:**
+  - Against EXP-013 it goes too fast about a third as much and makes fewer trips, as intended
+  - The ring is not kept squarer: `not_square` divided by its weight is the same in both runs
+  - The smallest gap is about 1 mm less, and touches in training are 0.8% instead of 0.4%. One seed
+  - Two later code changes are not in this run: perfect arms no longer rewrite the motor strength at a restart, and with errors a try now begins
+    from the ordered angles instead of the reported ones (`sim/ring_task/arm_errors.py`, `track_parts.py`)
+- **Follow-up:** a short run of `MyCobot-Buzz-Wire-Errors`, then the two full runs of D-015
+
+### EXP-015: Buzz wire game, arms with errors, short run
+- **Status:** evaluated (validation tracks, simulation)
+- **Dates:** started 2026-12-27 23:56:36 −05:00 (run-folder name); last checkpoint 2026-12-28 00:03:13 (file time)
+- **Objective:** can the arm learn the game with the real-arm errors switched on? (D-015)
+- **Code revision:** isaac-sim-rl `a87871b`, dirty: `sim/` was not committed. Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Task / environment:** `MyCobot-Buzz-Wire-Errors` (`sim/ring_task/`), 4096 environments, 600 training tracks, Newton MJWarp, `cuda:0`, no viewer
+- **Config:** task defaults: `errors.size` 1.0, penalties that become strict between iterations 150 and 300, and a try begins from the ordered
+  angles (fixed after EXP-014). Dumped config: `params/` in the run folder
+- **Command:** given by the agent and run by the user in PowerShell; the user has not pasted it back:
+  `uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire-Errors --num_envs 4096 --max_iterations 400 --seed 42 --run_name exp015_errors_short`
+- **Seed(s):** 42
+- **Duration:** 400 of 400 iterations, 389 s between the first and last logged iterations
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-27_23-56-36_exp015_errors_short`
+- **Checkpoint location:** `model_*.pt` in the run folder, the last is `model_399.pt`
+- **Training metrics** (TensorBoard events; training tracks, with exploration noise; mean of iterations 350 to 399):
+
+  | Metric | EXP-014 (perfect arm) | EXP-015 (errors) |
+  |---|---|---|
+  | `Train/mean_reward` | 35.10 | 36.28 |
+  | `Metrics/track/trips` | 3.90 | 3.78 |
+  | `Episode_Termination/touch` | 0.0077 | 0.0097 |
+  | `Metrics/track/smallest_gap_mm` | 8.8 | 10.1 |
+- **Evaluation:** 2026-12-28, run by the user with `sim/score_track_game.py`. 100 validation tracks, 10 tries each, 20 s per try, seed 0, best
+  action, 1000 environments, `cuda:0`. Source: `score_validation_model_399.json` and `score_validation_errors1_model_399.json` in each run
+  folder. The test tracks have not been used
+
+  | Policy (`model_399.pt`) | Errors | Clean tries | Trips | Speed (mm/s) | Median smallest gap (mm) | Fastest joint (deg/s) | Tracks with arm hits |
+  |---|---|---|---|---|---|---|---|
+  | EXP-014 (perfect practice) | 0 | 98.0% | 3.39 | 41.6 | 9.8 | 18 | 0 |
+  | EXP-015 (practice with errors) | 0 | 100% | 3.36 | 40.5 | 11.1 | 25 | 0 |
+  | EXP-014 (perfect practice) | 1 | 61.3% | 2.11 | 41.6 | 6.2 | 71 | 0 |
+  | EXP-015 (practice with errors) | 1 | 99.8% | 3.27 | 40.2 | 8.7 | 73 | 0 |
+- **Which error matters:** a test by the agent without physics (joints placed exactly where the motors aim, 400 tries on validation tracks, 8 s each,
+  one kind of error at a time, motor strength left out). Clean tries:
+
+  | Policy | None | Motor offset | Reading offset | Reading noise | Delay | Misplaced track | All of these |
+  |---|---|---|---|---|---|---|---|
+  | EXP-014 | 98.5% | 98.5% | 98.8% | 98.5% | 66.3% | 98.5% | 65.8% |
+  | EXP-015 | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
+- **Results:** practice with errors gave 99.8% clean tries on arms with errors, against 61.3% without it. In training the reward passed 0 at iteration 36 and touches fell below 1% by iteration 100
+- **Failures / anomalies:** none; every logged value is finite
+- **Interpretation and limitations:**
+  - Almost all of the difference comes from the delay of the readings, 0 to 2 decisions (0 to 67 ms). That size is a guess: the real arm's delay
+    has not been measured. With a shorter real delay the benefit could be much smaller, and with a longer one this policy may fail too
+  - One training seed per policy, and 400 iterations instead of 1500. EXP-014 ran before two code changes that should not matter for a perfect arm
+- **Follow-up:** arm B's delay was measured on 2026-12-28 and is longer (140 to 225 ms, docs/environment_setup.md section 9). Correct the error
+  sizes, then repeat both trainings with several seeds

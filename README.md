@@ -5,29 +5,31 @@ Reinforcement learning development, simulation environments, training, and evalu
 ## Objective
 
 The goal is to learn RL and Isaac Lab by owning a reinforcement learning training loop end to end. A 6-DOF desktop
-robot arm, an Elephant Robotics **myCobot 280 M5**, learns with **PPO** in **NVIDIA Isaac Lab** to **point a 3D-printed
-tip at a target while avoiding a box** (D-012 in [DECISIONS.md](DECISIONS.md)). This replaced the original
-legged-locomotion plan (D-008).
+robot arm, an Elephant Robotics **myCobot 280 M5**, learns with **PPO** in **NVIDIA Isaac Lab** to **play a buzz wire game**: carry
+a ring along a curved track and back without touching it (D-014 in [DECISIONS.md](DECISIONS.md)). This replaced the
+original legged-locomotion plan (D-008) and a pointing task (D-012).
 
 1. Check the pipeline once on a stock arm task (Isaac Lab's Franka reach).
 2. Train the myCobot 280 environment and reward written in this repo.
-3. Run the policy on the real arm, and compare it with the arm's built-in move command, which does not avoid obstacles.
-4. Run one controlled experiment. Proposed: does domain randomization reduce the sim-to-real gap?
+3. Run the policy on the real arm, along a 3D-printed track, with an Arduino counting the touches.
+4. Run one controlled experiment (D-015): does practising with the errors of a real arm reduce touches?
 
 The deliverable is **a trained policy plus a measured finding about how it was trained**. The full brief and
 background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 
-## Current state (2026-12-26)
+## Current state (2026-12-28)
 
 | Part | Status |
 |---|---|
 | Isaac Lab 3.0 (`release/3.0.0`, Newton physics, no Isaac Sim) on Windows 11, RTX 5070 Laptop GPU (8 GB) | **Installed and working** (EXP-001) |
-| Stock Franka reach pipeline test | **Trained** in full: training success rate 1.00 after 1000 iterations (EXP-007). Not formally evaluated |
-| myCobot 280 M5 simulation model | Corrected URDF built and checked ([assets/mycobot_280_m5/](assets/mycobot_280_m5/)); not imported into Isaac Lab yet |
-| myCobot environment, reward, training | Planned |
-| Real arm (arm B) | Works over USB (`pymycobot`); moved slowly to full reach in front of its mount |
+| Stock Franka reach pipeline test | **Trained** in full (EXP-007). Not formally evaluated |
+| myCobot 280 M5 simulation model | **Working** in Isaac Lab ([assets/mycobot_280_m5/](assets/mycobot_280_m5/)) |
+| Buzz wire game: environment, reward, training ([sim/](sim/)) | **Evaluated in simulation** on 100 tracks it never practised on (EXP-010, EXP-014, EXP-015) |
+| Experiment: practice with real-arm errors | **First result, simulation only:** 99.8% clean tries on arms with errors, against 61.3% without such practice. One seed each |
+| Real arm (arm B) | Works over USB. Its delay was measured and is longer than simulated, so the policies must be trained again before they run on it |
 | Desk mount | Built and tested for slow moves ([cad/](cad/)) |
-| Pointer tip | Planned |
+| Touch counter (Arduino) | Works on the bench ([hardware/buzz_wire/](hardware/buzz_wire/)) |
+| Printed ring and track | Planned |
 
 The authoritative, detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, the next tasks are in
 **[TODO.md](TODO.md)**, and every training run is in **[docs/experiment_log.md](docs/experiment_log.md)**.
@@ -43,9 +45,19 @@ isaac-sim-rl/
 ├── DECISIONS.md            # numbered technical decisions (D-NNN) with status and rationale
 ├── TODO.md                 # prioritized tasks with "Done when" criteria
 ├── assets/mycobot_280_m5/  # simulation model of the arm: corrected URDF, meshes, build and check scripts
-├── cad/                    # 3D models: the desk mount; the pointer tip to come (downloaded LEGO parts stay local)
-├── hardware/mycobot/       # real-arm scripts (pymycobot): read_arm_state.py, nudge_j6.py, mount_reach_test.py
-│   └── photos/             # reference photos of the arm, kept locally (git-ignored)
+├── cad/                    # 3D models: the desk mount; the ring and track to come (downloaded LEGO parts stay local)
+├── sim/                    # the buzz wire game in simulation
+│   ├── ring_task/          # the Isaac Lab tasks: scene, observations, rewards, simulated real-arm errors, PPO settings
+│   ├── arm_model.py, buzz_track.py          # the arm's geometry; the track's design
+│   ├── make_goals.py, make_tracks.py        # make the practice goals and the random tracks (run once)
+│   ├── check_ring_task.py, check_track_game.py, route_check.py   # checks without physics
+│   ├── joint_range_test.py, follow_track_test.py                 # simulator tests without a policy
+│   └── score_track_game.py # scores trained policies
+├── hardware/
+│   ├── buzz_wire/          # Arduino sketch that counts and sounds touches
+│   └── mycobot/            # real-arm scripts (pymycobot): state, first motion, mount test, delay tests
+│       ├── measurements/   # readings saved by the delay test
+│       └── photos/         # reference photos of the arm, kept locally (git-ignored)
 ├── docs/
 │   ├── environment_setup.md    # machine facts, the verified Isaac Lab install, robot hardware
 │   ├── training_protocol.md    # training/evaluation protocol (planned → verified as it is exercised)
@@ -60,8 +72,7 @@ isaac-sim-rl/
     └── scripts/                # git_sync.sh, check_docs.sh, audit_project.sh (Bash)
 ```
 
-The project code so far is the model's two scripts in `assets/mycobot_280_m5/` (D-013) and `hardware/mycobot/`: three small `pymycobot` scripts for the real arm: a read-only state
-check, a joint 6 first-motion test and a slow full-reach test (D-011). The custom task package and its configs will be added when the myCobot task is built (build step 3 of D-008).
+Every program starts with a plain-language explanation of what it does, why, and how to run it.
 Isaac Lab itself and all training outputs live outside this repository, in `C:\dev\IsaacLab` (D-003 and D-006 in
 [DECISIONS.md](DECISIONS.md)).
 
@@ -82,15 +93,18 @@ See [docs/training_protocol.md](docs/training_protocol.md), which lists the conf
 `C:\dev\IsaacLab`:
 
 ```powershell
-# train (verified, EXP-001 to EXP-007); runs without a window unless --viz newton_gl is given
+# train a stock task (verified, EXP-001 to EXP-007); runs without a window unless --viz newton_gl is given
 uv run --locked isaaclab train --rl_library rsl_rl --task <TASK_ID> --num_envs <N> --max_iterations <N> --seed <N> physics=newton_mjwarp
+# train the game: first point Python at this repo's sim folder; run sim/make_tracks.py once before (verified, EXP-009 to EXP-015)
+$env:PYTHONPATH = "C:\Users\nuhbm\OneDrive\Desktop\nuhs projects\3 - RL in Isaac Lab\sim"
+uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire-Errors --num_envs 4096 --max_iterations 400 --seed 42 --run_name <expNNN_name>
 # watch a trained policy (verified, EXP-007)
 uv run --locked isaaclab play --rl_library rsl_rl --task <TASK_ID> --num_envs 16 --checkpoint <model_N.pt> --viz newton_gl physics=newton_mjwarp
 ```
 
 Runs are written to `C:\dev\IsaacLab\logs\rsl_rl\<experiment>\<timestamp>_<run_name>\`.
 
-Every run is recorded in [docs/experiment_log.md](docs/experiment_log.md). Checkpoints are not stored in Git.
+How to score a policy is in training_protocol.md section 12. Every run is recorded in [docs/experiment_log.md](docs/experiment_log.md). Checkpoints are not stored in Git.
 
 ## Working with AI agents: `/catchup` and `/wrap`
 

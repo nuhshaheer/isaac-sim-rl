@@ -4,21 +4,21 @@
 > History lives in [docs/sessions/SESSION_LOG.md](docs/sessions/SESSION_LOG.md) and runs in
 > [docs/experiment_log.md](docs/experiment_log.md).
 
-**Last updated:** 2026-12-26, by session [2026-12-26-mycobot-urdf](docs/sessions/2026-12-26-mycobot-urdf.md)
-**Code revision:** `c9cbdfe` on `main`, which is on GitHub (`origin/main`, ahead 0 and behind 0 by `git_sync.sh` on
-2026-12-26). The changes of the session above come after it; its log says whether they are committed.
-**Stage:** Phase 1, build step 2 (the stock Franka reach pipeline test) is **trained and watched, not formally evaluated**. Build
-step 3, the myCobot 280 environment, has started: the corrected robot model is built, and its import into Isaac Lab is next.
-- **Trained, not evaluated:** the full Franka reach run (EXP-007) finished 1000 of 1000 iterations with a training success rate of
-  1.00 (mean of the last 50 iterations). `play` works, and the user saw the arms reach their targets.
-- **Verified:** Isaac Lab 3.0 (`release/3.0.0` at `0e073af84`, Newton physics, no Isaac Sim) trains on this laptop.
-- No RL code of this project and no documented evaluation exists yet.
-- **The task is decided (D-012):** point a 3D-printed tip at a target while avoiding a box, with the positions given
-  as numbers.
-- **Real arm:** arm B is on its desk mount and was moved slowly to full reach forward, to the left and to the right on 2026-12-26.
-  Keep it slow and over the table: straight sideways, backwards and faster moves are untested (D-010). Arm A is Blocked by a
-  failed joint 3 servo (section 11).
-- **How the user wants to work (2026-12-18):** they run tests and training themselves, and the agent walks them
+**Last updated:** 2026-12-28, by session [2026-12-28-buzz-wire-game-and-arm-delay](docs/sessions/2026-12-28-buzz-wire-game-and-arm-delay.md)
+**Code revision:** `a87871b` on `main`, which is on GitHub (`origin/main`, ahead 0 and behind 0 by `git_sync.sh` on
+2026-12-28). The changes of the session above come after it; its log says whether they are committed.
+**Stage:** Phase 1, build step 3 (our own myCobot environment and reward) **trains and is evaluated in simulation**. Build step 4 (the
+real arm) has only its first measurements. No policy has run on the real arm.
+- **The task is now a buzz wire game (D-014, 2026-12-27):** the arm carries a ring along a curved track in the air and back without
+  touching it. It replaced pointing around a box (D-012).
+- **Evaluated in simulation, 100 validation tracks:** practising on arms with errors gave 99.8% clean tries on arms with errors, against
+  61.3% for practice on a perfect arm (EXP-015 and EXP-014; one seed each, short runs; D-015).
+- **That result does not hold for the real arm yet.** Almost all of the difference comes from the delay of the readings, simulated as 0 to
+  67 ms. On arm B, measured on 2026-12-28, 140 to 225 ms pass between an order and the first visible movement. Both policies must be
+  trained again with the measured delay.
+- **Real arm:** arm B works. It is slow-tested in front of its mount, but not since the mount moved to the middle of the table's longer
+  side (D-010). Arm A is Blocked by a failed joint 3 servo (section 11).
+- **How the user wants to work (2026-12-18, repeated 2026-12-28):** they run tests and training themselves, and the agent walks them
   through each command and its output (CLAUDE.md, "Compute and long-running jobs").
 
 ## Status labels used in this project
@@ -40,37 +40,41 @@ step 3, the myCobot 280 environment, has started: the corrected robot model is b
   [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md)). The deliverable is still a trained PPO policy plus a measured finding
   about how it was trained.
 - **Robot and task:** the user's Elephant Robotics myCobot 280, a 6-DOF desktop arm (D-008, Accepted 2026-11-17).
-  It is to point a tip at target positions while avoiding a box (D-012, Accepted 2026-12-18). The build order is
-  Accepted (2026-12-18): a stock Franka reach run as a one-time pipeline test, then a myCobot environment written in
-  this repo, then the real arm, then the experiment.
-- **Stage:** Isaac Lab is installed, and the stock Franka reach has been trained in full (EXP-007). The project-management infrastructure (Git repo,
-  private GitHub remote, handoff documents, `/catchup`, `/wrap`) is Verified (2026-10-29 session log).
+  It is to play a buzz wire game: carry a ring along a track and back without touching (D-014, Accepted 2026-12-27; it replaced
+  D-012). The build order is Accepted (2026-12-18): a stock Franka reach run as a one-time pipeline test, then a myCobot
+  environment written in this repo, then the real arm, then the experiment.
+- **Experiment (D-015, Accepted 2026-12-27):** does training with real-arm errors reduce touches?
+- **Stage:** the pipeline test (EXP-007) is done, and our own game has been trained and scored in simulation (EXP-010, EXP-014, EXP-015).
+  The project-management infrastructure (Git repo, private GitHub remote, handoff documents, `/catchup`, `/wrap`) is Verified
+  (2026-10-29 session log).
 
 ## 2. Task the robot is intended to learn
 
-- **Pointing around a box (Planned; D-012, 2026-12-18):** move a pointer tip on the myCobot 280's flange to a commanded
-  target position while avoiding a box on the desk. The positions of the target and the box are given to the policy as
-  numbers (no camera). The baseline is the arm's built-in `send_coords`, which does not avoid obstacles. Whether target
-  orientation is included is undecided. Grasping is deferred.
+- **Buzz wire game (Evaluated in simulation; D-014, 2026-12-27):** a closed ring, 50 mm wide inside, sits on a stick with its centre
+  80 mm from the joint 6 flange. The arm carries it along a track held in the air by two posts, to one end and back, for 20 s. The
+  track is given to the policy as numbers; there is no camera. In simulation each try uses one of 600 random training tracks. The real
+  track will be 3D-printed with a conductor along it, and an Arduino counts the touches.
+- **Pointing around a box (D-012):** Superseded by the game. Grasping is deferred.
 - **Stock pipeline test (Trained, not evaluated):** `Isaac-Reach-Franka` moves the hand to a target position and orientation. The
   full run is EXP-007. Its design is recorded in
   [docs/training_protocol.md](docs/training_protocol.md) sections 3 to 6. Its defaults are 4096 environments and 1000
   iterations of 24 steps each. It is a one-time check (D-008), not a phase of its own.
-- The success criteria (metrics and thresholds) are **not defined yet**. Candidates are in
-  [docs/training_protocol.md](docs/training_protocol.md) section 12.
+- **Metric:** the share of tries without any touch ("clean tries") on tracks never practised on. Also reported: trips, speed, smallest gap
+  and arm hits ([docs/training_protocol.md](docs/training_protocol.md) section 12). A pass mark for the real arm is **not defined yet**.
 
 ## 3. Simulation environment and scene
 
 - **Isaac Lab installed (Verified, 2026-12-18):** `release/3.0.0` at `0e073af84d22` (`v3.0.0-10-g0e073af84`) in
   `C:\dev\IsaacLab`, with its uv environment `.venv` (4.4 GB). The physics is Newton (`physics=newton_mjwarp`),
-  without Isaac Sim (D-005, Accepted). EXP-001 to EXP-007 ran on it.
-- No scene of this project's own exists yet (**Planned**: the myCobot, a target and a box; D-012).
+  without Isaac Sim (D-005, Accepted). EXP-001 to EXP-015 ran on it.
+- **Our own scene (Verified):** the table, the printed desk mount, the arm with its ring, and a track per arm, in `sim/ring_task/`. The ring
+  and the track do not collide in the simulator: touches are calculated from the distance between them, 30 times a second.
 - Windows 11 first, with a Linux dual boot only if a trigger occurs (D-009, Accepted 2026-12-18).
 
 ## 4. Robot, assets, observations, actions, rewards
 
 - **Real robots:** the user has two Elephant Robotics **myCobot 280 M5** arms (M5Stack variant). Neither came with
-  kit accessories, and **no gripper is needed** for the reach task. Serial numbers are not recorded for either.
+  kit accessories, and **no gripper is needed** for the game. Serial numbers are not recorded for either.
   - **Arm A** (the user's first, 2026-11-17): base label **"12V 60W"** (the user, 2026-12-07). **Blocked:** its
     joint 3 servo failed on the first power-up (2026-12-12) and must be replaced (section 11).
   - **Arm B** (given to the user on 2026-12-16; the user: "they said i could have it"): base label
@@ -81,46 +85,56 @@ step 3, the myCobot 280 environment, has started: the corrected robot model is b
   - The SANSUN 12V 5A adapter measured **+12.24 V** unloaded (the user's multimeter, 2026-12-16) and runs arm B
     normally. A USB-C cable the user already had carries data.
   - **Desk mount (tested for slow moves, 2026-12-26):** a 3D-printed base in two bolted halves with 8 LEGO Technic pins, clamped to
-    the short side of a 762 × 381 mm table. It raises the arm 32 mm above the table. Results are in environment_setup.md section 9.
-  - **Pointer tip (Planned, D-012):** designed by the user. It mounts on the joint 6 flange, which has a 3 × 3 grid of
-    Technic holes and 4 brass inserts. The inserts' holes measure about 1.8 mm, and the user thinks they are M2; to be
-    confirmed by test-fitting a screw.
+    the edge of a 762 × 381 mm table. It raises the arm 32 mm above the table. The slow test was done on the short side. On 2026-12-27 the
+    user said it now sits in the middle of the longer side; the test has not been repeated there. Results are in
+    environment_setup.md section 9.
+  - **Ring holder and track (Planned, D-014):** they replace the pointer tip. The holder mounts on the joint 6 flange, which has a
+    3 × 3 grid of Technic holes and 4 brass inserts. The inserts' holes measure about 1.8 mm, and the user thinks they are M2; to be
+    confirmed by test-fitting a screw. Sizes are in TODO P0-hardware.
+  - **Touch counter (bench-tested, 2026-12-27):** `hardware/buzz_wire/buzz_wire.ino` on the user's Arduino Mega 2560 with a buzzer. Five
+    taps of two loose wires gave five touches. Not tested with a ring and track, or on the arm.
 
   Details are in [docs/environment_setup.md](docs/environment_setup.md) section 9.
-- **Simulation asset (corrected copy built 2026-12-26; not imported into Isaac Lab yet):** [assets/mycobot_280_m5/](assets/mycobot_280_m5/README.md)
-  (D-013). It passes `check_urdf.py` and loads in Newton's own URDF reader on the CPU. Its masses, speed and torque limits are estimates.
+- **Simulation asset (Verified; imported 2026-12-27):** [assets/mycobot_280_m5/](assets/mycobot_280_m5/README.md) (D-013, Accepted). The
+  imported copy is at `C:\dev\mycobot-usd`, outside Git. All six joints moved through most of their range in simulation. Its masses,
+  speed and torque limits are estimates, and its motor strength (100 N·m/rad, damping 1) is the importer's default.
 - **Its source:** Elephant Robotics' official `mycobot_280_m5.urdf`, in
   `elephantrobotics/mycobot_ros2`, branch `humble`, commit `98fe056bdb9c`. It was read on 2026-12-18.
   - Its joint limits match arm B's firmware except joint 5: the URDF allows −155°/+160°, the firmware ±165°.
   - It has **no masses or inertias**, placeholder `velocity="0"` limits, and the G Base mesh on its root link.
   - Details are in environment_setup.md section 9. The firmware reports J1 ±168°, J2 ±140°, J3 ±150°, J4 ±150°,
     J5 ±165°, J6 ±180° (`get_joint_min_angle` / `get_joint_max_angle`, 2026-12-16).
-- Observations, actions, rewards and terminations: none defined for this project's task. The stock Franka reach's are in
-  [docs/training_protocol.md](docs/training_protocol.md) sections 3 and 4, as a template.
+- **Observations** (36 numbers): joint angles, joint speeds, the track ahead as seen from the ring, the direction to go in, and the last
+  action. **Actions** (6): a small step of at most 0.05 rad per joint, 30 times a second. A try ends at the first touch.
+- **Reward:** pays for moving forward at up to 40 mm/s and for reaching an end; takes points for a touch, going too fast, being off
+  centre, not square, leaning, jerky or straining. All weights, and the simulated errors, are in
+  [docs/training_protocol.md](docs/training_protocol.md) section 3.
 
 ## 5. RL algorithm and training framework
 
 - PPO in Isaac Lab (D-008, Accepted, carried over from D-001).
 - The library is RSL-RL (D-007, Accepted 2026-12-26), `rsl-rl-lib` 5.5.1. It trained Cartpole
-  (EXP-001) and the Franka reach (EXP-002 to EXP-007).
+  (EXP-001), the Franka reach (EXP-002 to EXP-007) and our own tasks (EXP-008 to EXP-015).
 - The training CLI flags are confirmed in [docs/training_protocol.md](docs/training_protocol.md) section 2.
 
 ## 6. Environment configuration and key hyperparameters
 
-- Only stock settings have been used: the Franka reach's PPO defaults (hidden layers [64, 64], learning rate 0.001 adaptive,
-  gamma 0.99, 24 steps per environment per iteration; EXP-005 `params/agent.yaml`), with seed 42. Each run's settings are in
-  the experiment log.
-- **Used for the full Franka run (EXP-007):** 4096 environments, the task's default and the fastest count measured (EXP-005).
+- **Our game:** Isaac Lab's PPO settings for the Franka reach, with three changes: rescaled inputs, less reward for random movement (0.005
+  instead of 0.01), and two hidden layers of 128 instead of 64 (`sim/ring_task/agent_cfg.py`, `track_cfg.py`). Learning rate 0.001
+  adaptive, gamma 0.99, 24 decisions per arm per iteration, seed 42.
+- **4096 environments** for every real training run. The physics step is 1/120 s, and the policy acts 30 times a second.
+- **Gentle, then strict:** the penalties for going too fast and for not being square start at −0.5 and move to −2.0 between iterations 150
+  and 300. Strict from the start, the arm did not learn the game (EXP-012).
+- Each run's settings are in the experiment log.
 
 ## 7. Simulation, physics, rendering and compute
 
 Machine facts, **Verified** on 2026-10-29 by command output (details in [docs/environment_setup.md](docs/environment_setup.md)).
-The OS, driver, uv and Isaac Lab rows were re-checked by `audit_project.sh` on 2026-11-17, 2026-12-07, 2026-12-12 and
-2026-12-18.
+The OS, driver, uv and Isaac Lab rows were re-checked by `audit_project.sh` at each session, last on 2026-12-28.
 
 | Item | Value |
 |---|---|
-| OS | Windows 11 Home 10.0.26300 (audit, 2026-12-07 to 2026-12-18); it was 10.0.26200 on 2026-10-29 |
+| OS | Windows 11 Home 10.0.26300 (audit, 2026-12-07 to 2026-12-28); it was 10.0.26200 on 2026-10-29 |
 | CPU / RAM | Intel Core i9-14900HX (24 cores, 32 threads) / 31.7 GB |
 | GPU | NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB VRAM, compute capability 12.0 (Blackwell); Intel UHD integrated GPU also present |
 | NVIDIA driver | 592.15 (`nvidia-smi` reports CUDA 13.1 driver API), unchanged since 2026-10-29. It meets Isaac Lab 3.0.0's Windows minimum of 580.88 (audit PASS, 2026-12-18) |
@@ -156,8 +170,8 @@ closed for real training.
 | Franka reach speed and memory test, 512 to 4096 environments (EXP-002 to EXP-005) | Verified | run by the user; table in training_protocol.md section 5 |
 | Newton 3D viewer (`--viz newton_gl`) | Verified | EXP-006; the user's screenshot, 2026-12-18 |
 | Training CLI flags for RSL-RL in Isaac Lab 3.0 | Verified | `uv run --locked isaaclab train --rl_library rsl_rl --help`; recorded in training_protocol.md section 2 |
-| Official myCobot 280 M5 URDF located and reviewed | Verified (read only) | `gh api`, `mycobot_ros2` `humble` `98fe056bdb9c`; review in environment_setup.md section 9. Not imported |
-| Task choice: point a tip around a box (D-012) | Accepted decision | the user, 2026-12-18 |
+| Official myCobot 280 M5 URDF located and reviewed | Verified (read only) | `gh api`, `mycobot_ros2` `humble` `98fe056bdb9c`; review in environment_setup.md section 9. The corrected copy was imported (rows below) |
+| Task choice: the buzz wire game (D-014), replacing pointing around a box (D-012) | Accepted decision | the user, 2026-12-27 |
 | myCobot 280 M5 identified (variant, power rating, accessories) | Verified | the user's statements and the base label "12V 60W" (2026-12-07); see environment_setup.md section 9 |
 | 12 V power adapter received and checked | Verified | SANSUN brand, label 12V 5A (the user, 2026-12-12 and 2026-12-16). Measured +12.24 V unloaded with the user's multimeter (the user, 2026-12-16), and it runs arm B with its 12 V servos reading 12.2–12.3 V. Model number and polarity symbol still not read |
 | Arm A bring-up | Blocked | Joint 3's servo failed on the first power-up (2026-12-12); most likely a fault in that servo (section 11). Needs a replacement servo |
@@ -168,13 +182,24 @@ closed for real training.
 | `hardware/mycobot/mount_reach_test.py` | Verified (run on arm B: full route once, `--fold` once) | Also run offline against a simulated arm, including a stuck joint, a hot servo and a user stop. No unit tests in the repo |
 | Pin hole size for the mount: 5.0 mm | Chosen by the user | the user, 2026-12-26, after a test strip with 4.8, 4.9, 5.0 and 5.1 mm holes was prepared. How each hole fitted was not reported |
 | 2026-12-18 speed-test session committed and pushed | Verified | commit `c328a22`; `git_sync.sh` on 2026-12-25 and 2026-12-26: `RESULT: up-to-date`, ahead 0, behind 0 |
-| Pointer tip (D-012) | Planned (the user's CAD) | requirements in TODO P0-hardware |
+| Ring holder and 3D-printed track (D-014) | Planned | requirements in TODO P0-hardware. They replace the pointer tip |
 | 2026-12-25 mount design session committed and pushed | Verified | commit `5b05acc`; `git_sync.sh` on 2026-12-26: `RESULT: up-to-date`, ahead 0, behind 0 |
 | 2026-12-26 mount test and Franka session committed and pushed | Verified | commit `c9cbdfe`; `git_sync.sh` on 2026-12-26: `RESULT: up-to-date`, ahead 0, behind 0 |
-| Corrected myCobot 280 M5 URDF, `build_urdf.py` and `check_urdf.py` in `assets/mycobot_280_m5/` | Verified as a file; import into Isaac Lab unverified | `check_urdf.py`: 0 failures, 2026-12-26. Newton 1.6.1 `add_urdf` on the CPU: 6 joints, 0.85 kg, correct joint limits |
+| Corrected myCobot 280 M5 URDF, `build_urdf.py` and `check_urdf.py` in `assets/mycobot_280_m5/` | Verified | `check_urdf.py`: 0 failures, 2026-12-26. Imported into Isaac Lab by the user on 2026-12-27: upright and in one piece (screenshot), 0.85 kg, limits kept (read from the USD) |
 | Full Franka reach training run (EXP-007) | Trained, not evaluated | TensorBoard events and 21 checkpoints in the run folder |
 | `play` with a trained checkpoint and the viewer | Verified (watched, not measured) | the user, 2026-12-26: "it worked, the arms reach the target then snap back" |
-| myCobot environment, sim-to-real test, research experiment | Planned | — |
+| 2026-12-26 URDF session committed and pushed | Verified | commit `a87871b`; `git_sync.sh` on 2026-12-28: `RESULT: up-to-date`, ahead 0, behind 0 |
+| Joint range test, `sim/joint_range_test.py` | Verified (simulation) | run by the user, 2026-12-27: every joint reached every target, at most 0.36° error at rest (environment_setup.md section 8) |
+| Track design and fixed-plan test, `sim/buzz_track.py` and `sim/follow_track_test.py` | Verified (simulation) | run by the user, 2026-12-27: 0 touches both ways, smallest gap 20.6 mm |
+| Our own tasks, `sim/ring_task/`: `MyCobot-Ring-Reach`, `MyCobot-Buzz-Wire`, `MyCobot-Buzz-Wire-Errors` | Verified (they train); the warm-up only smoke-tested | EXP-008 to EXP-015. `sim/check_ring_task.py`: 16 checks, `sim/check_track_game.py`: 44 checks, both 0 failures on 2026-12-28, without physics steps |
+| 800 random tracks (600 training, 100 validation, 100 test), `sim/make_tracks.py` | Verified | fixed seed; the arm can follow all of them (kinematics). The file is not in Git |
+| Simulated real-arm errors, `sim/ring_task/arm_errors.py` (D-015) | Implemented; sizes not verified | only the motor offset is measured. The delay is **too short** for arm B (section 11) |
+| Scoring program, `sim/score_track_game.py` | Verified | used for EXP-010, EXP-014 and EXP-015 |
+| Trained game policies | Evaluated (simulation, validation tracks) | section 10 |
+| Touch counter, `hardware/buzz_wire/buzz_wire.ino` | Verified on the bench only | the user's Serial Monitor output, 2026-12-27: 5 taps, 5 touches, 596 ms |
+| Delay tests, `hardware/mycobot/read_speed_test.py` and `delay_test.py` | Verified (run on arm B, 2026-12-28: the first once, the second twice) | environment_setup.md section 9; every reading of the second run is in `hardware/mycobot/measurements/` |
+| Plain-language documentation in all project code | Done | the user's request, 2026-12-27. In the five older scripts only documentation changed (their code compared equal to `a87871b`) |
+| A policy on the real arm, the full D-015 experiment | Planned | — |
 
 ## 9. Training runs completed
 
@@ -184,29 +209,62 @@ closed for real training.
 | EXP-002 to EXP-005 | Franka reach speed tests: 512, 1024, 2048 and 4096 environments, 20 iterations each, seed 42 | trained-not-evaluated (speed tests; not meant to be evaluated) | [docs/experiment_log.md](docs/experiment_log.md) |
 | EXP-006 | Franka reach with the viewer open: 1024 environments, 100 iterations, seed 42 | trained-not-evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
 | EXP-007 | Full Franka reach run: 4096 environments, 1000 iterations, seed 42 | trained-not-evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
+| EXP-008, EXP-009 | Smoke tests of our own two tasks: 64 environments, 10 iterations | trained-not-evaluated (pipeline checks) | [docs/experiment_log.md](docs/experiment_log.md) |
+| EXP-010 | Buzz wire game, first full run, perfect arm: 1500 iterations | evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
+| EXP-011 | Perfect arm for D-015, first attempt | failed (NaN at the start, fixed) | [docs/experiment_log.md](docs/experiment_log.md) |
+| EXP-012 | Perfect arm, second attempt: 1500 iterations, strict penalties from the start | trained-not-evaluated (did not learn the game well) | [docs/experiment_log.md](docs/experiment_log.md) |
+| EXP-013 | Perfect arm, 400 iterations, gentle penalties throughout | trained-not-evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
+| EXP-014 | Perfect arm, 400 iterations, gentle then strict | evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
+| EXP-015 | Arms with errors, 400 iterations, gentle then strict | evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
 
 EXP-001 to EXP-005 are too short to show learning, and EXP-006 had only started to learn. EXP-007 learned the task: its training
 success rate was 0.99 at iteration 150 and 1.00 over the last 50 iterations, with a position error of 0.047 m (TensorBoard). These
-are training metrics from one seed, not an evaluation.
+are training metrics from one seed, not an evaluation. EXP-010 to EXP-015 used 4096 environments and seed 42.
 
 ## 10. Evaluation procedures and results
 
-**None measured.** The user watched EXP-007's `model_999.pt` in `play` (2026-12-26), which is qualitative only. The planned evaluation protocol is in [docs/training_protocol.md](docs/training_protocol.md) section 12. It is Tentative.
+All results are from simulation, on the 100 validation tracks, 10 tries of 20 s each (`sim/score_track_game.py`, run by the user; sources and
+conditions in the experiment log). The 100 test tracks are **unused** and stay so until the final score. Nothing has been evaluated on the
+real arm.
+
+| Policy | Clean tries, perfect arm | Clean tries, arms with errors |
+|---|---|---|
+| EXP-010, `model_200` to `model_1499` (older code, not comparable with the two below) | 100% | no valid score |
+| EXP-014, `model_399` (practised on a perfect arm) | 98.0% | 61.3% |
+| EXP-015, `model_399` (practised with errors) | 100% | 99.8% |
+
+- One seed per policy, 400 iterations each for EXP-014 and EXP-015.
+- A test without physics, one error at a time, shows that almost only the delay matters: EXP-014 had 66.3% clean tries with the delay alone
+  and 98.5 to 98.8% with each of the others. The simulated delay is shorter than arm B's (section 11).
+- The stock Franka policy (EXP-007) was only watched, not measured.
 
 ## 11. Bugs, blockers, limitations and risks
 
 | Item | Status | Notes |
 |---|---|---|
+| **The simulated delay is shorter than arm B's** | **Open, the most important one** | Simulated: readings 0 to 67 ms late (0 to 2 decisions). Measured on 2026-12-28: 140 to 225 ms from an order to the first visible movement (4 to 7 decisions), for single orders from standing still. A stream of 30 orders a second is not measured yet. Until it is, and both policies are trained again, no policy should run on the arm |
+| Arm B stopped answering for 3.0 s once | Open | 2026-12-28, in the last turn of the second delay test; the movement was completed. Cause unknown. Any program that plays the game must stop the arm when readings stay away |
+| A question sent right after an order often gets no answer | Fact to account for | In 13 of 20 turns. `pymycobot` then waits about 215 ms before it asks again. A reader of our own with a shorter wait should avoid most of it (not tried) |
+| The ring is not kept square to the track | Open | The stricter penalty did not improve it (EXP-013 against EXP-014) |
+| The arm's own parts are not checked against the track during training | Risk | The scoring program checks a sample of poses and found no hits (EXP-010, EXP-014, EXP-015). It is not a complete check |
+| EXP-014's policy touches on validation tracks 7 and 24 in every try | Open | On a perfect arm, about 4.8 s after the start. Look at it again after the next training |
+| The simulated motors are not matched to arm B | Risk (sim-to-real) | Importer defaults: 100 N·m/rad, damping 1. The weakest simulated motors (0.3 times that) sag by roughly 1.2° (estimated), more than was measured |
+| The distance from the clamped edge to the arm's centre is calculated, not measured | Low risk | 55 mm in `sim/arm_model.py`. The user has been asked for it |
+| Isaac Lab's `quat_from_matrix` returns NaN for slightly inexact rotations | Resolved (worked around) | EXP-011. Training switches on TF32, a faster and less exact multiplication. Our code now uses quaternions, and `check_track_game.py` tests with TF32 |
+| Strict penalties from the start stop the arm from learning | Resolved | EXP-012; a gradual change works (EXP-014) |
+| EXP-010's policies do not work with the current code | Fact to account for | Joint speeds are now averages over a decision. `score_track_game.py` refuses older policies. `score_validation_model_200.json` and `_1499.json` in EXP-010's folder hold invalid zeros; the valid numbers are in the experiment log |
+| Restarting only some arms crashed, and with errors a try began with a jump of up to 8.6 mm | Resolved (2026-12-27) | Both found and fixed before EXP-015; `check_track_game.py` covers them |
+| Four WhatsApp photos of the user's are in the repository root | Open (the user's choice) | Not ignored by Git, so `git add .` would publish them. Suggested place: `hardware/mycobot/photos/`, which Git ignores |
 | NVIDIA driver 592.15 vs Isaac Lab's minimum | Resolved (2026-12-18) | The 3.0.0 docs at the tag ask for 580.88 or newer on Windows. The 595.97 recorded on 2026-10-29 came from the `main` branch docs (environment_setup.md section 2). EXP-001 trained on 592.15, and the audit passes. Update the driver only if a CUDA or driver error appears, or before moving past 3.0.0. One user report (not official) describes Isaac Sim 5.1 GUI crashes on an RTX 5070 Ti with driver 595.79, a reason not to update without need |
 | Isaac Lab runs crash at start-up with `UnicodeEncodeError` ('charmap' codec) when their output is redirected to a file | Resolved (workaround) | EXP-001 attempt 1. The start-up summary contains non-ASCII characters, and Python on Windows writes redirected output as cp1252. Set `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8` before such runs (training_protocol.md section 2). An interactive PowerShell window is probably unaffected (hypothesis; the user's own `--help` run printed fine) |
 | `ISAACLAB_PATH` was not visible in VS Code's shells | Resolved (2026-12-18) | Visible since VS Code was restarted: the audit finds the checkout without it being passed by hand |
 | The Isaac Lab checkout follows a branch (`release/3.0.0`) | Risk (reproducibility) | `git pull` in `C:\dev\IsaacLab` would change the code under every later run. Do not pull without recording the new commit (D-005). Each run folder's `git/IsaacLab.diff` records the commit it ran on |
 | **Arm A: the joint 3 servo failed on the first power-up (2026-12-12): it overheated and an electrolytic capacitor inside it burst** | **Blocked** (arm A only) | The 2026-12-12 sequence (black screen, blinking adapter light, one hot motor, a smell of hot plastic, a burst capacitor found inside) is in environment_setup.md section 9. On 2026-12-16 the user said the failed motor is **joint 3**. **Cause classified as most likely a fault inside that servo**, not the adapter. Evidence (2026-12-16): the adapter reads +12.24 V unloaded; arm B, the same model with the same "DC 12 V 60 W" label, runs normally on it; arm B's joint 3 is one of its 12 V servos (reads 12.2 V), so arm A's joint 3 was most likely fed its normal voltage. Not confirmed: the capacitor's printed voltage (the user read "25 or 250"), the multimeter probe orientation, and arm A's internal wiring. Arm A stays unpowered until a joint 3 servo is fitted. The other five servos are untested |
 | The adapter's polarity symbol and model number are not read | Low risk | SANSUN, label 12V 5A. Measured +12.24 V unloaded (the user, 2026-12-16; probe orientation not stated). Arm B's servos report a positive 12.2–12.3 V on it, which a reversed supply would not give (inference). The plug works in arm B's socket; its fit was not described |
-| The desk mount is tested only for slow moves in front of the arm | Risk | 2026-12-26: joint 1 from −25° to +45° at full reach, speed 15. Straight sideways (±90°), backwards over the clamps, higher speeds and a payload are untested. The table stands on carpet and shook very slightly on one move (the user); weights low on the table are planned. Do this before measuring accuracy |
+| The desk mount is tested only for slow moves in front of the arm, and not in its new place | Risk | 2026-12-26, on the table's short side: joint 1 from −25° to +45° at full reach, speed 15. The mount has since moved to the middle of the longer side (the user, 2026-12-27): repeat the test there. Straight sideways (±90°), backwards over the clamps, higher speeds and a payload are untested. The table stands on carpet and shook very slightly on one move (the user); weights low on the table are planned |
 | The arm's DC socket size and label polarity are not measured | Low risk | The SANSUN plug powers arm B, so it fits well enough to make contact. Elephant Robotics' parameters page gives 6.5 × 2.0 mm, most guides 5.5 × 2.1 mm. Neither arm's polarity symbol has been read |
 | Arm B's base boots into Wi-Fi mode, so USB commands get no reply | Resolved (procedure) | On power-up it tries Wi-Fi (fails), then shows the "Basic Transponder" menu with **WLAN Server** selected. In that mode every query returned −1, and the debug log showed the request `fe fe 02 20 fa` sent three times with zero bytes back. Selecting **USB UART** (UP, then OK) gives "connect test Atom:ok", after which all queries answer. Arm B powered on when the adapter was plugged in; no button press was reported. Procedure in environment_setup.md section 9 |
-| Arm B stops up to about 0.9° from its targets | Risk (sim-to-real) | Joint 6: 0.60° and 0.70° (2026-12-16). Joints 1 to 3: up to 0.88° (2026-12-26). At full reach 0.8° is about 4 mm at the flange (calculated). Single readings; possible causes are a servo deadband, backlash or reading before it settled (hypotheses). Measure repeatability (TODO P3) |
+| Arm B stops up to about 0.9° from its targets | Risk (sim-to-real) | Joint 6 always stops 0.59 to 0.62° short, in the direction of the movement (2026-12-28, 10° turns at speed 15). Joints 1 to 3: up to 0.88° (2026-12-26, single readings). The simulation uses a random miss that stays the same during a try, so it should be changed to depend on the direction |
 | The firmware's flange height and the URDF's differ by about 10 mm with the arm upright | Open | 420.3 against 410.6 mm; 6.2 mm total difference when folded (2026-12-26). Cause unknown. Resolve it before measuring real reach error |
 | Error information 2 on arm B | Resolved (explained) | It means joint 2 is past its limit. The arm had been folded to −141.76° (limit ±140°). The code stayed after the joint was back in range and blocked no move |
 | The stock reach task accepts a 5 cm error | Fact to account for | An episode ends in success within 0.05 m and 0.2 rad, so EXP-007's error stays near 0.047 m. The myCobot task needs a tighter tolerance |
@@ -217,16 +275,16 @@ are training metrics from one seed, not an evaluation.
 | The mount's strength over time is not tested | Risk | It held at full reach on 2026-12-26 with 8 pins. Check the pins, bolts and clamps before each session. Four 4.4 mm holes at ±22 mm are a possible screw fixing (untested) |
 | The mount needs four M3 × 25 mm bolts and four M3 nuts | Resolved (2026-12-26) | The user bolted the halves together; the bolt size used was not stated |
 | The arm could tip over when it reaches out | Mitigated (2026-12-26) | It is on the clamped mount. The user wants to avoid damaging arm B (2026-12-16) |
-| myCobot 280 servos: position control only, limited accuracy and command rate | Risk | Partly measured: one joint 6 move (row above). Command rate, latency and repeatability are still to be measured before designing the sim's control rate (TODO P3) |
+| myCobot 280 servos: position control only, limited accuracy and command rate | Risk | Partly measured (2026-12-28): answers take 13.0 ms (about 75 a second), and an order takes 140 to 225 ms to show. Still to measure: following 30 orders a second, and the other joints (TODO P3) |
 | Arm B's servos run at two voltages: joints 1–3 read 12.2–12.3 V, joints 4–6 read 7.4–7.6 V | Fact to account for | `get_servo_voltages`, 2026-12-16. The wrist servos are probably a lower-voltage type fed through a converter inside the arm (hypothesis). A replacement servo must match its joint's group |
-| Importing the myCobot URDF into Isaac Lab 3.0 | Risk (partly reduced) | Not run yet. The `importers` extra resolves on Windows in a dry run (9 packages, 2026-12-26) but is not installed. The mesh format and `package://` problems are avoided in the corrected copy |
-| D-012: a collision penalty can teach the policy to freeze; collision detection with Newton is untested | Risk | Plan in D-012: train with the box removed first, then add it, with a curriculum if needed |
+| Importing the myCobot URDF into Isaac Lab 3.0 | Resolved (2026-12-27) | The user ran it; command and result in environment_setup.md section 8 |
+| A touch in the game is calculated, not simulated | Fact to account for | The ring and track do not push each other in the simulator, and the check runs 30 times a second. Real contact is not modelled |
 | Isaac Lab 3.0 may not ship a Franka reach task with a Newton preset | Resolved (2026-12-18) | `Isaac-Reach-Franka` runs on Newton (EXP-002 to EXP-006) |
 | The Isaac Lab and Isaac Sim facts in the docs were fetched on 2026-10-29 | Resolved (2026-12-18) | Re-checked: 3.0.0 is still the newest release, and `release/3.0.0` has later bug fixes but no new tag. The website docs show `main`, which has moved past 3.0.0, so read the docs at the tag |
 | The official myCobot 280 M5 URDF has no masses, placeholder limits, a G Base mesh, and a wrong `Y_UP` tag on six of seven meshes | Resolved in the corrected copy (2026-12-26) | Fixes are listed in [assets/mycobot_280_m5/README.md](assets/mycobot_280_m5/README.md) |
-| The simulated masses, speed limit (3.14 rad/s) and torque limits (5 and 1.5 N·m) are estimates | Risk (sim-to-real) | No published speed or torque was found (2026-12-26). Replace them with measurements on arm B (TODO P3) |
-| Newton's own URDF reader ignores the velocity limit | Fact to account for | It loaded as 1,000,000 rad/s (2026-12-26). Set the limit in the Isaac Lab config, and check what the USD importer does |
-| 8 GB VRAM | Low risk so far | The Franka reach peaked at 792 MiB with 4096 environments (EXP-005, `nvidia-smi` samples one second apart). Measure again for the myCobot task. Isaac Sim's 16 GB minimum does not apply to the Newton-only install |
+| The simulated masses, speed limit (3.14 rad/s) and torque limits (5 and 1.5 N·m) are estimates | Risk (sim-to-real) | No published speed or torque was found (2026-12-26). Replace them with measurements on arm B (TODO P3). The ring and stick have no weight in the simulation |
+| Newton's own URDF reader ignores the velocity limit | Resolved for our use | It loaded as 1,000,000 rad/s (2026-12-26). The USD that Isaac Lab's importer writes keeps the limit (2026-12-27) |
+| 8 GB VRAM | Low risk so far | The Franka reach peaked at 792 MiB with 4096 environments (EXP-005, `nvidia-smi` samples one second apart). The game showed 3146 MiB in one sample during start-up, with SolidCraft open (EXP-010); its peak was not recorded. Isaac Sim's 16 GB minimum does not apply to the Newton-only install |
 | 31.7 GB RAM vs Isaac Sim's 32 GB minimum | Low risk | Applies only if Isaac Sim is added. Avoid other heavy apps during simulation |
 | The repo is in OneDrive and its path has spaces | Risk (mitigated) | Isaac Lab and its logs live at `C:\dev\IsaacLab` (D-006, Accepted). Project code that runs from this repo must write its logs outside OneDrive |
 | The original brief says "my PyTorch CUDA build suggests I have one", but the only PyTorch found is a CPU build | Resolved as a fact | An NVIDIA GPU exists (verified). Isaac Lab's uv setup installs its own CUDA PyTorch |
@@ -236,7 +294,7 @@ are training metrics from one seed, not an evaluation.
 
 ## 12. Checkpoints and experiment artifacts
 
-Seven run folders exist, outside Git (D-003); the audit on 2026-12-26 matched all of them to the experiment log. All can be
+Fifteen run folders exist, outside Git (D-003); the audit on 2026-12-28 matched all of them to the experiment log. All can be
 regenerated with the commands in their entries.
 
 - EXP-001: `C:\dev\IsaacLab\logs\rsl_rl\cartpole_direct\2026-12-18_19-44-22_exp001_smoke`. Console logs, VRAM samples and the
@@ -247,8 +305,16 @@ regenerated with the commands in their entries.
 - EXP-007 (`2026-12-26_18-36-07_exp007_full`, same folder) holds 21 checkpoints. `model_999.pt` is the project's first fully
   trained policy. Its `exported` subfolder holds `policy.pt` and `policy.onnx`, written at 18:56 on 2026-12-26, after training ended.
 
-The real-arm readings of 2026-12-16 are hardware checks, not experiments; they are recorded in environment_setup.md
-section 9 and the 2026-12-16 session log.
+- EXP-008: `C:\dev\IsaacLab\logs\rsl_rl\mycobot_ring_reach\2026-12-27_20-29-06_smoke`.
+- EXP-009 to EXP-015: in `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\`. The current policies are `model_399.pt` in
+  `2026-12-27_23-17-13_exp014_stricter` and `2026-12-27_23-56-36_exp015_errors_short`, each with its `score_validation_*.json` files.
+  EXP-011 saved no checkpoint.
+- The tracks and goals (`sim/random_tracks.npz`, `sim/ring_goals.npz`) are not in Git. `sim/make_tracks.py` and `sim/make_goals.py` make them
+  again with a fixed seed.
+- The imported robot is at `C:\dev\mycobot-usd`.
+
+The real-arm readings of 2026-12-16 and 2026-12-28 are hardware checks, not experiments; they are recorded in environment_setup.md
+section 9. The readings of the second delay test are in `hardware/mycobot/measurements/` (in the repository).
 
 ## 13. Unresolved design choices
 
@@ -257,15 +323,17 @@ section 9 and the 2026-12-16 session log.
   - D-006: install at `C:\dev\IsaacLab`.
   - D-008: the build order, with the stock Franka reach task as a one-time pipeline test.
   - D-009: Windows 11 first.
-  - D-012: the task, pointing a tip at a target around a box.
+  - D-012: the task, pointing a tip at a target around a box. Superseded by D-014 on 2026-12-27.
 - D-007 (the RL library, RSL-RL) and D-010 (real-arm power and mounting) are Accepted since 2026-12-26: the full Franka run trained,
   and the mount passed its slow reach test.
 - D-011 (Tentative): real-arm control from a separate Python 3.12 venv, `C:\dev\mycobot-venv`, with `pymycobot`.
-- D-013 (Tentative): the simulation model is a scripted, corrected copy of the official URDF. It becomes Accepted once it moves in Isaac Lab.
+- D-013 (Accepted 2026-12-27): the simulation model is a scripted, corrected copy of the official URDF.
+- D-014 (Accepted 2026-12-27): the buzz wire game. Its sizes are still Tentative.
+- D-015 (Accepted 2026-12-27): the experiment, training with against without real-arm errors. The error sizes are Tentative.
 - Open, not yet a decision:
-  - whether the reach task includes target orientation
-  - the reach metrics and success thresholds
-  - the research question (proposed: domain randomization and the sim-to-real gap)
+  - the final ring size and track shape, before anything is printed
+  - how many seeds and iterations the D-015 comparison gets, and a pass mark for the real arm
+  - how the policy should cope with the delay: only practise with it, or also be told its own recent orders
   - whether to use Weights & Biases in addition to TensorBoard
   - whether to move this repo out of OneDrive
 
@@ -273,15 +341,21 @@ section 9 and the 2026-12-16 session log.
 
 See [TODO.md](TODO.md) for details and verification criteria.
 
-1. **User, with the agent: import the corrected myCobot URDF (TODO P3).** The command is in
-   [docs/environment_setup.md](docs/environment_setup.md) section 8. Then check the USD and move each joint through its range.
-2. **Together:** define the metrics and thresholds for D-012, with a tolerance much tighter than the stock 5 cm (TODO P2).
-3. **User (CAD and hardware):** test-fit an M2 screw in a flange insert and design the pointer tip (D-012); add weights low on the
-   table; ask Elephant Robotics for a joint 3 servo for arm A, which stays unpowered.
-4. **With the user at arm B:** measure repeatability, command rate and delay (TODO P3).
-5. Optional: a measured evaluation of EXP-007 (TODO P2).
+1. **User at arm B, with the agent: test 3 (TODO P3).** Send joint 6 a slow wave with 30 orders a second, as the policy will, and measure how far
+   it lags behind. The agent writes the program first.
+2. **Agent:** put the measured delay and the direction-dependent miss into `sim/ring_task/arm_errors.py`.
+3. **User:** train both versions again, with several seeds, and score them on the validation tracks (D-015).
+4. **Together:** settle the ring and track sizes, then design and print them. Repeat the slow mount test in its new place.
+5. **Then:** the program that lets the policy move the real arm, slowly at first, with an automatic stop.
 
 ## 15. Last documented update
+
+- 2026-12-27 to 2026-12-28: catch-up, the buzz wire game and arm B's delay.
+  - The user imported the robot. The task changed to a buzz wire game (D-014), and the experiment was chosen (D-015).
+  - The agent wrote the scene, the game, the simulated errors, the checks and the scoring program. The user ran most tests and trainings.
+  - Eight runs were recorded (EXP-008 to EXP-015). Three were scored on the validation tracks: practice with errors gave 99.8% clean tries on arms
+    with errors, against 61.3% without.
+  - The user measured arm B's delay. It is longer than simulated, so both policies have to be trained again.
 
 - 2026-12-26 (second session): catch-up and the corrected myCobot URDF.
   - The agent built the corrected copy with a build script and a check script (D-013). The user has not run the import yet.

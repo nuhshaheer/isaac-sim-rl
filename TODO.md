@@ -1,12 +1,13 @@
 # TODO: isaac-sim-rl
 
-**Last updated:** 2026-12-26
+**Last updated:** 2026-12-28
 
 Prioritized task list. Keep it consistent with [PROJECT_STATUS.md](PROJECT_STATUS.md). `/wrap` updates it at the end of every session.
 Each task has a **Done when** line: the evidence that proves it is finished. Tasks marked **(user)** need the user's own action.
 
-The plan follows D-008 (2026-11-17): a 6-DOF arm, the user's myCobot 280, instead of legged locomotion. D-012
-(2026-12-18) sets the task: point a tip at a target while avoiding a box. **Rough effort estimate** (the agent's
+The plan follows D-008 (2026-11-17): a 6-DOF arm, the user's myCobot 280, instead of legged locomotion. D-014
+(2026-12-27) sets the task: a buzz wire game, carrying a ring along a track and back without touching it. D-015 sets the
+experiment: does training with real-arm errors reduce touches? **Rough effort estimate** (the agent's
 guess on 2026-11-17, not measured): about 50–110 hours of the user's time in total. The breakdown is in the
 [2026-11-17 session log](docs/sessions/2026-11-17-catchup-and-mycobot-arm-pivot.md).
 
@@ -16,7 +17,9 @@ The agent then records the result. The user wants to learn every step.
 
 ## P0: Housekeeping (user, a few minutes)
 
-Nothing open (2026-12-26).
+- [ ] **Move the four WhatsApp photos out of the repository root (user).** They are named `WhatsApp Image 2026-12-27 at 17.58.04*.jpeg`. Git does not
+  ignore them there. `hardware/mycobot/photos/` is ignored.
+  - Done when: `audit_project.sh` shows no ARTIFACTS warning.
 
 ## P0-hardware: Get the myCobot 280 ready (user; can run alongside P1 and P2)
 
@@ -26,22 +29,27 @@ the project's real arm. **Arm A** (the first) has a failed joint 3 servo and sta
 - [ ] **Add weights low on the table (user, optional).** It stands on carpet and shook very slightly on one move (2026-12-26). Do it
   before measuring accuracy.
   - Done when: the table does not visibly move during a slow full-reach route.
-- [ ] **Design and print an end-effector pointer tip (user).** A pointed tip on the joint 6 flange gives the reach task
-  a well-defined target point, and pointing it at a printed grid on the desk measures the real reach error (the
-  sim-to-real gap). The user does the CAD (2026-12-18). What the simulation needs from it:
-  - the mesh as STL or OBJ, with its units stated (URDFs use metres)
-  - the tip point's offset (x, y, z) from the centre of the flange face: this becomes the end-effector frame
-  - its printed mass (slicer estimate), well under the arm's 250 g payload
-  - a mounting with no play, since play becomes reach error. The flange has 4 brass threaded inserts around its rim and
-    a 3 × 3 grid of Technic holes (environment_setup.md section 9). The inserts' holes measure about 1.8 mm across
-    (the user's calipers, 2026-12-18), and the user thinks they take M2 screws. That reading falls between the inner
-    thread diameters of M2 (about 1.6 mm) and M2.5 (about 2.0 mm) (inference). **Test-fit an M2 screw first and do not
-    force it**; if it does not bite, try M2.5. Also measure the insert circle: centre to centre across two opposite inserts.
-  - Suggestion: put the tip point on joint 6's axis (the centre of the flange), so turning joint 6 does not move it.
-    Then the reach policy can leave joint 6 fixed.
-  - Save the design in `cad/tip/` ([cad/README.md](cad/README.md)).
-  - Done when: the tip is printed and fitted, and its STL, units, mass, tip offset and screw size are recorded in
-    environment_setup.md section 9.
+- [ ] **Repeat the slow mount test in the mount's new place (user, at arm B).** The user said on 2026-12-27 that it now sits in the middle of
+  the table's longer side. The test of 2026-12-26 was on the short side. The game needs 45 degrees to each side; the old route turned only
+  25 degrees to the right.
+  - Also measure from the clamped table edge to the arm's centre. `sim/arm_model.py` uses 55 mm, which is calculated.
+  - Done when: `mount_reach_test.py` has run there, and the result and the distance are in environment_setup.md section 9.
+- [ ] **Settle the ring and track sizes, then design and print them (user; the agent helps if asked).** They replace the pointer tip (D-014). Decide
+  the ring size only after the policies are trained with the measured delay. The simulation uses (`sim/buzz_track.py`):
+  - ring: 50 mm wide inside, made of 4 mm rod; its centre 80 mm from the model's `flange` frame, on an 8 mm stick. That
+    frame is about 1.7 mm inside the flange's outermost face, so measure 78.3 mm from the face
+  - track: a 6 mm rod on two 10 mm posts, on average 200 mm from the arm's centre and 110 mm above the table
+  - The holder must have no play on the flange, which has 4 brass threaded inserts around its rim and a 3 × 3 grid of Technic
+    holes (environment_setup.md section 9). The inserts' holes measure about 1.8 mm across (the user's calipers, 2026-12-18), and the
+    user thinks they take M2 screws. That reading falls between the inner thread diameters of M2 (about 1.6 mm) and M2.5 (about 2.0 mm)
+    (inference). **Test-fit an M2 screw first and do not force it**; if it does not bite, try M2.5. Also measure the insert
+    circle: centre to centre across two opposite inserts.
+  - Both need a conductor and a wire to the Arduino. Weigh the printed ring and stick: the simulation gives them no weight yet.
+  - Save the designs in `cad/ring/` and `cad/track/` ([cad/README.md](cad/README.md)).
+  - Done when: both are printed and fitted, and their sizes, mass and screw size are recorded in environment_setup.md section 9.
+- [ ] **Test the touch counter with the real ring and track (user).** `hardware/buzz_wire/buzz_wire.ino` counted 5 of 5 taps of loose wires
+  (2026-12-27).
+  - Done when: a long hold and a scrape along the track are counted sensibly, and the result is in training_protocol.md section 17.
 - [ ] **Get a joint 3 servo for arm A and fit it (user).** Contact Elephant Robotics support with the photos of the
   burst capacitor and arm A's serial number, and ask for a **joint 3** servo for the **280 M5** (whether they sell
   spares is untested here). On arm B, joints 1–3 run at about 12 V and joints 4–6 at about 7.5 V, so the two groups
@@ -74,54 +82,48 @@ The user runs these; the agent walks them through each command and its output.
 - [ ] **Measure the trained Franka policy (user, optional).** The user watched it on 2026-12-26 (EXP-007); no evaluation numbers
   exist. Find out first how `play` can report success and error with fixed seeds and episodes.
   - Done when: the EXP-007 entry has an evaluation command, its conditions and the metrics with their source.
-- [ ] **Define the evaluation metrics and success thresholds for D-012** (reach error and collision rate) before the
-  first myCobot evaluation. The stock task accepts 5 cm, which is far too loose for pointing (EXP-007).
-  - Done when: training_protocol.md section 12 is no longer Tentative.
 
-## P3: myCobot 280 environment and real arm (build steps 3 and 4)
+## P3: The buzz wire game and the real arm (build steps 3 and 4)
 
-- [ ] **Import the corrected myCobot 280 URDF into Isaac Lab 3.0 (user, walked through by the agent).** This is the first task for the
-  next session. The corrected copy is built and checked: [assets/mycobot_280_m5/](assets/mycobot_280_m5/README.md) (D-013).
-  - Next: close TensorBoard, then run the `convert_urdf.py` command in environment_setup.md section 8. The arm should stand upright with
-    all seven parts connected.
-  - Then (agent): check masses, limits and collision shapes in the USD, and write a script that moves each joint through its range.
-  - Later: add the pointer tip as one fixed link. The desk mount does not go in the URDF: in
-    simulation the base is fixed to the world.
-  - **Found and read (2026-12-18):** `mycobot_description/urdf/mycobot_280_m5/mycobot_280_m5.urdf` in
-    `elephantrobotics/mycobot_ros2` (branch `humble`, commit `98fe056bdb9c`). Its problems were fixed in the corrected copy on 2026-12-26.
-  - Check each joint's zero and direction against arm B with small moves. Partly done (2026-12-26): joint 1 and joint 2 turn as the
-    URDF says, and the flange positions agree within 10 mm. Find out why the upright height differs by about 10 mm.
-  - Done when: the arm loads in simulation, its joints move within their limits, and the import steps are recorded.
-- [ ] **Scaffold the custom task package in this repo.** Check whether Isaac Lab 3.0 still provides an external-project
-  template, and decide where its logs go (not OneDrive).
-  - Done when: the task registers, a smoke test runs, and the result is recorded.
-- [ ] **Write the pointing-around-a-box environment and reward (D-012), train and evaluate in simulation.** Same
-  evidence standard as P2.
-  - Include a switch that removes the box, and train with it removed first, as a pipeline check.
-  - The desk mount raises the arm by 32 mm, so in the arm's base frame the desk is at z = −0.032 m (from the mount design;
-    not measured on the assembled mount yet). Place the desk and the box accordingly.
-  - The target's and the box's positions and the box's size are in the observation, randomized every episode.
-  - Evaluation reports a collision rate as well as the reach error.
-  - Done when: an EXP entry has status `evaluated`, with both metrics for the box-removed and box-present settings.
-- [ ] **Replace the model's estimated masses, speed and torque limits with measured or better-sourced values.**
+- [ ] **Test 3: how far does arm B lag behind a stream of orders? (user at arm B, with the agent).** This is the first task for the next session. The delay
+  tests of 2026-12-28 used single orders from standing still. A policy sends 30 orders a second.
+  - First (agent): write a script that sends joint 6 a slow, small wave with 30 orders a second, reads the angle with a short wait of its
+    own instead of `pymycobot`'s 215 ms, saves every reading, and stops the arm when readings stay away. Test it on a pretend arm.
+  - Then (user): run it, with one hand near the power switch.
+  - Look out for lost orders and for silences like the 3.0 s one of 2026-12-28.
+  - Done when: the lag, the share of lost questions and the command used are in environment_setup.md section 9, and the readings are in
+    `hardware/mycobot/measurements/`.
+- [ ] **Put the measured errors into the simulation (agent).** In `sim/ring_task/arm_errors.py`:
+  - the delay: 140 to 225 ms (4 to 7 decisions) for single orders, or what test 3 finds; now 0 to 2 decisions
+  - the miss: joint 6 always stops about 0.6 degrees short in the direction of the movement; now a random miss that stays the same during a try
+  - Consider telling the policy its own last few orders, so that it can allow for the delay.
+  - Done when: the new sizes name their source in training_protocol.md section 3, and `check_track_game.py` passes with a check of the
+    longer delay.
+- [ ] **Train both versions again and score them (user; D-015).** Same code, tracks, seeds and iterations for `MyCobot-Buzz-Wire` and
+  `MyCobot-Buzz-Wire-Errors`, with at least 3 seeds each. Start with one short run of 400 iterations to see whether it learns with the longer delay.
+  - Commit the code first, so that all runs share a clean revision.
+  - Done when: EXP entries with status `evaluated` give clean tries with and without errors for every seed, on the validation tracks.
+- [ ] **Look at the weak spots of the current policies (agent).** EXP-014 touches on validation tracks 7 and 24 in every try; the ring is not kept
+  square; the arm's own parts are not checked against the track during training.
+  - Done when: each is fixed, or has a reason in training_protocol.md for leaving it.
+- [ ] **Replace the model's estimated masses, speed, torque limits and motor strength with measured or better-sourced values.** The motors use the
+  importer's defaults. Add the weight of the ring and stick.
   - Done when: each value in `build_urdf.py` or the Isaac Lab config names its source, or is covered by a randomization range.
-- [ ] **Measure the real arm from Python** (arm B, `pymycobot` 4.0.8 in `C:\dev\mycobot-venv`, D-011): the command
-  rate it accepts, the delay between command and motion, and how repeatably it reaches the same position. Reading the
-  state and moving joint 6 already work (2026-12-16, training_protocol.md section 17). Slow moves in front of the arm
-  are allowed since the mount test (environment_setup.md section 9).
-  - First, optional: repeat the joint 6 move of `hardware/mycobot/nudge_j6.py` five times,
-    with the user present, and report the mean and spread of the error. One move stopped 0.60° and 0.70° short.
-  - Done when: the measurements and the commands used are in training_protocol.md section 17.
-- [ ] **Run a simulation-trained policy on the real arm**, slowly, inside safe joint and workspace limits.
-  - Done when: an EXP entry records the real-arm test with its conditions and measured reach error.
+- [ ] **Measure the rest of the real arm** (arm B, `pymycobot` 4.0.8 in `C:\dev\mycobot-venv`, D-011). Joint 6 is partly measured (2026-12-28).
+  Still open: the delay and miss of joints 1 to 5, the noise of the readings, and the 10 mm height difference between the firmware
+  and the model. The slow moves in front of the arm are allowed since the mount test, once it is repeated in the new place.
+  - Done when: the measurements and the commands used are in environment_setup.md section 9.
+- [ ] **Write the program that lets a policy move the real arm (agent), then run it slowly (user at the arm).** Inside safe joint and
+  workspace limits, with an automatic stop when readings stay away, and first without the track.
+  - Done when: an EXP entry records the real-arm test with its conditions.
 
 ## P4: Research question (build step 5)
 
-- [ ] **Confirm the question and write the experiment design before running anything.** Proposed (D-008): does domain
-  randomization reduce the sim-to-real gap, measured as reach error on the real arm? The fallback, if the hardware is not
-  ready: a simulation-only reward-shaping or sample-efficiency study. The design needs a hypothesis, conditions, seeds per
-  condition, a metric and a stopping rule.
-  - Done when: a design section exists in [docs/experiment_log.md](docs/experiment_log.md) and a decision entry exists.
+- [ ] **Finish the experiment design for D-015.** The question is decided: does training with real-arm errors reduce touches? Still to fix before the
+  final runs: the hypothesis, the number of seeds and iterations, how many real-arm tries per policy, and a stopping rule.
+  - Done when: a design section exists in [docs/experiment_log.md](docs/experiment_log.md), and D-015 points to it.
+- [ ] **Score the final policies once on the 100 test tracks (user).** Only at the very end: `--track_set test` in `sim/score_track_game.py`.
+  - Done when: the numbers are in the experiment log, and nothing is chosen by them.
 - [ ] **Run, analyze and write up the measured finding.**
 
 ## Backlog / later
@@ -142,12 +144,11 @@ The user runs these; the agent walks them through each command and its output.
     - In simulation the fingers would need joints tied to joint 6 by the gear ratio (mimic joints; support in
       Isaac Lab 3.0 is untested here).
     - Grasping is much harder RL than reaching (contacts and objects), so it comes after the reach task works on the real arm.
-- [ ] Optional: use the user's **Arduino Mega 2560** (stated 2026-12-18). It is not needed for D-012's task. Real-arm
-  collisions with the box will be counted by eye (the user, 2026-12-18), so a contact sensor is not planned. Possible use:
-  - driving a separate hobby servo for a future gripper, so that joint 6 keeps its wrist rotation (power the servo
-    from its own supply, not the Arduino's 5 V pin)
+- [ ] Optional: a hobby servo for a future gripper, driven by the user's **Arduino Mega 2560**, so that joint 6 keeps its wrist rotation. The user has
+  an SM-S2309S servo. Power it from its own supply, not the Arduino's 5 V pin. The Mega is now the game's touch counter (D-014).
   - Do not wire it to the arm's M5Stack bus header (SCK, MI, MO, SCL, SDA, G, 3V3, 5V): the Mega's pins are 5 V
     logic, and M5Stack (ESP32) pins are 3.3 V and not 5 V tolerant (general knowledge, untested here).
+- [ ] Optional: a full training of the warm-up task `MyCobot-Ring-Reach` (only smoke-tested, EXP-008). The game learned without it.
 - [ ] Optional: sim-to-real on the mecanum robot (Project 1). Building a physical legged robot (the brief's original
   Phase 2) is dropped under D-008.
 
@@ -224,3 +225,17 @@ The user runs these; the agent walks them through each command and its output.
 - [x] 2026-12-26: **trained the Franka reach once in full (user), EXP-007.** 1000 of 1000 iterations; the curves and checkpoint paths
   are in docs/experiment_log.md.
 - [x] 2026-12-26: **watched the trained Franka policy with `play` (user).** Evidence: the user's statement, in EXP-007.
+- [x] 2026-12-26: **the URDF session committed (`a87871b`) and pushed by the user.** Evidence: `git_sync.sh` on 2026-12-28 reported ahead 0 and behind 0.
+- [x] 2026-12-27: **imported the corrected myCobot URDF and moved every joint in simulation (user).** Evidence: the import and joint range results in
+  environment_setup.md section 8. The 10 mm height difference is still open (P3).
+- [x] 2026-12-27: **changed the task to a buzz wire game (user), D-014.** The box environment and the pointer tip are dropped.
+- [x] 2026-12-27: **scaffolded our own task package, `sim/ring_task/` (agent).** The tasks register with `--external_callback ring_task.register`, and logs go to
+  `C:\dev\IsaacLab\logs`. Evidence: the smoke tests EXP-008 and EXP-009, run by the user.
+- [x] 2026-12-27: **wrote the game and its reward, trained and evaluated it in simulation.** Evidence: EXP-010, status `evaluated`.
+- [x] 2026-12-27: **defined the evaluation metric:** the share of tries without a touch on 100 validation tracks (training_protocol.md section 12). A pass
+  mark for the real arm is part of the D-015 design (P4).
+- [x] 2026-12-27: **chose the experiment (user), D-015,** and added simulated real-arm errors.
+- [x] 2026-12-28: **first comparison with and without practice on errors (user), EXP-014 and EXP-015.** 61.3% against 99.8% clean tries on arms with errors, with
+  a delay that turned out to be too short.
+- [x] 2026-12-28: **measured arm B's reading speed and its delay for single orders (user).** 13.0 ms per answer; 140 to 225 ms from order to visible movement.
+  Evidence: environment_setup.md section 9 and `hardware/mycobot/measurements/delay_test_2026-12-28_00-42-20.csv`.

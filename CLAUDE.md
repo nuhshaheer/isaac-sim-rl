@@ -3,15 +3,15 @@
 ## What this project is
 
 Reinforcement learning for a 6-DOF robot arm in NVIDIA Isaac Lab (Isaac Sim ecosystem). The goal is to learn RL and
-Isaac Lab by owning an RL training loop end to end. The robot is the user's Elephant Robotics myCobot 280, learning to
-point a 3D-printed tip at a target position while avoiding a box. The positions are given as numbers, with no camera
-(D-012). This replaced the original legged-locomotion plan on 2026-11-17 (D-008). The plan is:
+Isaac Lab by owning an RL training loop end to end. The robot is the user's Elephant Robotics myCobot 280, learning to play
+a buzz wire game: carry a ring along a 3D-printed track and back without touching it. The track is given as numbers, with
+no camera (D-014, which replaced pointing around a box, D-012). This replaced the original legged-locomotion plan on
+2026-11-17 (D-008). The plan is:
 
 1. Check the pipeline once on a stock arm task (Isaac Lab's `Isaac-Reach-Franka`).
 2. Train on a myCobot 280 environment and reward function written in this repo.
 3. Run the policy on the real arm.
-4. Run one controlled experiment, such as a domain-randomization ablation (proposed: does it reduce the sim-to-real
-   gap?), a reward-shaping study or a sample-efficiency study.
+4. Run one controlled experiment (D-015): does training with simulated real-arm errors reduce touches?
 
 The deliverable is a trained policy plus a measured finding about how it was trained.
 The full brief is in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
@@ -124,11 +124,21 @@ The GPU is an RTX 5070 Laptop GPU with 8 GB VRAM. That is below Isaac Sim's docu
 
 ## Coding conventions
 
-The project code so far is the robot model in `assets/mycobot_280_m5/` (generated: edit `build_urdf.py`, then run it and
-`check_urdf.py`; D-013) and `hardware/mycobot/`: real-arm scripts that use `pymycobot` from the venv
-`C:\dev\mycobot-venv` (D-011). Never send a motion command to the real arm without the user's go-ahead in the current
-session: the user must be at the arm. Its desk mount is tested only for slow moves in front of the arm (D-010). For the RL code still to come:
+The project code:
 
+- `assets/mycobot_280_m5/`: the robot model (generated: edit `build_urdf.py`, then run it and `check_urdf.py`; D-013).
+- `sim/`: the buzz wire game. The Isaac Lab tasks are in `sim/ring_task/`. After changing them, run `sim/check_ring_task.py` and
+  `sim/check_track_game.py` with Isaac Lab's Python (no physics, under a minute). Training needs `PYTHONPATH` set to `sim` and
+  `--external_callback ring_task.register` (training_protocol.md section 3).
+- `hardware/mycobot/`: real-arm scripts that use `pymycobot` from the venv `C:\dev\mycobot-venv` (D-011). Never send a motion
+  command to the real arm without the user's go-ahead in the current session: the user must be at the arm. Its desk mount is
+  tested only for slow moves in front of the arm (D-010).
+- `hardware/buzz_wire/`: the Arduino touch counter.
+
+Conventions:
+
+- Document all code so that a layman can follow it (the user, 2026-12-27): start each file with what it does, why and how to
+  run it, and give every function a plain-language docstring.
 - Target Isaac Lab 3.0 and Python 3.12. Follow Isaac Lab's own config-class and task-registration patterns, and match
   the style of surrounding code.
 - Keep project code, such as the custom task and its reward terms, in this repository. Isaac Lab itself stays in its own

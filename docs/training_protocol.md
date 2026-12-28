@@ -1,8 +1,8 @@
 # Training and Evaluation Protocol
 
-**Status (2026-12-26): the stock pipeline trains; no project task exists yet.** Isaac Lab's Cartpole and Franka reach tasks
-have run on this machine, including one full Franka run (EXP-007). No measured evaluation has been done. Since 2026-11-17 the
-project's robot is the user's myCobot 280 (D-008), and its task is pointing around a box (D-012).
+**Status (2026-12-28): this repo's own task, a buzz wire game (D-014), trains and has been evaluated in simulation** (EXP-010, EXP-014,
+EXP-015). No policy has run on the real arm. The robot is the user's myCobot 280 (D-008). Isaac Lab's Cartpole and Franka reach tasks
+were used to check the pipeline (EXP-001 to EXP-007); the sections about the Franka reach are kept as a reference.
 Each section is labeled **Planned** (the intended procedure, from Isaac Lab documentation or standard practice) or
 **Verified** (run and recorded). When a step is exercised, replace the plan with what actually worked, and cite the
 experiment ID.
@@ -12,16 +12,16 @@ experiment ID.
 | Component | Status |
 |---|---|
 | Simulator / Isaac Lab install | **Verified** (EXP-001; [environment_setup.md](environment_setup.md)) |
-| Task / environment | Stock Franka reach: **Trained in full** (EXP-007). The myCobot pointing task (D-012): Planned |
-| Real robot | **Verified (connection and slow moves in front of the arm):** arm B, a myCobot 280 M5, is on its desk mount and is driven over USB with `pymycobot` (2026-12-26, section 17). Arm A has a failed joint 3 servo |
-| Training entry point | **Verified**, up to a full 1000-iteration run (EXP-007; section 2) |
-| Evaluation entry point | `play` is **Verified** for watching a policy (EXP-007). Measured evaluation: Planned |
-| Project code in this repo | Real-arm helper scripts in `hardware/mycobot/`: `read_arm_state.py` (read-only), `nudge_j6.py` (joint 6 first-motion test) and `mount_reach_test.py` (slow full-reach test and fold). The corrected robot model with its build and check scripts, in `assets/mycobot_280_m5/` (not imported yet). No RL code |
+| Task / environment | The buzz wire game, `MyCobot-Buzz-Wire` and `MyCobot-Buzz-Wire-Errors` (D-014, D-015): **Verified**, trained and scored in simulation (section 3). Stock Franka reach: trained in full (EXP-007) |
+| Real robot | **Verified (connection, slow moves in front of the arm, delay of single orders):** arm B, a myCobot 280 M5, is on its desk mount and is driven over USB with `pymycobot` (section 17). Arm A has a failed joint 3 servo |
+| Training entry point | **Verified**, up to 1500 iterations with 4096 environments (EXP-010, EXP-012; section 2) |
+| Evaluation entry point | **Verified:** `sim/score_track_game.py` measures (section 12), `play` is for watching |
+| Project code in this repo | `sim/`: the tasks in `sim/ring_task/`, the track design, two checks without physics and the scoring program. `hardware/mycobot/`: scripts for the real arm. `hardware/buzz_wire/`: the touch counter for the Arduino. `assets/mycobot_280_m5/`: the robot model with its build and check scripts |
 
 ## 2. Entry points (Verified)
 
-Run from the Isaac Lab checkout (`C:\dev\IsaacLab`, per D-006). `train` is Verified (EXP-001 to EXP-007), and so
-is `play` (EXP-007):
+Run from the Isaac Lab checkout (`C:\dev\IsaacLab`, per D-006). `train` is Verified (EXP-001 to EXP-015), and so
+is `play` (EXP-007, EXP-010). Our own tasks also need `PYTHONPATH` and `--external_callback` (section 3):
 
 ```powershell
 # train
@@ -75,6 +75,80 @@ This is the template for the myCobot task. Sources, in `C:\dev\IsaacLab` at `0e0
 - **Actions, 7 numbers:** joint-position targets, equal to the default pose plus 0.5 × the action (the `joint_pos` preset).
 - **Reset:** each arm joint starts within ±0.1 rad of its default, with zero velocity.
 
+### Warm-up task, `MyCobot-Ring-Reach` (smoke-tested in EXP-008; no full training)
+
+The first step of D-014: bring the ring to a random place and tilt, with no track. The code is in `sim/ring_task/`.
+
+- **Goals:** 4000 practice and 500 test goals around the planned track, all reachable, made by `sim/make_goals.py`. The file
+  `sim/ring_goals.npz` is not in Git; a fixed seed makes the same list again.
+- **Observations, 24 numbers:** joint angles, joint speeds, the ring's remaining movement and turn, and the last action (6 each). No noise yet.
+- **Actions, 6 numbers:** each changes a joint's target by at most 0.05 rad, 30 times a second, so targets move at most 86 degrees/s.
+- **One try:** 4 s, from a random safe pose. It does not end early, so the ring must be held at the goal.
+- **Success:** within 5 mm and 5 degrees at the end of the try. This is logged as `Metrics/ring_goal/at_goal`.
+- **Reward weights:** distance -2.0 per metre; near +1.0 (`1 - tanh(distance / 0.02)`); tilt -0.3 per radian; at_goal +1.0;
+  too_low -2.0; jerky -0.01; effort -0.01.
+- **Checks (2026-12-27, CPU, 16 arms, no physics steps):** `sim/check_ring_task.py`, 0 failures. The training command's settings also
+  load and save.
+- **Known gaps:** the arm's parts can pass through each other while moving, the ring has no weight, and the motors are not matched to arm B.
+
+Run from `C:\dev\IsaacLab`, after setting `$env:PYTHONPATH` to this repo's `sim` folder. Do not add `physics=`; the task has one setting:
+
+```powershell
+uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Ring-Reach --num_envs 64 --max_iterations 10 --seed 42 --run_name smoke
+```
+
+### The game, `MyCobot-Buzz-Wire` (trained and scored on the validation tracks: EXP-010)
+
+Carry the ring along a random track to one end and back again, without touching (D-014). Settings: `sim/ring_task/track_cfg.py`; code:
+`track_parts.py`; tracks: `sim/make_tracks.py` (fixed seed, output not in Git).
+
+- **Tracks:** 600 for training, 100 for validation (comparing checkpoints and settings) and 100 for testing (the final score, once).
+  Pick a set with `env.commands.track.track_set=validation`. Compare by touches and trips, not by reward, which changes with the weights.
+  Average distance 185 to 210 mm, height 100 to 125 mm, 32 to 48 degrees to each
+  side, 1 to 3 waves of up to 25 mm sideways and 20 mm up and down; about 15% are plain arcs. The arm can follow all of them (kinematics).
+- **Observations, 36 numbers:** joint angles (6), joint speeds (6), the track as seen from the ring at 0, 15, 30, 45 and 60 mm ahead (15),
+  the direction to go in (3) and the last action (6). No noise yet. **Actions:** as in the warm-up.
+- **One try:** up to 20 s, from a random place and direction on a random track. It ends at once on a touch. The ring turns around 35 mm
+  from each end.
+- **Touch:** calculated from the distance between ring and track or post, 30 times a second. The simulator does not collide them.
+- **Reward weights** (per second): forward +2.0 (full at 40 mm/s), too_fast -0.5 for every 40 mm/s above that, off_centre -1.0, not_square -0.5, leaning -0.2, jerky -0.01, effort -0.005.
+  One-off points: reaching an end +1, a touch -5. EXP-009 used +3 for an end and no too_fast; that made rushing pay
+  (found by calculation, not seen in a trained policy).
+- **Logged:** `Metrics/track/trips` (ends reached per try), `touched` (share of tries ending in a touch), `smallest_gap_mm`.
+- **Checks (2026-12-27, CPU, no physics steps):** `sim/check_track_game.py`, 0 failures. All 100 test tracks were followed there and back by
+  hand-set poses with no touch and a smallest gap of 10.5 mm. The 100 validation tracks: the same, 10.6 mm.
+- **Known gaps:** as in the warm-up. The arm's own parts are not checked against the track during training.
+
+```powershell
+uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire --num_envs 64 --max_iterations 10 --seed 42 --run_name smoke --viz newton_gl
+```
+
+### The game with real-arm errors, `MyCobot-Buzz-Wire-Errors` (short run scored on the validation tracks: EXP-015)
+
+The same game with random errors per try (`sim/ring_task/arm_errors.py`; D-015). The policy sees only the arm's own readings and the planned
+track; the referee uses the true positions. Reaching an end is decided from the arm's readings, as it must be on the real arm.
+
+| Error, per try | Size | Source |
+|---|---|---|
+| Motor offset, per joint | up to 0.9 degrees | measured on arm B |
+| Reading offset, per joint | up to 0.5 degrees | guess |
+| Reading noise, every reading | up to 0.1 degrees | guess |
+| Delay of the readings | 0 to 2 decisions (0 to 67 ms) | guess; **too short** for arm B: 140 to 225 ms from order to visible movement, 4 to 7 decisions (2026-12-28, environment_setup.md section 9) |
+| Motor stiffness / damping, per joint | 0.3 to 1.2 / 0.7 to 3.0 times the default | guess |
+| Track shifted in x and y / in z / turned | up to 3 mm / 2 mm / 1 degree | guess |
+
+**Changed for both versions after EXP-010:** joint speeds now come from the last two readings instead of the simulator. The penalties `too_fast`
+and `not_square` start at -0.5 and move to -2.0 between iterations 150 and 300 (`StricterCfg`). With -2.0 from the start the arm did not learn
+the game (EXP-012); with the gradual change it did (EXP-014). EXP-010's own settings are in its `params/env.yaml`.
+
+**The start of a try with errors:** the small steps go on from the angles the arm was *sent* to, not from the angles it reports. Before this was
+fixed (2026-12-27), an order to stand still moved the ring by up to 8.6 mm, because the motors' miss counted twice (calculated, 4000 arms).
+
+**Known gap:** the weakest motors (0.3 times the default) also sag under the arm's weight, by roughly 1.2 degrees (estimated from the follow-track
+test). Together with the motor offset that is more than was measured on arm B. The arm sees it in its readings. To be replaced by measurements.
+
+`check_track_game.py`: 0 failures, 44 checks (no physics steps).
+
 ## 4. Rewards and terminations (stock Franka reach; same sources as section 3)
 
 | Reward term | Weight | Meaning |
@@ -123,18 +197,20 @@ When a reward is changed in this project's own task, record the old and new valu
 - **Measured full run (EXP-007):** about 18.5 minutes (1110 s between the first and last logged iterations), at a mean of 93,934
   steps/s. That is slower than the estimate; the cause is not known.
 - With the viewer open (`--viz newton_gl`, 16 of 1024 environments drawn), speed was 21,772 steps/s (EXP-006).
+- **The game** with 4096 environments: 171,960 steps/s in EXP-010 and 104,924 in EXP-012 (mean of the last 50 iterations). 1500 iterations took
+  874 and 1435 s; 400 iterations took 389 to 448 s (EXP-013 to EXP-015). Whole-GPU VRAM was 3146 MiB in one sample during start-up, with
+  SolidCraft open (EXP-010); the peak was not recorded.
 
 ## 6. Simulation timestep and control frequency (stock Franka reach)
 
 Physics step 1/120 s and decimation 4 (EXP-005 `params/env.yaml`), so the policy acts 30 times a second and a 12 s episode
-is 360 steps. The myCobot's rate must come from the real-arm measurements in section 17.
+is 360 steps. The game uses the same rate (EXP-015 `params/env.yaml`). Whether arm B can follow 30 orders a second is not measured yet (TODO P3).
 
-## 7. Randomization and domain randomization (Planned)
+## 7. Randomization and domain randomization (first version used in EXP-015)
 
-Record the randomized quantities and their ranges (for example joint friction and damping, link masses, actuator gains,
-action delay, observation noise and initial state) from the task config. The proposed research question (D-008) is
-whether domain randomization reduces the sim-to-real gap on the real arm, so these values matter. Base the ranges on the
-real-arm measurements in section 17, not on guesses.
+The randomized errors and their sizes are in section 3 ("The game with real-arm errors"). The experiment, D-015, asks whether training with them
+reduces touches. Most sizes are guesses, and the delay is known to be too short. Base the sizes on measurements of arm B (section 17), and
+record a change here and in the experiment entry.
 
 ## 8. Seed management
 
@@ -169,22 +245,26 @@ real-arm measurements in section 17, not on guesses.
 - `play` exports the policy to `exported/policy.pt` and `exported/policy.onnx` in the run folder (seen in EXP-007).
 - If a policy is exported for deployment (for example JIT or ONNX), record the export command and output path.
 
-## 12. Evaluation protocol (Tentative; finalize before the first real evaluation)
+## 12. Evaluation protocol (Verified in simulation; the real-arm part is Planned)
 
-- Evaluation is separate from training metrics. Training-time reward curves are **training metrics**, and are never
-  reported as evaluation results.
-- The procedure:
-  1. Use a fixed checkpoint (record its path).
-  2. Use a fixed set of evaluation seeds.
-  3. Use deterministic actions (the policy mean).
-  4. Run a fixed number of episodes, and record the command conditions (the range of target positions).
-- Candidate metrics for reaching: the end-effector position error at the end of each episode (and orientation error, if
-  the task includes it), the fraction of episodes that end within a tolerance, the time to reach the target, and the mean
-  return. Report the mean and spread across seeds.
-- On the real arm, use a fixed list of target positions inside a safe workspace, and measure the reached position the
-  same way for every condition. Record how the position was measured, for example from the arm's own reported joint angles.
-- Videos are qualitative evidence only.
-- The metric definitions and success thresholds are **Open** until the stock task is confirmed (TODO P2).
+- Evaluation is separate from training metrics. Training-time curves are **training metrics**, and are never reported as evaluation results.
+- **In simulation** (EXP-010, EXP-014, EXP-015): `sim/score_track_game.py` lets a frozen policy play 100 validation tracks, 10 tries each, 20 s per try,
+  with its best action (no random trying-out) and seed 0. It writes `score_<set>_[errors1_]<checkpoint>.json` beside the policy:
+
+  ```powershell
+  cd C:\dev\IsaacLab
+  $env:PYTHONPATH = "C:\Users\nuhbm\OneDrive\Desktop\nuhs projects\3 - RL in Isaac Lab\sim"
+  uv run --locked python "C:\Users\nuhbm\OneDrive\Desktop\nuhs projects\3 - RL in Isaac Lab\sim\score_track_game.py" <model.pt> <another model.pt> --errors 1
+  ```
+- **Main metric:** clean tries, the share of tries without any touch. Also: there and back, trips, speed (about 40 mm/s is wanted), median smallest
+  gap, fastest joint, and tracks with arm hits (a sample of poses, not a complete check).
+- **Always score twice:** with `--errors 0` and with `--errors 1`.
+- **Track sets:** validation tracks for every choice. The 100 test tracks are used once, at the very end (`--track_set test`).
+- **Only compare policies scored by the same code.** When the meaning of an observation changes, older policies cannot be scored any more. The program
+  refuses policies from before the change of 2026-12-27.
+- **On the real arm (Planned):** count touches with the Arduino over a fixed number of tries, on the same printed track for every policy. The pass
+  mark and the number of tries are open (TODO P4).
+- Videos and `play` are qualitative evidence only.
 
 ## 13. Logging and visualization
 
@@ -211,8 +291,10 @@ produced a run folder, also record it in the experiment log.
 
 ## 16. Known limitations
 
-- None measured yet. The expected limitations are the VRAM ceiling (section 5) and the myCobot 280's hobby-grade servos
-  (section 17). The sim-to-real gap is now in scope: measuring it is the proposed research question (D-008).
+- The simulated delay is shorter than arm B's, so the scores do not hold for the real arm yet (sections 3 and 17).
+- Each policy so far comes from one seed. Same-seed runs also differ (section 8).
+- Touches are calculated from distances 30 times a second; ring and track do not push each other. The arm's own parts are not checked during training.
+- The motors, masses and limits of the simulated arm are estimates or defaults (PROJECT_STATUS.md section 11).
 
 ## 17. Real-arm protocol: myCobot 280 (partly Verified on arm B)
 
@@ -243,7 +325,15 @@ that servo (PROJECT_STATUS section 11, [environment_setup.md](environment_setup.
     The other five joints read exactly the same before and after. The user saw the flange turn both ways. One trial
     only: this is not yet a repeatability measurement. The arm stopped short in the direction of travel both times;
     a deadband, backlash or reading before it settled are possible causes (hypotheses).
-  - Not measured yet: the command rate, the command-to-motion delay, and repeatability.
+  - **Delay (2026-12-28, `read_speed_test.py` and `delay_test.py`, run by the user):** an answer takes 13.0 ms (median). From an order to the first
+    visible movement of joint 6: median 146 ms, 140 to 225 ms (18 turns). It then stops 0.59 to 0.62° short, in the direction of the
+    movement. In 13 of 20 turns a question right after an order got no answer, and once the arm was silent for 3.0 s. Details
+    are in environment_setup.md section 9.
+  - Not measured yet: following a stream of 30 orders a second, and the delay of joints 1 to 5.
+- **Touch counter for the buzz wire game (D-014; bench test only, 2026-12-27):** `hardware/buzz_wire/buzz_wire.ino` on the user's
+  Arduino Mega 2560, with two loose wires standing in for the ring (pin 2) and the track (GND), and a Murata PKM22EPP-40 buzzer on pin 8.
+  The user reported that it buzzes, and 5 separate taps gave 5 touches of 141, 132, 134, 117 and 72 ms, 596 ms in total (the user's
+  Serial Monitor output). Not tested: a long hold, scraping, or a real ring and track on the arm.
 - **Power:** a 12 V 5 A wall adapter, not a battery, so that the supply voltage is the same in every measurement (D-010).
 - **Measure before designing the simulated task**, and record each value with its command and date:
   - the highest command rate the arm reliably follows

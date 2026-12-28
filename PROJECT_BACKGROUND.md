@@ -27,14 +27,12 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
   camera is needed. A gripper is deferred. On the real arm, collisions with the box are counted by eye. The baseline to
   beat is the arm's built-in inverse kinematics (`send_coords` in `pymycobot`), which reaches points but knows nothing
   about the box.
-- **Open:** quantitative success criteria are not defined yet. Candidate metrics, to be finalized before the first real
-  evaluation:
-  - the end-effector position error at the end of an episode (and orientation error, if included)
-  - the fraction of episodes that end within a tolerance of the target
-  - the time to reach the target, and the mean return on a fixed evaluation seed set
-- **Fact (from the brief):** the research question will be one of a domain-randomization ablation, reward shaping, or
-  sample efficiency. **Proposal (D-008):** a domain-randomization ablation measured on the real arm, asking whether
-  randomization reduces the sim-to-real gap. It is not confirmed yet.
+- **Fact (D-014, the user, 2026-12-27):** the pointing task was replaced by a buzz wire game, which the user finds more exciting. The arm carries
+  a ring along a curved, 3D-printed track and back without touching it. The track is given as numbers. On the real arm an Arduino counts
+  the touches, so the user's Arduino Mega is used after all.
+- **Fact:** the main metric is the share of tries without a touch on tracks never practised on. A pass mark for the real arm is open.
+- **Fact (D-015, the user, 2026-12-27):** the research question is whether training with simulated real-arm errors (domain randomization) reduces
+  touches, first in simulation and then on the real arm.
 
 ## 3. Relevant robotics and RL background
 
@@ -54,7 +52,7 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
   hardware without real-world training data. (Tobin et al., 2017, *Domain Randomization for Transferring Deep Neural
   Networks from Simulation to the Real World*, IROS 2017, arXiv:1703.06907; Peng et al., 2018, *Sim-to-Real Transfer of
   Robotic Control with Dynamics Randomization*, ICRA 2018, arXiv:1710.06537, which used a robot arm.)
-- Key concepts this project will work with (for the reach task):
+- Key concepts this project works with (written for the reach task; the game's own choices are in training_protocol.md section 3):
   - Observation space: joint positions and velocities, the target position, and possibly the previous action.
   - Action space: usually joint-position targets, matching the myCobot's position-only servos.
   - Reward terms: a distance-to-target reward plus regularization penalties on action rate and joint velocity.
@@ -84,12 +82,13 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
 - **Fact:** agents never push to GitHub. The user reviews and pushes every change (D-002).
 - **Fact:** results must be reproducible from recorded commands, revisions, configurations and seeds (D-003).
 - **Fact (the user, 2026-12-18):** the user designs all CAD (the mount or base, and the pointer tip) and asks for help
-  when needed. On 2026-12-25 they asked the agent to design the desk mount; the pointer tip is still theirs.
+  when needed. On 2026-12-25 they asked the agent to design the desk mount; the pointer tip was still theirs. The
+  ring and track replaced it (D-014).
 - **Fact (the user, 2026-12-18):** the user wants to learn every step, so they run the tests, training and evaluations
   themselves from their own PowerShell, with the agent explaining each command and its output. The agent does not
   launch these runs unless asked (CLAUDE.md, Compute section).
-- **Fact (the user, 2026-12-18):** no extra sensors for now. The user has an Arduino Mega 2560 but chose not to use it
-  as a contact sensor, since collisions are easy to see.
+- **Fact (the user, 2026-12-18, changed 2026-12-27):** no camera or extra sensors on the arm. The Arduino Mega 2560 was not needed for the box task; it
+  counts the touches in the buzz wire game (D-014).
 
 ## 6. Hardware and compute limitations
 
@@ -99,7 +98,8 @@ All verified on 2026-10-29:
   documents 16 GB VRAM (RTX 4080) as its minimum and says GPUs under 16 GB "may be insufficient" for complex scenes.
   - **Hypothesis:** headless, Kit-less Newton training without cameras needs much less VRAM, so 8 GB should be enough
     for a moderate number of environments on proprioceptive tasks such as arm reaching. Confirmed for the stock Franka reach
-    on 2026-12-18: 4096 environments peaked at 792 MiB (EXP-005). Not measured for the myCobot task.
+    on 2026-12-18: 4096 environments peaked at 792 MiB (EXP-005). The buzz wire game also trains with 4096 (EXP-010 to EXP-015);
+    one sample showed 3146 MiB, and its peak was not recorded.
 - RAM is 31.7 GB, at Isaac Sim's documented 32 GB minimum.
 - The CPU is an i9-14900HX with 24 cores and 32 threads. This is not expected to be a bottleneck for GPU-parallel training (hypothesis).
 - The laptop also has an Intel UHD integrated GPU.
@@ -114,7 +114,8 @@ All verified on 2026-10-29:
   label reads "12V 60W". None of the kit's accessories are present: no adapter, cables, base or gripper. Details are in
   [docs/environment_setup.md](docs/environment_setup.md) section 9.
   - **Hypothesis:** its hobby-grade, position-controlled servos limit accuracy and command rate, so the simulated task
-    must be designed around measured values. Untested here.
+    must be designed around measured values. Confirmed on 2026-12-28 for the delay: 140 to 225 ms
+    from an order to visible movement, far more than was assumed in simulation.
   - **Fact (the user, 2026-12-12):** on the arm's first power-up one servo overheated and a capacitor inside it
     burst. On 2026-12-16 the user said it was joint 3, and the cause was classified as most likely a fault inside
     that servo (see PROJECT_STATUS.md section 11).
@@ -143,7 +144,18 @@ All verified on 2026-10-29:
 
 ## 8. Previous approaches and lessons learned
 
-- No policy for the project's own task has been trained yet. The pipeline was proven on the stock Franka reach (EXP-007, 2026-12-26).
+- The pipeline was proven on the stock Franka reach (EXP-007, 2026-12-26), and the project's own game first trained on 2026-12-27 (EXP-010).
+- Sim-to-real lesson (2026-12-28): measure the real robot's delay before training. Of all the simulated errors, only the delay made the policy
+  that had practised on a perfect arm fail (66.3% clean tries; 98.5 to 98.8% with each of the others; EXP-015), and the guess for it was too short.
+- Training lesson (2026-12-27): strict penalties from the start can make quitting cheaper than playing. The arm first ended its tries within 1.5
+  decisions, and never learned the game well (EXP-012). Gentle penalties that become strict after it has learned worked (EXP-014).
+- Training lesson (2026-12-27): changing what an observation means makes every older policy useless. After joint speeds changed from the simulator's
+  value to the average over a decision, good policies scored 0% (EXP-010). Suspect the inputs before the policy.
+- Simulation lesson (2026-12-27): `quat_from_matrix` in Isaac Lab 3.0 returns NaN for slightly inexact rotations, and the training command makes GPU matrix
+  products inexact (TF32). A task can pass every test and still fail at the start of training (EXP-011). Use quaternions, and test with TF32.
+- Simulation lesson (2026-12-27): environments restart one by one during training. Test a restart of only some of them, not only of all.
+- Measuring lesson (2026-12-28): when the readings around an event are missing, the time at which it was first *seen* is not the time it happened.
+  Save every reading, and work the start out from the curve.
 - Training lesson (2026-12-26): a policy learns what is rewarded, not what was meant. The Franka reach ends an episode within 5 cm of
   the target, so the trained policy stops at about 4.7 cm (EXP-007). Set the tolerance to the accuracy that is wanted.
 - Simulation lesson (2026-12-26): a mesh file's axis tag can be wrong. Six of the myCobot's seven Collada meshes say `Y_UP`, but the arm
