@@ -35,7 +35,7 @@ from . import parts as ours
 
 USD = "C:/dev/mycobot-usd/mycobot_280_m5/mycobot_280_m5.usda"      # the arm, converted from our URDF
 JOINTS = [f"joint{i}" for i in range(1, 7)]
-STEP = 0.05             # the most a joint may move per decision: 0.05 rad, 30 times a second = 86 degrees per second
+STEP = 0.05             # the most a joint may move per decision: 0.05 rad, 20 times a second = 57 degrees per second
 
 ARM = SceneEntityCfg("robot", joint_names=JOINTS, preserve_order=True)
 
@@ -182,7 +182,8 @@ class RingReachEnvCfg(ManagerBasedRLEnvCfg):
     def __post_init__(self):
         """Set the timing, the physics engine and the camera."""
         self.sim.dt = 1 / 120               # the physics clock ticks 120 times a second
-        self.decimation = 4                 # the policy decides once every 4 ticks: 30 times a second
+        # The policy decides once every 6 ticks: 20 times a second. The real arm loses messages at 24 and more (D-016).
+        self.decimation = 6
         self.sim.render_interval = self.decimation
         self.episode_length_s = 4.0         # one try lasts 4 seconds
         # The same physics settings as follow_track_test.py, where the arm behaved well.

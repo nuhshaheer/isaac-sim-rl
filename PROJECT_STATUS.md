@@ -14,10 +14,11 @@ real arm) has only its first measurements. No policy has run on the real arm.
 - **Evaluated in simulation, 100 validation tracks:** practising on arms with errors gave 99.8% clean tries on arms with errors, against
   61.3% for practice on a perfect arm (EXP-015 and EXP-014; one seed each, short runs; D-015).
 - **That result does not hold for the real arm yet.** Almost all of the difference comes from the delay of the readings, simulated as 0 to
-  67 ms. On arm B, measured on 2026-12-28, 140 to 225 ms pass between an order and the first visible movement. Both policies must be
-  trained again with the measured delay.
+  67 ms. On arm B, measured on 2026-12-28, 140 to 225 ms pass between an order and the first visible movement. The arm also cannot
+  follow the 30 decisions a second used there. The game now makes 20, with the measured delay (D-016), and **no policy has been trained with that
+  yet**. The version with errors comes first (the user, 2026-12-28).
 - **Real arm:** arm B works. It is slow-tested in front of its mount, but not since the mount moved to the middle of the table's longer
-  side (D-010). Arm A is Blocked by a failed joint 3 servo (section 11).
+  side (D-010). Arm A is out of the project (the user, 2026-12-28: broken and not repairable).
 - **How the user wants to work (2026-12-18, repeated 2026-12-28):** they run tests and training themselves, and the agent walks them
   through each command and its output (CLAUDE.md, "Compute and long-running jobs").
 
@@ -68,15 +69,15 @@ real arm) has only its first measurements. No policy has run on the real arm.
   `C:\dev\IsaacLab`, with its uv environment `.venv` (4.4 GB). The physics is Newton (`physics=newton_mjwarp`),
   without Isaac Sim (D-005, Accepted). EXP-001 to EXP-015 ran on it.
 - **Our own scene (Verified):** the table, the printed desk mount, the arm with its ring, and a track per arm, in `sim/ring_task/`. The ring
-  and the track do not collide in the simulator: touches are calculated from the distance between them, 30 times a second.
+  and the track do not collide in the simulator: touches are calculated from the distance between them, 20 times a second (30 until EXP-015).
 - Windows 11 first, with a Linux dual boot only if a trigger occurs (D-009, Accepted 2026-12-18).
 
 ## 4. Robot, assets, observations, actions, rewards
 
 - **Real robots:** the user has two Elephant Robotics **myCobot 280 M5** arms (M5Stack variant). Neither came with
   kit accessories, and **no gripper is needed** for the game. Serial numbers are not recorded for either.
-  - **Arm A** (the user's first, 2026-11-17): base label **"12V 60W"** (the user, 2026-12-07). **Blocked:** its
-    joint 3 servo failed on the first power-up (2026-12-12) and must be replaced (section 11).
+  - **Arm A** (the user's first, 2026-11-17): base label **"12V 60W"** (the user, 2026-12-07). **Out of the
+    project** since 2026-12-28 (the user: broken and not repairable). Its joint 3 servo failed on the first power-up (2026-12-12, section 11).
   - **Arm B** (given to the user on 2026-12-16; the user: "they said i could have it"): base label
     **"my cobot 280 m5, DC 12 V 60 W"** (the user). **Verified working** on 2026-12-16: it powers on with no heat,
     appears as **COM5** (CH9102 USB-serial chip), and reports joint angles, servo temperatures and voltages and
@@ -105,7 +106,7 @@ real arm) has only its first measurements. No policy has run on the real arm.
   - Details are in environment_setup.md section 9. The firmware reports J1 ±168°, J2 ±140°, J3 ±150°, J4 ±150°,
     J5 ±165°, J6 ±180° (`get_joint_min_angle` / `get_joint_max_angle`, 2026-12-16).
 - **Observations** (36 numbers): joint angles, joint speeds, the track ahead as seen from the ring, the direction to go in, and the last
-  action. **Actions** (6): a small step of at most 0.05 rad per joint, 30 times a second. A try ends at the first touch.
+  action. **Actions** (6): a small step of at most 0.05 rad per joint, 20 times a second. A try ends at the first touch.
 - **Reward:** pays for moving forward at up to 40 mm/s and for reaching an end; takes points for a touch, going too fast, being off
   centre, not square, leaning, jerky or straining. All weights, and the simulated errors, are in
   [docs/training_protocol.md](docs/training_protocol.md) section 3.
@@ -122,7 +123,7 @@ real arm) has only its first measurements. No policy has run on the real arm.
 - **Our game:** Isaac Lab's PPO settings for the Franka reach, with three changes: rescaled inputs, less reward for random movement (0.005
   instead of 0.01), and two hidden layers of 128 instead of 64 (`sim/ring_task/agent_cfg.py`, `track_cfg.py`). Learning rate 0.001
   adaptive, gamma 0.99, 24 decisions per arm per iteration, seed 42.
-- **4096 environments** for every real training run. The physics step is 1/120 s, and the policy acts 30 times a second.
+- **4096 environments** for every real training run. The physics step is 1/120 s, and the policy acts 20 times a second (D-016; 30 until EXP-015).
 - **Gentle, then strict:** the penalties for going too fast and for not being square start at −0.5 and move to −2.0 between iterations 150
   and 300. Strict from the start, the arm did not learn the game (EXP-012).
 - Each run's settings are in the experiment log.
@@ -174,7 +175,7 @@ closed for real training.
 | Task choice: the buzz wire game (D-014), replacing pointing around a box (D-012) | Accepted decision | the user, 2026-12-27 |
 | myCobot 280 M5 identified (variant, power rating, accessories) | Verified | the user's statements and the base label "12V 60W" (2026-12-07); see environment_setup.md section 9 |
 | 12 V power adapter received and checked | Verified | SANSUN brand, label 12V 5A (the user, 2026-12-12 and 2026-12-16). Measured +12.24 V unloaded with the user's multimeter (the user, 2026-12-16), and it runs arm B with its 12 V servos reading 12.2–12.3 V. Model number and polarity symbol still not read |
-| Arm A bring-up | Blocked | Joint 3's servo failed on the first power-up (2026-12-12); most likely a fault in that servo (section 11). Needs a replacement servo |
+| Arm A bring-up | Abandoned | Joint 3's servo failed on the first power-up (2026-12-12); most likely a fault in that servo (section 11). The user retired the arm on 2026-12-28 |
 | Arm B power-up and USB connection | Verified | 2026-12-16: powers on cool with a steady adapter light (the user); COM5 appears only after the USB-C cable is connected (`[System.IO.Ports.SerialPort]::GetPortNames()` before and after); replies to `pymycobot` queries once the base menu is set to USB UART (`hardware/mycobot/read_arm_state.py` output in the 2026-12-16 session log) |
 | Arm B first commanded motion | Verified (one trial) | 2026-12-16: `hardware/mycobot/nudge_j6.py` turned joint 6 from 63.54° toward 73.54° (reached 72.94°) and back toward 63.54° (reached 64.24°) at speed 15; the other joints did not change; the user saw it move both ways |
 | Real-arm helper scripts `hardware/mycobot/read_arm_state.py` and `nudge_j6.py` | Verified (run on arm B: `read_arm_state.py` twice, `nudge_j6.py` once) | Python syntax check in the 2026-12-16 `/wrap`; no unit tests |
@@ -193,7 +194,7 @@ closed for real training.
 | Track design and fixed-plan test, `sim/buzz_track.py` and `sim/follow_track_test.py` | Verified (simulation) | run by the user, 2026-12-27: 0 touches both ways, smallest gap 20.6 mm |
 | Our own tasks, `sim/ring_task/`: `MyCobot-Ring-Reach`, `MyCobot-Buzz-Wire`, `MyCobot-Buzz-Wire-Errors` | Verified (they train); the warm-up only smoke-tested | EXP-008 to EXP-015. `sim/check_ring_task.py`: 16 checks, `sim/check_track_game.py`: 44 checks, both 0 failures on 2026-12-28, without physics steps |
 | 800 random tracks (600 training, 100 validation, 100 test), `sim/make_tracks.py` | Verified | fixed seed; the arm can follow all of them (kinematics). The file is not in Git |
-| Simulated real-arm errors, `sim/ring_task/arm_errors.py` (D-015) | Implemented; sizes not verified | only the motor offset is measured. The delay is **too short** for arm B (section 11) |
+| Simulated real-arm errors, `sim/ring_task/arm_errors.py` (D-015) | Implemented; sizes not verified | the delay and the staying behind are measured on joint 6 of arm B (2026-12-28); the other sizes are guesses |
 | Scoring program, `sim/score_track_game.py` | Verified | used for EXP-010, EXP-014 and EXP-015 |
 | Trained game policies | Evaluated (simulation, validation tracks) | section 10 |
 | Touch counter, `hardware/buzz_wire/buzz_wire.ino` | Verified on the bench only | the user's Serial Monitor output, 2026-12-27: 5 taps, 5 touches, 596 ms |
@@ -242,9 +243,10 @@ real arm.
 
 | Item | Status | Notes |
 |---|---|---|
-| **The simulated delay is shorter than arm B's** | **Open, the most important one** | Simulated: readings 0 to 67 ms late (0 to 2 decisions). Measured on 2026-12-28: 140 to 225 ms from an order to the first visible movement (4 to 7 decisions), for single orders from standing still. A stream of 30 orders a second is not measured yet. Until it is, and both policies are trained again, no policy should run on the arm |
+| **The simulated delay was shorter than arm B's** | Corrected in the code (2026-12-28); **no policy trained with it yet** | Until EXP-015: readings 0 to 67 ms late (0 to 2 decisions). Measured on 2026-12-28: 140 to 225 ms from an order to the first visible movement (4 to 7 decisions), for single orders from standing still, and about 230 to 290 ms in a stream of 30 orders a second, which the arm cannot keep up with (next row). Now 1 to 3 decisions of 50 ms. Until the version with errors is trained again, no policy should run on the arm |
+| **Arm B cannot keep up with 30 orders and 30 questions a second** | Resolved: the game now decides 20 times a second (D-016) | Stream test, 2026-12-28: 41 to 43% of the orders got no receipt, and 47 to 49% of the questions were never answered. At 10, 15 and 20 a second nothing was lost (joint 6 only). With all six joints in every order, 20 to 23 a second still lost nothing, and 24 lost 5% of the questions |
 | Arm B stopped answering for 3.0 s once | Open | 2026-12-28, in the last turn of the second delay test; the movement was completed. Cause unknown. Any program that plays the game must stop the arm when readings stay away |
-| A question sent right after an order often gets no answer | Fact to account for | In 13 of 20 turns. `pymycobot` then waits about 215 ms before it asks again. A reader of our own with a shorter wait should avoid most of it (not tried) |
+| A question sent right after an order often gets no answer | Fact to account for | In 13 of 20 turns. `pymycobot` then waits about 215 ms before it asks again. A reader of our own with a shorter wait (`stream_test.py`) avoids the long wait, but not the lost questions |
 | The ring is not kept square to the track | Open | The stricter penalty did not improve it (EXP-013 against EXP-014) |
 | The arm's own parts are not checked against the track during training | Risk | The scoring program checks a sample of poses and found no hits (EXP-010, EXP-014, EXP-015). It is not a complete check |
 | EXP-014's policy touches on validation tracks 7 and 24 in every try | Open | On a perfect arm, about 4.8 s after the start. Look at it again after the next training |
@@ -259,12 +261,12 @@ real arm.
 | Isaac Lab runs crash at start-up with `UnicodeEncodeError` ('charmap' codec) when their output is redirected to a file | Resolved (workaround) | EXP-001 attempt 1. The start-up summary contains non-ASCII characters, and Python on Windows writes redirected output as cp1252. Set `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8` before such runs (training_protocol.md section 2). An interactive PowerShell window is probably unaffected (hypothesis; the user's own `--help` run printed fine) |
 | `ISAACLAB_PATH` was not visible in VS Code's shells | Resolved (2026-12-18) | Visible since VS Code was restarted: the audit finds the checkout without it being passed by hand |
 | The Isaac Lab checkout follows a branch (`release/3.0.0`) | Risk (reproducibility) | `git pull` in `C:\dev\IsaacLab` would change the code under every later run. Do not pull without recording the new commit (D-005). Each run folder's `git/IsaacLab.diff` records the commit it ran on |
-| **Arm A: the joint 3 servo failed on the first power-up (2026-12-12): it overheated and an electrolytic capacitor inside it burst** | **Blocked** (arm A only) | The 2026-12-12 sequence (black screen, blinking adapter light, one hot motor, a smell of hot plastic, a burst capacitor found inside) is in environment_setup.md section 9. On 2026-12-16 the user said the failed motor is **joint 3**. **Cause classified as most likely a fault inside that servo**, not the adapter. Evidence (2026-12-16): the adapter reads +12.24 V unloaded; arm B, the same model with the same "DC 12 V 60 W" label, runs normally on it; arm B's joint 3 is one of its 12 V servos (reads 12.2 V), so arm A's joint 3 was most likely fed its normal voltage. Not confirmed: the capacitor's printed voltage (the user read "25 or 250"), the multimeter probe orientation, and arm A's internal wiring. Arm A stays unpowered until a joint 3 servo is fitted. The other five servos are untested |
+| **Arm A: the joint 3 servo failed on the first power-up (2026-12-12): it overheated and an electrolytic capacitor inside it burst** | Closed (2026-12-28): the user retired arm A | The 2026-12-12 sequence (black screen, blinking adapter light, one hot motor, a smell of hot plastic, a burst capacitor found inside) is in environment_setup.md section 9. On 2026-12-16 the user said the failed motor is **joint 3**. **Cause classified as most likely a fault inside that servo**, not the adapter. Evidence (2026-12-16): the adapter reads +12.24 V unloaded; arm B, the same model with the same "DC 12 V 60 W" label, runs normally on it; arm B's joint 3 is one of its 12 V servos (reads 12.2 V), so arm A's joint 3 was most likely fed its normal voltage. Not confirmed: the capacitor's printed voltage (the user read "25 or 250"), the multimeter probe orientation, and arm A's internal wiring. Arm A stays unpowered until a joint 3 servo is fitted. The other five servos are untested |
 | The adapter's polarity symbol and model number are not read | Low risk | SANSUN, label 12V 5A. Measured +12.24 V unloaded (the user, 2026-12-16; probe orientation not stated). Arm B's servos report a positive 12.2–12.3 V on it, which a reversed supply would not give (inference). The plug works in arm B's socket; its fit was not described |
 | The desk mount is tested only for slow moves in front of the arm, and not in its new place | Risk | 2026-12-26, on the table's short side: joint 1 from −25° to +45° at full reach, speed 15. The mount has since moved to the middle of the longer side (the user, 2026-12-27): repeat the test there. Straight sideways (±90°), backwards over the clamps, higher speeds and a payload are untested. The table stands on carpet and shook very slightly on one move (the user); weights low on the table are planned |
 | The arm's DC socket size and label polarity are not measured | Low risk | The SANSUN plug powers arm B, so it fits well enough to make contact. Elephant Robotics' parameters page gives 6.5 × 2.0 mm, most guides 5.5 × 2.1 mm. Neither arm's polarity symbol has been read |
 | Arm B's base boots into Wi-Fi mode, so USB commands get no reply | Resolved (procedure) | On power-up it tries Wi-Fi (fails), then shows the "Basic Transponder" menu with **WLAN Server** selected. In that mode every query returned −1, and the debug log showed the request `fe fe 02 20 fa` sent three times with zero bytes back. Selecting **USB UART** (UP, then OK) gives "connect test Atom:ok", after which all queries answer. Arm B powered on when the adapter was plugged in; no button press was reported. Procedure in environment_setup.md section 9 |
-| Arm B stops up to about 0.9° from its targets | Risk (sim-to-real) | Joint 6 always stops 0.59 to 0.62° short, in the direction of the movement (2026-12-28, 10° turns at speed 15). Joints 1 to 3: up to 0.88° (2026-12-26, single readings). The simulation uses a random miss that stays the same during a try, so it should be changed to depend on the direction |
+| Arm B stops up to about 0.9° from its targets | Risk (sim-to-real) | Joint 6 always stops 0.59 to 0.62° short, in the direction of the movement (2026-12-28, 10° turns at speed 15). Joints 1 to 3: up to 0.88° (2026-12-26, single readings). The simulation now does the same, 0.5 to 0.9° (2026-12-28) |
 | The firmware's flange height and the URDF's differ by about 10 mm with the arm upright | Open | 420.3 against 410.6 mm; 6.2 mm total difference when folded (2026-12-26). Cause unknown. Resolve it before measuring real reach error |
 | Error information 2 on arm B | Resolved (explained) | It means joint 2 is past its limit. The arm had been folded to −141.76° (limit ±140°). The code stayed after the joint was back in range and blocked no move |
 | The stock reach task accepts a 5 cm error | Fact to account for | An episode ends in success within 0.05 m and 0.2 rad, so EXP-007's error stays near 0.047 m. The myCobot task needs a tighter tolerance |
@@ -275,10 +277,10 @@ real arm.
 | The mount's strength over time is not tested | Risk | It held at full reach on 2026-12-26 with 8 pins. Check the pins, bolts and clamps before each session. Four 4.4 mm holes at ±22 mm are a possible screw fixing (untested) |
 | The mount needs four M3 × 25 mm bolts and four M3 nuts | Resolved (2026-12-26) | The user bolted the halves together; the bolt size used was not stated |
 | The arm could tip over when it reaches out | Mitigated (2026-12-26) | It is on the clamped mount. The user wants to avoid damaging arm B (2026-12-16) |
-| myCobot 280 servos: position control only, limited accuracy and command rate | Risk | Partly measured (2026-12-28): answers take 13.0 ms (about 75 a second), and an order takes 140 to 225 ms to show. Still to measure: following 30 orders a second, and the other joints (TODO P3) |
+| myCobot 280 servos: position control only, limited accuracy and command rate | Risk | Partly measured (2026-12-28): answers take 13.0 ms (about 75 a second), and an order takes 140 to 225 ms to show. It follows at most 23 orders a second (D-016). Still to measure: the other joints (TODO P3) |
 | Arm B's servos run at two voltages: joints 1–3 read 12.2–12.3 V, joints 4–6 read 7.4–7.6 V | Fact to account for | `get_servo_voltages`, 2026-12-16. The wrist servos are probably a lower-voltage type fed through a converter inside the arm (hypothesis). A replacement servo must match its joint's group |
 | Importing the myCobot URDF into Isaac Lab 3.0 | Resolved (2026-12-27) | The user ran it; command and result in environment_setup.md section 8 |
-| A touch in the game is calculated, not simulated | Fact to account for | The ring and track do not push each other in the simulator, and the check runs 30 times a second. Real contact is not modelled |
+| A touch in the game is calculated, not simulated | Fact to account for | The ring and track do not push each other in the simulator, and the check runs 20 times a second. Real contact is not modelled |
 | Isaac Lab 3.0 may not ship a Franka reach task with a Newton preset | Resolved (2026-12-18) | `Isaac-Reach-Franka` runs on Newton (EXP-002 to EXP-006) |
 | The Isaac Lab and Isaac Sim facts in the docs were fetched on 2026-10-29 | Resolved (2026-12-18) | Re-checked: 3.0.0 is still the newest release, and `release/3.0.0` has later bug fixes but no new tag. The website docs show `main`, which has moved past 3.0.0, so read the docs at the tag |
 | The official myCobot 280 M5 URDF has no masses, placeholder limits, a G Base mesh, and a wrong `Y_UP` tag on six of seven meshes | Resolved in the corrected copy (2026-12-26) | Fixes are listed in [assets/mycobot_280_m5/README.md](assets/mycobot_280_m5/README.md) |
@@ -341,12 +343,11 @@ section 9. The readings of the second delay test are in `hardware/mycobot/measur
 
 See [TODO.md](TODO.md) for details and verification criteria.
 
-1. **User at arm B, with the agent: test 3 (TODO P3).** Send joint 6 a slow wave with 30 orders a second, as the policy will, and measure how far
-   it lags behind. The agent writes the program first.
-2. **Agent:** put the measured delay and the direction-dependent miss into `sim/ring_task/arm_errors.py`.
-3. **User:** train both versions again, with several seeds, and score them on the validation tracks (D-015).
-4. **Together:** settle the ring and track sizes, then design and print them. Repeat the slow mount test in its new place.
-5. **Then:** the program that lets the policy move the real arm, slowly at first, with an automatic stop.
+1. **User:** train the version with errors again at 20 decisions a second with the measured delay (`exp016_errors_20hz`, 400 iterations), and score it on
+   the validation tracks (D-015, D-016).
+2. **User:** the same for the perfect-arm version, if the comparison of D-015 goes ahead.
+3. **Together:** settle the ring and track sizes, then design and print them. Repeat the slow mount test in its new place.
+4. **Then:** the program that lets the policy move the real arm, slowly at first, with an automatic stop.
 
 ## 15. Last documented update
 

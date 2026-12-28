@@ -65,7 +65,7 @@ from ring_task.track_parts import TrackGame  # noqa: E402
 from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper, create_rsl_rl_runner, handle_deprecated_rsl_rl_cfg  # noqa: E402
 
 TRIES = 10              # how often each track is played, each time starting slightly off-centre in a different way
-LOOK_EVERY = 15         # check the arm itself every half second (15 decisions), in the first try on each track
+LOOK_EVERY_S = 0.5      # how often to check the arm itself, in the first try on each track
 
 
 class EveryTrack(TrackGame):
@@ -135,7 +135,7 @@ def play(env, policy) -> dict:
         time += playing * world.step_dt
         speed = robot.data.joint_vel.torch[:, ids].abs().amax(dim=1)
         fastest = torch.where(playing, torch.maximum(fastest, speed), fastest)
-        if step % LOOK_EVERY == 0:
+        if step % round(LOOK_EVERY_S / world.step_dt) == 0:
             tracks = len(game.lines)
             poses.append((playing[:tracks].cpu().numpy(), robot.data.joint_pos.torch[:tracks, ids].cpu().numpy()))
 
@@ -168,6 +168,11 @@ def label(file: Path) -> str:
 def main() -> None:
     """Build the game, score every policy, print the table and save the numbers."""
     cfg, agent = BuzzWireEnvCfg(), BuzzWireAgentCfg()
+    # A policy only knows the pace it learned with. At another pace its steps and speeds mean something else.
+    for name in args.policies:
+        settings = Path(name).parent / "params" / "env.yaml"
+        if settings.exists() and f"\ndecimation: {cfg.decimation}\n" not in settings.read_text(encoding="utf-8"):
+            parser.error(f"{name} learned with another number of decisions a second, so it cannot be scored with this version")
     cfg.scene.num_envs = COUNTS[args.track_set] * TRIES
     cfg.commands.track.class_type = EveryTrack
     cfg.commands.track.track_set = args.track_set

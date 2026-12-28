@@ -331,6 +331,54 @@ earlier place, on the short side, and has not been repeated.
 - **One silence:** in the last turn the arm answered nothing for 3.0 s, although it did complete the movement. Not explained. A program that plays
   the game must stop the arm when readings stay away.
 
+**Stream test at 30 orders a second, 2026-12-28** (run by the user: `stream_test.py COM5`, first version; joint 6, 10 degrees, speed 15, refresh mode
+already on; 4 waves of 4 s, then 8 waves of 2 s; every message is in `hardware/mycobot/measurements/stream_test_2026-12-28_17-19-59.csv`; the
+numbers below were calculated from that file). **Arm B cannot keep up with 30 orders and 30 questions a second:**
+
+- **Messages:** of the 30 orders a second, 17 to 18 got a receipt (41 to 43% did not). Of the 30 questions a second, 15 to 16 got an answer, a third
+  of them after more than 25 ms (47 to 49% never did). The longest time without an answer was 234 ms. No long silence.
+- **Probable cause (inference):** the arm handles one message at a time and drops what arrives meanwhile. After an order with a receipt, 51 to 54% of
+  the next questions were answered; after one without, 78 to 80%.
+- **Lag:** an angle seen in an answer had been ordered 287 ms earlier (median, slow waves; 8 out of 10 between 214 and 380 ms) or 234 ms (quicker
+  waves; 187 to 333 ms). That is about 7 to 9 decisions, and it includes the 0.6 degrees that the joint stays behind. The two "FOLLOWS" numbers that the
+  program printed (107 and 179 ms) are not reliable: the delay was not constant, and the answers were 0.42 and 0.91 degrees off the fitted wave.
+- **Frozen readings:** 35 to 43% of the answers repeated the one before, followed by jumps such as 1.75 degrees in 14 ms. Either the arm reported old
+  angles or it moved in jerks; not settled. It did not happen at 20 orders a second (next test).
+
+**Stream test at 10, 15 and 20 orders a second, 2026-12-28** (run by the user: `stream_test.py COM5`; joint 6 only, 8 waves of 2 s at each pace; the
+program's output; messages in `hardware/mycobot/measurements/stream_test_2026-12-28_17-28-24.csv`). **All three paces work:** every question was
+answered in time, and at most 1% of the orders had no receipt.
+
+| Orders a second | Seen late (median) | 8 out of 10 | Shifted wave | Stays behind | Fit error |
+|---|---|---|---|---|---|
+| 10 | 197 ms | 182 to 261 ms | 155 ms | 0.51 degrees | 0.12 degrees |
+| 15 | 176 ms | 161 to 231 ms | 134 ms | 0.53 degrees | 0.10 degrees |
+| 20 | 155 ms | 144 to 216 ms | 103 ms | 0.68 degrees | 0.08 degrees |
+
+"Seen late" includes what the joint stays behind; "shifted wave" is the delay without it. At 20 a second the speeds seen while moving were 5.5 to
+17.2 degrees a second (8 out of 10; at most 23.4), against up to 131 at 30 a second.
+
+**The same with all six joints in every order, 2026-12-28** (run by the user: `stream_test.py COM5 15 20 24 all`; the other five joints were told to stay
+where they were; messages in `hardware/mycobot/measurements/stream_test_2026-12-28_17-33-01.csv`). **20 a second works, 24 is too fast:**
+
+| Orders a second | No receipt | Never answered | Seen late (median; 8 out of 10) | Shifted wave | Stays behind | Fit error |
+|---|---|---|---|---|---|---|
+| 15 | 0% | 0% | 177 ms; 161 to 234 | 135 ms | 0.53 degrees | 0.10 degrees |
+| 20 | 0% | 0% | 158 ms; 144 to 219 | 107 ms | 0.65 degrees | 0.08 degrees |
+| 24 | 1% | 5% | 153 ms; 135 to 210 | not reliable | not reliable | 0.21 degrees |
+
+**Where the limit is, 2026-12-28** (run by the user on their own initiative: `stream_test.py COM5 21 22 23 all`; messages in
+`hardware/mycobot/measurements/stream_test_2026-12-28_17-34-45.csv`). **23 a second still works**, so the limit is between 23 and 24:
+
+| Orders a second | No receipt | Never answered | Seen late (median; 8 out of 10) | Shifted wave | Stays behind | Fit error |
+|---|---|---|---|---|---|---|
+| 21 | 0% | 0% | 153 ms; 138 to 214 | 100 ms | 0.66 degrees | 0.05 degrees |
+| 22 | 0% | 0% | 152 ms; 140 to 208 | 101 ms | 0.66 degrees | 0.08 degrees |
+| 23 | 0% | 0% | 150 ms; 138 to 210 | 101 ms | 0.65 degrees | 0.10 degrees |
+
+A receipt came 7 to 8 ms after the order (median; 95% within 8 ms). The game now makes 20 decisions a second (D-016). Not measured: joints 1 to 5 while moving,
+several joints moving at once, and speed settings above 15.
+
 **The official URDF, read 2026-12-18** (`mycobot_280_m5.urdf` at commit `98fe056bdb9c`; only our corrected copy was imported, section 8):
 
 - **Structure:** a fixed root link `g_base`, carrying the official G Base clamp mesh (which the user does not have),

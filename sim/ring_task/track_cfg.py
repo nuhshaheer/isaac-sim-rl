@@ -82,10 +82,11 @@ class EventsCfg:
 
 @configclass
 class RewardsCfg:
-    """The score. At every decision, each part is multiplied by its weight and by 1/30 s, and they are added up.
+    """The score. At every decision, each part is multiplied by its weight and by 1/20 s, and they are added up.
 
     So a weight is worth that many points per second. For things that last only one decision (reaching an end, a touch),
-    divide the weight by 30 to get the points: reaching an end is worth 1 point and a touch costs 5.
+    divide the weight by 20 to get the points: reaching an end is worth 1 point and a touch costs 5. (With 30 decisions a
+    second, until EXP-015, the weights were 30 and -150 for the same points.)
 
     Attributes:
         forward: Moving ahead along the track. This is the main way to earn points.
@@ -101,8 +102,8 @@ class RewardsCfg:
 
     forward = RewardTermCfg(func=game.forward_speed, weight=2.0, params={"full_speed": FULL_SPEED})
     too_fast = RewardTermCfg(func=game.too_fast, weight=-0.5, params={"full_speed": FULL_SPEED})
-    reached_end = RewardTermCfg(func=game.reached_end, weight=30.0)
-    touch = RewardTermCfg(func=mdp.is_terminated, weight=-150.0)
+    reached_end = RewardTermCfg(func=game.reached_end, weight=20.0)
+    touch = RewardTermCfg(func=mdp.is_terminated, weight=-100.0)
     off_centre = RewardTermCfg(func=game.off_centre, weight=-1.0)
     not_square = RewardTermCfg(func=game.not_square, weight=-0.5)
     leaning = RewardTermCfg(func=game.leaning, weight=-0.2)

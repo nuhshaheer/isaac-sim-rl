@@ -1,0 +1,4236 @@
+wave,time_ms,what,value
+21 a second,0.2,asked,
+21 a second,13.8,answer,113.20
+21 a second,14.0,order,113.20
+21 a second,21.3,receipt,fe fe 03 22 01 fa
+21 a second,48.1,asked,
+21 a second,61.0,answer,113.20
+21 a second,61.2,order,113.26
+21 a second,67.9,receipt,fe fe 03 22 01 fa
+21 a second,96.4,asked,
+21 a second,109.8,answer,113.20
+21 a second,110.1,order,113.42
+21 a second,117.1,receipt,fe fe 03 22 01 fa
+21 a second,143.8,asked,
+21 a second,156.7,answer,113.20
+21 a second,156.8,order,113.70
+21 a second,164.0,receipt,fe fe 03 22 01 fa
+21 a second,191.1,asked,
+21 a second,204.5,answer,113.20
+21 a second,204.6,order,114.07
+21 a second,211.9,receipt,fe fe 03 22 01 fa
+21 a second,238.7,asked,
+21 a second,251.9,answer,113.20
+21 a second,252.1,order,114.53
+21 a second,259.2,receipt,fe fe 03 22 01 fa
+21 a second,286.8,asked,
+21 a second,300.7,answer,113.20
+21 a second,300.9,order,115.08
+21 a second,308.9,receipt,fe fe 03 22 01 fa
+21 a second,333.8,asked,
+21 a second,346.9,answer,113.90
+21 a second,347.2,order,115.70
+21 a second,354.0,receipt,fe fe 03 22 01 fa
+21 a second,381.4,asked,
+21 a second,394.6,answer,114.43
+21 a second,394.9,order,116.37
+21 a second,401.9,receipt,fe fe 03 22 01 fa
+21 a second,429.4,asked,
+21 a second,443.3,answer,115.13
+21 a second,443.6,order,117.09
+21 a second,451.5,receipt,fe fe 03 22 01 fa
+21 a second,476.5,asked,
+21 a second,490.5,answer,115.75
+21 a second,490.7,order,117.83
+21 a second,498.8,receipt,fe fe 03 22 01 fa
+21 a second,524.1,asked,
+21 a second,537.6,answer,116.45
+21 a second,537.8,order,118.57
+21 a second,545.3,receipt,fe fe 03 22 01 fa
+21 a second,572.1,asked,
+21 a second,585.6,answer,117.15
+21 a second,585.7,order,119.31
+21 a second,592.9,receipt,fe fe 03 22 01 fa
+21 a second,619.9,asked,
+21 a second,633.3,answer,117.94
+21 a second,633.5,order,120.03
+21 a second,641.4,receipt,fe fe 03 22 01 fa
+21 a second,667.1,asked,
+21 a second,680.5,answer,118.65
+21 a second,680.7,order,120.70
+21 a second,687.9,receipt,fe fe 03 22 01 fa
+21 a second,715.0,asked,
+21 a second,728.3,answer,119.35
+21 a second,728.5,order,121.32
+21 a second,736.0,receipt,fe fe 03 22 01 fa
+21 a second,764.1,asked,
+21 a second,776.8,answer,120.14
+21 a second,777.2,order,121.87
+21 a second,784.8,receipt,fe fe 03 22 01 fa
+21 a second,810.2,asked,
+21 a second,823.5,answer,120.76
+21 a second,823.6,order,122.33
+21 a second,831.4,receipt,fe fe 03 22 01 fa
+21 a second,857.6,asked,
+21 a second,871.5,answer,121.20
+21 a second,871.6,order,122.70
+21 a second,879.2,receipt,fe fe 03 22 01 fa
+21 a second,906.2,asked,
+21 a second,918.8,answer,121.72
+21 a second,918.9,order,122.98
+21 a second,926.1,receipt,fe fe 03 22 01 fa
+21 a second,953.6,asked,
+21 a second,967.1,answer,122.16
+21 a second,967.2,order,123.14
+21 a second,975.9,receipt,fe fe 03 22 01 fa
+21 a second,1001.3,asked,
+21 a second,1013.8,answer,122.43
+21 a second,1014.0,order,123.20
+21 a second,1021.0,receipt,fe fe 03 22 01 fa
+21 a second,1048.1,asked,
+21 a second,1061.8,answer,122.51
+21 a second,1062.0,order,123.14
+21 a second,1069.9,receipt,fe fe 03 22 01 fa
+21 a second,1095.9,asked,
+21 a second,1109.1,answer,122.51
+21 a second,1109.3,order,122.98
+21 a second,1117.2,receipt,fe fe 03 22 01 fa
+21 a second,1143.7,asked,
+21 a second,1157.5,answer,122.51
+21 a second,1157.7,order,122.70
+21 a second,1165.8,receipt,fe fe 03 22 01 fa
+21 a second,1191.1,asked,
+21 a second,1204.9,answer,122.51
+21 a second,1205.4,order,122.33
+21 a second,1211.8,receipt,fe fe 03 22 01 fa
+21 a second,1238.3,asked,
+21 a second,1251.9,answer,122.51
+21 a second,1252.1,order,121.87
+21 a second,1258.9,receipt,fe fe 03 22 01 fa
+21 a second,1286.6,asked,
+21 a second,1300.3,answer,122.51
+21 a second,1300.5,order,121.32
+21 a second,1308.4,receipt,fe fe 03 22 01 fa
+21 a second,1333.7,asked,
+21 a second,1347.4,answer,122.51
+21 a second,1347.6,order,120.70
+21 a second,1355.2,receipt,fe fe 03 22 01 fa
+21 a second,1381.1,asked,
+21 a second,1394.6,answer,122.51
+21 a second,1394.9,order,120.03
+21 a second,1402.1,receipt,fe fe 03 22 01 fa
+21 a second,1429.3,asked,
+21 a second,1442.3,answer,121.46
+21 a second,1442.6,order,119.31
+21 a second,1451.0,receipt,fe fe 03 22 01 fa
+21 a second,1476.8,asked,
+21 a second,1490.7,answer,120.84
+21 a second,1490.9,order,118.57
+21 a second,1498.4,receipt,fe fe 03 22 01 fa
+21 a second,1524.2,asked,
+21 a second,1536.8,answer,120.05
+21 a second,1536.9,order,117.83
+21 a second,1544.2,receipt,fe fe 03 22 01 fa
+21 a second,1571.7,asked,
+21 a second,1584.8,answer,119.44
+21 a second,1585.0,order,117.09
+21 a second,1592.1,receipt,fe fe 03 22 01 fa
+21 a second,1620.1,asked,
+21 a second,1632.9,answer,118.65
+21 a second,1633.1,order,116.37
+21 a second,1640.0,receipt,fe fe 03 22 01 fa
+21 a second,1667.1,asked,
+21 a second,1680.7,answer,117.94
+21 a second,1680.9,order,115.70
+21 a second,1688.3,receipt,fe fe 03 22 01 fa
+21 a second,1715.3,asked,
+21 a second,1728.0,answer,117.24
+21 a second,1728.2,order,115.08
+21 a second,1735.0,receipt,fe fe 03 22 01 fa
+21 a second,1762.9,asked,
+21 a second,1776.4,answer,116.54
+21 a second,1776.7,order,114.53
+21 a second,1784.2,receipt,fe fe 03 22 01 fa
+21 a second,1810.1,asked,
+21 a second,1823.7,answer,115.92
+21 a second,1823.8,order,114.07
+21 a second,1831.6,receipt,fe fe 03 22 01 fa
+21 a second,1858.5,asked,
+21 a second,1872.2,answer,115.40
+21 a second,1872.4,order,113.70
+21 a second,1880.6,receipt,fe fe 03 22 01 fa
+21 a second,1905.6,asked,
+21 a second,1919.2,answer,114.78
+21 a second,1919.4,order,113.42
+21 a second,1927.5,receipt,fe fe 03 22 01 fa
+21 a second,1953.1,asked,
+21 a second,1966.4,answer,114.43
+21 a second,1966.6,order,113.26
+21 a second,1974.9,receipt,fe fe 03 22 01 fa
+21 a second,2001.1,asked,
+21 a second,2014.5,answer,114.16
+21 a second,2014.7,order,113.20
+21 a second,2022.8,receipt,fe fe 03 22 01 fa
+21 a second,2047.9,asked,
+21 a second,2060.7,answer,113.99
+21 a second,2060.8,order,113.26
+21 a second,2068.0,receipt,fe fe 03 22 01 fa
+21 a second,2095.8,asked,
+21 a second,2109.8,answer,113.90
+21 a second,2109.9,order,113.42
+21 a second,2117.8,receipt,fe fe 03 22 01 fa
+21 a second,2144.0,asked,
+21 a second,2157.6,answer,113.90
+21 a second,2157.8,order,113.70
+21 a second,2165.4,receipt,fe fe 03 22 01 fa
+21 a second,2191.5,asked,
+21 a second,2205.6,answer,113.90
+21 a second,2205.8,order,114.07
+21 a second,2213.7,receipt,fe fe 03 22 01 fa
+21 a second,2238.4,asked,
+21 a second,2252.4,answer,113.90
+21 a second,2252.6,order,114.53
+21 a second,2259.9,receipt,fe fe 03 22 01 fa
+21 a second,2286.6,asked,
+21 a second,2300.2,answer,113.90
+21 a second,2300.3,order,115.08
+21 a second,2308.3,receipt,fe fe 03 22 01 fa
+21 a second,2333.8,asked,
+21 a second,2347.5,answer,113.90
+21 a second,2347.8,order,115.70
+21 a second,2355.3,receipt,fe fe 03 22 01 fa
+21 a second,2381.7,asked,
+21 a second,2395.0,answer,114.16
+21 a second,2395.1,order,116.37
+21 a second,2402.6,receipt,fe fe 03 22 01 fa
+21 a second,2429.0,asked,
+21 a second,2442.3,answer,115.13
+21 a second,2442.4,order,117.09
+21 a second,2450.7,receipt,fe fe 03 22 01 fa
+21 a second,2476.8,asked,
+21 a second,2490.6,answer,115.75
+21 a second,2490.8,order,117.83
+21 a second,2498.6,receipt,fe fe 03 22 01 fa
+21 a second,2524.4,asked,
+21 a second,2538.4,answer,116.45
+21 a second,2538.7,order,118.57
+21 a second,2546.2,receipt,fe fe 03 22 01 fa
+21 a second,2572.0,asked,
+21 a second,2584.7,answer,117.15
+21 a second,2584.8,order,119.31
+21 a second,2592.3,receipt,fe fe 03 22 01 fa
+21 a second,2619.5,asked,
+21 a second,2634.0,answer,117.94
+21 a second,2634.2,order,120.03
+21 a second,2640.9,receipt,fe fe 03 22 01 fa
+21 a second,2666.9,asked,
+21 a second,2679.9,answer,118.65
+21 a second,2680.1,order,120.70
+21 a second,2687.8,receipt,fe fe 03 22 01 fa
+21 a second,2715.3,asked,
+21 a second,2728.1,answer,119.35
+21 a second,2728.3,order,121.32
+21 a second,2736.5,receipt,fe fe 03 22 01 fa
+21 a second,2762.4,asked,
+21 a second,2775.1,answer,120.05
+21 a second,2775.3,order,121.87
+21 a second,2783.6,receipt,fe fe 03 22 01 fa
+21 a second,2809.7,asked,
+21 a second,2823.2,answer,120.76
+21 a second,2823.4,order,122.33
+21 a second,2831.3,receipt,fe fe 03 22 01 fa
+21 a second,2858.1,asked,
+21 a second,2870.7,answer,121.28
+21 a second,2870.9,order,122.70
+21 a second,2878.4,receipt,fe fe 03 22 01 fa
+21 a second,2906.0,asked,
+21 a second,2919.1,answer,121.72
+21 a second,2919.4,order,122.98
+21 a second,2926.9,receipt,fe fe 03 22 01 fa
+21 a second,2952.8,asked,
+21 a second,2966.4,answer,122.08
+21 a second,2966.6,order,123.14
+21 a second,2974.7,receipt,fe fe 03 22 01 fa
+21 a second,3000.8,asked,
+21 a second,3013.9,answer,122.43
+21 a second,3014.1,order,123.20
+21 a second,3021.2,receipt,fe fe 03 22 01 fa
+21 a second,3048.2,asked,
+21 a second,3060.8,answer,122.51
+21 a second,3060.9,order,123.14
+21 a second,3068.0,receipt,fe fe 03 22 01 fa
+21 a second,3095.9,asked,
+21 a second,3109.3,answer,122.51
+21 a second,3109.6,order,122.98
+21 a second,3116.8,receipt,fe fe 03 22 01 fa
+21 a second,3143.8,asked,
+21 a second,3157.3,answer,122.51
+21 a second,3157.5,order,122.70
+21 a second,3165.2,receipt,fe fe 03 22 01 fa
+21 a second,3190.9,asked,
+21 a second,3204.7,answer,122.51
+21 a second,3204.9,order,122.33
+21 a second,3212.4,receipt,fe fe 03 22 01 fa
+21 a second,3239.5,asked,
+21 a second,3253.9,answer,122.51
+21 a second,3254.1,order,121.87
+21 a second,3262.1,receipt,fe fe 03 22 01 fa
+21 a second,3286.1,asked,
+21 a second,3299.7,answer,122.51
+21 a second,3299.9,order,121.32
+21 a second,3307.7,receipt,fe fe 03 22 01 fa
+21 a second,3333.9,asked,
+21 a second,3347.1,answer,122.51
+21 a second,3347.3,order,120.70
+21 a second,3355.6,receipt,fe fe 03 22 01 fa
+21 a second,3381.2,asked,
+21 a second,3394.6,answer,122.51
+21 a second,3394.8,order,120.03
+21 a second,3402.7,receipt,fe fe 03 22 01 fa
+21 a second,3429.1,asked,
+21 a second,3442.7,answer,121.46
+21 a second,3442.9,order,119.31
+21 a second,3450.8,receipt,fe fe 03 22 01 fa
+21 a second,3477.7,asked,
+21 a second,3491.3,answer,120.84
+21 a second,3491.4,order,118.57
+21 a second,3500.1,receipt,fe fe 03 22 01 fa
+21 a second,3524.1,asked,
+21 a second,3538.3,answer,120.14
+21 a second,3538.6,order,117.83
+21 a second,3546.3,receipt,fe fe 03 22 01 fa
+21 a second,3572.3,asked,
+21 a second,3584.8,answer,119.44
+21 a second,3585.0,order,117.09
+21 a second,3591.9,receipt,fe fe 03 22 01 fa
+21 a second,3620.3,asked,
+21 a second,3633.6,answer,118.65
+21 a second,3633.7,order,116.37
+21 a second,3640.9,receipt,fe fe 03 22 01 fa
+21 a second,3667.1,asked,
+21 a second,3679.7,answer,117.86
+21 a second,3679.9,order,115.70
+21 a second,3686.7,receipt,fe fe 03 22 01 fa
+21 a second,3714.8,asked,
+21 a second,3728.0,answer,117.24
+21 a second,3728.1,order,115.08
+21 a second,3736.9,receipt,fe fe 03 22 01 fa
+21 a second,3762.8,asked,
+21 a second,3776.4,answer,116.54
+21 a second,3776.6,order,114.53
+21 a second,3783.4,receipt,fe fe 03 22 01 fa
+21 a second,3811.1,asked,
+21 a second,3824.6,answer,115.92
+21 a second,3824.8,order,114.07
+21 a second,3832.7,receipt,fe fe 03 22 01 fa
+21 a second,3857.6,asked,
+21 a second,3870.8,answer,115.31
+21 a second,3871.0,order,113.70
+21 a second,3876.8,receipt,fe fe 03 22 01 fa
+21 a second,3906.1,asked,
+21 a second,3920.0,answer,114.78
+21 a second,3920.2,order,113.42
+21 a second,3927.3,receipt,fe fe 03 22 01 fa
+21 a second,3952.6,asked,
+21 a second,3965.9,answer,114.43
+21 a second,3966.2,order,113.26
+21 a second,3973.9,receipt,fe fe 03 22 01 fa
+21 a second,4000.6,asked,
+21 a second,4014.1,answer,114.16
+21 a second,4014.2,order,113.20
+21 a second,4022.2,receipt,fe fe 03 22 01 fa
+21 a second,4048.1,asked,
+21 a second,4060.7,answer,113.99
+21 a second,4060.9,order,113.26
+21 a second,4067.6,receipt,fe fe 03 22 01 fa
+21 a second,4095.8,asked,
+21 a second,4109.2,answer,113.90
+21 a second,4109.3,order,113.42
+21 a second,4117.4,receipt,fe fe 03 22 01 fa
+21 a second,4143.7,asked,
+21 a second,4157.5,answer,113.90
+21 a second,4157.7,order,113.70
+21 a second,4164.7,receipt,fe fe 03 22 01 fa
+21 a second,4191.0,asked,
+21 a second,4204.2,answer,113.90
+21 a second,4204.3,order,114.07
+21 a second,4212.0,receipt,fe fe 03 22 01 fa
+21 a second,4238.4,asked,
+21 a second,4252.1,answer,113.90
+21 a second,4252.3,order,114.53
+21 a second,4259.6,receipt,fe fe 03 22 01 fa
+21 a second,4286.6,asked,
+21 a second,4300.1,answer,113.90
+21 a second,4300.2,order,115.08
+21 a second,4306.9,receipt,fe fe 03 22 01 fa
+21 a second,4334.3,asked,
+21 a second,4348.6,answer,113.90
+21 a second,4349.0,order,115.70
+21 a second,4355.1,receipt,fe fe 03 22 01 fa
+21 a second,4382.1,asked,
+21 a second,4395.4,answer,114.25
+21 a second,4395.6,order,116.37
+21 a second,4403.5,receipt,fe fe 03 22 01 fa
+21 a second,4428.8,asked,
+21 a second,4442.0,answer,115.13
+21 a second,4442.3,order,117.09
+21 a second,4449.1,receipt,fe fe 03 22 01 fa
+21 a second,4477.3,asked,
+21 a second,4490.0,answer,115.75
+21 a second,4490.1,order,117.83
+21 a second,4497.2,receipt,fe fe 03 22 01 fa
+21 a second,4524.6,asked,
+21 a second,4538.4,answer,116.45
+21 a second,4538.7,order,118.57
+21 a second,4546.3,receipt,fe fe 03 22 01 fa
+21 a second,4571.8,asked,
+21 a second,4584.9,answer,117.15
+21 a second,4585.1,order,119.31
+21 a second,4592.7,receipt,fe fe 03 22 01 fa
+21 a second,4620.2,asked,
+21 a second,4633.6,answer,117.94
+21 a second,4633.7,order,120.03
+21 a second,4640.9,receipt,fe fe 03 22 01 fa
+21 a second,4667.1,asked,
+21 a second,4680.4,answer,118.65
+21 a second,4680.6,order,120.70
+21 a second,4688.3,receipt,fe fe 03 22 01 fa
+21 a second,4715.2,asked,
+21 a second,4728.7,answer,119.35
+21 a second,4728.9,order,121.32
+21 a second,4736.7,receipt,fe fe 03 22 01 fa
+21 a second,4762.9,asked,
+21 a second,4776.6,answer,120.05
+21 a second,4776.7,order,121.87
+21 a second,4784.8,receipt,fe fe 03 22 01 fa
+21 a second,4809.9,asked,
+21 a second,4823.8,answer,120.67
+21 a second,4824.0,order,122.33
+21 a second,4829.9,receipt,fe fe 03 22 01 fa
+21 a second,4857.7,asked,
+21 a second,4871.1,answer,121.28
+21 a second,4871.3,order,122.70
+21 a second,4879.6,receipt,fe fe 03 22 01 fa
+21 a second,4905.4,asked,
+21 a second,4918.0,answer,121.64
+21 a second,4918.2,order,122.98
+21 a second,4924.9,receipt,fe fe 03 22 01 fa
+21 a second,4953.0,asked,
+21 a second,4966.5,answer,122.08
+21 a second,4966.7,order,123.14
+21 a second,4974.3,receipt,fe fe 03 22 01 fa
+21 a second,5000.4,asked,
+21 a second,5013.8,answer,122.43
+21 a second,5013.9,order,123.20
+21 a second,5020.3,receipt,fe fe 03 22 01 fa
+21 a second,5048.9,asked,
+21 a second,5062.1,answer,122.51
+21 a second,5062.2,order,123.14
+21 a second,5070.5,receipt,fe fe 03 22 01 fa
+21 a second,5096.2,asked,
+21 a second,5109.1,answer,122.51
+21 a second,5109.4,order,122.98
+21 a second,5118.3,receipt,fe fe 03 22 01 fa
+21 a second,5143.3,asked,
+21 a second,5157.6,answer,122.51
+21 a second,5157.8,order,122.70
+21 a second,5165.7,receipt,fe fe 03 22 01 fa
+21 a second,5191.2,asked,
+21 a second,5204.5,answer,122.60
+21 a second,5204.7,order,122.33
+21 a second,5211.8,receipt,fe fe 03 22 01 fa
+21 a second,5238.8,asked,
+21 a second,5252.4,answer,122.60
+21 a second,5252.7,order,121.87
+21 a second,5259.7,receipt,fe fe 03 22 01 fa
+21 a second,5286.0,asked,
+21 a second,5299.8,answer,122.60
+21 a second,5299.9,order,121.32
+21 a second,5306.2,receipt,fe fe 03 22 01 fa
+21 a second,5333.7,asked,
+21 a second,5348.2,answer,122.60
+21 a second,5348.3,order,120.70
+21 a second,5356.0,receipt,fe fe 03 22 01 fa
+21 a second,5381.4,asked,
+21 a second,5395.8,answer,122.51
+21 a second,5396.2,order,120.03
+21 a second,5403.0,receipt,fe fe 03 22 01 fa
+21 a second,5429.3,asked,
+21 a second,5443.5,answer,121.37
+21 a second,5443.7,order,119.31
+21 a second,5449.9,receipt,fe fe 03 22 01 fa
+21 a second,5477.0,asked,
+21 a second,5490.8,answer,120.93
+21 a second,5491.0,order,118.57
+21 a second,5498.7,receipt,fe fe 03 22 01 fa
+21 a second,5524.6,asked,
+21 a second,5538.2,answer,120.14
+21 a second,5538.3,order,117.83
+21 a second,5546.0,receipt,fe fe 03 22 01 fa
+21 a second,5571.9,asked,
+21 a second,5584.8,answer,119.35
+21 a second,5585.0,order,117.09
+21 a second,5590.9,receipt,fe fe 03 22 01 fa
+21 a second,5620.4,asked,
+21 a second,5633.6,answer,118.65
+21 a second,5633.8,order,116.37
+21 a second,5640.7,receipt,fe fe 03 22 01 fa
+21 a second,5667.2,asked,
+21 a second,5679.8,answer,117.94
+21 a second,5680.0,order,115.70
+21 a second,5687.1,receipt,fe fe 03 22 01 fa
+21 a second,5714.4,asked,
+21 a second,5728.2,answer,117.24
+21 a second,5728.4,order,115.08
+21 a second,5735.8,receipt,fe fe 03 22 01 fa
+21 a second,5763.1,asked,
+21 a second,5775.9,answer,116.54
+21 a second,5776.1,order,114.53
+21 a second,5782.9,receipt,fe fe 03 22 01 fa
+21 a second,5810.1,asked,
+21 a second,5823.9,answer,115.83
+21 a second,5824.3,order,114.07
+21 a second,5831.0,receipt,fe fe 03 22 01 fa
+21 a second,5858.5,asked,
+21 a second,5872.0,answer,115.31
+21 a second,5872.3,order,113.70
+21 a second,5880.2,receipt,fe fe 03 22 01 fa
+21 a second,5905.8,asked,
+21 a second,5919.6,answer,114.87
+21 a second,5919.8,order,113.42
+21 a second,5927.0,receipt,fe fe 03 22 01 fa
+21 a second,5953.0,asked,
+21 a second,5965.9,answer,114.43
+21 a second,5966.1,order,113.26
+21 a second,5972.6,receipt,fe fe 03 22 01 fa
+21 a second,6000.8,asked,
+21 a second,6014.5,answer,114.16
+21 a second,6014.7,order,113.20
+21 a second,6021.1,receipt,fe fe 03 22 01 fa
+21 a second,6048.2,asked,
+21 a second,6061.4,answer,113.99
+21 a second,6061.6,order,113.26
+21 a second,6069.1,receipt,fe fe 03 22 01 fa
+21 a second,6096.7,asked,
+21 a second,6110.0,answer,113.90
+21 a second,6110.1,order,113.42
+21 a second,6119.3,receipt,fe fe 03 22 01 fa
+21 a second,6143.9,asked,
+21 a second,6156.9,answer,113.90
+21 a second,6157.2,order,113.70
+21 a second,6165.0,receipt,fe fe 03 22 01 fa
+21 a second,6191.1,asked,
+21 a second,6204.3,answer,113.90
+21 a second,6204.5,order,114.07
+21 a second,6210.8,receipt,fe fe 03 22 01 fa
+21 a second,6239.3,asked,
+21 a second,6251.9,answer,113.90
+21 a second,6252.1,order,114.53
+21 a second,6258.8,receipt,fe fe 03 22 01 fa
+21 a second,6286.4,asked,
+21 a second,6299.9,answer,113.90
+21 a second,6300.1,order,115.08
+21 a second,6307.2,receipt,fe fe 03 22 01 fa
+21 a second,6334.4,asked,
+21 a second,6348.7,answer,113.90
+21 a second,6348.9,order,115.70
+21 a second,6354.8,receipt,fe fe 03 22 01 fa
+21 a second,6381.3,asked,
+21 a second,6393.7,answer,114.25
+21 a second,6393.8,order,116.37
+21 a second,6400.6,receipt,fe fe 03 22 01 fa
+21 a second,6429.5,asked,
+21 a second,6443.0,answer,115.04
+21 a second,6443.2,order,117.09
+21 a second,6450.3,receipt,fe fe 03 22 01 fa
+21 a second,6476.3,asked,
+21 a second,6490.1,answer,115.75
+21 a second,6490.3,order,117.83
+21 a second,6496.9,receipt,fe fe 03 22 01 fa
+21 a second,6525.0,asked,
+21 a second,6538.0,answer,116.45
+21 a second,6538.1,order,118.57
+21 a second,6544.3,receipt,fe fe 03 22 01 fa
+21 a second,6571.8,asked,
+21 a second,6585.1,answer,117.15
+21 a second,6585.2,order,119.31
+21 a second,6592.7,receipt,fe fe 03 22 01 fa
+21 a second,6619.8,asked,
+21 a second,6633.2,answer,117.94
+21 a second,6633.4,order,120.03
+21 a second,6641.5,receipt,fe fe 03 22 01 fa
+21 a second,6667.6,asked,
+21 a second,6681.6,answer,118.74
+21 a second,6681.9,order,120.70
+21 a second,6688.5,receipt,fe fe 03 22 01 fa
+21 a second,6714.9,asked,
+21 a second,6728.4,answer,119.35
+21 a second,6728.6,order,121.32
+21 a second,6735.5,receipt,fe fe 03 22 01 fa
+21 a second,6762.8,asked,
+21 a second,6775.9,answer,120.05
+21 a second,6776.1,order,121.87
+21 a second,6781.8,receipt,fe fe 03 22 01 fa
+21 a second,6810.5,asked,
+21 a second,6824.0,answer,120.76
+21 a second,6824.2,order,122.33
+21 a second,6831.8,receipt,fe fe 03 22 01 fa
+21 a second,6858.1,asked,
+21 a second,6870.9,answer,121.28
+21 a second,6871.1,order,122.70
+21 a second,6878.3,receipt,fe fe 03 22 01 fa
+21 a second,6905.3,asked,
+21 a second,6918.8,answer,121.72
+21 a second,6919.0,order,122.98
+21 a second,6925.3,receipt,fe fe 03 22 01 fa
+21 a second,6952.9,asked,
+21 a second,6965.8,answer,122.08
+21 a second,6965.9,order,123.14
+21 a second,6973.0,receipt,fe fe 03 22 01 fa
+21 a second,7000.9,asked,
+21 a second,7013.9,answer,122.34
+21 a second,7014.1,order,123.20
+21 a second,7020.0,receipt,fe fe 03 22 01 fa
+21 a second,7048.0,asked,
+21 a second,7061.5,answer,122.51
+21 a second,7061.9,order,123.14
+21 a second,7068.1,receipt,fe fe 03 22 01 fa
+21 a second,7096.0,asked,
+21 a second,7108.9,answer,122.51
+21 a second,7109.0,order,122.98
+21 a second,7115.3,receipt,fe fe 03 22 01 fa
+21 a second,7143.6,asked,
+21 a second,7157.5,answer,122.51
+21 a second,7157.7,order,122.70
+21 a second,7164.8,receipt,fe fe 03 22 01 fa
+21 a second,7190.8,asked,
+21 a second,7203.8,answer,122.51
+21 a second,7204.2,order,122.33
+21 a second,7211.9,receipt,fe fe 03 22 01 fa
+21 a second,7238.5,asked,
+21 a second,7252.0,answer,122.51
+21 a second,7252.1,order,121.87
+21 a second,7258.1,receipt,fe fe 03 22 01 fa
+21 a second,7286.8,asked,
+21 a second,7299.9,answer,122.51
+21 a second,7300.1,order,121.32
+21 a second,7305.8,receipt,fe fe 03 22 01 fa
+21 a second,7334.8,asked,
+21 a second,7347.8,answer,122.51
+21 a second,7347.9,order,120.70
+21 a second,7354.3,receipt,fe fe 03 22 01 fa
+21 a second,7381.8,asked,
+21 a second,7395.6,answer,122.51
+21 a second,7395.7,order,120.03
+21 a second,7402.8,receipt,fe fe 03 22 01 fa
+21 a second,7428.8,asked,
+21 a second,7442.3,answer,121.46
+21 a second,7442.8,order,119.31
+21 a second,7450.5,receipt,fe fe 03 22 01 fa
+21 a second,7476.8,asked,
+21 a second,7489.7,answer,120.84
+21 a second,7489.8,order,118.57
+21 a second,7496.7,receipt,fe fe 03 22 01 fa
+21 a second,7524.0,asked,
+21 a second,7537.1,answer,120.14
+21 a second,7537.3,order,117.83
+21 a second,7543.9,receipt,fe fe 03 22 01 fa
+21 a second,7572.0,asked,
+21 a second,7584.9,answer,119.44
+21 a second,7585.0,order,117.09
+21 a second,7591.0,receipt,fe fe 03 22 01 fa
+21 a second,7620.2,asked,
+21 a second,7633.1,answer,118.56
+21 a second,7633.2,order,116.37
+21 a second,7640.4,receipt,fe fe 03 22 01 fa
+21 a second,7668.6,asked,
+21 a second,7682.1,answer,117.94
+21 a second,7682.2,order,115.70
+21 a second,7689.5,receipt,fe fe 03 22 01 fa
+21 a second,7715.2,asked,
+21 a second,7729.0,answer,117.24
+21 a second,7729.4,order,115.08
+21 a second,7736.0,receipt,fe fe 03 22 01 fa
+21 a second,7762.9,asked,
+21 a second,7775.7,answer,116.54
+21 a second,7775.8,order,114.53
+21 a second,7782.0,receipt,fe fe 03 22 01 fa
+21 a second,7810.0,asked,
+21 a second,7823.2,answer,115.83
+21 a second,7823.3,order,114.07
+21 a second,7830.4,receipt,fe fe 03 22 01 fa
+21 a second,7858.2,asked,
+21 a second,7871.1,answer,115.31
+21 a second,7871.2,order,113.70
+21 a second,7878.4,receipt,fe fe 03 22 01 fa
+21 a second,7905.7,asked,
+21 a second,7919.1,answer,114.87
+21 a second,7919.3,order,113.42
+21 a second,7926.2,receipt,fe fe 03 22 01 fa
+21 a second,7953.4,asked,
+21 a second,7967.4,answer,114.43
+21 a second,7967.6,order,113.26
+21 a second,7973.7,receipt,fe fe 03 22 01 fa
+21 a second,8000.9,asked,
+21 a second,8014.0,answer,114.16
+21 a second,8014.3,order,113.20
+21 a second,8021.5,receipt,fe fe 03 22 01 fa
+21 a second,8047.9,asked,
+21 a second,8061.4,answer,113.99
+21 a second,8061.6,order,113.26
+21 a second,8069.7,receipt,fe fe 03 22 01 fa
+21 a second,8096.4,asked,
+21 a second,8110.1,answer,113.90
+21 a second,8110.3,order,113.42
+21 a second,8117.0,receipt,fe fe 03 22 01 fa
+21 a second,8143.6,asked,
+21 a second,8157.5,answer,113.90
+21 a second,8157.7,order,113.70
+21 a second,8164.6,receipt,fe fe 03 22 01 fa
+21 a second,8191.0,asked,
+21 a second,8204.1,answer,113.90
+21 a second,8204.3,order,114.07
+21 a second,8211.2,receipt,fe fe 03 22 01 fa
+21 a second,8239.1,asked,
+21 a second,8252.3,answer,113.90
+21 a second,8252.4,order,114.53
+21 a second,8259.3,receipt,fe fe 03 22 01 fa
+21 a second,8286.1,asked,
+21 a second,8299.7,answer,113.90
+21 a second,8299.8,order,115.08
+21 a second,8306.4,receipt,fe fe 03 22 01 fa
+21 a second,8334.5,asked,
+21 a second,8348.0,answer,113.90
+21 a second,8348.2,order,115.70
+21 a second,8355.4,receipt,fe fe 03 22 01 fa
+21 a second,8382.0,asked,
+21 a second,8394.9,answer,114.34
+21 a second,8395.2,order,116.37
+21 a second,8402.7,receipt,fe fe 03 22 01 fa
+21 a second,8429.8,asked,
+21 a second,8443.3,answer,115.04
+21 a second,8443.5,order,117.09
+21 a second,8449.7,receipt,fe fe 03 22 01 fa
+21 a second,8477.2,asked,
+21 a second,8490.5,answer,115.75
+21 a second,8490.7,order,117.83
+21 a second,8497.4,receipt,fe fe 03 22 01 fa
+21 a second,8525.1,asked,
+21 a second,8538.1,answer,116.45
+21 a second,8538.3,order,118.57
+21 a second,8546.4,receipt,fe fe 03 22 01 fa
+21 a second,8572.2,asked,
+21 a second,8584.8,answer,117.15
+21 a second,8585.1,order,119.31
+21 a second,8591.1,receipt,fe fe 03 22 01 fa
+21 a second,8619.5,asked,
+21 a second,8633.0,answer,117.68
+21 a second,8633.2,order,120.03
+21 a second,8639.4,receipt,fe fe 03 22 01 fa
+21 a second,8667.0,asked,
+21 a second,8680.0,answer,118.65
+21 a second,8680.1,order,120.70
+21 a second,8687.5,receipt,fe fe 03 22 01 fa
+21 a second,8715.1,asked,
+21 a second,8728.8,answer,119.44
+21 a second,8728.9,order,121.32
+21 a second,8735.1,receipt,fe fe 03 22 01 fa
+21 a second,8762.7,asked,
+21 a second,8776.3,answer,120.05
+21 a second,8776.4,order,121.87
+21 a second,8783.7,receipt,fe fe 03 22 01 fa
+21 a second,8809.7,asked,
+21 a second,8823.2,answer,120.67
+21 a second,8823.4,order,122.33
+21 a second,8830.5,receipt,fe fe 03 22 01 fa
+21 a second,8858.2,asked,
+21 a second,8871.4,answer,121.28
+21 a second,8871.6,order,122.70
+21 a second,8878.4,receipt,fe fe 03 22 01 fa
+21 a second,8905.7,asked,
+21 a second,8919.1,answer,121.72
+21 a second,8919.2,order,122.98
+21 a second,8925.8,receipt,fe fe 03 22 01 fa
+21 a second,8952.5,asked,
+21 a second,8966.0,answer,122.08
+21 a second,8966.2,order,123.14
+21 a second,8973.9,receipt,fe fe 03 22 01 fa
+21 a second,9001.1,asked,
+21 a second,9014.8,answer,122.34
+21 a second,9015.2,order,123.20
+21 a second,9021.7,receipt,fe fe 03 22 01 fa
+21 a second,9048.3,asked,
+21 a second,9061.4,answer,122.51
+21 a second,9061.5,order,123.14
+21 a second,9068.4,receipt,fe fe 03 22 01 fa
+21 a second,9095.5,asked,
+21 a second,9109.1,answer,122.51
+21 a second,9109.3,order,122.98
+21 a second,9115.8,receipt,fe fe 03 22 01 fa
+21 a second,9143.4,asked,
+21 a second,9157.4,answer,122.51
+21 a second,9157.6,order,122.70
+21 a second,9164.0,receipt,fe fe 03 22 01 fa
+21 a second,9191.5,asked,
+21 a second,9205.0,answer,122.51
+21 a second,9205.1,order,122.33
+21 a second,9211.7,receipt,fe fe 03 22 01 fa
+21 a second,9238.9,asked,
+21 a second,9251.8,answer,122.51
+21 a second,9251.9,order,121.87
+21 a second,9258.6,receipt,fe fe 03 22 01 fa
+21 a second,9286.7,asked,
+21 a second,9300.7,answer,122.51
+21 a second,9300.8,order,121.32
+21 a second,9307.7,receipt,fe fe 03 22 01 fa
+21 a second,9334.2,asked,
+21 a second,9347.6,answer,122.51
+21 a second,9347.7,order,120.70
+21 a second,9354.8,receipt,fe fe 03 22 01 fa
+21 a second,9381.7,asked,
+21 a second,9395.7,answer,122.51
+21 a second,9395.9,order,120.03
+21 a second,9402.5,receipt,fe fe 03 22 01 fa
+21 a second,9429.8,asked,
+21 a second,9443.2,answer,121.46
+21 a second,9443.4,order,119.31
+21 a second,9450.9,receipt,fe fe 03 22 01 fa
+21 a second,9476.4,asked,
+21 a second,9490.5,answer,120.84
+21 a second,9490.8,order,118.57
+21 a second,9497.9,receipt,fe fe 03 22 01 fa
+21 a second,9524.1,asked,
+21 a second,9537.6,answer,120.14
+21 a second,9537.7,order,117.83
+21 a second,9544.4,receipt,fe fe 03 22 01 fa
+21 a second,9572.0,asked,
+21 a second,9585.0,answer,119.44
+21 a second,9585.2,order,117.09
+21 a second,9591.7,receipt,fe fe 03 22 01 fa
+21 a second,9619.8,asked,
+21 a second,9633.1,answer,118.56
+21 a second,9633.2,order,116.37
+21 a second,9639.9,receipt,fe fe 03 22 01 fa
+21 a second,9667.3,asked,
+21 a second,9681.4,answer,117.86
+21 a second,9681.6,order,115.70
+21 a second,9688.5,receipt,fe fe 03 22 01 fa
+21 a second,9715.5,asked,
+21 a second,9729.6,answer,117.24
+21 a second,9729.8,order,115.08
+21 a second,9736.4,receipt,fe fe 03 22 01 fa
+21 a second,9763.1,asked,
+21 a second,9776.3,answer,116.54
+21 a second,9776.4,order,114.53
+21 a second,9782.9,receipt,fe fe 03 22 01 fa
+21 a second,9810.1,asked,
+21 a second,9823.7,answer,115.92
+21 a second,9823.8,order,114.07
+21 a second,9830.0,receipt,fe fe 03 22 01 fa
+21 a second,9858.1,asked,
+21 a second,9871.7,answer,115.31
+21 a second,9871.8,order,113.70
+21 a second,9878.0,receipt,fe fe 03 22 01 fa
+21 a second,9905.1,asked,
+21 a second,9918.0,answer,114.87
+21 a second,9918.1,order,113.42
+21 a second,9924.6,receipt,fe fe 03 22 01 fa
+21 a second,9953.3,asked,
+21 a second,9966.7,answer,114.43
+21 a second,9966.8,order,113.26
+21 a second,9973.7,receipt,fe fe 03 22 01 fa
+21 a second,10001.1,asked,
+21 a second,10014.2,answer,114.16
+21 a second,10014.4,order,113.20
+21 a second,10021.3,receipt,fe fe 03 22 01 fa
+21 a second,10047.9,asked,
+21 a second,10060.7,answer,113.99
+21 a second,10061.0,order,113.26
+21 a second,10067.2,receipt,fe fe 03 22 01 fa
+21 a second,10096.1,asked,
+21 a second,10109.6,answer,113.90
+21 a second,10109.8,order,113.42
+21 a second,10116.2,receipt,fe fe 03 22 01 fa
+21 a second,10143.0,asked,
+21 a second,10156.7,answer,113.90
+21 a second,10156.9,order,113.70
+21 a second,10163.0,receipt,fe fe 03 22 01 fa
+21 a second,10190.7,asked,
+21 a second,10205.1,answer,113.90
+21 a second,10205.3,order,114.07
+21 a second,10211.7,receipt,fe fe 03 22 01 fa
+21 a second,10238.6,asked,
+21 a second,10251.9,answer,113.90
+21 a second,10252.1,order,114.53
+21 a second,10260.4,receipt,fe fe 03 22 01 fa
+21 a second,10286.5,asked,
+21 a second,10300.1,answer,113.90
+21 a second,10300.5,order,115.08
+21 a second,10307.6,receipt,fe fe 03 22 01 fa
+21 a second,10334.4,asked,
+21 a second,10347.8,answer,113.90
+21 a second,10347.9,order,115.70
+21 a second,10354.5,receipt,fe fe 03 22 01 fa
+21 a second,10381.9,asked,
+21 a second,10394.8,answer,114.25
+21 a second,10395.0,order,116.37
+21 a second,10400.8,receipt,fe fe 03 22 01 fa
+21 a second,10428.9,asked,
+21 a second,10441.9,answer,115.04
+21 a second,10442.2,order,117.09
+21 a second,10448.0,receipt,fe fe 03 22 01 fa
+21 a second,10476.9,asked,
+21 a second,10490.1,answer,115.75
+21 a second,10490.3,order,117.83
+21 a second,10497.3,receipt,fe fe 03 22 01 fa
+21 a second,10524.2,asked,
+21 a second,10537.4,answer,116.45
+21 a second,10537.6,order,118.57
+21 a second,10544.1,receipt,fe fe 03 22 01 fa
+21 a second,10572.0,asked,
+21 a second,10585.8,answer,117.15
+21 a second,10586.2,order,119.31
+21 a second,10593.4,receipt,fe fe 03 22 01 fa
+21 a second,10619.3,asked,
+21 a second,10633.8,answer,117.94
+21 a second,10634.0,order,120.03
+21 a second,10640.0,receipt,fe fe 03 22 01 fa
+21 a second,10667.1,asked,
+21 a second,10680.2,answer,118.65
+21 a second,10680.4,order,120.70
+21 a second,10687.2,receipt,fe fe 03 22 01 fa
+21 a second,10715.0,asked,
+21 a second,10728.4,answer,119.35
+21 a second,10728.6,order,121.32
+21 a second,10735.0,receipt,fe fe 03 22 01 fa
+21 a second,10762.3,asked,
+21 a second,10775.3,answer,120.05
+21 a second,10775.4,order,121.87
+21 a second,10782.5,receipt,fe fe 03 22 01 fa
+21 a second,10810.4,asked,
+21 a second,10823.1,answer,120.67
+21 a second,10823.2,order,122.33
+21 a second,10830.2,receipt,fe fe 03 22 01 fa
+21 a second,10857.9,asked,
+21 a second,10871.4,answer,121.20
+21 a second,10871.5,order,122.70
+21 a second,10878.2,receipt,fe fe 03 22 01 fa
+21 a second,10905.4,asked,
+21 a second,10919.7,answer,121.72
+21 a second,10920.1,order,122.98
+21 a second,10926.3,receipt,fe fe 03 22 01 fa
+21 a second,10953.5,asked,
+21 a second,10967.7,answer,122.08
+21 a second,10967.8,order,123.14
+21 a second,10974.3,receipt,fe fe 03 22 01 fa
+21 a second,11000.7,asked,
+21 a second,11015.2,answer,122.34
+21 a second,11015.3,order,123.20
+21 a second,11022.5,receipt,fe fe 03 22 01 fa
+21 a second,11048.1,asked,
+21 a second,11060.8,answer,122.51
+21 a second,11061.0,order,123.14
+21 a second,11067.3,receipt,fe fe 03 22 01 fa
+21 a second,11096.3,asked,
+21 a second,11109.7,answer,122.51
+21 a second,11109.9,order,122.98
+21 a second,11116.5,receipt,fe fe 03 22 01 fa
+21 a second,11144.0,asked,
+21 a second,11157.6,answer,122.51
+21 a second,11157.7,order,122.70
+21 a second,11164.0,receipt,fe fe 03 22 01 fa
+21 a second,11191.0,asked,
+21 a second,11203.7,answer,122.51
+21 a second,11204.0,order,122.33
+21 a second,11210.9,receipt,fe fe 03 22 01 fa
+21 a second,11239.0,asked,
+21 a second,11252.1,answer,122.51
+21 a second,11252.2,order,121.87
+21 a second,11259.7,receipt,fe fe 03 22 01 fa
+21 a second,11285.8,asked,
+21 a second,11299.6,answer,122.51
+21 a second,11299.7,order,121.32
+21 a second,11305.9,receipt,fe fe 03 22 01 fa
+21 a second,11333.9,asked,
+21 a second,11347.4,answer,122.51
+21 a second,11347.5,order,120.70
+21 a second,11354.7,receipt,fe fe 03 22 01 fa
+21 a second,11382.0,asked,
+21 a second,11395.8,answer,122.51
+21 a second,11396.0,order,120.03
+21 a second,11402.1,receipt,fe fe 03 22 01 fa
+21 a second,11428.7,asked,
+21 a second,11441.8,answer,121.46
+21 a second,11442.1,order,119.31
+21 a second,11448.1,receipt,fe fe 03 22 01 fa
+21 a second,11476.7,asked,
+21 a second,11490.3,answer,120.84
+21 a second,11490.4,order,118.57
+21 a second,11497.3,receipt,fe fe 03 22 01 fa
+21 a second,11524.8,asked,
+21 a second,11538.5,answer,120.14
+21 a second,11538.6,order,117.83
+21 a second,11544.8,receipt,fe fe 03 22 01 fa
+21 a second,11572.5,asked,
+21 a second,11586.0,answer,119.44
+21 a second,11586.4,order,117.09
+21 a second,11593.1,receipt,fe fe 03 22 01 fa
+21 a second,11619.7,asked,
+21 a second,11633.9,answer,118.74
+21 a second,11634.3,order,116.37
+21 a second,11641.1,receipt,fe fe 03 22 01 fa
+21 a second,11667.4,asked,
+21 a second,11681.2,answer,117.86
+21 a second,11681.4,order,115.70
+21 a second,11688.9,receipt,fe fe 03 22 01 fa
+21 a second,11715.2,asked,
+21 a second,11727.9,answer,117.24
+21 a second,11728.1,order,115.08
+21 a second,11734.8,receipt,fe fe 03 22 01 fa
+21 a second,11762.2,asked,
+21 a second,11775.2,answer,116.54
+21 a second,11775.3,order,114.53
+21 a second,11782.5,receipt,fe fe 03 22 01 fa
+21 a second,11810.1,asked,
+21 a second,11822.9,answer,115.83
+21 a second,11823.0,order,114.07
+21 a second,11829.1,receipt,fe fe 03 22 01 fa
+21 a second,11858.2,asked,
+21 a second,11871.6,answer,115.31
+21 a second,11871.8,order,113.70
+21 a second,11877.8,receipt,fe fe 03 22 01 fa
+21 a second,11905.7,asked,
+21 a second,11919.5,answer,114.87
+21 a second,11919.6,order,113.42
+21 a second,11926.8,receipt,fe fe 03 22 01 fa
+21 a second,11952.7,asked,
+21 a second,11965.8,answer,114.52
+21 a second,11965.9,order,113.26
+21 a second,11972.4,receipt,fe fe 03 22 01 fa
+21 a second,12001.1,asked,
+21 a second,12014.3,answer,114.16
+21 a second,12014.4,order,113.20
+21 a second,12021.6,receipt,fe fe 03 22 01 fa
+21 a second,12048.5,asked,
+21 a second,12061.8,answer,113.99
+21 a second,12061.9,order,113.26
+21 a second,12068.7,receipt,fe fe 03 22 01 fa
+21 a second,12095.6,asked,
+21 a second,12109.5,answer,113.90
+21 a second,12109.7,order,113.42
+21 a second,12116.0,receipt,fe fe 03 22 01 fa
+21 a second,12143.3,asked,
+21 a second,12157.2,answer,113.90
+21 a second,12157.4,order,113.70
+21 a second,12163.9,receipt,fe fe 03 22 01 fa
+21 a second,12191.5,asked,
+21 a second,12205.3,answer,113.90
+21 a second,12205.4,order,114.07
+21 a second,12212.6,receipt,fe fe 03 22 01 fa
+21 a second,12239.1,asked,
+21 a second,12251.6,answer,113.90
+21 a second,12251.8,order,114.53
+21 a second,12258.7,receipt,fe fe 03 22 01 fa
+21 a second,12286.4,asked,
+21 a second,12299.9,answer,113.90
+21 a second,12300.0,order,115.08
+21 a second,12306.5,receipt,fe fe 03 22 01 fa
+21 a second,12334.2,asked,
+21 a second,12348.0,answer,113.90
+21 a second,12348.2,order,115.70
+21 a second,12355.2,receipt,fe fe 03 22 01 fa
+21 a second,12381.2,asked,
+21 a second,12394.0,answer,114.08
+21 a second,12394.2,order,116.37
+21 a second,12401.2,receipt,fe fe 03 22 01 fa
+21 a second,12429.4,asked,
+21 a second,12443.6,answer,115.13
+21 a second,12443.9,order,117.09
+21 a second,12449.7,receipt,fe fe 03 22 01 fa
+21 a second,12477.5,asked,
+21 a second,12491.6,answer,115.75
+21 a second,12491.7,order,117.83
+21 a second,12497.7,receipt,fe fe 03 22 01 fa
+21 a second,12524.4,asked,
+21 a second,12537.8,answer,116.45
+21 a second,12537.9,order,118.57
+21 a second,12544.3,receipt,fe fe 03 22 01 fa
+21 a second,12572.0,asked,
+21 a second,12584.9,answer,117.15
+21 a second,12585.1,order,119.31
+21 a second,12590.9,receipt,fe fe 03 22 01 fa
+21 a second,12619.7,asked,
+21 a second,12632.7,answer,117.94
+21 a second,12632.8,order,120.03
+21 a second,12638.8,receipt,fe fe 03 22 01 fa
+21 a second,12666.9,asked,
+21 a second,12680.4,answer,118.65
+21 a second,12680.5,order,120.70
+21 a second,12687.1,receipt,fe fe 03 22 01 fa
+21 a second,12714.6,asked,
+21 a second,12727.7,answer,119.35
+21 a second,12727.9,order,121.32
+21 a second,12734.5,receipt,fe fe 03 22 01 fa
+21 a second,12763.0,asked,
+21 a second,12776.2,answer,120.14
+21 a second,12776.3,order,121.87
+21 a second,12782.8,receipt,fe fe 03 22 01 fa
+21 a second,12810.5,asked,
+21 a second,12823.8,answer,120.76
+21 a second,12823.9,order,122.33
+21 a second,12830.0,receipt,fe fe 03 22 01 fa
+21 a second,12858.3,asked,
+21 a second,12871.2,answer,121.28
+21 a second,12871.3,order,122.70
+21 a second,12878.3,receipt,fe fe 03 22 01 fa
+21 a second,12906.1,asked,
+21 a second,12919.7,answer,121.72
+21 a second,12919.8,order,122.98
+21 a second,12926.1,receipt,fe fe 03 22 01 fa
+21 a second,12952.9,asked,
+21 a second,12966.1,answer,122.08
+21 a second,12966.2,order,123.14
+21 a second,12973.2,receipt,fe fe 03 22 01 fa
+21 a second,13000.9,asked,
+21 a second,13014.4,answer,122.43
+21 a second,13014.5,order,123.20
+21 a second,13021.7,receipt,fe fe 03 22 01 fa
+21 a second,13048.2,asked,
+21 a second,13062.6,answer,122.51
+21 a second,13062.8,order,123.14
+21 a second,13069.6,receipt,fe fe 03 22 01 fa
+21 a second,13095.5,asked,
+21 a second,13109.5,answer,122.51
+21 a second,13109.7,order,122.98
+21 a second,13116.4,receipt,fe fe 03 22 01 fa
+21 a second,13143.6,asked,
+21 a second,13157.9,answer,122.51
+21 a second,13158.2,order,122.70
+21 a second,13165.6,receipt,fe fe 03 22 01 fa
+21 a second,13192.0,asked,
+21 a second,13205.2,answer,122.51
+21 a second,13205.4,order,122.33
+21 a second,13211.7,receipt,fe fe 03 22 01 fa
+21 a second,13239.2,asked,
+21 a second,13252.6,answer,122.51
+21 a second,13252.8,order,121.87
+21 a second,13259.5,receipt,fe fe 03 22 01 fa
+21 a second,13286.3,asked,
+21 a second,13300.5,answer,122.51
+21 a second,13300.6,order,121.32
+21 a second,13306.7,receipt,fe fe 03 22 01 fa
+21 a second,13334.2,asked,
+21 a second,13347.0,answer,122.51
+21 a second,13347.1,order,120.70
+21 a second,13353.5,receipt,fe fe 03 22 01 fa
+21 a second,13381.1,asked,
+21 a second,13394.0,answer,122.51
+21 a second,13394.2,order,120.03
+21 a second,13401.2,receipt,fe fe 03 22 01 fa
+21 a second,13429.8,asked,
+21 a second,13443.6,answer,121.46
+21 a second,13443.7,order,119.31
+21 a second,13449.9,receipt,fe fe 03 22 01 fa
+21 a second,13476.9,asked,
+21 a second,13489.9,answer,120.84
+21 a second,13490.1,order,118.57
+21 a second,13496.1,receipt,fe fe 03 22 01 fa
+21 a second,13524.1,asked,
+21 a second,13536.8,answer,120.05
+21 a second,13536.9,order,117.83
+21 a second,13543.2,receipt,fe fe 03 22 01 fa
+21 a second,13573.1,asked,
+21 a second,13586.6,answer,119.44
+21 a second,13586.7,order,117.09
+21 a second,13593.5,receipt,fe fe 03 22 01 fa
+21 a second,13619.8,asked,
+21 a second,13633.6,answer,118.65
+21 a second,13633.8,order,116.37
+21 a second,13640.0,receipt,fe fe 03 22 01 fa
+21 a second,13667.7,asked,
+21 a second,13681.2,answer,117.86
+21 a second,13681.3,order,115.70
+21 a second,13688.0,receipt,fe fe 03 22 01 fa
+21 a second,13715.1,asked,
+21 a second,13727.8,answer,117.24
+21 a second,13727.9,order,115.08
+21 a second,13735.0,receipt,fe fe 03 22 01 fa
+21 a second,13763.1,asked,
+21 a second,13776.8,answer,116.63
+21 a second,13777.1,order,114.53
+21 a second,13783.2,receipt,fe fe 03 22 01 fa
+21 a second,13810.4,asked,
+21 a second,13823.8,answer,115.83
+21 a second,13824.0,order,114.07
+21 a second,13830.1,receipt,fe fe 03 22 01 fa
+21 a second,13857.7,asked,
+21 a second,13870.9,answer,115.31
+21 a second,13871.0,order,113.70
+21 a second,13877.7,receipt,fe fe 03 22 01 fa
+21 a second,13905.1,asked,
+21 a second,13917.9,answer,114.78
+21 a second,13918.0,order,113.42
+21 a second,13924.4,receipt,fe fe 03 22 01 fa
+21 a second,13953.1,asked,
+21 a second,13965.8,answer,114.43
+21 a second,13965.9,order,113.26
+21 a second,13972.1,receipt,fe fe 03 22 01 fa
+21 a second,14001.1,asked,
+21 a second,14014.6,answer,114.16
+21 a second,14014.8,order,113.20
+21 a second,14021.5,receipt,fe fe 03 22 01 fa
+21 a second,14048.0,asked,
+21 a second,14061.1,answer,113.99
+21 a second,14061.3,order,113.26
+21 a second,14068.5,receipt,fe fe 03 22 01 fa
+21 a second,14096.2,asked,
+21 a second,14109.2,answer,113.90
+21 a second,14109.6,order,113.42
+21 a second,14116.6,receipt,fe fe 03 22 01 fa
+21 a second,14143.6,asked,
+21 a second,14157.4,answer,113.90
+21 a second,14157.6,order,113.70
+21 a second,14164.7,receipt,fe fe 03 22 01 fa
+21 a second,14190.8,asked,
+21 a second,14203.8,answer,113.90
+21 a second,14203.9,order,114.07
+21 a second,14210.3,receipt,fe fe 03 22 01 fa
+21 a second,14238.3,asked,
+21 a second,14251.7,answer,113.90
+21 a second,14251.8,order,114.53
+21 a second,14258.5,receipt,fe fe 03 22 01 fa
+21 a second,14286.2,asked,
+21 a second,14298.9,answer,113.90
+21 a second,14299.1,order,115.08
+21 a second,14305.1,receipt,fe fe 03 22 01 fa
+21 a second,14334.1,asked,
+21 a second,14346.7,answer,113.90
+21 a second,14346.8,order,115.70
+21 a second,14353.1,receipt,fe fe 03 22 01 fa
+21 a second,14382.1,asked,
+21 a second,14394.9,answer,114.25
+21 a second,14395.2,order,116.37
+21 a second,14400.9,receipt,fe fe 03 22 01 fa
+21 a second,14429.7,asked,
+21 a second,14443.3,answer,115.04
+21 a second,14443.4,order,117.09
+21 a second,14450.0,receipt,fe fe 03 22 01 fa
+21 a second,14477.2,asked,
+21 a second,14490.2,answer,115.75
+21 a second,14490.3,order,117.83
+21 a second,14496.8,receipt,fe fe 03 22 01 fa
+21 a second,14524.1,asked,
+21 a second,14536.7,answer,116.45
+21 a second,14536.8,order,118.57
+21 a second,14543.5,receipt,fe fe 03 22 01 fa
+21 a second,14571.7,asked,
+21 a second,14585.3,answer,117.15
+21 a second,14585.6,order,119.31
+21 a second,14592.3,receipt,fe fe 03 22 01 fa
+21 a second,14619.7,asked,
+21 a second,14633.1,answer,117.86
+21 a second,14633.2,order,120.03
+21 a second,14640.5,receipt,fe fe 03 22 01 fa
+21 a second,14667.1,asked,
+21 a second,14679.8,answer,118.65
+21 a second,14680.0,order,120.70
+21 a second,14686.7,receipt,fe fe 03 22 01 fa
+21 a second,14715.0,asked,
+21 a second,14728.6,answer,119.44
+21 a second,14728.8,order,121.32
+21 a second,14735.5,receipt,fe fe 03 22 01 fa
+21 a second,14762.4,asked,
+21 a second,14776.1,answer,120.05
+21 a second,14776.3,order,121.87
+21 a second,14783.1,receipt,fe fe 03 22 01 fa
+21 a second,14810.1,asked,
+21 a second,14823.5,answer,120.67
+21 a second,14823.6,order,122.33
+21 a second,14830.4,receipt,fe fe 03 22 01 fa
+21 a second,14857.8,asked,
+21 a second,14870.9,answer,121.28
+21 a second,14871.1,order,122.70
+21 a second,14878.7,receipt,fe fe 03 22 01 fa
+21 a second,14905.3,asked,
+21 a second,14919.6,answer,121.72
+21 a second,14919.8,order,122.98
+21 a second,14925.7,receipt,fe fe 03 22 01 fa
+21 a second,14952.9,asked,
+21 a second,14965.8,answer,122.08
+21 a second,14966.0,order,123.14
+21 a second,14972.2,receipt,fe fe 03 22 01 fa
+21 a second,15000.3,asked,
+21 a second,15013.7,answer,122.34
+21 a second,15013.8,order,123.20
+21 a second,15020.2,receipt,fe fe 03 22 01 fa
+21 a second,15048.8,asked,
+21 a second,15062.4,answer,122.51
+21 a second,15062.5,order,123.14
+21 a second,15069.7,receipt,fe fe 03 22 01 fa
+21 a second,15096.3,asked,
+21 a second,15109.5,answer,122.51
+21 a second,15109.6,order,122.98
+21 a second,15116.1,receipt,fe fe 03 22 01 fa
+21 a second,15143.8,asked,
+21 a second,15157.6,answer,122.51
+21 a second,15157.8,order,122.70
+21 a second,15164.0,receipt,fe fe 03 22 01 fa
+21 a second,15191.4,asked,
+21 a second,15205.9,answer,122.51
+21 a second,15206.1,order,122.33
+21 a second,15213.2,receipt,fe fe 03 22 01 fa
+21 a second,15239.0,asked,
+21 a second,15252.2,answer,122.51
+21 a second,15252.4,order,121.87
+21 a second,15258.7,receipt,fe fe 03 22 01 fa
+21 a second,15286.3,asked,
+21 a second,15300.3,answer,122.51
+21 a second,15300.5,order,121.32
+21 a second,15307.6,receipt,fe fe 03 22 01 fa
+21 a second,15333.6,asked,
+21 a second,15346.9,answer,122.51
+21 a second,15347.0,order,120.70
+21 a second,15353.2,receipt,fe fe 03 22 01 fa
+21 a second,15381.7,asked,
+21 a second,15394.9,answer,122.51
+21 a second,15395.0,order,120.03
+21 a second,15401.8,receipt,fe fe 03 22 01 fa
+21 a second,15429.6,asked,
+21 a second,15443.6,answer,121.46
+21 a second,15443.8,order,119.31
+21 a second,15450.2,receipt,fe fe 03 22 01 fa
+21 a second,15476.4,asked,
+21 a second,15489.8,answer,120.84
+21 a second,15490.0,order,118.57
+21 a second,15496.3,receipt,fe fe 03 22 01 fa
+21 a second,15524.1,asked,
+21 a second,15537.6,answer,120.14
+21 a second,15538.1,order,117.83
+21 a second,15544.5,receipt,fe fe 03 22 01 fa
+21 a second,15571.7,asked,
+21 a second,15584.9,answer,119.44
+21 a second,15585.1,order,117.09
+21 a second,15591.5,receipt,fe fe 03 22 01 fa
+21 a second,15619.7,asked,
+21 a second,15633.0,answer,118.56
+21 a second,15633.2,order,116.37
+21 a second,15640.6,receipt,fe fe 03 22 01 fa
+21 a second,15667.5,asked,
+21 a second,15681.1,answer,117.86
+21 a second,15681.2,order,115.70
+21 a second,15687.9,receipt,fe fe 03 22 01 fa
+21 a second,15716.6,asked,
+21 a second,15730.8,answer,117.24
+21 a second,15732.0,order,115.08
+21 a second,15737.6,receipt,fe fe 03 22 01 fa
+21 a second,15762.7,asked,
+21 a second,15776.0,answer,116.54
+21 a second,15776.2,order,114.53
+21 a second,15783.2,receipt,fe fe 03 22 01 fa
+21 a second,15810.5,asked,
+21 a second,15824.4,answer,115.92
+21 a second,15824.6,order,114.07
+21 a second,15830.7,receipt,fe fe 03 22 01 fa
+21 a second,15858.1,asked,
+21 a second,15871.1,answer,115.31
+21 a second,15871.2,order,113.70
+21 a second,15878.5,receipt,fe fe 03 22 01 fa
+21 a second,15905.7,asked,
+21 a second,15919.3,answer,114.87
+21 a second,15919.4,order,113.42
+21 a second,15926.5,receipt,fe fe 03 22 01 fa
+21 a second,15953.3,asked,
+21 a second,15965.8,answer,114.43
+21 a second,15965.9,order,113.26
+21 a second,15972.4,receipt,fe fe 03 22 01 fa
+21 a second,16000.6,asked,
+21 a second,16014.1,answer,114.16
+21 a second,16014.2,order,113.20
+22 a second,0.1,receipt,fe fe 03 22 01 fa
+22 a second,0.3,asked,
+22 a second,14.1,answer,113.90
+22 a second,14.2,order,113.20
+22 a second,20.8,receipt,fe fe 03 22 01 fa
+22 a second,46.3,asked,
+22 a second,59.3,answer,113.90
+22 a second,59.5,order,113.25
+22 a second,65.8,receipt,fe fe 03 22 01 fa
+22 a second,91.7,asked,
+22 a second,104.6,answer,113.90
+22 a second,104.9,order,113.40
+22 a second,111.9,receipt,fe fe 03 22 01 fa
+22 a second,137.1,asked,
+22 a second,150.7,answer,113.90
+22 a second,150.9,order,113.65
+22 a second,157.3,receipt,fe fe 03 22 01 fa
+22 a second,182.7,asked,
+22 a second,195.4,answer,113.90
+22 a second,195.6,order,113.99
+22 a second,201.6,receipt,fe fe 03 22 01 fa
+22 a second,227.8,asked,
+22 a second,242.2,answer,113.90
+22 a second,242.3,order,114.42
+22 a second,248.3,receipt,fe fe 03 22 01 fa
+22 a second,273.8,asked,
+22 a second,287.2,answer,113.90
+22 a second,287.3,order,114.93
+22 a second,294.0,receipt,fe fe 03 22 01 fa
+22 a second,319.1,asked,
+22 a second,332.8,answer,113.90
+22 a second,332.9,order,115.50
+22 a second,339.9,receipt,fe fe 03 22 01 fa
+22 a second,364.5,asked,
+22 a second,377.8,answer,113.90
+22 a second,378.0,order,116.12
+22 a second,384.2,receipt,fe fe 03 22 01 fa
+22 a second,410.3,asked,
+22 a second,423.4,answer,114.87
+22 a second,423.6,order,116.79
+22 a second,429.2,receipt,fe fe 03 22 01 fa
+22 a second,455.1,asked,
+22 a second,468.2,answer,115.40
+22 a second,468.5,order,117.49
+22 a second,474.5,receipt,fe fe 03 22 01 fa
+22 a second,500.6,asked,
+22 a second,513.5,answer,116.10
+22 a second,513.7,order,118.20
+22 a second,520.4,receipt,fe fe 03 22 01 fa
+22 a second,546.3,asked,
+22 a second,559.5,answer,116.63
+22 a second,559.7,order,118.91
+22 a second,566.5,receipt,fe fe 03 22 01 fa
+22 a second,591.1,asked,
+22 a second,604.5,answer,117.33
+22 a second,604.7,order,119.61
+22 a second,611.6,receipt,fe fe 03 22 01 fa
+22 a second,637.3,asked,
+22 a second,650.4,answer,118.12
+22 a second,650.6,order,120.28
+22 a second,657.6,receipt,fe fe 03 22 01 fa
+22 a second,683.0,asked,
+22 a second,697.0,answer,118.91
+22 a second,697.2,order,120.90
+22 a second,704.3,receipt,fe fe 03 22 01 fa
+22 a second,727.5,asked,
+22 a second,740.1,answer,119.53
+22 a second,740.3,order,121.47
+22 a second,747.3,receipt,fe fe 03 22 01 fa
+22 a second,773.7,asked,
+22 a second,787.0,answer,120.23
+22 a second,787.2,order,121.98
+22 a second,793.3,receipt,fe fe 03 22 01 fa
+22 a second,818.3,asked,
+22 a second,832.0,answer,120.84
+22 a second,832.2,order,122.41
+22 a second,838.7,receipt,fe fe 03 22 01 fa
+22 a second,864.7,asked,
+22 a second,878.5,answer,121.28
+22 a second,878.6,order,122.75
+22 a second,886.0,receipt,fe fe 03 22 01 fa
+22 a second,909.8,asked,
+22 a second,924.6,answer,121.72
+22 a second,924.7,order,123.00
+22 a second,931.6,receipt,fe fe 03 22 01 fa
+22 a second,955.6,asked,
+22 a second,968.8,answer,122.08
+22 a second,969.0,order,123.15
+22 a second,975.8,receipt,fe fe 03 22 01 fa
+22 a second,1000.3,asked,
+22 a second,1014.0,answer,122.34
+22 a second,1014.3,order,123.20
+22 a second,1021.6,receipt,fe fe 03 22 01 fa
+22 a second,1046.3,asked,
+22 a second,1059.9,answer,122.51
+22 a second,1060.1,order,123.15
+22 a second,1066.8,receipt,fe fe 03 22 01 fa
+22 a second,1091.5,asked,
+22 a second,1104.4,answer,122.51
+22 a second,1104.9,order,123.00
+22 a second,1111.1,receipt,fe fe 03 22 01 fa
+22 a second,1137.6,asked,
+22 a second,1150.3,answer,122.51
+22 a second,1150.8,order,122.75
+22 a second,1157.9,receipt,fe fe 03 22 01 fa
+22 a second,1182.2,asked,
+22 a second,1195.5,answer,122.51
+22 a second,1195.6,order,122.41
+22 a second,1202.4,receipt,fe fe 03 22 01 fa
+22 a second,1227.6,asked,
+22 a second,1240.4,answer,122.51
+22 a second,1240.6,order,121.98
+22 a second,1248.3,receipt,fe fe 03 22 01 fa
+22 a second,1274.0,asked,
+22 a second,1287.8,answer,122.51
+22 a second,1287.9,order,121.47
+22 a second,1295.0,receipt,fe fe 03 22 01 fa
+22 a second,1318.9,asked,
+22 a second,1332.2,answer,122.51
+22 a second,1332.3,order,120.90
+22 a second,1338.4,receipt,fe fe 03 22 01 fa
+22 a second,1364.1,asked,
+22 a second,1377.9,answer,122.51
+22 a second,1378.0,order,120.28
+22 a second,1384.2,receipt,fe fe 03 22 01 fa
+22 a second,1410.0,asked,
+22 a second,1423.6,answer,121.72
+22 a second,1423.8,order,119.61
+22 a second,1430.7,receipt,fe fe 03 22 01 fa
+22 a second,1455.1,asked,
+22 a second,1468.4,answer,121.20
+22 a second,1468.6,order,118.91
+22 a second,1475.1,receipt,fe fe 03 22 01 fa
+22 a second,1500.4,asked,
+22 a second,1513.8,answer,120.58
+22 a second,1514.0,order,118.20
+22 a second,1521.0,receipt,fe fe 03 22 01 fa
+22 a second,1546.0,asked,
+22 a second,1560.5,answer,119.70
+22 a second,1560.7,order,117.49
+22 a second,1567.6,receipt,fe fe 03 22 01 fa
+22 a second,1591.8,asked,
+22 a second,1606.0,answer,119.00
+22 a second,1606.4,order,116.79
+22 a second,1612.1,receipt,fe fe 03 22 01 fa
+22 a second,1636.8,asked,
+22 a second,1650.8,answer,118.38
+22 a second,1651.0,order,116.12
+22 a second,1657.3,receipt,fe fe 03 22 01 fa
+22 a second,1682.5,asked,
+22 a second,1695.5,answer,117.68
+22 a second,1695.6,order,115.50
+22 a second,1703.1,receipt,fe fe 03 22 01 fa
+22 a second,1728.2,asked,
+22 a second,1741.7,answer,116.98
+22 a second,1742.0,order,114.93
+22 a second,1748.9,receipt,fe fe 03 22 01 fa
+22 a second,1773.2,asked,
+22 a second,1786.6,answer,116.45
+22 a second,1786.8,order,114.42
+22 a second,1794.0,receipt,fe fe 03 22 01 fa
+22 a second,1818.7,asked,
+22 a second,1831.1,answer,115.83
+22 a second,1831.2,order,113.99
+22 a second,1837.7,receipt,fe fe 03 22 01 fa
+22 a second,1865.1,asked,
+22 a second,1878.4,answer,115.22
+22 a second,1878.5,order,113.65
+22 a second,1885.7,receipt,fe fe 03 22 01 fa
+22 a second,1910.2,asked,
+22 a second,1923.3,answer,114.69
+22 a second,1923.5,order,113.40
+22 a second,1929.3,receipt,fe fe 03 22 01 fa
+22 a second,1955.6,asked,
+22 a second,1968.3,answer,114.43
+22 a second,1968.5,order,113.25
+22 a second,1975.4,receipt,fe fe 03 22 01 fa
+22 a second,2001.4,asked,
+22 a second,2015.5,answer,114.16
+22 a second,2015.6,order,113.20
+22 a second,2022.2,receipt,fe fe 03 22 01 fa
+22 a second,2046.5,asked,
+22 a second,2059.5,answer,113.99
+22 a second,2059.7,order,113.25
+22 a second,2066.4,receipt,fe fe 03 22 01 fa
+22 a second,2091.5,asked,
+22 a second,2105.2,answer,113.90
+22 a second,2105.4,order,113.40
+22 a second,2112.1,receipt,fe fe 03 22 01 fa
+22 a second,2136.5,asked,
+22 a second,2149.2,answer,113.90
+22 a second,2149.3,order,113.65
+22 a second,2155.6,receipt,fe fe 03 22 01 fa
+22 a second,2182.2,asked,
+22 a second,2195.5,answer,113.90
+22 a second,2195.6,order,113.99
+22 a second,2202.3,receipt,fe fe 03 22 01 fa
+22 a second,2227.9,asked,
+22 a second,2241.7,answer,113.90
+22 a second,2241.9,order,114.42
+22 a second,2248.2,receipt,fe fe 03 22 01 fa
+22 a second,2273.7,asked,
+22 a second,2286.3,answer,113.90
+22 a second,2286.5,order,114.93
+22 a second,2292.6,receipt,fe fe 03 22 01 fa
+22 a second,2318.9,asked,
+22 a second,2332.3,answer,113.90
+22 a second,2332.5,order,115.50
+22 a second,2338.3,receipt,fe fe 03 22 01 fa
+22 a second,2364.5,asked,
+22 a second,2377.0,answer,113.90
+22 a second,2377.3,order,116.12
+22 a second,2384.5,receipt,fe fe 03 22 01 fa
+22 a second,2410.1,asked,
+22 a second,2424.1,answer,115.04
+22 a second,2424.3,order,116.79
+22 a second,2431.0,receipt,fe fe 03 22 01 fa
+22 a second,2455.5,asked,
+22 a second,2468.2,answer,115.40
+22 a second,2468.3,order,117.49
+22 a second,2474.9,receipt,fe fe 03 22 01 fa
+22 a second,2500.6,asked,
+22 a second,2513.3,answer,115.92
+22 a second,2513.5,order,118.20
+22 a second,2519.4,receipt,fe fe 03 22 01 fa
+22 a second,2546.5,asked,
+22 a second,2560.4,answer,116.71
+22 a second,2560.6,order,118.91
+22 a second,2567.2,receipt,fe fe 03 22 01 fa
+22 a second,2591.5,asked,
+22 a second,2605.0,answer,117.50
+22 a second,2605.2,order,119.61
+22 a second,2612.2,receipt,fe fe 03 22 01 fa
+22 a second,2637.0,asked,
+22 a second,2650.8,answer,118.12
+22 a second,2651.0,order,120.28
+22 a second,2657.3,receipt,fe fe 03 22 01 fa
+22 a second,2682.6,asked,
+22 a second,2695.9,answer,118.74
+22 a second,2696.0,order,120.90
+22 a second,2702.3,receipt,fe fe 03 22 01 fa
+22 a second,2727.9,asked,
+22 a second,2741.1,answer,119.53
+22 a second,2741.3,order,121.47
+22 a second,2747.1,receipt,fe fe 03 22 01 fa
+22 a second,2773.8,asked,
+22 a second,2787.6,answer,120.23
+22 a second,2787.7,order,121.98
+22 a second,2794.2,receipt,fe fe 03 22 01 fa
+22 a second,2819.1,asked,
+22 a second,2832.4,answer,120.76
+22 a second,2832.6,order,122.41
+22 a second,2840.0,receipt,fe fe 03 22 01 fa
+22 a second,2864.8,asked,
+22 a second,2878.6,answer,121.37
+22 a second,2878.8,order,122.75
+22 a second,2885.8,receipt,fe fe 03 22 01 fa
+22 a second,2909.7,asked,
+22 a second,2924.2,answer,121.72
+22 a second,2924.3,order,123.00
+22 a second,2930.6,receipt,fe fe 03 22 01 fa
+22 a second,2955.7,asked,
+22 a second,2969.8,answer,122.08
+22 a second,2970.0,order,123.15
+22 a second,2977.0,receipt,fe fe 03 22 01 fa
+22 a second,3001.4,asked,
+22 a second,3015.0,answer,122.43
+22 a second,3015.1,order,123.20
+22 a second,3021.3,receipt,fe fe 03 22 01 fa
+22 a second,3046.0,asked,
+22 a second,3060.5,answer,122.51
+22 a second,3060.7,order,123.15
+22 a second,3067.5,receipt,fe fe 03 22 01 fa
+22 a second,3091.4,asked,
+22 a second,3105.0,answer,122.51
+22 a second,3105.1,order,123.00
+22 a second,3111.6,receipt,fe fe 03 22 01 fa
+22 a second,3137.1,asked,
+22 a second,3151.0,answer,122.51
+22 a second,3151.1,order,122.75
+22 a second,3157.4,receipt,fe fe 03 22 01 fa
+22 a second,3182.8,asked,
+22 a second,3196.7,answer,122.51
+22 a second,3196.8,order,122.41
+22 a second,3204.1,receipt,fe fe 03 22 01 fa
+22 a second,3228.0,asked,
+22 a second,3241.3,answer,122.51
+22 a second,3241.5,order,121.98
+22 a second,3248.2,receipt,fe fe 03 22 01 fa
+22 a second,3273.6,asked,
+22 a second,3287.1,answer,122.51
+22 a second,3287.3,order,121.47
+22 a second,3293.3,receipt,fe fe 03 22 01 fa
+22 a second,3319.2,asked,
+22 a second,3332.4,answer,122.51
+22 a second,3332.5,order,120.90
+22 a second,3340.2,receipt,fe fe 03 22 01 fa
+22 a second,3364.4,asked,
+22 a second,3377.7,answer,122.51
+22 a second,3377.8,order,120.28
+22 a second,3384.4,receipt,fe fe 03 22 01 fa
+22 a second,3409.5,asked,
+22 a second,3422.3,answer,122.08
+22 a second,3422.5,order,119.61
+22 a second,3428.9,receipt,fe fe 03 22 01 fa
+22 a second,3455.3,asked,
+22 a second,3469.3,answer,121.11
+22 a second,3469.6,order,118.91
+22 a second,3476.4,receipt,fe fe 03 22 01 fa
+22 a second,3500.7,asked,
+22 a second,3513.8,answer,120.41
+22 a second,3514.0,order,118.20
+22 a second,3521.4,receipt,fe fe 03 22 01 fa
+22 a second,3546.2,asked,
+22 a second,3559.1,answer,119.79
+22 a second,3559.2,order,117.49
+22 a second,3565.3,receipt,fe fe 03 22 01 fa
+22 a second,3591.9,asked,
+22 a second,3605.4,answer,119.09
+22 a second,3605.7,order,116.79
+22 a second,3612.9,receipt,fe fe 03 22 01 fa
+22 a second,3637.5,asked,
+22 a second,3650.6,answer,118.30
+22 a second,3650.7,order,116.12
+22 a second,3657.2,receipt,fe fe 03 22 01 fa
+22 a second,3682.4,asked,
+22 a second,3695.4,answer,117.68
+22 a second,3695.5,order,115.50
+22 a second,3702.3,receipt,fe fe 03 22 01 fa
+22 a second,3728.0,asked,
+22 a second,3742.0,answer,116.98
+22 a second,3742.3,order,114.93
+22 a second,3748.3,receipt,fe fe 03 22 01 fa
+22 a second,3773.9,asked,
+22 a second,3787.9,answer,116.36
+22 a second,3788.1,order,114.42
+22 a second,3795.0,receipt,fe fe 03 22 01 fa
+22 a second,3818.8,asked,
+22 a second,3833.0,answer,115.83
+22 a second,3833.1,order,113.99
+22 a second,3839.2,receipt,fe fe 03 22 01 fa
+22 a second,3864.0,asked,
+22 a second,3877.7,answer,115.31
+22 a second,3877.8,order,113.65
+22 a second,3884.5,receipt,fe fe 03 22 01 fa
+22 a second,3909.5,asked,
+22 a second,3922.5,answer,114.78
+22 a second,3922.7,order,113.40
+22 a second,3929.5,receipt,fe fe 03 22 01 fa
+22 a second,3955.4,asked,
+22 a second,3968.5,answer,114.43
+22 a second,3968.7,order,113.25
+22 a second,3975.3,receipt,fe fe 03 22 01 fa
+22 a second,4000.9,asked,
+22 a second,4014.2,answer,114.16
+22 a second,4014.3,order,113.20
+22 a second,4021.0,receipt,fe fe 03 22 01 fa
+22 a second,4046.3,asked,
+22 a second,4059.7,answer,113.99
+22 a second,4059.9,order,113.25
+22 a second,4066.2,receipt,fe fe 03 22 01 fa
+22 a second,4091.6,asked,
+22 a second,4104.9,answer,113.90
+22 a second,4105.1,order,113.40
+22 a second,4111.5,receipt,fe fe 03 22 01 fa
+22 a second,4136.6,asked,
+22 a second,4150.0,answer,113.90
+22 a second,4150.2,order,113.65
+22 a second,4156.5,receipt,fe fe 03 22 01 fa
+22 a second,4182.5,asked,
+22 a second,4195.4,answer,113.90
+22 a second,4195.8,order,113.99
+22 a second,4202.7,receipt,fe fe 03 22 01 fa
+22 a second,4227.8,asked,
+22 a second,4241.6,answer,113.90
+22 a second,4241.8,order,114.42
+22 a second,4248.3,receipt,fe fe 03 22 01 fa
+22 a second,4273.6,asked,
+22 a second,4286.4,answer,113.90
+22 a second,4286.5,order,114.93
+22 a second,4292.9,receipt,fe fe 03 22 01 fa
+22 a second,4319.2,asked,
+22 a second,4332.3,answer,113.90
+22 a second,4332.5,order,115.50
+22 a second,4338.4,receipt,fe fe 03 22 01 fa
+22 a second,4364.6,asked,
+22 a second,4377.4,answer,113.90
+22 a second,4377.5,order,116.12
+22 a second,4383.9,receipt,fe fe 03 22 01 fa
+22 a second,4409.8,asked,
+22 a second,4424.0,answer,114.96
+22 a second,4424.2,order,116.79
+22 a second,4431.3,receipt,fe fe 03 22 01 fa
+22 a second,4454.7,asked,
+22 a second,4468.6,answer,115.40
+22 a second,4468.7,order,117.49
+22 a second,4475.5,receipt,fe fe 03 22 01 fa
+22 a second,4500.8,asked,
+22 a second,4515.1,answer,116.01
+22 a second,4515.3,order,118.20
+22 a second,4522.0,receipt,fe fe 03 22 01 fa
+22 a second,4546.0,asked,
+22 a second,4559.2,answer,116.71
+22 a second,4559.3,order,118.91
+22 a second,4566.0,receipt,fe fe 03 22 01 fa
+22 a second,4591.9,asked,
+22 a second,4605.2,answer,117.42
+22 a second,4605.4,order,119.61
+22 a second,4611.6,receipt,fe fe 03 22 01 fa
+22 a second,4637.3,asked,
+22 a second,4650.7,answer,118.21
+22 a second,4650.8,order,120.28
+22 a second,4657.8,receipt,fe fe 03 22 01 fa
+22 a second,4682.3,asked,
+22 a second,4696.8,answer,118.82
+22 a second,4697.0,order,120.90
+22 a second,4705.0,receipt,fe fe 03 22 01 fa
+22 a second,4728.2,asked,
+22 a second,4741.5,answer,119.61
+22 a second,4741.6,order,121.47
+22 a second,4749.1,receipt,fe fe 03 22 01 fa
+22 a second,4773.5,asked,
+22 a second,4787.3,answer,120.14
+22 a second,4787.5,order,121.98
+22 a second,4793.4,receipt,fe fe 03 22 01 fa
+22 a second,4818.7,asked,
+22 a second,4832.3,answer,120.76
+22 a second,4832.5,order,122.41
+22 a second,4839.0,receipt,fe fe 03 22 01 fa
+22 a second,4864.3,asked,
+22 a second,4877.5,answer,121.28
+22 a second,4877.7,order,122.75
+22 a second,4884.6,receipt,fe fe 03 22 01 fa
+22 a second,4910.0,asked,
+22 a second,4923.3,answer,121.81
+22 a second,4923.6,order,123.00
+22 a second,4930.1,receipt,fe fe 03 22 01 fa
+22 a second,4954.9,asked,
+22 a second,4968.6,answer,122.08
+22 a second,4968.7,order,123.15
+22 a second,4976.0,receipt,fe fe 03 22 01 fa
+22 a second,5001.0,asked,
+22 a second,5014.2,answer,122.34
+22 a second,5014.4,order,123.20
+22 a second,5020.7,receipt,fe fe 03 22 01 fa
+22 a second,5045.8,asked,
+22 a second,5059.3,answer,122.51
+22 a second,5059.5,order,123.15
+22 a second,5066.3,receipt,fe fe 03 22 01 fa
+22 a second,5091.8,asked,
+22 a second,5105.6,answer,122.51
+22 a second,5106.0,order,123.00
+22 a second,5112.4,receipt,fe fe 03 22 01 fa
+22 a second,5137.4,asked,
+22 a second,5150.2,answer,122.51
+22 a second,5150.3,order,122.75
+22 a second,5157.2,receipt,fe fe 03 22 01 fa
+22 a second,5183.2,asked,
+22 a second,5197.1,answer,122.51
+22 a second,5197.2,order,122.41
+22 a second,5203.3,receipt,fe fe 03 22 01 fa
+22 a second,5228.2,asked,
+22 a second,5241.1,answer,122.51
+22 a second,5241.2,order,121.98
+22 a second,5247.9,receipt,fe fe 03 22 01 fa
+22 a second,5273.2,asked,
+22 a second,5286.5,answer,122.51
+22 a second,5286.7,order,121.47
+22 a second,5293.3,receipt,fe fe 03 22 01 fa
+22 a second,5318.5,asked,
+22 a second,5331.2,answer,122.51
+22 a second,5331.3,order,120.90
+22 a second,5337.2,receipt,fe fe 03 22 01 fa
+22 a second,5364.5,asked,
+22 a second,5377.6,answer,122.51
+22 a second,5377.8,order,120.28
+22 a second,5384.7,receipt,fe fe 03 22 01 fa
+22 a second,5409.6,asked,
+22 a second,5422.1,answer,121.81
+22 a second,5422.2,order,119.61
+22 a second,5428.2,receipt,fe fe 03 22 01 fa
+22 a second,5455.6,asked,
+22 a second,5468.2,answer,121.20
+22 a second,5468.3,order,118.91
+22 a second,5474.3,receipt,fe fe 03 22 01 fa
+22 a second,5500.7,asked,
+22 a second,5513.9,answer,120.41
+22 a second,5514.1,order,118.20
+22 a second,5520.9,receipt,fe fe 03 22 01 fa
+22 a second,5545.7,asked,
+22 a second,5558.2,answer,119.79
+22 a second,5558.3,order,117.49
+22 a second,5565.0,receipt,fe fe 03 22 01 fa
+22 a second,5591.9,asked,
+22 a second,5605.0,answer,119.09
+22 a second,5605.1,order,116.79
+22 a second,5611.4,receipt,fe fe 03 22 01 fa
+22 a second,5637.3,asked,
+22 a second,5651.9,answer,118.38
+22 a second,5652.0,order,116.12
+22 a second,5658.7,receipt,fe fe 03 22 01 fa
+22 a second,5682.2,asked,
+22 a second,5695.2,answer,117.77
+22 a second,5695.4,order,115.50
+22 a second,5702.0,receipt,fe fe 03 22 01 fa
+22 a second,5728.1,asked,
+22 a second,5741.0,answer,116.98
+22 a second,5741.2,order,114.93
+22 a second,5747.5,receipt,fe fe 03 22 01 fa
+22 a second,5773.7,asked,
+22 a second,5787.8,answer,116.36
+22 a second,5788.0,order,114.42
+22 a second,5794.2,receipt,fe fe 03 22 01 fa
+22 a second,5818.9,asked,
+22 a second,5832.9,answer,115.75
+22 a second,5833.1,order,113.99
+22 a second,5839.1,receipt,fe fe 03 22 01 fa
+22 a second,5864.4,asked,
+22 a second,5877.1,answer,115.31
+22 a second,5877.6,order,113.65
+22 a second,5884.6,receipt,fe fe 03 22 01 fa
+22 a second,5909.7,asked,
+22 a second,5924.1,answer,114.78
+22 a second,5924.2,order,113.40
+22 a second,5931.1,receipt,fe fe 03 22 01 fa
+22 a second,5955.1,asked,
+22 a second,5968.5,answer,114.43
+22 a second,5968.6,order,113.25
+22 a second,5976.1,receipt,fe fe 03 22 01 fa
+22 a second,6000.4,asked,
+22 a second,6013.6,answer,114.16
+22 a second,6013.7,order,113.20
+22 a second,6020.8,receipt,fe fe 03 22 01 fa
+22 a second,6046.1,asked,
+22 a second,6060.1,answer,113.99
+22 a second,6060.3,order,113.25
+22 a second,6066.7,receipt,fe fe 03 22 01 fa
+22 a second,6091.1,asked,
+22 a second,6105.3,answer,113.90
+22 a second,6105.7,order,113.40
+22 a second,6111.4,receipt,fe fe 03 22 01 fa
+22 a second,6136.9,asked,
+22 a second,6150.5,answer,113.90
+22 a second,6150.7,order,113.65
+22 a second,6157.8,receipt,fe fe 03 22 01 fa
+22 a second,6182.2,asked,
+22 a second,6196.1,answer,113.90
+22 a second,6196.2,order,113.99
+22 a second,6202.5,receipt,fe fe 03 22 01 fa
+22 a second,6228.5,asked,
+22 a second,6241.0,answer,113.90
+22 a second,6241.2,order,114.42
+22 a second,6247.7,receipt,fe fe 03 22 01 fa
+22 a second,6273.5,asked,
+22 a second,6286.9,answer,113.90
+22 a second,6287.0,order,114.93
+22 a second,6293.9,receipt,fe fe 03 22 01 fa
+22 a second,6319.6,asked,
+22 a second,6332.5,answer,113.90
+22 a second,6332.6,order,115.50
+22 a second,6340.1,receipt,fe fe 03 22 01 fa
+22 a second,6364.2,asked,
+22 a second,6378.0,answer,113.90
+22 a second,6378.2,order,116.12
+22 a second,6384.6,receipt,fe fe 03 22 01 fa
+22 a second,6409.9,asked,
+22 a second,6423.4,answer,114.96
+22 a second,6423.5,order,116.79
+22 a second,6431.1,receipt,fe fe 03 22 01 fa
+22 a second,6455.5,asked,
+22 a second,6468.3,answer,115.48
+22 a second,6468.7,order,117.49
+22 a second,6474.5,receipt,fe fe 03 22 01 fa
+22 a second,6500.9,asked,
+22 a second,6514.7,answer,116.01
+22 a second,6514.9,order,118.20
+22 a second,6521.4,receipt,fe fe 03 22 01 fa
+22 a second,6546.3,asked,
+22 a second,6559.9,answer,116.63
+22 a second,6560.3,order,118.91
+22 a second,6566.2,receipt,fe fe 03 22 01 fa
+22 a second,6591.6,asked,
+22 a second,6605.7,answer,117.33
+22 a second,6605.9,order,119.61
+22 a second,6612.8,receipt,fe fe 03 22 01 fa
+22 a second,6636.8,asked,
+22 a second,6650.1,answer,118.21
+22 a second,6650.2,order,120.28
+22 a second,6656.6,receipt,fe fe 03 22 01 fa
+22 a second,6683.0,asked,
+22 a second,6696.6,answer,118.91
+22 a second,6696.8,order,120.90
+22 a second,6703.9,receipt,fe fe 03 22 01 fa
+22 a second,6727.8,asked,
+22 a second,6741.9,answer,119.53
+22 a second,6742.2,order,121.47
+22 a second,6749.1,receipt,fe fe 03 22 01 fa
+22 a second,6773.9,asked,
+22 a second,6787.8,answer,120.14
+22 a second,6787.9,order,121.98
+22 a second,6795.1,receipt,fe fe 03 22 01 fa
+22 a second,6819.3,asked,
+22 a second,6833.4,answer,120.84
+22 a second,6833.7,order,122.41
+22 a second,6840.9,receipt,fe fe 03 22 01 fa
+22 a second,6864.1,asked,
+22 a second,6878.0,answer,121.37
+22 a second,6878.5,order,122.75
+22 a second,6885.1,receipt,fe fe 03 22 01 fa
+22 a second,6909.4,asked,
+22 a second,6922.8,answer,121.72
+22 a second,6922.9,order,123.00
+22 a second,6929.9,receipt,fe fe 03 22 01 fa
+22 a second,6955.1,asked,
+22 a second,6968.8,answer,122.08
+22 a second,6968.9,order,123.15
+22 a second,6975.3,receipt,fe fe 03 22 01 fa
+22 a second,7000.8,asked,
+22 a second,7014.7,answer,122.43
+22 a second,7014.9,order,123.20
+22 a second,7021.6,receipt,fe fe 03 22 01 fa
+22 a second,7046.3,asked,
+22 a second,7059.9,answer,122.51
+22 a second,7060.0,order,123.15
+22 a second,7067.0,receipt,fe fe 03 22 01 fa
+22 a second,7091.7,asked,
+22 a second,7105.3,answer,122.51
+22 a second,7105.5,order,123.00
+22 a second,7112.6,receipt,fe fe 03 22 01 fa
+22 a second,7137.5,asked,
+22 a second,7150.8,answer,122.51
+22 a second,7151.0,order,122.75
+22 a second,7157.6,receipt,fe fe 03 22 01 fa
+22 a second,7182.5,asked,
+22 a second,7195.3,answer,122.51
+22 a second,7195.5,order,122.41
+22 a second,7201.9,receipt,fe fe 03 22 01 fa
+22 a second,7228.3,asked,
+22 a second,7241.6,answer,122.51
+22 a second,7241.8,order,121.98
+22 a second,7249.1,receipt,fe fe 03 22 01 fa
+22 a second,7272.9,asked,
+22 a second,7286.7,answer,122.51
+22 a second,7286.8,order,121.47
+22 a second,7293.2,receipt,fe fe 03 22 01 fa
+22 a second,7318.5,asked,
+22 a second,7332.0,answer,122.51
+22 a second,7332.1,order,120.90
+22 a second,7338.3,receipt,fe fe 03 22 01 fa
+22 a second,7364.5,asked,
+22 a second,7377.9,answer,122.51
+22 a second,7378.0,order,120.28
+22 a second,7384.2,receipt,fe fe 03 22 01 fa
+22 a second,7409.3,asked,
+22 a second,7422.9,answer,122.08
+22 a second,7423.2,order,119.61
+22 a second,7430.3,receipt,fe fe 03 22 01 fa
+22 a second,7455.7,asked,
+22 a second,7468.2,answer,121.11
+22 a second,7468.4,order,118.91
+22 a second,7474.3,receipt,fe fe 03 22 01 fa
+22 a second,7500.2,asked,
+22 a second,7513.6,answer,120.41
+22 a second,7513.7,order,118.20
+22 a second,7521.1,receipt,fe fe 03 22 01 fa
+22 a second,7545.7,asked,
+22 a second,7560.4,answer,119.79
+22 a second,7560.6,order,117.49
+22 a second,7568.5,receipt,fe fe 03 22 01 fa
+22 a second,7591.6,asked,
+22 a second,7604.6,answer,119.00
+22 a second,7604.8,order,116.79
+22 a second,7611.7,receipt,fe fe 03 22 01 fa
+22 a second,7637.2,asked,
+22 a second,7650.9,answer,118.38
+22 a second,7651.1,order,116.12
+22 a second,7657.7,receipt,fe fe 03 22 01 fa
+22 a second,7682.3,asked,
+22 a second,7696.1,answer,117.77
+22 a second,7696.2,order,115.50
+22 a second,7702.1,receipt,fe fe 03 22 01 fa
+22 a second,7727.9,asked,
+22 a second,7741.8,answer,116.98
+22 a second,7741.9,order,114.93
+22 a second,7748.9,receipt,fe fe 03 22 01 fa
+22 a second,7773.2,asked,
+22 a second,7786.9,answer,116.36
+22 a second,7787.1,order,114.42
+22 a second,7794.0,receipt,fe fe 03 22 01 fa
+22 a second,7818.7,asked,
+22 a second,7832.3,answer,115.83
+22 a second,7832.7,order,113.99
+22 a second,7841.3,receipt,fe fe 03 22 01 fa
+22 a second,7864.0,asked,
+22 a second,7877.6,answer,115.31
+22 a second,7877.8,order,113.65
+22 a second,7884.9,receipt,fe fe 03 22 01 fa
+22 a second,7909.8,asked,
+22 a second,7923.9,answer,114.87
+22 a second,7924.1,order,113.40
+22 a second,7930.1,receipt,fe fe 03 22 01 fa
+22 a second,7954.7,asked,
+22 a second,7968.7,answer,114.43
+22 a second,7968.9,order,113.25
+22 a second,7975.7,receipt,fe fe 03 22 01 fa
+22 a second,8000.6,asked,
+22 a second,8013.8,answer,114.16
+22 a second,8014.0,order,113.20
+22 a second,8021.2,receipt,fe fe 03 22 01 fa
+22 a second,8045.6,asked,
+22 a second,8058.7,answer,113.99
+22 a second,8058.9,order,113.25
+22 a second,8066.1,receipt,fe fe 03 22 01 fa
+22 a second,8091.3,asked,
+22 a second,8104.8,answer,113.90
+22 a second,8104.9,order,113.40
+22 a second,8111.3,receipt,fe fe 03 22 01 fa
+22 a second,8136.7,asked,
+22 a second,8150.8,answer,113.90
+22 a second,8151.1,order,113.65
+22 a second,8158.0,receipt,fe fe 03 22 01 fa
+22 a second,8183.4,asked,
+22 a second,8196.0,answer,113.90
+22 a second,8196.2,order,113.99
+22 a second,8203.1,receipt,fe fe 03 22 01 fa
+22 a second,8228.4,asked,
+22 a second,8241.6,answer,113.90
+22 a second,8241.8,order,114.42
+22 a second,8248.9,receipt,fe fe 03 22 01 fa
+22 a second,8273.7,asked,
+22 a second,8287.6,answer,113.90
+22 a second,8287.7,order,114.93
+22 a second,8294.6,receipt,fe fe 03 22 01 fa
+22 a second,8319.7,asked,
+22 a second,8332.5,answer,113.90
+22 a second,8332.6,order,115.50
+22 a second,8339.9,receipt,fe fe 03 22 01 fa
+22 a second,8364.4,asked,
+22 a second,8378.5,answer,113.90
+22 a second,8378.8,order,116.12
+22 a second,8385.5,receipt,fe fe 03 22 01 fa
+22 a second,8409.5,asked,
+22 a second,8423.1,answer,115.04
+22 a second,8423.7,order,116.79
+22 a second,8430.9,receipt,fe fe 03 22 01 fa
+22 a second,8454.8,asked,
+22 a second,8468.9,answer,115.40
+22 a second,8469.2,order,117.49
+22 a second,8475.3,receipt,fe fe 03 22 01 fa
+22 a second,8500.9,asked,
+22 a second,8515.0,answer,116.01
+22 a second,8515.4,order,118.20
+22 a second,8522.4,receipt,fe fe 03 22 01 fa
+22 a second,8545.8,asked,
+22 a second,8560.1,answer,116.71
+22 a second,8560.4,order,118.91
+22 a second,8567.1,receipt,fe fe 03 22 01 fa
+22 a second,8591.1,asked,
+22 a second,8604.3,answer,117.50
+22 a second,8604.6,order,119.61
+22 a second,8611.7,receipt,fe fe 03 22 01 fa
+22 a second,8636.7,asked,
+22 a second,8650.8,answer,118.12
+22 a second,8650.9,order,120.28
+22 a second,8657.8,receipt,fe fe 03 22 01 fa
+22 a second,8682.8,asked,
+22 a second,8696.9,answer,118.91
+22 a second,8697.0,order,120.90
+22 a second,8703.6,receipt,fe fe 03 22 01 fa
+22 a second,8727.6,asked,
+22 a second,8740.4,answer,119.53
+22 a second,8740.5,order,121.47
+22 a second,8747.5,receipt,fe fe 03 22 01 fa
+22 a second,8773.8,asked,
+22 a second,8788.1,answer,120.23
+22 a second,8788.3,order,121.98
+22 a second,8795.0,receipt,fe fe 03 22 01 fa
+22 a second,8819.1,asked,
+22 a second,8832.2,answer,120.93
+22 a second,8832.5,order,122.41
+22 a second,8839.6,receipt,fe fe 03 22 01 fa
+22 a second,8864.2,asked,
+22 a second,8877.5,answer,121.28
+22 a second,8877.6,order,122.75
+22 a second,8884.4,receipt,fe fe 03 22 01 fa
+22 a second,8909.9,asked,
+22 a second,8923.2,answer,121.81
+22 a second,8923.3,order,123.00
+22 a second,8930.1,receipt,fe fe 03 22 01 fa
+22 a second,8955.0,asked,
+22 a second,8968.8,answer,122.08
+22 a second,8969.1,order,123.15
+22 a second,8975.5,receipt,fe fe 03 22 01 fa
+22 a second,9001.1,asked,
+22 a second,9014.2,answer,122.34
+22 a second,9014.3,order,123.20
+22 a second,9020.4,receipt,fe fe 03 22 01 fa
+22 a second,9045.6,asked,
+22 a second,9058.4,answer,122.51
+22 a second,9058.6,order,123.15
+22 a second,9065.9,receipt,fe fe 03 22 01 fa
+22 a second,9092.0,asked,
+22 a second,9105.4,answer,122.51
+22 a second,9105.6,order,123.00
+22 a second,9112.5,receipt,fe fe 03 22 01 fa
+22 a second,9136.7,asked,
+22 a second,9150.6,answer,122.51
+22 a second,9150.7,order,122.75
+22 a second,9158.1,receipt,fe fe 03 22 01 fa
+22 a second,9183.1,asked,
+22 a second,9196.5,answer,122.51
+22 a second,9196.6,order,122.41
+22 a second,9203.7,receipt,fe fe 03 22 01 fa
+22 a second,9227.6,asked,
+22 a second,9240.5,answer,122.51
+22 a second,9240.8,order,121.98
+22 a second,9247.3,receipt,fe fe 03 22 01 fa
+22 a second,9273.8,asked,
+22 a second,9287.5,answer,122.51
+22 a second,9287.8,order,121.47
+22 a second,9294.3,receipt,fe fe 03 22 01 fa
+22 a second,9319.2,asked,
+22 a second,9332.5,answer,122.51
+22 a second,9332.6,order,120.90
+22 a second,9339.7,receipt,fe fe 03 22 01 fa
+22 a second,9364.7,asked,
+22 a second,9378.3,answer,122.51
+22 a second,9378.5,order,120.28
+22 a second,9385.2,receipt,fe fe 03 22 01 fa
+22 a second,9410.2,asked,
+22 a second,9423.9,answer,121.72
+22 a second,9424.1,order,119.61
+22 a second,9430.6,receipt,fe fe 03 22 01 fa
+22 a second,9455.4,asked,
+22 a second,9469.1,answer,121.20
+22 a second,9469.2,order,118.91
+22 a second,9475.7,receipt,fe fe 03 22 01 fa
+22 a second,9500.9,asked,
+22 a second,9514.6,answer,120.41
+22 a second,9514.7,order,118.20
+22 a second,9521.8,receipt,fe fe 03 22 01 fa
+22 a second,9546.1,asked,
+22 a second,9559.3,answer,119.79
+22 a second,9559.5,order,117.49
+22 a second,9566.1,receipt,fe fe 03 22 01 fa
+22 a second,9591.2,asked,
+22 a second,9604.3,answer,119.17
+22 a second,9604.5,order,116.79
+22 a second,9610.9,receipt,fe fe 03 22 01 fa
+22 a second,9637.5,asked,
+22 a second,9651.1,answer,118.38
+22 a second,9651.5,order,116.12
+22 a second,9658.4,receipt,fe fe 03 22 01 fa
+22 a second,9682.0,asked,
+22 a second,9695.7,answer,117.68
+22 a second,9696.0,order,115.50
+22 a second,9702.5,receipt,fe fe 03 22 01 fa
+22 a second,9728.0,asked,
+22 a second,9741.8,answer,117.07
+22 a second,9742.0,order,114.93
+22 a second,9749.0,receipt,fe fe 03 22 01 fa
+22 a second,9773.0,asked,
+22 a second,9786.3,answer,116.54
+22 a second,9786.5,order,114.42
+22 a second,9794.4,receipt,fe fe 03 22 01 fa
+22 a second,9819.0,asked,
+22 a second,9832.3,answer,115.83
+22 a second,9832.5,order,113.99
+22 a second,9839.9,receipt,fe fe 03 22 01 fa
+22 a second,9864.6,asked,
+22 a second,9878.6,answer,115.22
+22 a second,9879.6,order,113.65
+22 a second,9886.0,receipt,fe fe 03 22 01 fa
+22 a second,9909.4,asked,
+22 a second,9922.6,answer,114.78
+22 a second,9922.7,order,113.40
+22 a second,9929.4,receipt,fe fe 03 22 01 fa
+22 a second,9956.1,asked,
+22 a second,9969.5,answer,114.43
+22 a second,9969.6,order,113.25
+22 a second,9976.3,receipt,fe fe 03 22 01 fa
+22 a second,10000.3,asked,
+22 a second,10013.9,answer,114.25
+22 a second,10014.1,order,113.20
+22 a second,10020.2,receipt,fe fe 03 22 01 fa
+22 a second,10046.1,asked,
+22 a second,10059.5,answer,113.99
+22 a second,10059.7,order,113.25
+22 a second,10066.1,receipt,fe fe 03 22 01 fa
+22 a second,10092.0,asked,
+22 a second,10105.3,answer,113.90
+22 a second,10105.5,order,113.40
+22 a second,10111.7,receipt,fe fe 03 22 01 fa
+22 a second,10137.2,asked,
+22 a second,10150.9,answer,113.90
+22 a second,10151.1,order,113.65
+22 a second,10157.1,receipt,fe fe 03 22 01 fa
+22 a second,10182.7,asked,
+22 a second,10196.9,answer,113.90
+22 a second,10197.0,order,113.99
+22 a second,10203.7,receipt,fe fe 03 22 01 fa
+22 a second,10228.0,asked,
+22 a second,10241.5,answer,113.90
+22 a second,10241.7,order,114.42
+22 a second,10248.2,receipt,fe fe 03 22 01 fa
+22 a second,10273.9,asked,
+22 a second,10287.2,answer,113.90
+22 a second,10287.4,order,114.93
+22 a second,10293.8,receipt,fe fe 03 22 01 fa
+22 a second,10319.0,asked,
+22 a second,10332.9,answer,113.90
+22 a second,10333.0,order,115.50
+22 a second,10339.0,receipt,fe fe 03 22 01 fa
+22 a second,10364.1,asked,
+22 a second,10378.0,answer,113.90
+22 a second,10378.1,order,116.12
+22 a second,10384.7,receipt,fe fe 03 22 01 fa
+22 a second,10410.1,asked,
+22 a second,10423.4,answer,115.04
+22 a second,10423.6,order,116.79
+22 a second,10430.9,receipt,fe fe 03 22 01 fa
+22 a second,10455.5,asked,
+22 a second,10468.8,answer,115.40
+22 a second,10469.0,order,117.49
+22 a second,10475.1,receipt,fe fe 03 22 01 fa
+22 a second,10500.9,asked,
+22 a second,10514.5,answer,115.92
+22 a second,10514.7,order,118.20
+22 a second,10522.1,receipt,fe fe 03 22 01 fa
+22 a second,10546.5,asked,
+22 a second,10559.8,answer,116.71
+22 a second,10560.0,order,118.91
+22 a second,10566.4,receipt,fe fe 03 22 01 fa
+22 a second,10591.4,asked,
+22 a second,10604.0,answer,117.42
+22 a second,10604.1,order,119.61
+22 a second,10610.1,receipt,fe fe 03 22 01 fa
+22 a second,10637.5,asked,
+22 a second,10650.6,answer,118.12
+22 a second,10650.7,order,120.28
+22 a second,10657.4,receipt,fe fe 03 22 01 fa
+22 a second,10682.6,asked,
+22 a second,10695.0,answer,118.74
+22 a second,10695.1,order,120.90
+22 a second,10701.6,receipt,fe fe 03 22 01 fa
+22 a second,10728.3,asked,
+22 a second,10741.6,answer,119.53
+22 a second,10741.7,order,121.47
+22 a second,10748.5,receipt,fe fe 03 22 01 fa
+22 a second,10773.8,asked,
+22 a second,10788.1,answer,120.23
+22 a second,10788.2,order,121.98
+22 a second,10794.5,receipt,fe fe 03 22 01 fa
+22 a second,10818.3,asked,
+22 a second,10831.4,answer,120.84
+22 a second,10831.5,order,122.41
+22 a second,10838.9,receipt,fe fe 03 22 01 fa
+22 a second,10863.8,asked,
+22 a second,10877.8,answer,121.37
+22 a second,10877.9,order,122.75
+22 a second,10884.9,receipt,fe fe 03 22 01 fa
+22 a second,10910.2,asked,
+22 a second,10923.1,answer,121.72
+22 a second,10923.2,order,123.00
+22 a second,10929.2,receipt,fe fe 03 22 01 fa
+22 a second,10955.2,asked,
+22 a second,10968.3,answer,122.08
+22 a second,10968.6,order,123.15
+22 a second,10975.6,receipt,fe fe 03 22 01 fa
+22 a second,11001.2,asked,
+22 a second,11014.9,answer,122.43
+22 a second,11015.2,order,123.20
+22 a second,11021.4,receipt,fe fe 03 22 01 fa
+22 a second,11045.9,asked,
+22 a second,11059.6,answer,122.51
+22 a second,11059.8,order,123.15
+22 a second,11066.9,receipt,fe fe 03 22 01 fa
+22 a second,11092.2,asked,
+22 a second,11105.6,answer,122.51
+22 a second,11105.8,order,123.00
+22 a second,11112.2,receipt,fe fe 03 22 01 fa
+22 a second,11137.3,asked,
+22 a second,11151.0,answer,122.51
+22 a second,11151.1,order,122.75
+22 a second,11157.7,receipt,fe fe 03 22 01 fa
+22 a second,11182.5,asked,
+22 a second,11195.6,answer,122.51
+22 a second,11195.8,order,122.41
+22 a second,11202.9,receipt,fe fe 03 22 01 fa
+22 a second,11228.1,asked,
+22 a second,11241.3,answer,122.51
+22 a second,11241.5,order,121.98
+22 a second,11247.0,receipt,fe fe 03 22 01 fa
+22 a second,11274.0,asked,
+22 a second,11287.9,answer,122.51
+22 a second,11288.1,order,121.47
+22 a second,11295.2,receipt,fe fe 03 22 01 fa
+22 a second,11319.7,asked,
+22 a second,11333.0,answer,122.51
+22 a second,11333.2,order,120.90
+22 a second,11340.1,receipt,fe fe 03 22 01 fa
+22 a second,11364.8,asked,
+22 a second,11378.3,answer,122.51
+22 a second,11378.5,order,120.28
+22 a second,11386.1,receipt,fe fe 03 22 01 fa
+22 a second,11410.1,asked,
+22 a second,11424.1,answer,122.08
+22 a second,11424.2,order,119.61
+22 a second,11430.9,receipt,fe fe 03 22 01 fa
+22 a second,11454.9,asked,
+22 a second,11468.7,answer,121.11
+22 a second,11469.0,order,118.91
+22 a second,11475.7,receipt,fe fe 03 22 01 fa
+22 a second,11500.7,asked,
+22 a second,11514.9,answer,120.41
+22 a second,11515.1,order,118.20
+22 a second,11521.3,receipt,fe fe 03 22 01 fa
+22 a second,11546.1,asked,
+22 a second,11559.8,answer,119.79
+22 a second,11560.0,order,117.49
+22 a second,11566.5,receipt,fe fe 03 22 01 fa
+22 a second,11591.1,asked,
+22 a second,11604.9,answer,119.17
+22 a second,11605.3,order,116.79
+22 a second,11611.8,receipt,fe fe 03 22 01 fa
+22 a second,11637.2,asked,
+22 a second,11650.0,answer,118.38
+22 a second,11650.1,order,116.12
+22 a second,11656.4,receipt,fe fe 03 22 01 fa
+22 a second,11682.9,asked,
+22 a second,11696.9,answer,117.59
+22 a second,11697.0,order,115.50
+22 a second,11703.1,receipt,fe fe 03 22 01 fa
+22 a second,11727.9,asked,
+22 a second,11741.2,answer,117.07
+22 a second,11741.3,order,114.93
+22 a second,11747.2,receipt,fe fe 03 22 01 fa
+22 a second,11772.9,asked,
+22 a second,11786.6,answer,116.45
+22 a second,11786.7,order,114.42
+22 a second,11793.2,receipt,fe fe 03 22 01 fa
+22 a second,11819.2,asked,
+22 a second,11832.6,answer,115.75
+22 a second,11832.8,order,113.99
+22 a second,11839.8,receipt,fe fe 03 22 01 fa
+22 a second,11864.2,asked,
+22 a second,11877.6,answer,115.22
+22 a second,11877.7,order,113.65
+22 a second,11885.0,receipt,fe fe 03 22 01 fa
+22 a second,11910.5,asked,
+22 a second,11923.7,answer,114.78
+22 a second,11924.0,order,113.40
+22 a second,11931.2,receipt,fe fe 03 22 01 fa
+22 a second,11955.2,asked,
+22 a second,11968.7,answer,114.43
+22 a second,11968.8,order,113.25
+22 a second,11975.8,receipt,fe fe 03 22 01 fa
+22 a second,12001.0,asked,
+22 a second,12014.2,answer,114.16
+22 a second,12014.5,order,113.20
+22 a second,12021.3,receipt,fe fe 03 22 01 fa
+22 a second,12045.7,asked,
+22 a second,12059.9,answer,113.99
+22 a second,12060.0,order,113.25
+22 a second,12066.4,receipt,fe fe 03 22 01 fa
+22 a second,12091.9,asked,
+22 a second,12105.1,answer,113.90
+22 a second,12105.3,order,113.40
+22 a second,12111.2,receipt,fe fe 03 22 01 fa
+22 a second,12137.0,asked,
+22 a second,12150.3,answer,113.90
+22 a second,12150.5,order,113.65
+22 a second,12156.3,receipt,fe fe 03 22 01 fa
+22 a second,12182.6,asked,
+22 a second,12195.9,answer,113.90
+22 a second,12196.1,order,113.99
+22 a second,12202.4,receipt,fe fe 03 22 01 fa
+22 a second,12228.5,asked,
+22 a second,12241.5,answer,113.90
+22 a second,12241.7,order,114.42
+22 a second,12249.0,receipt,fe fe 03 22 01 fa
+22 a second,12273.2,asked,
+22 a second,12286.5,answer,113.90
+22 a second,12286.7,order,114.93
+22 a second,12294.0,receipt,fe fe 03 22 01 fa
+22 a second,12319.0,asked,
+22 a second,12332.9,answer,113.90
+22 a second,12333.2,order,115.50
+22 a second,12339.4,receipt,fe fe 03 22 01 fa
+22 a second,12364.2,asked,
+22 a second,12377.7,answer,113.90
+22 a second,12378.1,order,116.12
+22 a second,12385.0,receipt,fe fe 03 22 01 fa
+22 a second,12409.7,asked,
+22 a second,12423.8,answer,115.04
+22 a second,12424.1,order,116.79
+22 a second,12430.9,receipt,fe fe 03 22 01 fa
+22 a second,12455.2,asked,
+22 a second,12468.0,answer,115.40
+22 a second,12468.1,order,117.49
+22 a second,12474.0,receipt,fe fe 03 22 01 fa
+22 a second,12500.2,asked,
+22 a second,12513.5,answer,115.92
+22 a second,12513.6,order,118.20
+22 a second,12520.5,receipt,fe fe 03 22 01 fa
+22 a second,12545.7,asked,
+22 a second,12559.1,answer,116.71
+22 a second,12559.2,order,118.91
+22 a second,12565.3,receipt,fe fe 03 22 01 fa
+22 a second,12591.3,asked,
+22 a second,12604.8,answer,117.50
+22 a second,12604.9,order,119.61
+22 a second,12611.6,receipt,fe fe 03 22 01 fa
+22 a second,12637.1,asked,
+22 a second,12650.5,answer,118.12
+22 a second,12650.6,order,120.28
+22 a second,12657.9,receipt,fe fe 03 22 01 fa
+22 a second,12683.0,asked,
+22 a second,12697.1,answer,118.74
+22 a second,12697.2,order,120.90
+22 a second,12703.3,receipt,fe fe 03 22 01 fa
+22 a second,12727.7,asked,
+22 a second,12741.5,answer,119.53
+22 a second,12741.7,order,121.47
+22 a second,12749.2,receipt,fe fe 03 22 01 fa
+22 a second,12773.8,asked,
+22 a second,12788.0,answer,120.23
+22 a second,12788.2,order,121.98
+22 a second,12794.0,receipt,fe fe 03 22 01 fa
+22 a second,12818.8,asked,
+22 a second,12833.1,answer,120.84
+22 a second,12833.3,order,122.41
+22 a second,12840.0,receipt,fe fe 03 22 01 fa
+22 a second,12864.7,asked,
+22 a second,12877.3,answer,121.37
+22 a second,12877.5,order,122.75
+22 a second,12884.6,receipt,fe fe 03 22 01 fa
+22 a second,12910.1,asked,
+22 a second,12922.9,answer,121.72
+22 a second,12923.1,order,123.00
+22 a second,12929.2,receipt,fe fe 03 22 01 fa
+22 a second,12955.3,asked,
+22 a second,12968.4,answer,122.08
+22 a second,12968.6,order,123.15
+22 a second,12975.3,receipt,fe fe 03 22 01 fa
+22 a second,13000.5,asked,
+22 a second,13013.2,answer,122.34
+22 a second,13013.4,order,123.20
+22 a second,13020.1,receipt,fe fe 03 22 01 fa
+22 a second,13045.6,asked,
+22 a second,13059.3,answer,122.51
+22 a second,13059.5,order,123.15
+22 a second,13066.3,receipt,fe fe 03 22 01 fa
+22 a second,13091.2,asked,
+22 a second,13104.6,answer,122.51
+22 a second,13104.8,order,123.00
+22 a second,13111.2,receipt,fe fe 03 22 01 fa
+22 a second,13136.8,asked,
+22 a second,13150.3,answer,122.51
+22 a second,13150.5,order,122.75
+22 a second,13157.9,receipt,fe fe 03 22 01 fa
+22 a second,13182.2,asked,
+22 a second,13195.2,answer,122.51
+22 a second,13195.3,order,122.41
+22 a second,13201.3,receipt,fe fe 03 22 01 fa
+22 a second,13227.6,asked,
+22 a second,13240.2,answer,122.51
+22 a second,13240.3,order,121.98
+22 a second,13246.5,receipt,fe fe 03 22 01 fa
+22 a second,13273.6,asked,
+22 a second,13286.6,answer,122.51
+22 a second,13286.8,order,121.47
+22 a second,13293.8,receipt,fe fe 03 22 01 fa
+22 a second,13319.1,asked,
+22 a second,13332.8,answer,122.51
+22 a second,13333.0,order,120.90
+22 a second,13340.1,receipt,fe fe 03 22 01 fa
+22 a second,13364.2,asked,
+22 a second,13377.3,answer,122.51
+22 a second,13377.5,order,120.28
+22 a second,13385.3,receipt,fe fe 03 22 01 fa
+22 a second,13409.6,asked,
+22 a second,13423.1,answer,121.72
+22 a second,13423.3,order,119.61
+22 a second,13430.4,receipt,fe fe 03 22 01 fa
+22 a second,13455.0,asked,
+22 a second,13468.7,answer,121.20
+22 a second,13468.9,order,118.91
+22 a second,13475.5,receipt,fe fe 03 22 01 fa
+22 a second,13500.4,asked,
+22 a second,13513.4,answer,120.58
+22 a second,13513.5,order,118.20
+22 a second,13520.2,receipt,fe fe 03 22 01 fa
+22 a second,13545.9,asked,
+22 a second,13559.6,answer,119.70
+22 a second,13559.7,order,117.49
+22 a second,13566.9,receipt,fe fe 03 22 01 fa
+22 a second,13591.1,asked,
+22 a second,13604.2,answer,119.00
+22 a second,13604.3,order,116.79
+22 a second,13610.2,receipt,fe fe 03 22 01 fa
+22 a second,13636.8,asked,
+22 a second,13651.1,answer,118.38
+22 a second,13651.2,order,116.12
+22 a second,13657.4,receipt,fe fe 03 22 01 fa
+22 a second,13682.0,asked,
+22 a second,13696.0,answer,117.59
+22 a second,13696.2,order,115.50
+22 a second,13702.0,receipt,fe fe 03 22 01 fa
+22 a second,13727.7,asked,
+22 a second,13741.3,answer,117.07
+22 a second,13741.5,order,114.93
+22 a second,13747.8,receipt,fe fe 03 22 01 fa
+22 a second,13773.0,asked,
+22 a second,13786.8,answer,116.54
+22 a second,13786.9,order,114.42
+22 a second,13794.2,receipt,fe fe 03 22 01 fa
+22 a second,13819.2,asked,
+22 a second,13832.8,answer,115.75
+22 a second,13832.9,order,113.99
+22 a second,13840.1,receipt,fe fe 03 22 01 fa
+22 a second,13864.7,asked,
+22 a second,13878.0,answer,115.22
+22 a second,13878.1,order,113.65
+22 a second,13884.0,receipt,fe fe 03 22 01 fa
+22 a second,13910.3,asked,
+22 a second,13923.9,answer,114.78
+22 a second,13924.1,order,113.40
+22 a second,13930.5,receipt,fe fe 03 22 01 fa
+22 a second,13955.3,asked,
+22 a second,13968.6,answer,114.52
+22 a second,13968.7,order,113.25
+22 a second,13976.6,receipt,fe fe 03 22 01 fa
+22 a second,14001.1,asked,
+22 a second,14014.4,answer,114.25
+22 a second,14014.6,order,113.20
+22 a second,14021.3,receipt,fe fe 03 22 01 fa
+22 a second,14045.8,asked,
+22 a second,14060.1,answer,113.99
+22 a second,14060.3,order,113.25
+22 a second,14066.4,receipt,fe fe 03 22 01 fa
+22 a second,14092.1,asked,
+22 a second,14105.0,answer,113.90
+22 a second,14105.3,order,113.40
+22 a second,14111.5,receipt,fe fe 03 22 01 fa
+22 a second,14136.7,asked,
+22 a second,14150.2,answer,113.90
+22 a second,14150.3,order,113.65
+22 a second,14156.9,receipt,fe fe 03 22 01 fa
+22 a second,14182.2,asked,
+22 a second,14195.5,answer,113.90
+22 a second,14195.7,order,113.99
+22 a second,14202.8,receipt,fe fe 03 22 01 fa
+22 a second,14227.8,asked,
+22 a second,14242.0,answer,113.90
+22 a second,14242.2,order,114.42
+22 a second,14249.0,receipt,fe fe 03 22 01 fa
+22 a second,14273.8,asked,
+22 a second,14287.1,answer,113.90
+22 a second,14287.2,order,114.93
+22 a second,14293.3,receipt,fe fe 03 22 01 fa
+22 a second,14318.7,asked,
+22 a second,14333.5,answer,113.90
+22 a second,14333.7,order,115.50
+22 a second,14341.0,receipt,fe fe 03 22 01 fa
+22 a second,14364.5,asked,
+22 a second,14377.4,answer,113.90
+22 a second,14377.6,order,116.12
+22 a second,14385.1,receipt,fe fe 03 22 01 fa
+22 a second,14410.1,asked,
+22 a second,14423.8,answer,114.96
+22 a second,14423.9,order,116.79
+22 a second,14430.1,receipt,fe fe 03 22 01 fa
+22 a second,14454.7,asked,
+22 a second,14468.3,answer,115.31
+22 a second,14468.5,order,117.49
+22 a second,14475.3,receipt,fe fe 03 22 01 fa
+22 a second,14501.4,asked,
+22 a second,14514.2,answer,116.10
+22 a second,14514.3,order,118.20
+22 a second,14520.4,receipt,fe fe 03 22 01 fa
+22 a second,14546.2,asked,
+22 a second,14559.3,answer,116.80
+22 a second,14559.4,order,118.91
+22 a second,14565.9,receipt,fe fe 03 22 01 fa
+22 a second,14591.4,asked,
+22 a second,14604.2,answer,117.42
+22 a second,14604.4,order,119.61
+22 a second,14610.9,receipt,fe fe 03 22 01 fa
+22 a second,14636.7,asked,
+22 a second,14650.0,answer,118.12
+22 a second,14650.2,order,120.28
+22 a second,14656.8,receipt,fe fe 03 22 01 fa
+22 a second,14682.9,asked,
+22 a second,14696.6,answer,118.91
+22 a second,14696.7,order,120.90
+22 a second,14703.9,receipt,fe fe 03 22 01 fa
+22 a second,14728.5,asked,
+22 a second,14741.6,answer,119.53
+22 a second,14741.8,order,121.47
+22 a second,14748.7,receipt,fe fe 03 22 01 fa
+22 a second,14774.5,asked,
+22 a second,14787.3,answer,120.23
+22 a second,14787.5,order,121.98
+22 a second,14794.5,receipt,fe fe 03 22 01 fa
+22 a second,14819.2,asked,
+22 a second,14832.9,answer,120.84
+22 a second,14833.1,order,122.41
+22 a second,14839.9,receipt,fe fe 03 22 01 fa
+22 a second,14864.4,asked,
+22 a second,14877.3,answer,121.28
+22 a second,14877.5,order,122.75
+22 a second,14885.1,receipt,fe fe 03 22 01 fa
+22 a second,14910.2,asked,
+22 a second,14923.8,answer,121.64
+22 a second,14924.0,order,123.00
+22 a second,14930.5,receipt,fe fe 03 22 01 fa
+22 a second,14954.9,asked,
+22 a second,14968.7,answer,122.08
+22 a second,14968.9,order,123.15
+22 a second,14976.0,receipt,fe fe 03 22 01 fa
+22 a second,15000.6,asked,
+22 a second,15014.4,answer,122.34
+22 a second,15014.5,order,123.20
+22 a second,15022.1,receipt,fe fe 03 22 01 fa
+22 a second,15046.1,asked,
+22 a second,15060.1,answer,122.51
+22 a second,15060.2,order,123.15
+22 a second,15066.9,receipt,fe fe 03 22 01 fa
+22 a second,15091.5,asked,
+22 a second,15104.1,answer,122.51
+22 a second,15104.3,order,123.00
+22 a second,15110.2,receipt,fe fe 03 22 01 fa
+22 a second,15136.7,asked,
+22 a second,15150.3,answer,122.51
+22 a second,15150.5,order,122.75
+22 a second,15157.2,receipt,fe fe 03 22 01 fa
+22 a second,15182.7,asked,
+22 a second,15195.7,answer,122.51
+22 a second,15195.9,order,122.41
+22 a second,15202.5,receipt,fe fe 03 22 01 fa
+22 a second,15227.7,asked,
+22 a second,15241.4,answer,122.51
+22 a second,15241.6,order,121.98
+22 a second,15249.0,receipt,fe fe 03 22 01 fa
+22 a second,15273.3,asked,
+22 a second,15286.9,answer,122.51
+22 a second,15287.0,order,121.47
+22 a second,15293.1,receipt,fe fe 03 22 01 fa
+22 a second,15318.9,asked,
+22 a second,15332.7,answer,122.51
+22 a second,15332.8,order,120.90
+22 a second,15339.4,receipt,fe fe 03 22 01 fa
+22 a second,15364.8,asked,
+22 a second,15378.2,answer,122.51
+22 a second,15378.4,order,120.28
+22 a second,15384.3,receipt,fe fe 03 22 01 fa
+22 a second,15409.5,asked,
+22 a second,15422.0,answer,121.90
+22 a second,15422.1,order,119.61
+22 a second,15428.0,receipt,fe fe 03 22 01 fa
+22 a second,15455.3,asked,
+22 a second,15468.2,answer,121.11
+22 a second,15468.4,order,118.91
+22 a second,15474.6,receipt,fe fe 03 22 01 fa
+22 a second,15501.2,asked,
+22 a second,15514.7,answer,120.49
+22 a second,15514.8,order,118.20
+22 a second,15521.5,receipt,fe fe 03 22 01 fa
+22 a second,15546.6,asked,
+22 a second,15560.0,answer,119.79
+22 a second,15560.2,order,117.49
+22 a second,15566.5,receipt,fe fe 03 22 01 fa
+22 a second,15592.4,asked,
+22 a second,15606.1,answer,119.00
+22 a second,15606.3,order,116.79
+22 a second,15612.1,receipt,fe fe 03 22 01 fa
+22 a second,15636.6,asked,
+22 a second,15649.0,answer,118.30
+22 a second,15649.2,order,116.12
+22 a second,15655.3,receipt,fe fe 03 22 01 fa
+22 a second,15682.7,asked,
+22 a second,15695.5,answer,117.68
+22 a second,15695.7,order,115.50
+22 a second,15702.8,receipt,fe fe 03 22 01 fa
+22 a second,15728.2,asked,
+22 a second,15741.2,answer,117.07
+22 a second,15741.4,order,114.93
+22 a second,15747.6,receipt,fe fe 03 22 01 fa
+22 a second,15773.1,asked,
+22 a second,15786.6,answer,116.54
+22 a second,15786.9,order,114.42
+22 a second,15793.9,receipt,fe fe 03 22 01 fa
+22 a second,15819.4,asked,
+22 a second,15832.5,answer,115.75
+22 a second,15832.7,order,113.99
+22 a second,15839.1,receipt,fe fe 03 22 01 fa
+22 a second,15864.9,asked,
+22 a second,15878.4,answer,115.22
+22 a second,15878.6,order,113.65
+22 a second,15885.3,receipt,fe fe 03 22 01 fa
+22 a second,15910.2,asked,
+22 a second,15923.7,answer,114.78
+22 a second,15923.8,order,113.40
+22 a second,15930.2,receipt,fe fe 03 22 01 fa
+22 a second,15955.7,asked,
+22 a second,15968.1,answer,114.52
+22 a second,15968.3,order,113.25
+22 a second,15974.8,receipt,fe fe 03 22 01 fa
+22 a second,16001.1,asked,
+22 a second,16015.0,answer,114.16
+22 a second,16015.1,order,113.20
+23 a second,0.1,receipt,fe fe 03 22 01 fa
+23 a second,0.1,asked,
+23 a second,13.4,answer,113.90
+23 a second,13.6,order,113.20
+23 a second,19.9,receipt,fe fe 03 22 01 fa
+23 a second,44.0,asked,
+23 a second,57.9,answer,113.90
+23 a second,58.1,order,113.25
+23 a second,65.3,receipt,fe fe 03 22 01 fa
+23 a second,87.5,asked,
+23 a second,100.3,answer,113.90
+23 a second,100.4,order,113.39
+23 a second,106.4,receipt,fe fe 03 22 01 fa
+23 a second,131.2,asked,
+23 a second,145.1,answer,113.90
+23 a second,145.3,order,113.61
+23 a second,152.4,receipt,fe fe 03 22 01 fa
+23 a second,174.9,asked,
+23 a second,187.8,answer,113.90
+23 a second,188.0,order,113.93
+23 a second,194.8,receipt,fe fe 03 22 01 fa
+23 a second,218.1,asked,
+23 a second,231.9,answer,113.90
+23 a second,232.0,order,114.32
+23 a second,238.8,receipt,fe fe 03 22 01 fa
+23 a second,262.0,asked,
+23 a second,275.2,answer,113.90
+23 a second,275.3,order,114.79
+23 a second,281.4,receipt,fe fe 03 22 01 fa
+23 a second,304.7,asked,
+23 a second,317.7,answer,113.90
+23 a second,317.8,order,115.32
+23 a second,325.2,receipt,fe fe 03 22 01 fa
+23 a second,348.4,asked,
+23 a second,361.9,answer,113.90
+23 a second,362.2,order,115.90
+23 a second,368.4,receipt,fe fe 03 22 01 fa
+23 a second,392.5,asked,
+23 a second,405.8,answer,114.52
+23 a second,406.1,order,116.53
+23 a second,412.8,receipt,fe fe 03 22 01 fa
+23 a second,435.1,asked,
+23 a second,449.0,answer,115.22
+23 a second,449.1,order,117.18
+23 a second,455.5,receipt,fe fe 03 22 01 fa
+23 a second,478.7,asked,
+23 a second,492.2,answer,115.75
+23 a second,492.3,order,117.86
+23 a second,498.5,receipt,fe fe 03 22 01 fa
+23 a second,522.0,asked,
+23 a second,535.5,answer,116.36
+23 a second,535.7,order,118.54
+23 a second,543.0,receipt,fe fe 03 22 01 fa
+23 a second,567.1,asked,
+23 a second,581.0,answer,117.07
+23 a second,581.1,order,119.22
+23 a second,588.0,receipt,fe fe 03 22 01 fa
+23 a second,609.1,asked,
+23 a second,622.8,answer,117.77
+23 a second,622.9,order,119.87
+23 a second,629.4,receipt,fe fe 03 22 01 fa
+23 a second,652.9,asked,
+23 a second,666.3,answer,118.38
+23 a second,666.4,order,120.50
+23 a second,672.4,receipt,fe fe 03 22 01 fa
+23 a second,696.2,asked,
+23 a second,709.4,answer,119.09
+23 a second,709.6,order,121.08
+23 a second,715.8,receipt,fe fe 03 22 01 fa
+23 a second,739.3,asked,
+23 a second,752.5,answer,119.61
+23 a second,752.8,order,121.61
+23 a second,760.2,receipt,fe fe 03 22 01 fa
+23 a second,783.7,asked,
+23 a second,797.4,answer,120.41
+23 a second,797.7,order,122.08
+23 a second,804.5,receipt,fe fe 03 22 01 fa
+23 a second,826.7,asked,
+23 a second,840.0,answer,120.84
+23 a second,840.2,order,122.47
+23 a second,846.5,receipt,fe fe 03 22 01 fa
+23 a second,870.8,asked,
+23 a second,884.3,answer,121.37
+23 a second,884.5,order,122.79
+23 a second,890.5,receipt,fe fe 03 22 01 fa
+23 a second,913.7,asked,
+23 a second,927.1,answer,121.72
+23 a second,927.2,order,123.01
+23 a second,933.6,receipt,fe fe 03 22 01 fa
+23 a second,957.5,asked,
+23 a second,971.1,answer,122.16
+23 a second,971.2,order,123.15
+23 a second,977.3,receipt,fe fe 03 22 01 fa
+23 a second,1001.2,asked,
+23 a second,1014.5,answer,122.34
+23 a second,1014.6,order,123.20
+23 a second,1020.8,receipt,fe fe 03 22 01 fa
+23 a second,1043.9,asked,
+23 a second,1057.1,answer,122.51
+23 a second,1057.3,order,123.15
+23 a second,1063.4,receipt,fe fe 03 22 01 fa
+23 a second,1087.6,asked,
+23 a second,1101.1,answer,122.51
+23 a second,1101.5,order,123.01
+23 a second,1108.2,receipt,fe fe 03 22 01 fa
+23 a second,1131.7,asked,
+23 a second,1145.1,answer,122.51
+23 a second,1145.3,order,122.79
+23 a second,1152.1,receipt,fe fe 03 22 01 fa
+23 a second,1175.0,asked,
+23 a second,1189.5,answer,122.51
+23 a second,1189.8,order,122.47
+23 a second,1197.1,receipt,fe fe 03 22 01 fa
+23 a second,1217.8,asked,
+23 a second,1230.5,answer,122.51
+23 a second,1230.6,order,122.08
+23 a second,1237.0,receipt,fe fe 03 22 01 fa
+23 a second,1261.8,asked,
+23 a second,1274.3,answer,122.51
+23 a second,1274.4,order,121.61
+23 a second,1281.5,receipt,fe fe 03 22 01 fa
+23 a second,1305.8,asked,
+23 a second,1318.8,answer,122.51
+23 a second,1319.0,order,121.08
+23 a second,1325.7,receipt,fe fe 03 22 01 fa
+23 a second,1348.9,asked,
+23 a second,1362.9,answer,122.51
+23 a second,1363.0,order,120.50
+23 a second,1369.5,receipt,fe fe 03 22 01 fa
+23 a second,1391.6,asked,
+23 a second,1404.5,answer,122.16
+23 a second,1404.8,order,119.87
+23 a second,1410.5,receipt,fe fe 03 22 01 fa
+23 a second,1435.4,asked,
+23 a second,1448.6,answer,121.46
+23 a second,1448.7,order,119.22
+23 a second,1456.2,receipt,fe fe 03 22 01 fa
+23 a second,1478.5,asked,
+23 a second,1492.3,answer,120.67
+23 a second,1492.4,order,118.54
+23 a second,1499.1,receipt,fe fe 03 22 01 fa
+23 a second,1522.8,asked,
+23 a second,1536.2,answer,120.14
+23 a second,1536.4,order,117.86
+23 a second,1542.7,receipt,fe fe 03 22 01 fa
+23 a second,1566.0,asked,
+23 a second,1580.1,answer,119.61
+23 a second,1580.2,order,117.18
+23 a second,1586.4,receipt,fe fe 03 22 01 fa
+23 a second,1609.2,asked,
+23 a second,1622.7,answer,118.74
+23 a second,1622.9,order,116.53
+23 a second,1630.2,receipt,fe fe 03 22 01 fa
+23 a second,1652.9,asked,
+23 a second,1667.7,answer,118.03
+23 a second,1667.8,order,115.90
+23 a second,1674.6,receipt,fe fe 03 22 01 fa
+23 a second,1696.5,asked,
+23 a second,1709.8,answer,117.50
+23 a second,1710.1,order,115.32
+23 a second,1717.3,receipt,fe fe 03 22 01 fa
+23 a second,1739.6,asked,
+23 a second,1753.3,answer,116.80
+23 a second,1753.4,order,114.79
+23 a second,1759.4,receipt,fe fe 03 22 01 fa
+23 a second,1783.6,asked,
+23 a second,1797.3,answer,116.19
+23 a second,1797.5,order,114.32
+23 a second,1803.6,receipt,fe fe 03 22 01 fa
+23 a second,1826.7,asked,
+23 a second,1839.5,answer,115.83
+23 a second,1839.7,order,113.93
+23 a second,1847.0,receipt,fe fe 03 22 01 fa
+23 a second,1870.3,asked,
+23 a second,1884.2,answer,115.22
+23 a second,1884.4,order,113.61
+23 a second,1890.4,receipt,fe fe 03 22 01 fa
+23 a second,1913.5,asked,
+23 a second,1926.4,answer,114.78
+23 a second,1926.5,order,113.39
+23 a second,1932.5,receipt,fe fe 03 22 01 fa
+23 a second,1956.9,asked,
+23 a second,1970.0,answer,114.34
+23 a second,1970.1,order,113.25
+23 a second,1976.7,receipt,fe fe 03 22 01 fa
+23 a second,2001.1,asked,
+23 a second,2014.9,answer,114.16
+23 a second,2015.1,order,113.20
+23 a second,2022.1,receipt,fe fe 03 22 01 fa
+23 a second,2044.6,asked,
+23 a second,2057.8,answer,113.99
+23 a second,2058.0,order,113.25
+23 a second,2064.7,receipt,fe fe 03 22 01 fa
+23 a second,2088.4,asked,
+23 a second,2101.3,answer,113.90
+23 a second,2101.4,order,113.39
+23 a second,2108.1,receipt,fe fe 03 22 01 fa
+23 a second,2132.0,asked,
+23 a second,2145.0,answer,113.90
+23 a second,2145.2,order,113.61
+23 a second,2152.3,receipt,fe fe 03 22 01 fa
+23 a second,2174.0,asked,
+23 a second,2187.9,answer,113.90
+23 a second,2188.1,order,113.93
+23 a second,2195.8,receipt,fe fe 03 22 01 fa
+23 a second,2217.7,asked,
+23 a second,2230.3,answer,113.90
+23 a second,2230.4,order,114.32
+23 a second,2236.6,receipt,fe fe 03 22 01 fa
+23 a second,2261.9,asked,
+23 a second,2275.4,answer,113.90
+23 a second,2275.6,order,114.79
+23 a second,2281.8,receipt,fe fe 03 22 01 fa
+23 a second,2305.2,asked,
+23 a second,2318.7,answer,113.90
+23 a second,2318.8,order,115.32
+23 a second,2326.2,receipt,fe fe 03 22 01 fa
+23 a second,2348.1,asked,
+23 a second,2361.5,answer,113.90
+23 a second,2361.7,order,115.90
+23 a second,2368.6,receipt,fe fe 03 22 01 fa
+23 a second,2392.0,asked,
+23 a second,2406.3,answer,114.69
+23 a second,2406.7,order,116.53
+23 a second,2412.8,receipt,fe fe 03 22 01 fa
+23 a second,2436.2,asked,
+23 a second,2449.5,answer,115.13
+23 a second,2449.7,order,117.18
+23 a second,2457.0,receipt,fe fe 03 22 01 fa
+23 a second,2479.3,asked,
+23 a second,2492.6,answer,115.83
+23 a second,2492.8,order,117.86
+23 a second,2500.4,receipt,fe fe 03 22 01 fa
+23 a second,2522.7,asked,
+23 a second,2535.2,answer,116.45
+23 a second,2535.4,order,118.54
+23 a second,2541.3,receipt,fe fe 03 22 01 fa
+23 a second,2566.1,asked,
+23 a second,2580.0,answer,116.98
+23 a second,2580.2,order,119.22
+23 a second,2586.3,receipt,fe fe 03 22 01 fa
+23 a second,2608.8,asked,
+23 a second,2622.6,answer,117.77
+23 a second,2622.8,order,119.87
+23 a second,2629.6,receipt,fe fe 03 22 01 fa
+23 a second,2652.8,asked,
+23 a second,2666.2,answer,118.38
+23 a second,2666.4,order,120.50
+23 a second,2672.9,receipt,fe fe 03 22 01 fa
+23 a second,2696.8,asked,
+23 a second,2710.1,answer,119.09
+23 a second,2710.3,order,121.08
+23 a second,2716.6,receipt,fe fe 03 22 01 fa
+23 a second,2739.7,asked,
+23 a second,2752.8,answer,119.61
+23 a second,2753.0,order,121.61
+23 a second,2759.6,receipt,fe fe 03 22 01 fa
+23 a second,2783.8,asked,
+23 a second,2796.9,answer,120.41
+23 a second,2797.1,order,122.08
+23 a second,2804.2,receipt,fe fe 03 22 01 fa
+23 a second,2826.4,asked,
+23 a second,2839.6,answer,120.84
+23 a second,2839.8,order,122.47
+23 a second,2847.4,receipt,fe fe 03 22 01 fa
+23 a second,2870.3,asked,
+23 a second,2884.1,answer,121.37
+23 a second,2884.3,order,122.79
+23 a second,2890.5,receipt,fe fe 03 22 01 fa
+23 a second,2913.4,asked,
+23 a second,2927.1,answer,121.90
+23 a second,2927.3,order,123.01
+23 a second,2933.5,receipt,fe fe 03 22 01 fa
+23 a second,2957.3,asked,
+23 a second,2970.6,answer,122.08
+23 a second,2970.7,order,123.15
+23 a second,2977.3,receipt,fe fe 03 22 01 fa
+23 a second,3000.3,asked,
+23 a second,3014.5,answer,122.34
+23 a second,3014.6,order,123.20
+23 a second,3021.2,receipt,fe fe 03 22 01 fa
+23 a second,3043.9,asked,
+23 a second,3056.4,answer,122.51
+23 a second,3056.5,order,123.15
+23 a second,3062.9,receipt,fe fe 03 22 01 fa
+23 a second,3088.3,asked,
+23 a second,3101.5,answer,122.51
+23 a second,3101.6,order,123.01
+23 a second,3107.6,receipt,fe fe 03 22 01 fa
+23 a second,3131.6,asked,
+23 a second,3144.9,answer,122.51
+23 a second,3145.0,order,122.79
+23 a second,3151.9,receipt,fe fe 03 22 01 fa
+23 a second,3174.0,asked,
+23 a second,3188.4,answer,122.51
+23 a second,3188.5,order,122.47
+23 a second,3195.4,receipt,fe fe 03 22 01 fa
+23 a second,3218.3,asked,
+23 a second,3231.8,answer,122.51
+23 a second,3232.1,order,122.08
+23 a second,3238.7,receipt,fe fe 03 22 01 fa
+23 a second,3261.8,asked,
+23 a second,3275.0,answer,122.51
+23 a second,3275.2,order,121.61
+23 a second,3281.6,receipt,fe fe 03 22 01 fa
+23 a second,3305.4,asked,
+23 a second,3318.6,answer,122.51
+23 a second,3318.8,order,121.08
+23 a second,3326.5,receipt,fe fe 03 22 01 fa
+23 a second,3348.3,asked,
+23 a second,3361.8,answer,122.51
+23 a second,3361.9,order,120.50
+23 a second,3368.3,receipt,fe fe 03 22 01 fa
+23 a second,3392.1,asked,
+23 a second,3406.2,answer,122.16
+23 a second,3406.3,order,119.87
+23 a second,3412.3,receipt,fe fe 03 22 01 fa
+23 a second,3435.4,asked,
+23 a second,3450.0,answer,121.46
+23 a second,3450.4,order,119.22
+23 a second,3456.8,receipt,fe fe 03 22 01 fa
+23 a second,3479.1,asked,
+23 a second,3492.4,answer,120.84
+23 a second,3492.6,order,118.54
+23 a second,3498.4,receipt,fe fe 03 22 01 fa
+23 a second,3522.1,asked,
+23 a second,3535.4,answer,120.23
+23 a second,3535.6,order,117.86
+23 a second,3541.5,receipt,fe fe 03 22 01 fa
+23 a second,3566.5,asked,
+23 a second,3579.3,answer,119.35
+23 a second,3579.5,order,117.18
+23 a second,3585.4,receipt,fe fe 03 22 01 fa
+23 a second,3609.8,asked,
+23 a second,3622.8,answer,118.74
+23 a second,3623.0,order,116.53
+23 a second,3630.3,receipt,fe fe 03 22 01 fa
+23 a second,3652.5,asked,
+23 a second,3665.4,answer,118.12
+23 a second,3665.6,order,115.90
+23 a second,3671.8,receipt,fe fe 03 22 01 fa
+23 a second,3696.5,asked,
+23 a second,3710.1,answer,117.50
+23 a second,3710.3,order,115.32
+23 a second,3718.0,receipt,fe fe 03 22 01 fa
+23 a second,3739.9,asked,
+23 a second,3752.3,answer,116.71
+23 a second,3752.5,order,114.79
+23 a second,3758.7,receipt,fe fe 03 22 01 fa
+23 a second,3783.2,asked,
+23 a second,3796.5,answer,116.19
+23 a second,3796.7,order,114.32
+23 a second,3802.4,receipt,fe fe 03 22 01 fa
+23 a second,3826.7,asked,
+23 a second,3840.1,answer,115.83
+23 a second,3840.3,order,113.93
+23 a second,3846.5,receipt,fe fe 03 22 01 fa
+23 a second,3870.4,asked,
+23 a second,3884.4,answer,115.22
+23 a second,3884.7,order,113.61
+23 a second,3890.7,receipt,fe fe 03 22 01 fa
+23 a second,3913.8,asked,
+23 a second,3927.0,answer,114.69
+23 a second,3927.1,order,113.39
+23 a second,3933.8,receipt,fe fe 03 22 01 fa
+23 a second,3957.1,asked,
+23 a second,3971.1,answer,114.43
+23 a second,3971.3,order,113.25
+23 a second,3977.4,receipt,fe fe 03 22 01 fa
+23 a second,4000.2,asked,
+23 a second,4014.2,answer,114.16
+23 a second,4014.4,order,113.20
+23 a second,4022.0,receipt,fe fe 03 22 01 fa
+23 a second,4043.8,asked,
+23 a second,4056.4,answer,114.08
+23 a second,4056.5,order,113.25
+23 a second,4063.0,receipt,fe fe 03 22 01 fa
+23 a second,4087.4,asked,
+23 a second,4101.1,answer,113.90
+23 a second,4101.3,order,113.39
+23 a second,4108.7,receipt,fe fe 03 22 01 fa
+23 a second,4130.8,asked,
+23 a second,4143.3,answer,113.90
+23 a second,4143.5,order,113.61
+23 a second,4149.6,receipt,fe fe 03 22 01 fa
+23 a second,4175.1,asked,
+23 a second,4188.9,answer,113.90
+23 a second,4189.1,order,113.93
+23 a second,4195.8,receipt,fe fe 03 22 01 fa
+23 a second,4218.5,asked,
+23 a second,4232.0,answer,113.90
+23 a second,4232.2,order,114.32
+23 a second,4239.5,receipt,fe fe 03 22 01 fa
+23 a second,4261.2,asked,
+23 a second,4274.4,answer,113.90
+23 a second,4274.6,order,114.79
+23 a second,4281.0,receipt,fe fe 03 22 01 fa
+23 a second,4304.7,asked,
+23 a second,4317.8,answer,113.90
+23 a second,4318.0,order,115.32
+23 a second,4325.4,receipt,fe fe 03 22 01 fa
+23 a second,4348.4,asked,
+23 a second,4361.8,answer,113.90
+23 a second,4362.0,order,115.90
+23 a second,4369.4,receipt,fe fe 03 22 01 fa
+23 a second,4391.8,asked,
+23 a second,4404.8,answer,114.60
+23 a second,4404.9,order,116.53
+23 a second,4412.1,receipt,fe fe 03 22 01 fa
+23 a second,4435.4,asked,
+23 a second,4448.7,answer,115.22
+23 a second,4448.8,order,117.18
+23 a second,4455.4,receipt,fe fe 03 22 01 fa
+23 a second,4478.5,asked,
+23 a second,4491.6,answer,115.66
+23 a second,4491.7,order,117.86
+23 a second,4498.5,receipt,fe fe 03 22 01 fa
+23 a second,4522.9,asked,
+23 a second,4536.9,answer,116.45
+23 a second,4537.1,order,118.54
+23 a second,4544.2,receipt,fe fe 03 22 01 fa
+23 a second,4565.5,asked,
+23 a second,4578.5,answer,117.07
+23 a second,4578.7,order,119.22
+23 a second,4584.8,receipt,fe fe 03 22 01 fa
+23 a second,4609.9,asked,
+23 a second,4624.1,answer,117.77
+23 a second,4624.3,order,119.87
+23 a second,4630.7,receipt,fe fe 03 22 01 fa
+23 a second,4653.4,asked,
+23 a second,4666.9,answer,118.38
+23 a second,4667.0,order,120.50
+23 a second,4673.6,receipt,fe fe 03 22 01 fa
+23 a second,4696.8,asked,
+23 a second,4710.9,answer,119.00
+23 a second,4711.2,order,121.08
+23 a second,4718.0,receipt,fe fe 03 22 01 fa
+23 a second,4739.8,asked,
+23 a second,4752.8,answer,119.70
+23 a second,4752.9,order,121.61
+23 a second,4759.8,receipt,fe fe 03 22 01 fa
+23 a second,4783.5,asked,
+23 a second,4797.0,answer,120.32
+23 a second,4797.1,order,122.08
+23 a second,4803.4,receipt,fe fe 03 22 01 fa
+23 a second,4826.3,asked,
+23 a second,4840.9,answer,120.93
+23 a second,4841.0,order,122.47
+23 a second,4847.9,receipt,fe fe 03 22 01 fa
+23 a second,4870.3,asked,
+23 a second,4884.1,answer,121.28
+23 a second,4884.2,order,122.79
+23 a second,4890.6,receipt,fe fe 03 22 01 fa
+23 a second,4913.8,asked,
+23 a second,4926.4,answer,121.81
+23 a second,4926.6,order,123.01
+23 a second,4933.0,receipt,fe fe 03 22 01 fa
+23 a second,4957.5,asked,
+23 a second,4970.2,answer,122.16
+23 a second,4970.4,order,123.15
+23 a second,4977.2,receipt,fe fe 03 22 01 fa
+23 a second,5000.5,asked,
+23 a second,5013.9,answer,122.34
+23 a second,5014.1,order,123.20
+23 a second,5020.7,receipt,fe fe 03 22 01 fa
+23 a second,5044.2,asked,
+23 a second,5057.7,answer,122.51
+23 a second,5057.9,order,123.15
+23 a second,5064.9,receipt,fe fe 03 22 01 fa
+23 a second,5087.6,asked,
+23 a second,5100.3,answer,122.51
+23 a second,5100.4,order,123.01
+23 a second,5107.1,receipt,fe fe 03 22 01 fa
+23 a second,5131.3,asked,
+23 a second,5144.5,answer,122.51
+23 a second,5144.7,order,122.79
+23 a second,5151.4,receipt,fe fe 03 22 01 fa
+23 a second,5174.7,asked,
+23 a second,5187.2,answer,122.51
+23 a second,5187.3,order,122.47
+23 a second,5194.4,receipt,fe fe 03 22 01 fa
+23 a second,5219.0,asked,
+23 a second,5232.3,answer,122.51
+23 a second,5232.5,order,122.08
+23 a second,5238.6,receipt,fe fe 03 22 01 fa
+23 a second,5261.5,asked,
+23 a second,5274.4,answer,122.51
+23 a second,5274.6,order,121.61
+23 a second,5280.5,receipt,fe fe 03 22 01 fa
+23 a second,5304.5,asked,
+23 a second,5318.2,answer,122.51
+23 a second,5318.4,order,121.08
+23 a second,5325.0,receipt,fe fe 03 22 01 fa
+23 a second,5348.1,asked,
+23 a second,5361.5,answer,122.51
+23 a second,5361.7,order,120.50
+23 a second,5369.4,receipt,fe fe 03 22 01 fa
+23 a second,5392.3,asked,
+23 a second,5405.5,answer,122.43
+23 a second,5405.6,order,119.87
+23 a second,5411.6,receipt,fe fe 03 22 01 fa
+23 a second,5435.4,asked,
+23 a second,5449.1,answer,121.28
+23 a second,5449.3,order,119.22
+23 a second,5456.2,receipt,fe fe 03 22 01 fa
+23 a second,5478.8,asked,
+23 a second,5492.0,answer,120.84
+23 a second,5492.2,order,118.54
+23 a second,5498.5,receipt,fe fe 03 22 01 fa
+23 a second,5522.1,asked,
+23 a second,5535.7,answer,120.23
+23 a second,5535.9,order,117.86
+23 a second,5542.6,receipt,fe fe 03 22 01 fa
+23 a second,5566.2,asked,
+23 a second,5580.6,answer,119.35
+23 a second,5580.9,order,117.18
+23 a second,5587.4,receipt,fe fe 03 22 01 fa
+23 a second,5609.8,asked,
+23 a second,5622.3,answer,118.74
+23 a second,5622.6,order,116.53
+23 a second,5629.3,receipt,fe fe 03 22 01 fa
+23 a second,5652.6,asked,
+23 a second,5666.4,answer,118.21
+23 a second,5666.6,order,115.90
+23 a second,5673.3,receipt,fe fe 03 22 01 fa
+23 a second,5696.2,asked,
+23 a second,5709.8,answer,117.50
+23 a second,5709.9,order,115.32
+23 a second,5716.4,receipt,fe fe 03 22 01 fa
+23 a second,5740.1,asked,
+23 a second,5753.7,answer,116.71
+23 a second,5753.9,order,114.79
+23 a second,5760.7,receipt,fe fe 03 22 01 fa
+23 a second,5783.3,asked,
+23 a second,5796.5,answer,116.19
+23 a second,5796.6,order,114.32
+23 a second,5802.7,receipt,fe fe 03 22 01 fa
+23 a second,5826.4,asked,
+23 a second,5840.1,answer,115.75
+23 a second,5840.2,order,113.93
+23 a second,5847.3,receipt,fe fe 03 22 01 fa
+23 a second,5869.9,asked,
+23 a second,5884.3,answer,115.04
+23 a second,5884.6,order,113.61
+23 a second,5891.4,receipt,fe fe 03 22 01 fa
+23 a second,5914.0,asked,
+23 a second,5927.3,answer,114.78
+23 a second,5927.4,order,113.39
+23 a second,5934.0,receipt,fe fe 03 22 01 fa
+23 a second,5957.1,asked,
+23 a second,5970.3,answer,114.43
+23 a second,5970.4,order,113.25
+23 a second,5976.4,receipt,fe fe 03 22 01 fa
+23 a second,6000.3,asked,
+23 a second,6013.3,answer,114.16
+23 a second,6013.4,order,113.20
+23 a second,6020.1,receipt,fe fe 03 22 01 fa
+23 a second,6044.6,asked,
+23 a second,6058.3,answer,113.99
+23 a second,6058.4,order,113.25
+23 a second,6064.8,receipt,fe fe 03 22 01 fa
+23 a second,6088.4,asked,
+23 a second,6101.5,answer,113.90
+23 a second,6101.7,order,113.39
+23 a second,6108.1,receipt,fe fe 03 22 01 fa
+23 a second,6131.3,asked,
+23 a second,6145.1,answer,113.90
+23 a second,6145.4,order,113.61
+23 a second,6151.4,receipt,fe fe 03 22 01 fa
+23 a second,6174.7,asked,
+23 a second,6188.1,answer,113.90
+23 a second,6188.2,order,113.93
+23 a second,6195.0,receipt,fe fe 03 22 01 fa
+23 a second,6217.8,asked,
+23 a second,6230.6,answer,113.90
+23 a second,6230.7,order,114.32
+23 a second,6237.7,receipt,fe fe 03 22 01 fa
+23 a second,6261.9,asked,
+23 a second,6274.3,answer,113.90
+23 a second,6274.4,order,114.79
+23 a second,6280.4,receipt,fe fe 03 22 01 fa
+23 a second,6305.1,asked,
+23 a second,6318.8,answer,113.90
+23 a second,6319.1,order,115.32
+23 a second,6325.6,receipt,fe fe 03 22 01 fa
+23 a second,6348.3,asked,
+23 a second,6362.2,answer,113.90
+23 a second,6362.4,order,115.90
+23 a second,6368.4,receipt,fe fe 03 22 01 fa
+23 a second,6391.7,asked,
+23 a second,6404.6,answer,114.60
+23 a second,6404.8,order,116.53
+23 a second,6411.6,receipt,fe fe 03 22 01 fa
+23 a second,6435.5,asked,
+23 a second,6448.4,answer,115.22
+23 a second,6448.6,order,117.18
+23 a second,6455.1,receipt,fe fe 03 22 01 fa
+23 a second,6479.5,asked,
+23 a second,6493.0,answer,115.66
+23 a second,6493.2,order,117.86
+23 a second,6499.5,receipt,fe fe 03 22 01 fa
+23 a second,6522.8,asked,
+23 a second,6535.7,answer,116.45
+23 a second,6535.9,order,118.54
+23 a second,6543.1,receipt,fe fe 03 22 01 fa
+23 a second,6566.7,asked,
+23 a second,6579.7,answer,117.07
+23 a second,6579.9,order,119.22
+23 a second,6586.3,receipt,fe fe 03 22 01 fa
+23 a second,6609.2,asked,
+23 a second,6622.6,answer,117.59
+23 a second,6622.8,order,119.87
+23 a second,6630.5,receipt,fe fe 03 22 01 fa
+23 a second,6652.4,asked,
+23 a second,6666.4,answer,118.38
+23 a second,6666.8,order,120.50
+23 a second,6673.8,receipt,fe fe 03 22 01 fa
+23 a second,6696.1,asked,
+23 a second,6710.5,answer,119.09
+23 a second,6710.9,order,121.08
+23 a second,6717.9,receipt,fe fe 03 22 01 fa
+23 a second,6739.9,asked,
+23 a second,6752.4,answer,119.79
+23 a second,6752.6,order,121.61
+23 a second,6760.0,receipt,fe fe 03 22 01 fa
+23 a second,6783.6,asked,
+23 a second,6797.3,answer,120.41
+23 a second,6797.8,order,122.08
+23 a second,6805.0,receipt,fe fe 03 22 01 fa
+23 a second,6826.6,asked,
+23 a second,6840.0,answer,121.02
+23 a second,6840.1,order,122.47
+23 a second,6847.3,receipt,fe fe 03 22 01 fa
+23 a second,6870.5,asked,
+23 a second,6883.8,answer,121.37
+23 a second,6884.0,order,122.79
+23 a second,6890.7,receipt,fe fe 03 22 01 fa
+23 a second,6914.0,asked,
+23 a second,6928.7,answer,121.81
+23 a second,6929.0,order,123.01
+23 a second,6936.4,receipt,fe fe 03 22 01 fa
+23 a second,6957.7,asked,
+23 a second,6970.8,answer,122.16
+23 a second,6970.9,order,123.15
+23 a second,6977.2,receipt,fe fe 03 22 01 fa
+23 a second,7000.8,asked,
+23 a second,7014.8,answer,122.34
+23 a second,7015.1,order,123.20
+23 a second,7021.8,receipt,fe fe 03 22 01 fa
+23 a second,7044.4,asked,
+23 a second,7057.6,answer,122.51
+23 a second,7057.8,order,123.15
+23 a second,7065.0,receipt,fe fe 03 22 01 fa
+23 a second,7088.6,asked,
+23 a second,7102.3,answer,122.51
+23 a second,7102.5,order,123.01
+23 a second,7108.9,receipt,fe fe 03 22 01 fa
+23 a second,7131.1,asked,
+23 a second,7144.9,answer,122.51
+23 a second,7145.0,order,122.79
+23 a second,7152.3,receipt,fe fe 03 22 01 fa
+23 a second,7174.6,asked,
+23 a second,7187.3,answer,122.51
+23 a second,7187.4,order,122.47
+23 a second,7193.7,receipt,fe fe 03 22 01 fa
+23 a second,7218.3,asked,
+23 a second,7231.9,answer,122.51
+23 a second,7232.1,order,122.08
+23 a second,7239.0,receipt,fe fe 03 22 01 fa
+23 a second,7261.9,asked,
+23 a second,7275.5,answer,122.51
+23 a second,7275.8,order,121.61
+23 a second,7281.5,receipt,fe fe 03 22 01 fa
+23 a second,7305.4,asked,
+23 a second,7318.5,answer,122.51
+23 a second,7318.7,order,121.08
+23 a second,7324.4,receipt,fe fe 03 22 01 fa
+23 a second,7348.8,asked,
+23 a second,7361.5,answer,122.51
+23 a second,7361.6,order,120.50
+23 a second,7367.6,receipt,fe fe 03 22 01 fa
+23 a second,7391.4,asked,
+23 a second,7404.7,answer,122.51
+23 a second,7404.9,order,119.87
+23 a second,7411.8,receipt,fe fe 03 22 01 fa
+23 a second,7435.6,asked,
+23 a second,7448.5,answer,121.28
+23 a second,7448.6,order,119.22
+23 a second,7455.0,receipt,fe fe 03 22 01 fa
+23 a second,7478.8,asked,
+23 a second,7491.6,answer,120.93
+23 a second,7491.7,order,118.54
+23 a second,7499.3,receipt,fe fe 03 22 01 fa
+23 a second,7522.0,asked,
+23 a second,7536.1,answer,120.14
+23 a second,7536.3,order,117.86
+23 a second,7543.8,receipt,fe fe 03 22 01 fa
+23 a second,7566.2,asked,
+23 a second,7579.4,answer,119.53
+23 a second,7579.5,order,117.18
+23 a second,7585.8,receipt,fe fe 03 22 01 fa
+23 a second,7609.7,asked,
+23 a second,7622.8,answer,118.65
+23 a second,7622.9,order,116.53
+23 a second,7630.1,receipt,fe fe 03 22 01 fa
+23 a second,7652.9,asked,
+23 a second,7666.7,answer,118.12
+23 a second,7667.0,order,115.90
+23 a second,7674.4,receipt,fe fe 03 22 01 fa
+23 a second,7696.6,asked,
+23 a second,7709.7,answer,117.59
+23 a second,7709.8,order,115.32
+23 a second,7717.1,receipt,fe fe 03 22 01 fa
+23 a second,7739.8,asked,
+23 a second,7753.2,answer,116.80
+23 a second,7753.4,order,114.79
+23 a second,7760.4,receipt,fe fe 03 22 01 fa
+23 a second,7783.1,asked,
+23 a second,7796.5,answer,116.19
+23 a second,7796.6,order,114.32
+23 a second,7803.0,receipt,fe fe 03 22 01 fa
+23 a second,7827.2,asked,
+23 a second,7840.4,answer,115.66
+23 a second,7840.5,order,113.93
+23 a second,7846.7,receipt,fe fe 03 22 01 fa
+23 a second,7870.1,asked,
+23 a second,7885.5,answer,115.22
+23 a second,7885.6,order,113.61
+23 a second,7891.8,receipt,fe fe 03 22 01 fa
+23 a second,7914.3,asked,
+23 a second,7928.1,answer,114.87
+23 a second,7928.3,order,113.39
+23 a second,7935.4,receipt,fe fe 03 22 01 fa
+23 a second,7957.6,asked,
+23 a second,7970.8,answer,114.34
+23 a second,7971.0,order,113.25
+23 a second,7978.0,receipt,fe fe 03 22 01 fa
+23 a second,8000.3,asked,
+23 a second,8014.4,answer,114.16
+23 a second,8014.6,order,113.20
+23 a second,8020.8,receipt,fe fe 03 22 01 fa
+23 a second,8044.1,asked,
+23 a second,8058.1,answer,113.99
+23 a second,8058.2,order,113.25
+23 a second,8065.4,receipt,fe fe 03 22 01 fa
+23 a second,8087.5,asked,
+23 a second,8101.2,answer,113.90
+23 a second,8101.4,order,113.39
+23 a second,8108.2,receipt,fe fe 03 22 01 fa
+23 a second,8131.6,asked,
+23 a second,8144.5,answer,113.90
+23 a second,8144.7,order,113.61
+23 a second,8150.9,receipt,fe fe 03 22 01 fa
+23 a second,8174.3,asked,
+23 a second,8187.8,answer,113.90
+23 a second,8187.9,order,113.93
+23 a second,8195.1,receipt,fe fe 03 22 01 fa
+23 a second,8218.1,asked,
+23 a second,8232.3,answer,113.90
+23 a second,8232.8,order,114.32
+23 a second,8238.5,receipt,fe fe 03 22 01 fa
+23 a second,8261.9,asked,
+23 a second,8276.1,answer,113.90
+23 a second,8276.3,order,114.79
+23 a second,8282.6,receipt,fe fe 03 22 01 fa
+23 a second,8305.2,asked,
+23 a second,8318.4,answer,113.90
+23 a second,8318.7,order,115.32
+23 a second,8324.7,receipt,fe fe 03 22 01 fa
+23 a second,8348.9,asked,
+23 a second,8361.3,answer,113.90
+23 a second,8361.4,order,115.90
+23 a second,8368.0,receipt,fe fe 03 22 01 fa
+23 a second,8391.4,asked,
+23 a second,8404.6,answer,114.60
+23 a second,8404.8,order,116.53
+23 a second,8411.6,receipt,fe fe 03 22 01 fa
+23 a second,8436.1,asked,
+23 a second,8448.4,answer,115.13
+23 a second,8448.6,order,117.18
+23 a second,8454.9,receipt,fe fe 03 22 01 fa
+23 a second,8478.9,asked,
+23 a second,8492.4,answer,115.83
+23 a second,8492.5,order,117.86
+23 a second,8499.3,receipt,fe fe 03 22 01 fa
+23 a second,8522.1,asked,
+23 a second,8536.2,answer,116.36
+23 a second,8536.3,order,118.54
+23 a second,8542.7,receipt,fe fe 03 22 01 fa
+23 a second,8567.1,asked,
+23 a second,8579.2,answer,117.15
+23 a second,8579.4,order,119.22
+23 a second,8585.6,receipt,fe fe 03 22 01 fa
+23 a second,8609.0,asked,
+23 a second,8623.2,answer,117.77
+23 a second,8623.3,order,119.87
+23 a second,8629.6,receipt,fe fe 03 22 01 fa
+23 a second,8652.8,asked,
+23 a second,8667.1,answer,118.38
+23 a second,8667.2,order,120.50
+23 a second,8673.8,receipt,fe fe 03 22 01 fa
+23 a second,8696.3,asked,
+23 a second,8710.0,answer,119.09
+23 a second,8710.2,order,121.08
+23 a second,8716.5,receipt,fe fe 03 22 01 fa
+23 a second,8740.1,asked,
+23 a second,8754.4,answer,119.61
+23 a second,8754.5,order,121.61
+23 a second,8760.5,receipt,fe fe 03 22 01 fa
+23 a second,8783.1,asked,
+23 a second,8797.6,answer,120.41
+23 a second,8797.8,order,122.08
+23 a second,8805.3,receipt,fe fe 03 22 01 fa
+23 a second,8827.2,asked,
+23 a second,8841.6,answer,120.84
+23 a second,8841.7,order,122.47
+23 a second,8848.7,receipt,fe fe 03 22 01 fa
+23 a second,8870.1,asked,
+23 a second,8883.4,answer,121.28
+23 a second,8883.5,order,122.79
+23 a second,8890.1,receipt,fe fe 03 22 01 fa
+23 a second,8913.9,asked,
+23 a second,8927.3,answer,121.81
+23 a second,8927.5,order,123.01
+23 a second,8933.8,receipt,fe fe 03 22 01 fa
+23 a second,8957.0,asked,
+23 a second,8970.6,answer,122.16
+23 a second,8970.8,order,123.15
+23 a second,8977.9,receipt,fe fe 03 22 01 fa
+23 a second,9000.6,asked,
+23 a second,9013.7,answer,122.34
+23 a second,9014.3,order,123.20
+23 a second,9020.6,receipt,fe fe 03 22 01 fa
+23 a second,9044.1,asked,
+23 a second,9057.6,answer,122.51
+23 a second,9057.7,order,123.15
+23 a second,9064.8,receipt,fe fe 03 22 01 fa
+23 a second,9087.5,asked,
+23 a second,9101.2,answer,122.51
+23 a second,9101.5,order,123.01
+23 a second,9107.3,receipt,fe fe 03 22 01 fa
+23 a second,9131.4,asked,
+23 a second,9144.8,answer,122.51
+23 a second,9145.0,order,122.79
+23 a second,9152.1,receipt,fe fe 03 22 01 fa
+23 a second,9175.1,asked,
+23 a second,9188.7,answer,122.51
+23 a second,9188.8,order,122.47
+23 a second,9195.8,receipt,fe fe 03 22 01 fa
+23 a second,9217.6,asked,
+23 a second,9230.9,answer,122.51
+23 a second,9231.1,order,122.08
+23 a second,9237.4,receipt,fe fe 03 22 01 fa
+23 a second,9261.4,asked,
+23 a second,9275.5,answer,122.51
+23 a second,9275.8,order,121.61
+23 a second,9282.9,receipt,fe fe 03 22 01 fa
+23 a second,9305.6,asked,
+23 a second,9319.1,answer,122.51
+23 a second,9319.2,order,121.08
+23 a second,9325.7,receipt,fe fe 03 22 01 fa
+23 a second,9348.2,asked,
+23 a second,9362.2,answer,122.51
+23 a second,9362.4,order,120.50
+23 a second,9368.6,receipt,fe fe 03 22 01 fa
+23 a second,9392.2,asked,
+23 a second,9405.8,answer,122.51
+23 a second,9405.9,order,119.87
+23 a second,9412.6,receipt,fe fe 03 22 01 fa
+23 a second,9435.2,asked,
+23 a second,9448.5,answer,121.28
+23 a second,9448.7,order,119.22
+23 a second,9455.6,receipt,fe fe 03 22 01 fa
+23 a second,9479.4,asked,
+23 a second,9493.8,answer,120.93
+23 a second,9494.1,order,118.54
+23 a second,9501.1,receipt,fe fe 03 22 01 fa
+23 a second,9522.3,asked,
+23 a second,9535.5,answer,120.14
+23 a second,9535.7,order,117.86
+23 a second,9543.0,receipt,fe fe 03 22 01 fa
+23 a second,9566.0,asked,
+23 a second,9580.2,answer,119.53
+23 a second,9580.3,order,117.18
+23 a second,9587.1,receipt,fe fe 03 22 01 fa
+23 a second,9609.5,asked,
+23 a second,9623.7,answer,118.82
+23 a second,9623.9,order,116.53
+23 a second,9630.9,receipt,fe fe 03 22 01 fa
+23 a second,9652.9,asked,
+23 a second,9665.4,answer,118.12
+23 a second,9665.5,order,115.90
+23 a second,9672.2,receipt,fe fe 03 22 01 fa
+23 a second,9696.6,asked,
+23 a second,9709.7,answer,117.59
+23 a second,9709.9,order,115.32
+23 a second,9717.4,receipt,fe fe 03 22 01 fa
+23 a second,9740.3,asked,
+23 a second,9753.8,answer,116.80
+23 a second,9753.9,order,114.79
+23 a second,9760.6,receipt,fe fe 03 22 01 fa
+23 a second,9782.9,asked,
+23 a second,9797.2,answer,116.19
+23 a second,9797.3,order,114.32
+23 a second,9804.0,receipt,fe fe 03 22 01 fa
+23 a second,9827.2,asked,
+23 a second,9840.4,answer,115.83
+23 a second,9840.6,order,113.93
+23 a second,9846.5,receipt,fe fe 03 22 01 fa
+23 a second,9870.3,asked,
+23 a second,9884.1,answer,115.22
+23 a second,9884.4,order,113.61
+23 a second,9891.1,receipt,fe fe 03 22 01 fa
+23 a second,9913.6,asked,
+23 a second,9926.3,answer,114.78
+23 a second,9926.4,order,113.39
+23 a second,9932.8,receipt,fe fe 03 22 01 fa
+23 a second,9957.0,asked,
+23 a second,9970.8,answer,114.34
+23 a second,9971.2,order,113.25
+23 a second,9977.8,receipt,fe fe 03 22 01 fa
+23 a second,10000.8,asked,
+23 a second,10014.8,answer,114.16
+23 a second,10015.0,order,113.20
+23 a second,10021.6,receipt,fe fe 03 22 01 fa
+23 a second,10043.7,asked,
+23 a second,10057.1,answer,113.99
+23 a second,10057.3,order,113.25
+23 a second,10064.7,receipt,fe fe 03 22 01 fa
+23 a second,10088.1,asked,
+23 a second,10101.5,answer,113.90
+23 a second,10101.7,order,113.39
+23 a second,10107.6,receipt,fe fe 03 22 01 fa
+23 a second,10131.0,asked,
+23 a second,10144.9,answer,113.90
+23 a second,10145.0,order,113.61
+23 a second,10151.7,receipt,fe fe 03 22 01 fa
+23 a second,10174.1,asked,
+23 a second,10187.8,answer,113.90
+23 a second,10188.0,order,113.93
+23 a second,10195.0,receipt,fe fe 03 22 01 fa
+23 a second,10217.7,asked,
+23 a second,10231.0,answer,113.90
+23 a second,10231.2,order,114.32
+23 a second,10237.7,receipt,fe fe 03 22 01 fa
+23 a second,10261.3,asked,
+23 a second,10275.0,answer,113.90
+23 a second,10275.1,order,114.79
+23 a second,10282.0,receipt,fe fe 03 22 01 fa
+23 a second,10304.9,asked,
+23 a second,10318.7,answer,113.90
+23 a second,10318.8,order,115.32
+23 a second,10326.3,receipt,fe fe 03 22 01 fa
+23 a second,10348.2,asked,
+23 a second,10361.6,answer,113.90
+23 a second,10361.8,order,115.90
+23 a second,10368.5,receipt,fe fe 03 22 01 fa
+23 a second,10391.9,asked,
+23 a second,10405.3,answer,114.69
+23 a second,10405.6,order,116.53
+23 a second,10412.1,receipt,fe fe 03 22 01 fa
+23 a second,10435.6,asked,
+23 a second,10448.8,answer,115.04
+23 a second,10449.0,order,117.18
+23 a second,10455.9,receipt,fe fe 03 22 01 fa
+23 a second,10479.0,asked,
+23 a second,10492.5,answer,115.83
+23 a second,10492.6,order,117.86
+23 a second,10499.7,receipt,fe fe 03 22 01 fa
+23 a second,10522.7,asked,
+23 a second,10535.4,answer,116.45
+23 a second,10535.6,order,118.54
+23 a second,10541.7,receipt,fe fe 03 22 01 fa
+23 a second,10566.1,asked,
+23 a second,10579.2,answer,117.15
+23 a second,10579.4,order,119.22
+23 a second,10585.3,receipt,fe fe 03 22 01 fa
+23 a second,10609.3,asked,
+23 a second,10624.0,answer,117.68
+23 a second,10624.3,order,119.87
+23 a second,10630.4,receipt,fe fe 03 22 01 fa
+23 a second,10653.4,asked,
+23 a second,10666.4,answer,118.30
+23 a second,10666.6,order,120.50
+23 a second,10673.3,receipt,fe fe 03 22 01 fa
+23 a second,10696.9,asked,
+23 a second,10710.3,answer,119.09
+23 a second,10710.4,order,121.08
+23 a second,10716.5,receipt,fe fe 03 22 01 fa
+23 a second,10740.4,asked,
+23 a second,10754.0,answer,119.70
+23 a second,10754.2,order,121.61
+23 a second,10760.8,receipt,fe fe 03 22 01 fa
+23 a second,10783.1,asked,
+23 a second,10796.4,answer,120.32
+23 a second,10796.6,order,122.08
+23 a second,10802.8,receipt,fe fe 03 22 01 fa
+23 a second,10826.8,asked,
+23 a second,10839.9,answer,120.93
+23 a second,10840.1,order,122.47
+23 a second,10847.0,receipt,fe fe 03 22 01 fa
+23 a second,10870.6,asked,
+23 a second,10884.0,answer,121.37
+23 a second,10884.1,order,122.79
+23 a second,10891.2,receipt,fe fe 03 22 01 fa
+23 a second,10913.9,asked,
+23 a second,10927.5,answer,121.81
+23 a second,10927.7,order,123.01
+23 a second,10933.8,receipt,fe fe 03 22 01 fa
+23 a second,10957.2,asked,
+23 a second,10971.1,answer,122.08
+23 a second,10971.2,order,123.15
+23 a second,10978.2,receipt,fe fe 03 22 01 fa
+23 a second,11000.4,asked,
+23 a second,11013.8,answer,122.34
+23 a second,11014.0,order,123.20
+23 a second,11020.5,receipt,fe fe 03 22 01 fa
+23 a second,11044.5,asked,
+23 a second,11057.7,answer,122.51
+23 a second,11057.8,order,123.15
+23 a second,11064.8,receipt,fe fe 03 22 01 fa
+23 a second,11088.0,asked,
+23 a second,11101.1,answer,122.51
+23 a second,11101.2,order,123.01
+23 a second,11107.9,receipt,fe fe 03 22 01 fa
+23 a second,11131.4,asked,
+23 a second,11144.9,answer,122.51
+23 a second,11145.1,order,122.79
+23 a second,11151.9,receipt,fe fe 03 22 01 fa
+23 a second,11174.5,asked,
+23 a second,11187.3,answer,122.51
+23 a second,11187.4,order,122.47
+23 a second,11193.9,receipt,fe fe 03 22 01 fa
+23 a second,11218.2,asked,
+23 a second,11232.0,answer,122.51
+23 a second,11232.2,order,122.08
+23 a second,11238.4,receipt,fe fe 03 22 01 fa
+23 a second,11261.7,asked,
+23 a second,11275.1,answer,122.51
+23 a second,11275.5,order,121.61
+23 a second,11281.5,receipt,fe fe 03 22 01 fa
+23 a second,11305.4,asked,
+23 a second,11319.0,answer,122.51
+23 a second,11319.2,order,121.08
+23 a second,11326.4,receipt,fe fe 03 22 01 fa
+23 a second,11348.4,asked,
+23 a second,11361.9,answer,122.51
+23 a second,11362.4,order,120.50
+23 a second,11369.5,receipt,fe fe 03 22 01 fa
+23 a second,11392.0,asked,
+23 a second,11406.4,answer,122.16
+23 a second,11406.5,order,119.87
+23 a second,11412.5,receipt,fe fe 03 22 01 fa
+23 a second,11436.0,asked,
+23 a second,11449.8,answer,121.46
+23 a second,11449.9,order,119.22
+23 a second,11456.5,receipt,fe fe 03 22 01 fa
+23 a second,11479.2,asked,
+23 a second,11493.0,answer,120.76
+23 a second,11493.1,order,118.54
+23 a second,11499.3,receipt,fe fe 03 22 01 fa
+23 a second,11522.7,asked,
+23 a second,11535.7,answer,120.14
+23 a second,11535.8,order,117.86
+23 a second,11543.4,receipt,fe fe 03 22 01 fa
+23 a second,11566.1,asked,
+23 a second,11579.6,answer,119.53
+23 a second,11579.8,order,117.18
+23 a second,11586.5,receipt,fe fe 03 22 01 fa
+23 a second,11609.7,asked,
+23 a second,11622.5,answer,118.74
+23 a second,11622.6,order,116.53
+23 a second,11628.5,receipt,fe fe 03 22 01 fa
+23 a second,11653.1,asked,
+23 a second,11666.7,answer,118.03
+23 a second,11666.8,order,115.90
+23 a second,11673.4,receipt,fe fe 03 22 01 fa
+23 a second,11696.6,asked,
+23 a second,11710.1,answer,117.33
+23 a second,11710.2,order,115.32
+23 a second,11716.4,receipt,fe fe 03 22 01 fa
+23 a second,11739.6,asked,
+23 a second,11752.6,answer,116.80
+23 a second,11752.8,order,114.79
+23 a second,11759.3,receipt,fe fe 03 22 01 fa
+23 a second,11783.0,asked,
+23 a second,11797.0,answer,116.27
+23 a second,11797.2,order,114.32
+23 a second,11804.2,receipt,fe fe 03 22 01 fa
+23 a second,11826.4,asked,
+23 a second,11839.5,answer,115.66
+23 a second,11839.7,order,113.93
+23 a second,11847.5,receipt,fe fe 03 22 01 fa
+23 a second,11869.8,asked,
+23 a second,11884.6,answer,115.22
+23 a second,11885.2,order,113.61
+23 a second,11891.9,receipt,fe fe 03 22 01 fa
+23 a second,11913.2,asked,
+23 a second,11926.4,answer,114.78
+23 a second,11926.6,order,113.39
+23 a second,11932.7,receipt,fe fe 03 22 01 fa
+23 a second,11957.5,asked,
+23 a second,11970.6,answer,114.34
+23 a second,11970.8,order,113.25
+23 a second,11978.1,receipt,fe fe 03 22 01 fa
+23 a second,12001.3,asked,
+23 a second,12014.9,answer,114.16
+23 a second,12015.1,order,113.20
+23 a second,12022.3,receipt,fe fe 03 22 01 fa
+23 a second,12044.3,asked,
+23 a second,12057.6,answer,113.99
+23 a second,12057.7,order,113.25
+23 a second,12064.3,receipt,fe fe 03 22 01 fa
+23 a second,12087.7,asked,
+23 a second,12100.8,answer,113.90
+23 a second,12101.0,order,113.39
+23 a second,12108.2,receipt,fe fe 03 22 01 fa
+23 a second,12131.5,asked,
+23 a second,12145.1,answer,113.90
+23 a second,12145.2,order,113.61
+23 a second,12151.6,receipt,fe fe 03 22 01 fa
+23 a second,12175.5,asked,
+23 a second,12188.8,answer,113.90
+23 a second,12188.9,order,113.93
+23 a second,12196.1,receipt,fe fe 03 22 01 fa
+23 a second,12217.7,asked,
+23 a second,12230.8,answer,113.90
+23 a second,12230.9,order,114.32
+23 a second,12237.6,receipt,fe fe 03 22 01 fa
+23 a second,12261.6,asked,
+23 a second,12274.6,answer,113.90
+23 a second,12274.7,order,114.79
+23 a second,12281.4,receipt,fe fe 03 22 01 fa
+23 a second,12304.7,asked,
+23 a second,12318.1,answer,113.90
+23 a second,12318.2,order,115.32
+23 a second,12324.4,receipt,fe fe 03 22 01 fa
+23 a second,12348.8,asked,
+23 a second,12362.2,answer,113.90
+23 a second,12362.3,order,115.90
+23 a second,12368.9,receipt,fe fe 03 22 01 fa
+23 a second,12392.0,asked,
+23 a second,12405.5,answer,114.69
+23 a second,12405.8,order,116.53
+23 a second,12412.7,receipt,fe fe 03 22 01 fa
+23 a second,12435.8,asked,
+23 a second,12448.8,answer,115.22
+23 a second,12448.9,order,117.18
+23 a second,12455.6,receipt,fe fe 03 22 01 fa
+23 a second,12478.9,asked,
+23 a second,12492.7,answer,115.66
+23 a second,12492.9,order,117.86
+23 a second,12500.6,receipt,fe fe 03 22 01 fa
+23 a second,12522.4,asked,
+23 a second,12536.0,answer,116.45
+23 a second,12536.1,order,118.54
+23 a second,12542.6,receipt,fe fe 03 22 01 fa
+23 a second,12566.0,asked,
+23 a second,12579.3,answer,117.15
+23 a second,12579.4,order,119.22
+23 a second,12585.4,receipt,fe fe 03 22 01 fa
+23 a second,12609.6,asked,
+23 a second,12623.2,answer,117.68
+23 a second,12623.6,order,119.87
+23 a second,12630.8,receipt,fe fe 03 22 01 fa
+23 a second,12652.7,asked,
+23 a second,12665.2,answer,118.47
+23 a second,12665.4,order,120.50
+23 a second,12671.5,receipt,fe fe 03 22 01 fa
+23 a second,12696.6,asked,
+23 a second,12709.5,answer,119.09
+23 a second,12709.6,order,121.08
+23 a second,12715.5,receipt,fe fe 03 22 01 fa
+23 a second,12739.9,asked,
+23 a second,12753.2,answer,119.61
+23 a second,12753.4,order,121.61
+23 a second,12759.6,receipt,fe fe 03 22 01 fa
+23 a second,12783.8,asked,
+23 a second,12796.7,answer,120.41
+23 a second,12796.9,order,122.08
+23 a second,12804.2,receipt,fe fe 03 22 01 fa
+23 a second,12826.9,asked,
+23 a second,12841.2,answer,120.93
+23 a second,12841.5,order,122.47
+23 a second,12847.8,receipt,fe fe 03 22 01 fa
+23 a second,12869.9,asked,
+23 a second,12884.2,answer,121.37
+23 a second,12884.4,order,122.79
+23 a second,12890.4,receipt,fe fe 03 22 01 fa
+23 a second,12914.0,asked,
+23 a second,12926.4,answer,121.81
+23 a second,12926.5,order,123.01
+23 a second,12932.5,receipt,fe fe 03 22 01 fa
+23 a second,12957.4,asked,
+23 a second,12971.0,answer,122.08
+23 a second,12971.3,order,123.15
+23 a second,12977.6,receipt,fe fe 03 22 01 fa
+23 a second,13001.2,asked,
+23 a second,13014.5,answer,122.43
+23 a second,13014.6,order,123.20
+23 a second,13021.2,receipt,fe fe 03 22 01 fa
+23 a second,13044.5,asked,
+23 a second,13057.5,answer,122.51
+23 a second,13057.8,order,123.15
+23 a second,13063.5,receipt,fe fe 03 22 01 fa
+23 a second,13087.9,asked,
+23 a second,13101.8,answer,122.51
+23 a second,13102.0,order,123.01
+23 a second,13109.0,receipt,fe fe 03 22 01 fa
+23 a second,13131.8,asked,
+23 a second,13145.1,answer,122.51
+23 a second,13145.4,order,122.79
+23 a second,13151.8,receipt,fe fe 03 22 01 fa
+23 a second,13175.0,asked,
+23 a second,13188.8,answer,122.51
+23 a second,13189.0,order,122.47
+23 a second,13196.3,receipt,fe fe 03 22 01 fa
+23 a second,13217.7,asked,
+23 a second,13231.0,answer,122.51
+23 a second,13231.2,order,122.08
+23 a second,13237.4,receipt,fe fe 03 22 01 fa
+23 a second,13261.9,asked,
+23 a second,13276.2,answer,122.51
+23 a second,13276.4,order,121.61
+23 a second,13283.2,receipt,fe fe 03 22 01 fa
+23 a second,13305.7,asked,
+23 a second,13319.1,answer,122.51
+23 a second,13319.3,order,121.08
+23 a second,13326.4,receipt,fe fe 03 22 01 fa
+23 a second,13348.5,asked,
+23 a second,13361.2,answer,122.51
+23 a second,13361.5,order,120.50
+23 a second,13368.3,receipt,fe fe 03 22 01 fa
+23 a second,13391.6,asked,
+23 a second,13405.1,answer,122.43
+23 a second,13405.2,order,119.87
+23 a second,13412.0,receipt,fe fe 03 22 01 fa
+23 a second,13435.4,asked,
+23 a second,13449.2,answer,121.37
+23 a second,13449.3,order,119.22
+23 a second,13455.6,receipt,fe fe 03 22 01 fa
+23 a second,13478.6,asked,
+23 a second,13491.3,answer,121.02
+23 a second,13491.5,order,118.54
+23 a second,13497.7,receipt,fe fe 03 22 01 fa
+23 a second,13522.3,asked,
+23 a second,13536.2,answer,120.14
+23 a second,13536.4,order,117.86
+23 a second,13543.2,receipt,fe fe 03 22 01 fa
+23 a second,13566.0,asked,
+23 a second,13579.4,answer,119.53
+23 a second,13579.5,order,117.18
+23 a second,13585.6,receipt,fe fe 03 22 01 fa
+23 a second,13609.1,asked,
+23 a second,13622.9,answer,118.74
+23 a second,13623.0,order,116.53
+23 a second,13630.1,receipt,fe fe 03 22 01 fa
+23 a second,13653.5,asked,
+23 a second,13667.6,answer,118.12
+23 a second,13668.0,order,115.90
+23 a second,13676.3,receipt,fe fe 03 22 01 fa
+23 a second,13696.5,asked,
+23 a second,13710.4,answer,117.42
+23 a second,13710.5,order,115.32
+23 a second,13716.5,receipt,fe fe 03 22 01 fa
+23 a second,13739.4,asked,
+23 a second,13753.2,answer,116.89
+23 a second,13753.3,order,114.79
+23 a second,13759.6,receipt,fe fe 03 22 01 fa
+23 a second,13783.1,asked,
+23 a second,13796.5,answer,116.27
+23 a second,13796.7,order,114.32
+23 a second,13804.7,receipt,fe fe 03 22 01 fa
+23 a second,13826.7,asked,
+23 a second,13839.7,answer,115.66
+23 a second,13839.8,order,113.93
+23 a second,13847.4,receipt,fe fe 03 22 01 fa
+23 a second,13870.7,asked,
+23 a second,13883.4,answer,115.22
+23 a second,13883.6,order,113.61
+23 a second,13889.8,receipt,fe fe 03 22 01 fa
+23 a second,13913.8,asked,
+23 a second,13927.4,answer,114.78
+23 a second,13927.6,order,113.39
+23 a second,13934.6,receipt,fe fe 03 22 01 fa
+23 a second,13957.7,asked,
+23 a second,13970.3,answer,114.43
+23 a second,13970.4,order,113.25
+23 a second,13976.5,receipt,fe fe 03 22 01 fa
+23 a second,14001.1,asked,
+23 a second,14015.0,answer,114.16
+23 a second,14015.1,order,113.20
+23 a second,14021.3,receipt,fe fe 03 22 01 fa
+23 a second,14044.5,asked,
+23 a second,14057.9,answer,113.99
+23 a second,14058.0,order,113.25
+23 a second,14064.6,receipt,fe fe 03 22 01 fa
+23 a second,14087.5,asked,
+23 a second,14101.0,answer,113.90
+23 a second,14101.1,order,113.39
+23 a second,14108.4,receipt,fe fe 03 22 01 fa
+23 a second,14132.0,asked,
+23 a second,14145.2,answer,113.90
+23 a second,14145.4,order,113.61
+23 a second,14151.5,receipt,fe fe 03 22 01 fa
+23 a second,14174.0,asked,
+23 a second,14187.6,answer,113.90
+23 a second,14187.8,order,113.93
+23 a second,14195.2,receipt,fe fe 03 22 01 fa
+23 a second,14218.0,asked,
+23 a second,14232.0,answer,113.90
+23 a second,14232.2,order,114.32
+23 a second,14238.5,receipt,fe fe 03 22 01 fa
+23 a second,14262.7,asked,
+23 a second,14275.7,answer,113.90
+23 a second,14275.9,order,114.79
+23 a second,14284.3,receipt,fe fe 03 22 01 fa
+23 a second,14305.3,asked,
+23 a second,14319.2,answer,113.90
+23 a second,14319.3,order,115.32
+23 a second,14325.7,receipt,fe fe 03 22 01 fa
+23 a second,14349.1,asked,
+23 a second,14363.1,answer,113.90
+23 a second,14363.3,order,115.90
+23 a second,14370.0,receipt,fe fe 03 22 01 fa
+23 a second,14391.9,asked,
+23 a second,14405.4,answer,114.60
+23 a second,14405.6,order,116.53
+23 a second,14411.7,receipt,fe fe 03 22 01 fa
+23 a second,14435.0,asked,
+23 a second,14448.6,answer,115.13
+23 a second,14448.9,order,117.18
+23 a second,14455.5,receipt,fe fe 03 22 01 fa
+23 a second,14479.1,asked,
+23 a second,14492.4,answer,115.83
+23 a second,14492.6,order,117.86
+23 a second,14498.4,receipt,fe fe 03 22 01 fa
+23 a second,14522.1,asked,
+23 a second,14536.2,answer,116.45
+23 a second,14536.4,order,118.54
+23 a second,14542.4,receipt,fe fe 03 22 01 fa
+23 a second,14566.3,asked,
+23 a second,14579.8,answer,117.15
+23 a second,14580.1,order,119.22
+23 a second,14586.8,receipt,fe fe 03 22 01 fa
+23 a second,14609.9,asked,
+23 a second,14624.8,answer,117.68
+23 a second,14625.0,order,119.87
+23 a second,14632.5,receipt,fe fe 03 22 01 fa
+23 a second,14653.1,asked,
+23 a second,14666.5,answer,118.47
+23 a second,14666.7,order,120.50
+23 a second,14672.8,receipt,fe fe 03 22 01 fa
+23 a second,14695.8,asked,
+23 a second,14709.7,answer,119.09
+23 a second,14709.8,order,121.08
+23 a second,14716.8,receipt,fe fe 03 22 01 fa
+23 a second,14739.7,asked,
+23 a second,14752.3,answer,119.61
+23 a second,14752.5,order,121.61
+23 a second,14758.4,receipt,fe fe 03 22 01 fa
+23 a second,14783.0,asked,
+23 a second,14796.3,answer,120.32
+23 a second,14796.4,order,122.08
+23 a second,14802.4,receipt,fe fe 03 22 01 fa
+23 a second,14827.1,asked,
+23 a second,14841.5,answer,120.93
+23 a second,14841.6,order,122.47
+23 a second,14848.3,receipt,fe fe 03 22 01 fa
+23 a second,14870.2,asked,
+23 a second,14883.5,answer,121.37
+23 a second,14883.7,order,122.79
+23 a second,14891.3,receipt,fe fe 03 22 01 fa
+23 a second,14914.1,asked,
+23 a second,14928.5,answer,121.81
+23 a second,14928.8,order,123.01
+23 a second,14935.9,receipt,fe fe 03 22 01 fa
+23 a second,14956.8,asked,
+23 a second,14970.0,answer,122.08
+23 a second,14970.1,order,123.15
+23 a second,14977.3,receipt,fe fe 03 22 01 fa
+23 a second,15000.5,asked,
+23 a second,15014.3,answer,122.34
+23 a second,15014.4,order,123.20
+23 a second,15020.6,receipt,fe fe 03 22 01 fa
+23 a second,15044.6,asked,
+23 a second,15057.5,answer,122.51
+23 a second,15057.7,order,123.15
+23 a second,15064.4,receipt,fe fe 03 22 01 fa
+23 a second,15087.5,asked,
+23 a second,15100.6,answer,122.51
+23 a second,15100.7,order,123.01
+23 a second,15108.3,receipt,fe fe 03 22 01 fa
+23 a second,15131.0,asked,
+23 a second,15145.2,answer,122.51
+23 a second,15145.8,order,122.79
+23 a second,15153.4,receipt,fe fe 03 22 01 fa
+23 a second,15174.6,asked,
+23 a second,15188.0,answer,122.51
+23 a second,15188.2,order,122.47
+23 a second,15194.3,receipt,fe fe 03 22 01 fa
+23 a second,15217.9,asked,
+23 a second,15231.9,answer,122.51
+23 a second,15232.0,order,122.08
+23 a second,15238.9,receipt,fe fe 03 22 01 fa
+23 a second,15261.8,asked,
+23 a second,15274.6,answer,122.51
+23 a second,15274.8,order,121.61
+23 a second,15283.3,receipt,fe fe 03 22 01 fa
+23 a second,15306.2,asked,
+23 a second,15318.9,answer,122.51
+23 a second,15319.1,order,121.08
+23 a second,15327.0,receipt,fe fe 03 22 01 fa
+23 a second,15348.5,asked,
+23 a second,15361.5,answer,122.51
+23 a second,15361.7,order,120.50
+23 a second,15369.6,receipt,fe fe 03 22 01 fa
+23 a second,15392.4,asked,
+23 a second,15406.0,answer,122.43
+23 a second,15406.3,order,119.87
+23 a second,15414.3,receipt,fe fe 03 22 01 fa
+23 a second,15435.0,asked,
+23 a second,15449.0,answer,121.28
+23 a second,15449.1,order,119.22
+23 a second,15456.1,receipt,fe fe 03 22 01 fa
+23 a second,15479.7,asked,
+23 a second,15493.1,answer,121.02
+23 a second,15493.3,order,118.54
+23 a second,15500.4,receipt,fe fe 03 22 01 fa
+23 a second,15523.3,asked,
+23 a second,15536.7,answer,120.14
+23 a second,15536.8,order,117.86
+23 a second,15545.3,receipt,fe fe 03 22 01 fa
+23 a second,15566.2,asked,
+23 a second,15580.3,answer,119.44
+23 a second,15580.5,order,117.18
+23 a second,15587.3,receipt,fe fe 03 22 01 fa
+23 a second,15609.3,asked,
+23 a second,15623.2,answer,118.91
+23 a second,15623.3,order,116.53
+23 a second,15629.7,receipt,fe fe 03 22 01 fa
+23 a second,15652.6,asked,
+23 a second,15666.2,answer,118.21
+23 a second,15666.5,order,115.90
+23 a second,15673.9,receipt,fe fe 03 22 01 fa
+23 a second,15696.7,asked,
+23 a second,15710.3,answer,117.42
+23 a second,15710.4,order,115.32
+23 a second,15716.7,receipt,fe fe 03 22 01 fa
+23 a second,15739.5,asked,
+23 a second,15753.1,answer,116.71
+23 a second,15753.2,order,114.79
+23 a second,15761.1,receipt,fe fe 03 22 01 fa
+23 a second,15783.7,asked,
+23 a second,15797.5,answer,116.27
+23 a second,15797.6,order,114.32
+23 a second,15804.7,receipt,fe fe 03 22 01 fa
+23 a second,15826.9,asked,
+23 a second,15840.8,answer,115.66
+23 a second,15841.0,order,113.93
+23 a second,15848.1,receipt,fe fe 03 22 01 fa
+23 a second,15870.2,asked,
+23 a second,15883.6,answer,115.13
+23 a second,15883.8,order,113.61
+23 a second,15892.3,receipt,fe fe 03 22 01 fa
+23 a second,15913.5,asked,
+23 a second,15927.2,answer,114.78
+23 a second,15927.4,order,113.39
+23 a second,15934.2,receipt,fe fe 03 22 01 fa
+23 a second,15957.1,asked,
+23 a second,15971.0,answer,114.43
+23 a second,15971.3,order,113.25
+23 a second,15977.9,receipt,fe fe 03 22 01 fa
+23 a second,16000.4,asked,
+23 a second,16014.2,answer,114.25
+23 a second,16014.3,order,113.20

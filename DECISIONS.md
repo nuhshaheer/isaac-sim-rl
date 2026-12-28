@@ -397,5 +397,26 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
   EXP-015). Almost all of it comes from the delay of the readings, whose size is a guess.
   Measured on arm B afterwards: 140 to 225 ms from order to visible movement, against 0 to 67 ms in these runs. So this result does not hold for
   the real arm yet; correct the delay and train both again.
+- **Follow-up (2026-12-28):** the delay is corrected and the pace changed (D-016), so neither EXP-014 nor EXP-015 can be used any more. The version with
+  errors is trained first (the user); the comparison needs a new perfect-arm run after that.
 - **Evidence:** EXP-010 in [docs/experiment_log.md](docs/experiment_log.md); the sizes are listed in
   [docs/training_protocol.md](docs/training_protocol.md) section 3.
+
+### D-016: The policy decides 20 times a second
+
+- **Date:** 2026-12-28
+- **Status:** Accepted (the user: "lets find a pace it can handle").
+- **Question:** How many decisions a second should the policy make, now that arm B cannot keep up with the 30 used until EXP-015?
+- **Decision:** 20 a second, in both versions of the game (`decimation` 6 in `sim/ring_task/env_cfg.py`). Every decision is one question and one
+  order that names all six joints. The arm's refresh mode stays on: a new order replaces the old one.
+- **Rationale:** at 20 a second nothing was lost. The limit is between 23 (nothing lost) and 24 (5% of the questions missed); at 30 about half were missed.
+  A step of the simulator is 1/120 s, so 20 is an even 6 steps, and the next faster pace, 5 steps, is 24.
+- **Alternatives:**
+  - 21 to 23 a second: work too, but the delay is only about 6 ms shorter (100 to 101 against 107 ms), there is less room before the limit, and the
+    simulator's step would have to change.
+  - 15 a second: works too, with a longer delay (135 against 107 ms). The fallback if 20 fails in longer use.
+  - Letting the arm save the orders and work through them in chunks (refresh mode off; the user's question): rejected. At 20 a second no order is lost, and
+    a line of old orders would keep the arm from correcting a drift at once.
+- **Consequences:** policies from before cannot be used or scored any more (`score_track_game.py` refuses them). The comparison of D-015 needs a new
+  perfect-arm policy too. The weights of the one-off points changed from 30 and -150 to 20 and -100, for the same 1 and -5 points.
+- **Evidence:** four runs of `stream_test.py` on arm B ([docs/environment_setup.md](docs/environment_setup.md) section 9). Measured with joint 6 moving only.

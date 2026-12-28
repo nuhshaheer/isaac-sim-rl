@@ -43,7 +43,7 @@ REST_S = 1.0            # pause between turns, so that every turn starts from st
 FOLDER = Path(__file__).resolve().parent / "measurements"       # where the readings are saved
 LIMIT_DEG = 170.0       # joint 6 may turn to 180; stay clear of that
 MAX_TEMP_C = 55         # do not start with a hot motor
-DECISION_MS = 1000 / 30     # the policy decides 30 times a second
+DECISION_MS = 1000 / 20     # the policy decides 20 times a second
 
 # Safety: stop right here if somebody changes the numbers above to something risky.
 assert JOINT == 6 and abs(TURN_DEG) <= 15 and SPEED <= 15, "this program only makes small, slow turns with joint 6"
@@ -176,7 +176,6 @@ def main() -> None:
             middle = statistics.median(values)
             print(f"{name}: median {middle:.0f} ms after the order, from {min(values):.0f} to {max(values):.0f} ms, "
                   f"{len(values)} turns = {middle / DECISION_MS:.1f} decisions of the policy")
-    print("the simulation uses 0 to 2 decisions")
 
 
 if __name__ == "__main__":

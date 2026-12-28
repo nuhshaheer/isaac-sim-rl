@@ -7,7 +7,7 @@ What this folder is
         MyCobot-Ring-Reach         A warm-up without a track. Bring the ring to a random place and hold it there.
 
 How training works, in short
-    Thousands of copies of the arm practise at the same time. 30 times a second, each copy
+    Thousands of copies of the arm practise at the same time. 20 times a second, each copy
         1. sees some numbers (observations): its joint angles, and where the track goes next
         2. chooses six small joint movements (actions)
         3. gets a score (reward): higher when the ring moves along the track, much lower when it touches

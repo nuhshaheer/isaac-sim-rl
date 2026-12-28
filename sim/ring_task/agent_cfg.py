@@ -22,7 +22,7 @@ class RingReachAgentCfg(RslRlOnPolicyRunnerCfg):
     """Settings for training the ring task with PPO.
 
     Attributes:
-        num_steps_per_env: How many decisions each arm makes per iteration (24 is 0.8 seconds of practice).
+        num_steps_per_env: How many decisions each arm makes per iteration (24 is 1.2 seconds of practice).
         max_iterations: When to stop. --max_iterations changes it.
         save_interval: Save the policy every this many iterations.
         experiment_name: The folder under logs/rsl_rl where results are saved.

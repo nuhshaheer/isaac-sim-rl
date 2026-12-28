@@ -212,7 +212,7 @@ class SmallSteps(JointAction):
         return self._asset.data.joint_pos.torch[:, self._joint_ids]
 
     def process_actions(self, actions: torch.Tensor) -> None:
-        """Work out the new angles to aim for. Called once per decision, 30 times a second.
+        """Work out the new angles to aim for. Called once per decision, 20 times a second.
 
         Args:
             actions: The policy's six numbers for every env.

@@ -5,7 +5,7 @@ What this program does
     answer takes, and how much the answers jump around although nothing moves.
 
 Why
-    The policy must know where the arm is, 30 times a second. If an answer takes longer than 1/30 second (33 milliseconds),
+    The policy must know where the arm is, 20 times a second. If an answer takes longer than 1/20 second (50 milliseconds),
     the real arm cannot keep up with the way the policy was trained. In the simulation both numbers are still guesses
     (reading noise and delay in sim/ring_task/arm_errors.py).
 
@@ -24,7 +24,7 @@ import time
 from pymycobot import MyCobot280
 
 COUNT = 200             # how many times to ask
-NEEDED_MS = 1000 / 30   # the policy decides 30 times a second
+NEEDED_MS = 1000 / 20   # the policy decides 20 times a second
 
 
 def main() -> None:
@@ -52,7 +52,7 @@ def main() -> None:
     times.sort()
     print(f"time per answer: median {statistics.median(times):.1f} ms, 95% within {times[int(0.95 * len(times)) - 1]:.1f} ms, "
           f"slowest {times[-1]:.1f} ms")
-    print(f"that is about {1000 / statistics.mean(times):.0f} answers per second; the policy needs 30 "
+    print(f"that is about {1000 / statistics.mean(times):.0f} answers per second; the policy needs 20 "
           f"({sum(t > NEEDED_MS for t in times)} of {len(times)} answers took longer than {NEEDED_MS:.0f} ms)")
     print("the arm stood still; each joint's answers lay between:")
     for joint in range(6):

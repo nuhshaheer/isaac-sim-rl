@@ -345,13 +345,13 @@ def reported_speeds(env) -> torch.Tensor:
 
 
 class ErrorSteps(SmallSteps):
-    """Small steps, carried out by an imperfect arm: its motors miss a little."""
+    """Small steps, carried out by an imperfect arm: its joints stay a little behind."""
 
     def angles_now(self) -> torch.Tensor:
         """Return the joint angles to begin a try from: the ones the arm was sent to for its starting position.
 
-        Not the reported ones. Those already contain the motors' miss, so ordering them would make the motors miss twice, and
-        the arm would jump at the first order, even if that order is to stand still.
+        Not the reported ones. Those already contain what the joints stay behind, so going on from them would make the arm move at
+        the first order, even if that order is to stand still.
         """
         return _game(self._env).errors.first_order
 
@@ -383,8 +383,7 @@ def start_on_track(env, env_ids, asset_cfg: SceneEntityCfg, wobble: float) -> No
     envs = torch.arange(env.num_envs, device=env.device)[env_ids]
     angles = _game(env).new_track(envs)
     angles = angles + wobble * (2 * torch.rand_like(angles) - 1)
-    _game(env).errors.first_order[envs] = angles            # the small steps go on from here
-    angles = _game(env).errors.real_target(angles, envs)    # an imperfect arm does not start exactly where it was sent
+    angles = _game(env).errors.start(angles, envs)          # an imperfect arm does not start exactly where it was sent
     robot = env.scene[asset_cfg.name]
     robot.write_joint_position_to_sim_index(position=angles, joint_ids=asset_cfg.joint_ids, env_ids=envs.int())
     robot.write_joint_velocity_to_sim_index(velocity=torch.zeros_like(angles), joint_ids=asset_cfg.joint_ids,

@@ -23,8 +23,8 @@ The agent then records the result. The user wants to learn every step.
 
 ## P0-hardware: Get the myCobot 280 ready (user; can run alongside P1 and P2)
 
-Two arms, both myCobot 280 M5 (PROJECT_STATUS section 4). **Arm B** (given to the user on 2026-12-16) works and is
-the project's real arm. **Arm A** (the first) has a failed joint 3 servo and stays unpowered.
+The project has one real arm: **arm B**, a myCobot 280 M5 (PROJECT_STATUS section 4). Arm A is out of the project for good (the user,
+2026-12-28: broken and not repairable), and its tasks were removed.
 
 - [ ] **Add weights low on the table (user, optional).** It stands on carpet and shook very slightly on one move (2026-12-26). Do it
   before measuring accuracy.
@@ -50,21 +50,8 @@ the project's real arm. **Arm A** (the first) has a failed joint 3 servo and sta
 - [ ] **Test the touch counter with the real ring and track (user).** `hardware/buzz_wire/buzz_wire.ino` counted 5 of 5 taps of loose wires
   (2026-12-27).
   - Done when: a long hold and a scrape along the track are counted sensibly, and the result is in training_protocol.md section 17.
-- [ ] **Get a joint 3 servo for arm A and fit it (user).** Contact Elephant Robotics support with the photos of the
-  burst capacitor and arm A's serial number, and ask for a **joint 3** servo for the **280 M5** (whether they sell
-  spares is untested here). On arm B, joints 1–3 run at about 12 V and joints 4–6 at about 7.5 V, so the two groups
-  are probably different servo types (hypothesis): order the one for joint 3. Replace the whole servo, not only the
-  capacitor: the heat and smell suggest more damage on its board (hypothesis).
-  - Done when: the new servo is fitted, and its source and part number are recorded in environment_setup.md section 9.
-- [ ] **Power arm A up again after the repair (user + agent).** Use the same checks and menu steps as arm B
-  (environment_setup.md section 9): stay at the wall plug, select USB UART, then run `hardware/mycobot/read_arm_state.py`.
-  - Done when: arm A powers on with no heat and `read_arm_state.py` reports six joint angles, all servo temperatures
-    and voltages, and error information 0, recorded in environment_setup.md section 9.
-- [ ] **Record both arms' serial numbers (user).** Read them from the base labels.
-  - Done when: they are in environment_setup.md section 9.
-- [ ] **Optional: read the voltage printed on arm A's burst capacitor (user).** It would confirm the classified cause.
-  A rating of 16 V or more fits a servo fault; 10 V or less would contradict it.
-  - Done when: the rating is recorded in environment_setup.md section 9.
+- [ ] **Record arm B's serial number (user).** Read it from the base label.
+  - Done when: it is in environment_setup.md section 9.
 
 ## P1: Isaac Lab (installed 2026-12-18; see Done)
 
@@ -85,31 +72,20 @@ The user runs these; the agent walks them through each command and its output.
 
 ## P3: The buzz wire game and the real arm (build steps 3 and 4)
 
-- [ ] **Test 3: how far does arm B lag behind a stream of orders? (user at arm B, with the agent).** This is the first task for the next session. The delay
-  tests of 2026-12-28 used single orders from standing still. A policy sends 30 orders a second.
-  - First (agent): write a script that sends joint 6 a slow, small wave with 30 orders a second, reads the angle with a short wait of its
-    own instead of `pymycobot`'s 215 ms, saves every reading, and stops the arm when readings stay away. Test it on a pretend arm.
-  - Then (user): run it, with one hand near the power switch.
-  - Look out for lost orders and for silences like the 3.0 s one of 2026-12-28.
-  - Done when: the lag, the share of lost questions and the command used are in environment_setup.md section 9, and the readings are in
-    `hardware/mycobot/measurements/`.
-- [ ] **Put the measured errors into the simulation (agent).** In `sim/ring_task/arm_errors.py`:
-  - the delay: 140 to 225 ms (4 to 7 decisions) for single orders, or what test 3 finds; now 0 to 2 decisions
-  - the miss: joint 6 always stops about 0.6 degrees short in the direction of the movement; now a random miss that stays the same during a try
-  - Consider telling the policy its own last few orders, so that it can allow for the delay.
-  - Done when: the new sizes name their source in training_protocol.md section 3, and `check_track_game.py` passes with a check of the
-    longer delay.
-- [ ] **Train both versions again and score them (user; D-015).** Same code, tracks, seeds and iterations for `MyCobot-Buzz-Wire` and
-  `MyCobot-Buzz-Wire-Errors`, with at least 3 seeds each. Start with one short run of 400 iterations to see whether it learns with the longer delay.
+- [ ] **Train the version with errors again and score it (user; D-015).** Only `MyCobot-Buzz-Wire-Errors` (the user, 2026-12-28): it is the one
+  meant for the real arm. Start with one short run of 400 iterations, `exp016_errors_20hz`, to see whether it learns with the longer delay.
+  - If it does not learn well: tell the policy its own last orders, so that it can allow for the delay.
+  - EXP-014 cannot be scored any more, because the pace changed (D-016). The comparison of D-015 needs a new perfect-arm run, and in the end several
+    seeds of each (P4).
   - Commit the code first, so that all runs share a clean revision.
-  - Done when: EXP entries with status `evaluated` give clean tries with and without errors for every seed, on the validation tracks.
+  - Done when: EXP entries with status `evaluated` give clean tries of the new policy, with and without errors, on the validation tracks.
 - [ ] **Look at the weak spots of the current policies (agent).** EXP-014 touches on validation tracks 7 and 24 in every try; the ring is not kept
   square; the arm's own parts are not checked against the track during training.
   - Done when: each is fixed, or has a reason in training_protocol.md for leaving it.
 - [ ] **Replace the model's estimated masses, speed, torque limits and motor strength with measured or better-sourced values.** The motors use the
   importer's defaults. Add the weight of the ring and stick.
   - Done when: each value in `build_urdf.py` or the Isaac Lab config names its source, or is covered by a randomization range.
-- [ ] **Measure the rest of the real arm** (arm B, `pymycobot` 4.0.8 in `C:\dev\mycobot-venv`, D-011). Joint 6 is partly measured (2026-12-28).
+- [ ] **Measure the rest of the real arm** (arm B, `pymycobot` 4.0.8 in `C:\dev\mycobot-venv`, D-011). Joint 6 is measured (2026-12-28).
   Still open: the delay and miss of joints 1 to 5, the noise of the readings, and the 10 mm height difference between the firmware
   and the model. The slow moves in front of the arm are allowed since the mount test, once it is repeated in the new place.
   - Done when: the measurements and the commands used are in environment_setup.md section 9.
@@ -239,3 +215,7 @@ The user runs these; the agent walks them through each command and its output.
   a delay that turned out to be too short.
 - [x] 2026-12-28: **measured arm B's reading speed and its delay for single orders (user).** 13.0 ms per answer; 140 to 225 ms from order to visible movement.
   Evidence: environment_setup.md section 9 and `hardware/mycobot/measurements/delay_test_2026-12-28_00-42-20.csv`.
+- [x] 2026-12-28: **test 3, how far arm B lags behind a stream of orders (user).** 20 orders a second work, with a delay of 107 ms; the limit is between 23 and 24.
+  Evidence: environment_setup.md section 9 and four `stream_test_*.csv` files in `hardware/mycobot/measurements/`.
+- [x] 2026-12-28: **chose 20 decisions a second (D-016), and put the measured delay and the staying behind into the simulation (agent).** Evidence:
+  training_protocol.md section 3; `check_track_game.py`, 46 checks, 0 failures.

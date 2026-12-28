@@ -66,6 +66,9 @@ def check(env) -> None:
     report(len(game.track.unique()) > COUNT // 3 and set(game.way.tolist()) == {-1.0, 1.0},
            "the arms get different tracks and both directions")
     report((now["along"] - game.last_along).abs().max() < 1e-6, "the first decision starts from the ring's real place")
+    points = [env.reward_manager.get_term_cfg(name).weight * env.step_dt for name in ("reached_end", "touch")]
+    report(np.isclose(env.step_dt, 1 / 20) and np.allclose(points, (1, -5)),
+           f"the policy decides 20 times a second, an end is worth {points[0]:.2f} points and a touch {points[1]:.2f}")
 
     def pose(q) -> dict:
         """Put the arms in given joint angles as if one decision had passed, and ask the referee."""
@@ -192,9 +195,9 @@ def check(env) -> None:
 
     errors.cfg.size = 1.0
     fresh(1.0)
-    degrees = [torch.rad2deg(x).abs().max().item() for x in (errors.motor_offset, errors.reading_offset, errors.turn)]
-    report(0.85 < degrees[0] <= 0.9 and 0.45 < degrees[1] <= 0.5 and 0.9 < degrees[2] <= 1.0
-           and 0.0025 < errors.shift[:, :2].abs().max() <= 0.003 and set(errors.delay.tolist()) == {0, 1, 2},
+    degrees = [torch.rad2deg(x).abs().max().item() for x in (errors.behind, errors.reading_offset, errors.turn)]
+    report(errors.behind.min() >= np.radians(0.4999) and 0.85 < degrees[0] <= 0.9001 and 0.45 < degrees[1] <= 0.5 and 0.9 < degrees[2] <= 1.0
+           and 0.0025 < errors.shift[:, :2].abs().max() <= 0.003 and set(errors.delay.tolist()) == {1, 2, 3},
            "the errors have the intended sizes, and differ from arm to arm")
     strength = robot.data.joint_stiffness.torch[:, ids]
     report(29 < strength.min() < 45 and 110 < strength.max() < 121,
@@ -225,11 +228,20 @@ def check(env) -> None:
     report(torch.allclose(errors.speeds(), torch.tensor(0.05 / env.step_dt, device=env.device), atol=0.11),
            "the reported speeds are right, apart from the noise")
     steps = env.action_manager.get_term("joints")
-    steps._aim[:] = q
-    steps.apply_actions()
-    target = robot.data.joint_pos_target.torch[:, ids]
-    report(torch.allclose(target, q - errors.reading_offset + errors.motor_offset, atol=1e-5),
-           "the motors aim beside the target by their own error")
+
+    def order(angles) -> torch.Tensor:
+        """Order all joints to some angles, and return where the motors go, as the arm would report it."""
+        steps._aim[:] = angles
+        steps.apply_actions()
+        return robot.data.joint_pos_target.torch[:, ids] + errors.reading_offset
+
+    order(q - 0.1)
+    from_below = order(q)
+    order(q + 0.1)
+    from_above = order(q)
+    report(torch.allclose(from_below, q - errors.behind, atol=1e-5) and torch.allclose(from_above, q + errors.behind, atol=1e-5),
+           "every joint stops short of its target, on the side it comes from")
+    report(torch.allclose(order(q + errors.behind), from_above, atol=1e-5), "a joint does not notice a very small order to turn back")
 
     # During a game only a few arms start again at a time. The others must not notice.
     fresh(1.0)
@@ -240,7 +252,7 @@ def check(env) -> None:
 
     def notes() -> dict:
         """Copy everything that belongs to one try of one arm."""
-        return {"track": game.track.clone(), "way": game.way.clone(), "motor offset": errors.motor_offset.clone(),
+        return {"track": game.track.clone(), "way": game.way.clone(), "behind": errors.behind.clone(), "held": errors.held.clone(),
                 "reading offset": errors.reading_offset.clone(), "shift": errors.shift.clone(),
                 "delay": errors.delay.clone(), "readings": errors.past.clone(), "aim": steps._aim.clone(),
                 "angles": robot.data.joint_pos.torch[:, ids].clone(),
@@ -256,7 +268,7 @@ def check(env) -> None:
     report(all(torch.equal(before[name][others], after[name][others]) for name in before),
            "when 3 arms start again, nothing changes for the other 97")
     report(all((before[name][few] != after[name][few]).any(dim=1).all()
-               for name in ("motor offset", "reading offset", "shift", "readings", "aim", "angles", "strength")),
+               for name in ("behind", "held", "reading offset", "shift", "readings", "aim", "angles", "strength")),
            "those 3 arms get new errors and a new starting position")
     steps.apply_actions()
     jump = (robot.data.joint_pos_target.torch[:, ids] - after["angles"])[few].abs().max().item()

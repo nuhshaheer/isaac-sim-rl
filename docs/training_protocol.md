@@ -82,7 +82,8 @@ The first step of D-014: bring the ring to a random place and tilt, with no trac
 - **Goals:** 4000 practice and 500 test goals around the planned track, all reachable, made by `sim/make_goals.py`. The file
   `sim/ring_goals.npz` is not in Git; a fixed seed makes the same list again.
 - **Observations, 24 numbers:** joint angles, joint speeds, the ring's remaining movement and turn, and the last action (6 each). No noise yet.
-- **Actions, 6 numbers:** each changes a joint's target by at most 0.05 rad, 30 times a second, so targets move at most 86 degrees/s.
+- **Actions, 6 numbers:** each changes a joint's target by at most 0.05 rad, 20 times a second, so targets move at most 57 degrees/s (30 times and 86 degrees/s
+  until EXP-015; D-016).
 - **One try:** 4 s, from a random safe pose. It does not end early, so the ring must be held at the goal.
 - **Success:** within 5 mm and 5 degrees at the end of the try. This is logged as `Metrics/ring_goal/at_goal`.
 - **Reward weights:** distance -2.0 per metre; near +1.0 (`1 - tanh(distance / 0.02)`); tilt -0.3 per radian; at_goal +1.0;
@@ -110,7 +111,7 @@ Carry the ring along a random track to one end and back again, without touching 
   the direction to go in (3) and the last action (6). No noise yet. **Actions:** as in the warm-up.
 - **One try:** up to 20 s, from a random place and direction on a random track. It ends at once on a touch. The ring turns around 35 mm
   from each end.
-- **Touch:** calculated from the distance between ring and track or post, 30 times a second. The simulator does not collide them.
+- **Touch:** calculated from the distance between ring and track or post, 20 times a second. The simulator does not collide them.
 - **Reward weights** (per second): forward +2.0 (full at 40 mm/s), too_fast -0.5 for every 40 mm/s above that, off_centre -1.0, not_square -0.5, leaning -0.2, jerky -0.01, effort -0.005.
   One-off points: reaching an end +1, a touch -5. EXP-009 used +3 for an end and no too_fast; that made rushing pay
   (found by calculation, not seen in a trained policy).
@@ -130,10 +131,10 @@ track; the referee uses the true positions. Reaching an end is decided from the 
 
 | Error, per try | Size | Source |
 |---|---|---|
-| Motor offset, per joint | up to 0.9 degrees | measured on arm B |
+| Staying behind, per joint | 0.5 to 0.9 degrees short of the target, on the side the joint comes from | measured on arm B (joint 6 moving; joints 1 to 3 at rest) |
 | Reading offset, per joint | up to 0.5 degrees | guess |
 | Reading noise, every reading | up to 0.1 degrees | guess |
-| Delay of the readings | 0 to 2 decisions (0 to 67 ms) | guess; **too short** for arm B: 140 to 225 ms from order to visible movement, 4 to 7 decisions (2026-12-28, environment_setup.md section 9) |
+| Delay of the readings | 1 to 3 decisions (50 to 150 ms), on top of the 50 ms until the next decision and the motors' own lag | measured on arm B: 107 ms in all in a stream of 20 orders a second, 140 to 225 ms from standing still (2026-12-28, environment_setup.md section 9) |
 | Motor stiffness / damping, per joint | 0.3 to 1.2 / 0.7 to 3.0 times the default | guess |
 | Track shifted in x and y / in z / turned | up to 3 mm / 2 mm / 1 degree | guess |
 
@@ -141,13 +142,17 @@ track; the referee uses the true positions. Reaching an end is decided from the 
 and `not_square` start at -0.5 and move to -2.0 between iterations 150 and 300 (`StricterCfg`). With -2.0 from the start the arm did not learn
 the game (EXP-012); with the gradual change it did (EXP-014). EXP-010's own settings are in its `params/env.yaml`.
 
+**Changed for both versions on 2026-12-28, after EXP-015 (D-016):** 20 decisions a second instead of 30. The one-off points are the same (an end +1, a touch
+-5), so their weights changed from 30 and -150 to 20 and -100. A joint can now be moved by at most 57 degrees a second (was 86). In EXP-015 the errors
+were a random motor offset of up to 0.9 degrees that stayed the same during a try, and a delay of 0 to 2 decisions of 33 ms.
+
 **The start of a try with errors:** the small steps go on from the angles the arm was *sent* to, not from the angles it reports. Before this was
 fixed (2026-12-27), an order to stand still moved the ring by up to 8.6 mm, because the motors' miss counted twice (calculated, 4000 arms).
 
 **Known gap:** the weakest motors (0.3 times the default) also sag under the arm's weight, by roughly 1.2 degrees (estimated from the follow-track
 test). Together with the motor offset that is more than was measured on arm B. The arm sees it in its readings. To be replaced by measurements.
 
-`check_track_game.py`: 0 failures, 44 checks (no physics steps).
+`check_track_game.py`: 0 failures, 46 checks (2026-12-28, both track sets on the CPU, and the test set on the GPU; no physics steps).
 
 ## 4. Rewards and terminations (stock Franka reach; same sources as section 3)
 
@@ -204,12 +209,13 @@ When a reward is changed in this project's own task, record the old and new valu
 ## 6. Simulation timestep and control frequency (stock Franka reach)
 
 Physics step 1/120 s and decimation 4 (EXP-005 `params/env.yaml`), so the policy acts 30 times a second and a 12 s episode
-is 360 steps. The game uses the same rate (EXP-015 `params/env.yaml`). Whether arm B can follow 30 orders a second is not measured yet (TODO P3).
+is 360 steps. The game used the same rate until EXP-015. **Arm B cannot follow 30
+orders a second**, so the game now uses decimation 6: 20 decisions a second (D-016).
 
 ## 7. Randomization and domain randomization (first version used in EXP-015)
 
 The randomized errors and their sizes are in section 3 ("The game with real-arm errors"). The experiment, D-015, asks whether training with them
-reduces touches. Most sizes are guesses, and the delay is known to be too short. Base the sizes on measurements of arm B (section 17), and
+reduces touches. The delay and the staying behind are measured; the other sizes are guesses. Base the sizes on measurements of arm B (section 17), and
 record a change here and in the experiment entry.
 
 ## 8. Seed management
@@ -261,7 +267,7 @@ record a change here and in the experiment entry.
 - **Always score twice:** with `--errors 0` and with `--errors 1`.
 - **Track sets:** validation tracks for every choice. The 100 test tracks are used once, at the very end (`--track_set test`).
 - **Only compare policies scored by the same code.** When the meaning of an observation changes, older policies cannot be scored any more. The program
-  refuses policies from before the change of 2026-12-27.
+  refuses policies from before the change of 2026-12-27, and policies that learned at another pace.
 - **On the real arm (Planned):** count touches with the Arduino over a fixed number of tries, on the same printed track for every policy. The pass
   mark and the number of tries are open (TODO P4).
 - Videos and `play` are qualitative evidence only.
@@ -291,9 +297,9 @@ produced a run folder, also record it in the experiment log.
 
 ## 16. Known limitations
 
-- The simulated delay is shorter than arm B's, so the scores do not hold for the real arm yet (sections 3 and 17).
+- The scores up to EXP-015 used too short a delay and a pace that arm B cannot follow, so they do not hold for the real arm (sections 3 and 17).
 - Each policy so far comes from one seed. Same-seed runs also differ (section 8).
-- Touches are calculated from distances 30 times a second; ring and track do not push each other. The arm's own parts are not checked during training.
+- Touches are calculated from distances 20 times a second (30 until EXP-015); ring and track do not push each other. The arm's own parts are not checked during training.
 - The motors, masses and limits of the simulated arm are estimates or defaults (PROJECT_STATUS.md section 11).
 
 ## 17. Real-arm protocol: myCobot 280 (partly Verified on arm B)
@@ -329,7 +335,9 @@ that servo (PROJECT_STATUS section 11, [environment_setup.md](environment_setup.
     visible movement of joint 6: median 146 ms, 140 to 225 ms (18 turns). It then stops 0.59 to 0.62° short, in the direction of the
     movement. In 13 of 20 turns a question right after an order got no answer, and once the arm was silent for 3.0 s. Details
     are in environment_setup.md section 9.
-  - Not measured yet: following a stream of 30 orders a second, and the delay of joints 1 to 5.
+  - **Stream of orders (2026-12-28, `stream_test.py`, run by the user):** 20 orders a second work, with a delay of 107 ms; the limit is between 23 and 24. Details are in
+    environment_setup.md section 9.
+  - Not measured yet: the delay of joints 1 to 5.
 - **Touch counter for the buzz wire game (D-014; bench test only, 2026-12-27):** `hardware/buzz_wire/buzz_wire.ino` on the user's
   Arduino Mega 2560, with two loose wires standing in for the ring (pin 2) and the track (GND), and a Murata PKM22EPP-40 buzzer on pin 8.
   The user reported that it buzzes, and 5 separate taps gave 5 touches of 141, 132, 134, 117 and 72 ms, 596 ms in total (the user's

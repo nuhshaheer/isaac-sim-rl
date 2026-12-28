@@ -2,7 +2,7 @@
 
 What this file does
     At the start of every try, each arm gets its own random mix of small errors:
-        Motor offset     each joint stops a little away from where it was told to go
+        Staying behind   each joint stops a little short of where it was told to go, on the side it comes from
         Reading offset   each joint reports an angle that is always a little wrong
         Reading noise    every reading also jumps around a tiny bit
         Delay            the readings arrive a moment late
@@ -18,8 +18,15 @@ The important rule: the policy only knows what the real arm would know
     where the design says. The referee uses the true positions.
 
 Where the numbers come from
-    Only the motor offset is measured: arm B stopped up to 0.9 degrees from its targets (2026-12-16 and 2026-12-26). All
-    the others are guesses, to be replaced once the real arm has been measured.
+    Two are measured on arm B (docs/environment_setup.md, section 9):
+        Staying behind   0.5 to 0.9 degrees, always on the side the joint comes from (2026-12-26 and 2026-12-28)
+        Delay            with 20 orders a second, an answer shows what was ordered about 107 ms, or 2 decisions, earlier
+                         (stream_test.py, joint 6, 2026-12-28). From standing still it took 140 to 225 ms (delay_test.py)
+    All the others are guesses, to be replaced once the real arm has been measured.
+
+    How the delay is counted: even with a delay of 0, the policy sees the result of an order only at its next decision, 50 ms
+    later, and the simulated motors lag by another 10 ms or so (damping divided by stiffness). So a delay of 1 decision
+    is about 110 ms in all, like the real arm in a stream of orders. 2 and 3 cover its slower starts.
 
 Units
     Metres, radians and seconds, except where a name ends in "deg" (degrees).
@@ -43,10 +50,10 @@ class ArmErrorsCfg:
 
     Attributes:
         size: Turns all the errors up or down together. 0 is a perfect arm, 1 uses the sizes below.
-        motor_offset_deg: How far from its target a joint may stop. Measured on arm B.
+        stays_behind_deg: How far a joint stops short of its target, from least to most. Measured on arm B.
         reading_offset_deg: How wrong a joint's reported angle may be, for the whole try. A guess.
         reading_noise_deg: How much each single reading may jump around. A guess.
-        delay: How many decisions late the readings may be (one decision is 1/30 s). A guess.
+        delay: How many decisions late the readings are, from least to most (one decision is 1/20 s). Measured on arm B.
         stiffness: The motors' strength compared with the normal value, from weakest to strongest. A guess.
         damping: The motors' sluggishness compared with the normal value. A guess.
         track_shift: How far the track may be from its planned place, in x and in y. A guess at placing it by hand.
@@ -55,10 +62,10 @@ class ArmErrorsCfg:
     """
 
     size: float = 0.0
-    motor_offset_deg: float = 0.9
+    stays_behind_deg: tuple[float, float] = (0.5, 0.9)
     reading_offset_deg: float = 0.5
     reading_noise_deg: float = 0.1
-    delay: int = 2
+    delay: tuple[int, int] = (1, 3)
     stiffness: tuple[float, float] = (0.3, 1.2)
     damping: tuple[float, float] = (0.7, 3.0)
     track_shift: float = 0.003
@@ -88,11 +95,12 @@ class ArmErrors:
         def table(*shape):
             return torch.zeros(self.count, *shape, device=self.device)
 
-        self.motor_offset, self.reading_offset = table(6), table(6)
+        self.behind, self.reading_offset = table(6), table(6)
+        self.held = table(6)                                            # where each joint has stopped, or is trailing now
         self.first_order = table(6)                                     # the angles each arm was sent to for its start
         self.shift, self.turn = table(3), table()                       # where the track really is
         self.delay = torch.zeros(self.count, dtype=torch.long, device=self.device)
-        self.past = table(cfg.delay + 2, 6)                             # the latest readings, newest first
+        self.past = table(cfg.delay[1] + 2, 6)                             # the latest readings, newest first
         self.fresh = torch.ones(self.count, dtype=torch.bool, device=self.device)   # just started a new try
         self.any_fresh, self.read_at = True, -1
         self.motors_vary = False                                        # True once any motor was given another strength
@@ -115,13 +123,15 @@ class ArmErrors:
             """Random factors between low and high. At size 0 they are all 1."""
             return 1 + cfg.size * (low + (high - low) * torch.rand(count, 6, device=self.device) - 1)
 
-        self.motor_offset[envs] = either_way(math.radians(cfg.motor_offset_deg), 6)
+        least, most = (math.radians(limit) for limit in cfg.stays_behind_deg)
+        self.behind[envs] = cfg.size * (least + (most - least) * torch.rand(count, 6, device=self.device))
         self.reading_offset[envs] = either_way(math.radians(cfg.reading_offset_deg), 6)
         self.shift[envs] = either_way(1.0, 3) * torch.tensor([cfg.track_shift, cfg.track_shift, cfg.track_lift],
                                                              device=self.device)
         self.turn[envs] = either_way(math.radians(cfg.track_turn_deg))
-        late = cfg.size * (cfg.delay + 1) * torch.rand(count, device=self.device)
-        self.delay[envs] = late.long().clamp(max=cfg.delay)
+        least, most = cfg.delay
+        late = cfg.size * (least + (most + 1 - least) * torch.rand(count, device=self.device))
+        self.delay[envs] = late.long().clamp(max=most)
         # Changing a motor makes the simulator redo a lot of preparation. Perfect arms never need it, so skip it for them.
         self.motors_vary = self.motors_vary or cfg.size > 0
         if self.motors_vary:
@@ -168,14 +178,30 @@ class ArmErrors:
         """The joint speeds as they follow from the last two readings. The real arm can be read in the same way."""
         return (self._reading(0) - self._reading(1)) / self.env.step_dt
 
-    def real_target(self, aim: torch.Tensor, envs=slice(None)) -> torch.Tensor:
-        """Work out where the joints really end up when they are told to go somewhere.
+    def start(self, aim: torch.Tensor, envs: torch.Tensor) -> torch.Tensor:
+        """Work out where the joints of some arms really are at the start of a try.
+
+        Nobody knows from which side each joint came, so it stands anywhere between its two stopping places.
 
         Args:
-            aim: The angles that the joints are told to go to, one row for each arm in envs.
-            envs: The numbers of the envs that the rows belong to. Leave it out for all of them.
+            aim: The angles that the joints were sent to, one row for each arm in envs.
+            envs: The numbers of the envs that are starting a new try.
         """
-        return aim - self.reading_offset[envs] + self.motor_offset[envs]
+        self.first_order[envs] = aim                            # the small steps go on from here
+        self.held[envs] = aim + self.behind[envs] * (2 * torch.rand_like(aim) - 1)
+        return self.held[envs] - self.reading_offset[envs]
+
+    def real_target(self, aim: torch.Tensor) -> torch.Tensor:
+        """Work out where the joints really go when they are told to go somewhere.
+
+        A joint trails behind the orders by a fixed small angle, as if the order pulled it along on a short string. When
+        the orders turn around, the string first goes slack: the joint waits until the order has passed it on the other side.
+
+        Args:
+            aim: The angles that the joints are told to go to, one row for each arm.
+        """
+        self.held = torch.maximum(torch.minimum(self.held, aim + self.behind), aim - self.behind)
+        return self.held - self.reading_offset
 
     def believed_ring(self) -> tuple[torch.Tensor, torch.Tensor]:
         """Work out where the arm thinks its ring is, from the reported angles. The real arm must do the same sum.

@@ -1,0 +1,3606 @@
+wave,time_ms,what,value
+slow,0.1,asked,
+slow,13.3,answer,111.97
+slow,13.5,order,111.97
+slow,34.2,other message,fe fe 03 21 01 fa
+slow,34.4,asked,
+slow,59.7,no answer,
+slow,59.9,order,111.98
+slow,67.5,asked,
+slow,93.2,no answer,
+slow,93.4,order,112.00
+slow,100.6,answer,111.97
+slow,100.6,other message,fe fe 03 21 01 fa
+slow,100.8,asked,
+slow,125.9,no answer,
+slow,126.1,order,112.03
+slow,133.9,asked,
+slow,140.3,answer,111.97
+slow,140.5,order,112.08
+slow,167.5,other message,fe fe 03 21 01 fa
+slow,167.6,asked,
+slow,181.5,answer,111.97
+slow,181.7,order,112.14
+slow,200.4,other message,fe fe 03 21 01 fa
+slow,200.5,asked,
+slow,216.3,answer,111.97
+slow,216.5,order,112.21
+slow,233.8,other message,fe fe 03 21 01 fa
+slow,233.9,asked,
+slow,247.8,answer,111.97
+slow,248.0,order,112.30
+slow,267.0,other message,fe fe 03 21 01 fa
+slow,267.2,asked,
+slow,292.2,no answer,
+slow,292.4,order,112.40
+slow,300.1,other message,fe fe 03 21 01 fa
+slow,300.3,asked,
+slow,317.3,answer,111.97
+slow,317.5,order,112.51
+slow,333.8,other message,fe fe 03 21 01 fa
+slow,334.0,asked,
+slow,347.3,answer,111.97
+slow,347.5,order,112.64
+slow,367.1,other message,fe fe 03 21 01 fa
+slow,367.3,asked,
+slow,392.6,no answer,
+slow,392.8,order,112.78
+slow,400.3,other message,fe fe 03 21 01 fa
+slow,400.4,asked,
+slow,417.6,answer,111.97
+slow,417.7,order,112.92
+slow,433.8,other message,fe fe 03 21 01 fa
+slow,433.8,asked,
+slow,459.6,no answer,
+slow,459.7,order,113.08
+slow,467.0,asked,
+slow,492.4,no answer,
+slow,492.6,order,113.25
+slow,500.6,answer,111.97
+slow,500.8,asked,
+slow,514.2,answer,112.23
+slow,514.3,order,113.43
+slow,533.9,other message,fe fe 03 21 01 fa
+slow,534.0,asked,
+slow,546.9,answer,112.23
+slow,548.3,order,113.62
+slow,567.2,other message,fe fe 03 21 01 fa
+slow,567.3,asked,
+slow,592.4,no answer,
+slow,592.6,order,113.82
+slow,600.7,other message,fe fe 03 21 01 fa
+slow,600.8,asked,
+slow,625.8,no answer,
+slow,626.0,order,114.03
+slow,633.7,asked,
+slow,659.1,no answer,
+slow,659.3,order,114.25
+slow,667.2,answer,112.85
+slow,667.3,asked,
+slow,680.5,answer,113.11
+slow,680.7,order,114.47
+slow,700.4,other message,fe fe 03 21 01 fa
+slow,700.5,asked,
+slow,714.8,answer,113.20
+slow,715.0,order,114.70
+slow,733.6,other message,fe fe 03 21 01 fa
+slow,733.7,asked,
+slow,759.8,no answer,
+slow,760.0,order,114.94
+slow,767.3,asked,
+slow,793.1,no answer,
+slow,793.3,order,115.18
+slow,800.4,answer,113.29
+slow,800.4,other message,fe fe 03 21 01 fa
+slow,800.5,asked,
+slow,826.3,no answer,
+slow,826.5,order,115.42
+slow,833.6,asked,
+slow,858.9,no answer,
+slow,859.1,order,115.68
+slow,867.0,other message,fe fe 03 21 01 fa
+slow,867.1,asked,
+slow,883.7,answer,114.16
+slow,883.9,order,115.93
+slow,900.6,other message,fe fe 03 21 01 fa
+slow,900.7,asked,
+slow,915.2,answer,114.34
+slow,915.4,order,116.19
+slow,933.9,other message,fe fe 03 21 01 fa
+slow,934.1,asked,
+slow,947.7,answer,115.13
+slow,947.9,order,116.45
+slow,966.9,other message,fe fe 03 21 01 fa
+slow,967.2,asked,
+slow,993.2,no answer,
+slow,993.6,order,116.71
+slow,1001.0,asked,
+slow,1026.1,no answer,
+slow,1026.3,order,116.97
+slow,1034.0,answer,115.31
+slow,1034.0,other message,fe fe 03 21 01 fa
+slow,1034.1,asked,
+slow,1059.7,no answer,
+slow,1059.9,order,117.23
+slow,1066.9,asked,
+slow,1092.8,no answer,
+slow,1093.1,order,117.49
+slow,1100.2,other message,fe fe 03 21 01 fa
+slow,1100.5,asked,
+slow,1118.3,answer,115.57
+slow,1118.4,order,117.75
+slow,1133.8,other message,fe fe 03 21 01 fa
+slow,1134.0,asked,
+slow,1147.4,answer,115.75
+slow,1147.5,order,118.01
+slow,1166.9,other message,fe fe 03 21 01 fa
+slow,1167.0,asked,
+slow,1179.9,answer,116.54
+slow,1180.0,order,118.26
+slow,1200.7,other message,fe fe 03 21 01 fa
+slow,1200.8,asked,
+slow,1213.0,answer,117.15
+slow,1213.1,order,118.52
+slow,1234.1,other message,fe fe 03 21 01 fa
+slow,1234.4,asked,
+slow,1248.0,answer,117.42
+slow,1248.2,order,118.76
+slow,1267.1,other message,fe fe 03 21 01 fa
+slow,1267.5,asked,
+slow,1280.7,answer,117.50
+slow,1280.9,order,119.00
+slow,1300.2,other message,fe fe 03 21 01 fa
+slow,1300.4,asked,
+slow,1326.2,no answer,
+slow,1326.3,order,119.24
+slow,1334.0,asked,
+slow,1340.7,answer,117.86
+slow,1340.8,order,119.47
+slow,1367.1,other message,fe fe 03 21 01 fa
+slow,1367.3,asked,
+slow,1379.8,answer,118.21
+slow,1379.9,order,119.69
+slow,1400.5,other message,fe fe 03 21 01 fa
+slow,1400.6,asked,
+slow,1414.3,answer,118.47
+slow,1414.5,order,119.91
+slow,1433.6,other message,fe fe 03 21 01 fa
+slow,1433.8,asked,
+slow,1447.6,answer,119.00
+slow,1447.8,order,120.12
+slow,1466.9,other message,fe fe 03 21 01 fa
+slow,1467.2,asked,
+slow,1483.0,answer,119.17
+slow,1483.2,order,120.32
+slow,1500.5,other message,fe fe 03 21 01 fa
+slow,1500.6,asked,
+slow,1514.0,answer,119.35
+slow,1514.2,order,120.51
+slow,1533.7,other message,fe fe 03 21 01 fa
+slow,1533.9,asked,
+slow,1547.6,answer,119.61
+slow,1547.8,order,120.69
+slow,1566.9,other message,fe fe 03 21 01 fa
+slow,1567.3,asked,
+slow,1580.8,answer,119.79
+slow,1580.9,order,120.86
+slow,1600.5,other message,fe fe 03 21 01 fa
+slow,1600.7,asked,
+slow,1614.4,answer,120.05
+slow,1614.6,order,121.02
+slow,1633.5,other message,fe fe 03 21 01 fa
+slow,1633.7,asked,
+slow,1646.4,answer,120.23
+slow,1646.6,order,121.16
+slow,1667.2,other message,fe fe 03 21 01 fa
+slow,1667.3,asked,
+slow,1680.7,answer,120.23
+slow,1680.8,order,121.30
+slow,1700.5,other message,fe fe 03 21 01 fa
+slow,1700.5,asked,
+slow,1725.7,no answer,
+slow,1726.0,order,121.43
+slow,1734.0,asked,
+slow,1759.6,no answer,
+slow,1759.8,order,121.54
+slow,1767.1,answer,120.41
+slow,1767.1,other message,fe fe 03 21 01 fa
+slow,1767.1,asked,
+slow,1792.8,no answer,
+slow,1793.0,order,121.64
+slow,1800.4,other message,fe fe 03 21 01 fa
+slow,1800.5,asked,
+slow,1819.6,answer,120.49
+slow,1819.8,order,121.73
+slow,1833.8,asked,
+slow,1859.3,no answer,
+slow,1859.5,order,121.80
+slow,1866.9,other message,fe fe 03 21 01 fa
+slow,1867.1,asked,
+slow,1884.0,answer,120.49
+slow,1884.1,order,121.86
+slow,1900.6,asked,
+slow,1926.3,no answer,
+slow,1926.5,order,121.91
+slow,1933.7,asked,
+slow,1947.5,answer,120.93
+slow,1947.8,order,121.94
+slow,1966.9,other message,fe fe 03 21 01 fa
+slow,1967.0,asked,
+slow,1979.7,answer,120.93
+slow,1979.9,order,121.96
+slow,2000.3,other message,fe fe 03 21 01 fa
+slow,2000.4,asked,
+slow,2013.8,answer,120.93
+slow,2013.9,order,121.97
+slow,2033.8,other message,fe fe 03 21 01 fa
+slow,2034.0,asked,
+slow,2059.6,no answer,
+slow,2059.8,order,121.96
+slow,2067.0,asked,
+slow,2092.5,no answer,
+slow,2092.7,order,121.94
+slow,2100.2,answer,121.02
+slow,2100.2,other message,fe fe 03 21 01 fa
+slow,2100.3,asked,
+slow,2120.1,answer,121.02
+slow,2120.5,order,121.91
+slow,2133.6,asked,
+slow,2159.3,no answer,
+slow,2159.5,order,121.86
+slow,2167.2,other message,fe fe 03 21 01 fa
+slow,2167.3,asked,
+slow,2192.7,no answer,
+slow,2192.9,order,121.80
+slow,2200.8,asked,
+slow,2207.9,answer,121.02
+slow,2208.1,order,121.73
+slow,2234.0,asked,
+slow,2247.3,answer,121.28
+slow,2247.4,order,121.64
+slow,2266.9,other message,fe fe 03 21 01 fa
+slow,2267.0,asked,
+slow,2292.9,no answer,
+slow,2293.1,order,121.54
+slow,2300.8,other message,fe fe 03 21 01 fa
+slow,2301.0,asked,
+slow,2314.2,answer,121.28
+slow,2314.3,order,121.43
+slow,2333.7,asked,
+slow,2358.8,no answer,
+slow,2358.9,order,121.30
+slow,2367.1,asked,
+slow,2380.7,answer,121.28
+slow,2380.8,order,121.16
+slow,2400.3,other message,fe fe 03 21 01 fa
+slow,2400.4,asked,
+slow,2415.4,answer,121.28
+slow,2415.6,order,121.02
+slow,2433.9,other message,fe fe 03 21 01 fa
+slow,2434.1,asked,
+slow,2446.9,answer,121.28
+slow,2447.1,order,120.86
+slow,2466.9,other message,fe fe 03 21 01 fa
+slow,2467.1,asked,
+slow,2492.1,no answer,
+slow,2492.3,order,120.69
+slow,2500.7,asked,
+slow,2526.0,no answer,
+slow,2526.4,order,120.51
+slow,2533.5,answer,121.28
+slow,2533.5,other message,fe fe 03 21 01 fa
+slow,2533.6,asked,
+slow,2559.0,no answer,
+slow,2559.3,order,120.32
+slow,2567.1,asked,
+slow,2593.1,no answer,
+slow,2593.4,order,120.12
+slow,2600.3,other message,fe fe 03 21 01 fa
+slow,2600.4,asked,
+slow,2617.9,answer,121.28
+slow,2618.0,order,119.91
+slow,2633.7,other message,fe fe 03 21 01 fa
+slow,2633.9,asked,
+slow,2647.8,answer,121.28
+slow,2647.9,order,119.69
+slow,2666.9,other message,fe fe 03 21 01 fa
+slow,2667.1,asked,
+slow,2680.0,answer,121.28
+slow,2680.1,order,119.47
+slow,2700.6,other message,fe fe 03 21 01 fa
+slow,2700.8,asked,
+slow,2726.6,no answer,
+slow,2726.8,order,119.24
+slow,2734.1,asked,
+slow,2759.9,no answer,
+slow,2760.1,order,119.00
+slow,2767.2,other message,fe fe 03 21 01 fa
+slow,2767.3,asked,
+slow,2792.6,no answer,
+slow,2792.8,order,118.76
+slow,2800.4,asked,
+slow,2825.4,no answer,
+slow,2825.6,order,118.52
+slow,2833.8,answer,120.32
+slow,2833.8,other message,fe fe 03 21 01 fa
+slow,2833.9,asked,
+slow,2859.1,no answer,
+slow,2859.3,order,118.26
+slow,2867.0,other message,fe fe 03 21 01 fa
+slow,2867.3,asked,
+slow,2893.3,no answer,
+slow,2893.5,order,118.01
+slow,2900.4,asked,
+slow,2925.9,no answer,
+slow,2926.2,order,117.75
+slow,2934.1,answer,119.70
+slow,2934.3,asked,
+slow,2947.8,answer,119.00
+slow,2947.9,order,117.49
+slow,2966.8,other message,fe fe 03 21 01 fa
+slow,2966.9,asked,
+slow,2980.9,answer,119.00
+slow,2981.1,order,117.23
+slow,3000.1,other message,fe fe 03 21 01 fa
+slow,3000.2,asked,
+slow,3025.4,no answer,
+slow,3025.8,order,116.97
+slow,3033.9,other message,fe fe 03 21 01 fa
+slow,3034.0,asked,
+slow,3059.7,no answer,
+slow,3059.9,order,116.71
+slow,3067.8,asked,
+slow,3093.6,no answer,
+slow,3093.8,order,116.45
+slow,3100.2,answer,118.30
+slow,3100.3,asked,
+slow,3113.5,answer,117.77
+slow,3113.6,order,116.19
+slow,3133.9,other message,fe fe 03 21 01 fa
+slow,3134.0,asked,
+slow,3148.5,answer,117.68
+slow,3148.6,order,115.93
+slow,3167.3,other message,fe fe 03 21 01 fa
+slow,3167.4,asked,
+slow,3180.7,answer,117.59
+slow,3180.8,order,115.68
+slow,3200.3,other message,fe fe 03 21 01 fa
+slow,3200.5,asked,
+slow,3226.0,no answer,
+slow,3226.2,order,115.42
+slow,3233.5,other message,fe fe 03 21 01 fa
+slow,3233.6,asked,
+slow,3259.3,no answer,
+slow,3259.5,order,115.18
+slow,3267.2,asked,
+slow,3292.8,no answer,
+slow,3293.0,order,114.94
+slow,3300.6,asked,
+slow,3326.4,no answer,
+slow,3326.5,order,114.70
+slow,3334.1,asked,
+slow,3348.6,answer,116.19
+slow,3348.8,order,114.47
+slow,3366.8,other message,fe fe 03 21 01 fa
+slow,3366.9,asked,
+slow,3391.9,no answer,
+slow,3392.1,order,114.25
+slow,3400.6,asked,
+slow,3426.4,no answer,
+slow,3426.6,order,114.03
+slow,3433.6,answer,116.19
+slow,3433.6,other message,fe fe 03 21 01 fa
+slow,3433.6,asked,
+slow,3459.1,no answer,
+slow,3459.3,order,113.82
+slow,3467.0,asked,
+slow,3492.1,no answer,
+slow,3492.4,order,113.62
+slow,3500.5,asked,
+slow,3526.3,no answer,
+slow,3526.5,order,113.43
+slow,3533.8,other message,fe fe 03 21 01 fa
+slow,3533.9,asked,
+slow,3552.3,answer,115.22
+slow,3552.4,order,113.25
+slow,3567.0,asked,
+slow,3592.9,no answer,
+slow,3593.1,order,113.08
+slow,3600.6,asked,
+slow,3613.0,answer,115.22
+slow,3613.2,order,112.92
+slow,3634.1,other message,fe fe 03 21 01 fa
+slow,3634.3,asked,
+slow,3659.4,no answer,
+slow,3659.9,order,112.78
+slow,3667.2,other message,fe fe 03 21 01 fa
+slow,3667.4,asked,
+slow,3688.7,answer,115.22
+slow,3688.9,order,112.64
+slow,3700.4,asked,
+slow,3725.8,no answer,
+slow,3726.3,order,112.51
+slow,3734.0,asked,
+slow,3746.8,answer,115.22
+slow,3747.0,order,112.40
+slow,3767.2,other message,fe fe 03 21 01 fa
+slow,3767.3,asked,
+slow,3779.8,answer,115.22
+slow,3780.1,order,112.30
+slow,3800.5,other message,fe fe 03 21 01 fa
+slow,3800.6,asked,
+slow,3826.3,no answer,
+slow,3826.5,order,112.21
+slow,3834.2,asked,
+slow,3860.1,no answer,
+slow,3860.3,order,112.14
+slow,3866.8,answer,115.22
+slow,3866.8,other message,fe fe 03 21 01 fa
+slow,3866.9,asked,
+slow,3892.1,no answer,
+slow,3892.3,order,112.08
+slow,3900.6,answer,115.22
+slow,3900.7,asked,
+slow,3925.8,no answer,
+slow,3926.0,order,112.03
+slow,3933.6,other message,fe fe 03 21 01 fa
+slow,3933.9,asked,
+slow,3959.2,no answer,
+slow,3959.3,order,112.00
+slow,3967.4,asked,
+slow,3992.4,no answer,
+slow,3992.6,order,111.98
+slow,4000.6,asked,
+slow,4015.0,answer,113.02
+slow,4015.2,order,111.97
+slow,4034.0,other message,fe fe 03 21 01 fa
+slow,4034.1,asked,
+slow,4059.6,no answer,
+slow,4059.7,order,111.98
+slow,4067.1,other message,fe fe 03 21 01 fa
+slow,4067.2,asked,
+slow,4092.6,no answer,
+slow,4092.8,order,112.00
+slow,4101.1,asked,
+slow,4126.8,no answer,
+slow,4126.9,order,112.03
+slow,4133.6,answer,112.76
+slow,4133.9,asked,
+slow,4147.4,answer,112.67
+slow,4147.6,order,112.08
+slow,4167.2,other message,fe fe 03 21 01 fa
+slow,4167.5,asked,
+slow,4181.4,answer,112.67
+slow,4181.6,order,112.14
+slow,4200.3,other message,fe fe 03 21 01 fa
+slow,4200.4,asked,
+slow,4226.1,no answer,
+slow,4226.3,order,112.21
+slow,4234.1,asked,
+slow,4259.4,no answer,
+slow,4259.8,order,112.30
+slow,4267.3,answer,112.67
+slow,4267.3,other message,fe fe 03 21 01 fa
+slow,4267.5,asked,
+slow,4287.2,answer,112.67
+slow,4287.4,order,112.40
+slow,4300.5,other message,fe fe 03 21 01 fa
+slow,4300.7,asked,
+slow,4326.5,no answer,
+slow,4326.8,order,112.51
+slow,4334.1,asked,
+slow,4340.9,answer,112.67
+slow,4341.0,order,112.64
+slow,4367.1,other message,fe fe 03 21 01 fa
+slow,4367.4,asked,
+slow,4380.0,answer,112.67
+slow,4380.2,order,112.78
+slow,4400.3,other message,fe fe 03 21 01 fa
+slow,4400.4,asked,
+slow,4413.8,answer,112.67
+slow,4413.9,order,112.92
+slow,4433.5,other message,fe fe 03 21 01 fa
+slow,4433.6,asked,
+slow,4458.7,no answer,
+slow,4458.9,order,113.08
+slow,4467.0,asked,
+slow,4492.8,no answer,
+slow,4493.0,order,113.25
+slow,4500.1,answer,112.67
+slow,4500.1,other message,fe fe 03 21 01 fa
+slow,4500.3,asked,
+slow,4526.3,no answer,
+slow,4526.7,order,113.43
+slow,4533.7,other message,fe fe 03 21 01 fa
+slow,4533.9,asked,
+slow,4559.9,no answer,
+slow,4560.1,order,113.62
+slow,4566.9,asked,
+slow,4592.4,no answer,
+slow,4592.7,order,113.82
+slow,4600.4,answer,112.67
+slow,4600.4,asked,
+slow,4614.9,answer,112.67
+slow,4615.1,order,114.03
+slow,4634.1,other message,fe fe 03 21 01 fa
+slow,4634.3,asked,
+slow,4660.0,no answer,
+slow,4660.2,order,114.25
+slow,4667.1,asked,
+slow,4692.5,no answer,
+slow,4692.7,order,114.47
+slow,4700.1,answer,112.67
+slow,4700.1,other message,fe fe 03 21 01 fa
+slow,4700.1,asked,
+slow,4725.2,no answer,
+slow,4725.3,order,114.70
+slow,4733.7,other message,fe fe 03 21 01 fa
+slow,4733.9,asked,
+slow,4759.8,no answer,
+slow,4760.1,order,114.94
+slow,4767.3,asked,
+slow,4793.2,no answer,
+slow,4793.4,order,115.18
+slow,4800.3,answer,113.11
+slow,4800.3,asked,
+slow,4825.7,no answer,
+slow,4825.9,order,115.42
+slow,4833.4,other message,fe fe 03 21 01 fa
+slow,4833.6,asked,
+slow,4859.0,no answer,
+slow,4859.3,order,115.68
+slow,4866.9,other message,fe fe 03 21 01 fa
+slow,4867.3,asked,
+slow,4892.7,no answer,
+slow,4892.9,order,115.93
+slow,4900.4,asked,
+slow,4905.4,answer,113.81
+slow,4905.5,order,116.19
+slow,4933.7,asked,
+slow,4958.8,no answer,
+slow,4959.0,order,116.45
+slow,4966.9,other message,fe fe 03 21 01 fa
+slow,4967.0,asked,
+slow,4992.2,no answer,
+slow,4992.4,order,116.71
+slow,5000.6,other message,fe fe 03 21 01 fa
+slow,5000.9,asked,
+slow,5026.7,no answer,
+slow,5027.1,order,116.97
+slow,5033.7,asked,
+slow,5059.5,no answer,
+slow,5059.6,order,117.23
+slow,5067.2,answer,115.13
+slow,5067.2,other message,fe fe 03 21 01 fa
+slow,5067.3,asked,
+slow,5092.9,no answer,
+slow,5093.1,order,117.49
+slow,5100.4,asked,
+slow,5125.5,no answer,
+slow,5125.7,order,117.75
+slow,5133.8,asked,
+slow,5159.0,no answer,
+slow,5159.3,order,118.01
+slow,5167.2,answer,116.27
+slow,5167.3,asked,
+slow,5192.4,no answer,
+slow,5192.7,order,118.26
+slow,5200.7,other message,fe fe 03 21 01 fa
+slow,5200.8,asked,
+slow,5226.6,no answer,
+slow,5226.8,order,118.52
+slow,5234.2,asked,
+slow,5260.0,no answer,
+slow,5260.5,order,118.76
+slow,5267.1,other message,fe fe 03 21 01 fa
+slow,5267.4,asked,
+slow,5292.9,no answer,
+slow,5293.2,order,119.00
+slow,5300.5,other message,fe fe 03 21 01 fa
+slow,5300.7,asked,
+slow,5326.3,no answer,
+slow,5326.5,order,119.24
+slow,5334.9,asked,
+slow,5349.0,answer,117.59
+slow,5349.1,order,119.47
+slow,5366.8,other message,fe fe 03 21 01 fa
+slow,5366.9,asked,
+slow,5392.6,no answer,
+slow,5392.9,order,119.69
+slow,5400.9,asked,
+slow,5426.4,no answer,
+slow,5426.8,order,119.91
+slow,5433.6,answer,117.68
+slow,5433.6,other message,fe fe 03 21 01 fa
+slow,5433.7,asked,
+slow,5459.4,no answer,
+slow,5459.6,order,120.12
+slow,5466.9,other message,fe fe 03 21 01 fa
+slow,5467.0,asked,
+slow,5486.7,answer,118.38
+slow,5486.9,order,120.32
+slow,5500.4,asked,
+slow,5526.0,no answer,
+slow,5526.4,order,120.51
+slow,5534.5,other message,fe fe 03 21 01 fa
+slow,5534.8,asked,
+slow,5553.8,answer,118.38
+slow,5553.9,order,120.69
+slow,5567.1,asked,
+slow,5592.7,no answer,
+slow,5593.0,order,120.86
+slow,5600.8,asked,
+slow,5626.0,no answer,
+slow,5626.1,order,121.02
+slow,5633.8,other message,fe fe 03 21 01 fa
+slow,5633.9,asked,
+slow,5659.8,no answer,
+slow,5660.1,order,121.16
+slow,5667.3,asked,
+slow,5692.5,no answer,
+slow,5692.8,order,121.30
+slow,5700.3,answer,119.44
+slow,5700.5,asked,
+slow,5715.1,answer,119.44
+slow,5715.4,order,121.43
+slow,5733.9,other message,fe fe 03 21 01 fa
+slow,5734.1,asked,
+slow,5748.5,answer,119.70
+slow,5748.9,order,121.54
+slow,5767.2,other message,fe fe 03 21 01 fa
+slow,5767.4,asked,
+slow,5793.1,no answer,
+slow,5793.4,order,121.64
+slow,5800.6,asked,
+slow,5826.1,no answer,
+slow,5826.3,order,121.73
+slow,5834.0,answer,120.23
+slow,5834.0,other message,fe fe 03 21 01 fa
+slow,5834.2,asked,
+slow,5859.7,no answer,
+slow,5859.9,order,121.80
+slow,5866.9,asked,
+slow,5892.5,no answer,
+slow,5892.7,order,121.86
+slow,5900.5,asked,
+slow,5914.6,answer,120.84
+slow,5914.8,order,121.91
+slow,5933.5,other message,fe fe 03 21 01 fa
+slow,5933.6,asked,
+slow,5946.9,answer,120.84
+slow,5947.0,order,121.94
+slow,5967.0,other message,fe fe 03 21 01 fa
+slow,5967.1,asked,
+slow,5980.2,answer,121.11
+slow,5980.4,order,121.96
+slow,6000.4,other message,fe fe 03 21 01 fa
+slow,6000.6,asked,
+slow,6026.4,no answer,
+slow,6026.6,order,121.97
+slow,6033.9,asked,
+slow,6059.1,no answer,
+slow,6059.7,order,121.96
+slow,6067.0,answer,121.28
+slow,6067.4,asked,
+slow,6081.6,answer,121.28
+slow,6081.8,order,121.94
+slow,6100.3,other message,fe fe 03 21 01 fa
+slow,6100.6,asked,
+slow,6114.1,answer,121.28
+slow,6114.3,order,121.91
+slow,6133.6,other message,fe fe 03 21 01 fa
+slow,6133.9,asked,
+slow,6159.2,no answer,
+slow,6159.3,order,121.86
+slow,6166.8,other message,fe fe 03 21 01 fa
+slow,6166.9,asked,
+slow,6192.3,no answer,
+slow,6192.6,order,121.80
+slow,6200.5,asked,
+slow,6219.5,answer,121.28
+slow,6219.6,order,121.73
+slow,6233.7,asked,
+slow,6258.9,no answer,
+slow,6259.1,order,121.64
+slow,6267.0,other message,fe fe 03 21 01 fa
+slow,6267.1,asked,
+slow,6280.5,answer,121.28
+slow,6280.6,order,121.54
+slow,6300.6,asked,
+slow,6325.7,no answer,
+slow,6325.9,order,121.43
+slow,6333.7,asked,
+slow,6348.1,answer,121.28
+slow,6348.3,order,121.30
+slow,6367.1,other message,fe fe 03 21 01 fa
+slow,6367.1,asked,
+slow,6382.0,answer,121.28
+slow,6382.2,order,121.16
+slow,6400.1,other message,fe fe 03 21 01 fa
+slow,6400.2,asked,
+slow,6413.7,answer,121.28
+slow,6414.0,order,121.02
+slow,6433.7,other message,fe fe 03 21 01 fa
+slow,6434.0,asked,
+slow,6460.2,no answer,
+slow,6460.6,order,120.86
+slow,6466.8,asked,
+slow,6492.3,no answer,
+slow,6492.8,order,120.69
+slow,6500.4,answer,121.28
+slow,6500.4,other message,fe fe 03 21 01 fa
+slow,6500.5,asked,
+slow,6526.1,no answer,
+slow,6526.3,order,120.51
+slow,6533.8,other message,fe fe 03 21 01 fa
+slow,6533.9,asked,
+slow,6559.7,no answer,
+slow,6559.9,order,120.32
+slow,6566.9,other message,fe fe 03 21 01 fa
+slow,6567.0,asked,
+slow,6582.5,answer,121.28
+slow,6582.6,order,120.12
+slow,6600.2,other message,fe fe 03 21 01 fa
+slow,6600.3,asked,
+slow,6614.8,answer,121.28
+slow,6614.9,order,119.91
+slow,6633.7,other message,fe fe 03 21 01 fa
+slow,6633.8,asked,
+slow,6659.1,no answer,
+slow,6659.6,order,119.69
+slow,6667.4,asked,
+slow,6692.8,no answer,
+slow,6693.1,order,119.47
+slow,6700.4,answer,121.28
+slow,6700.4,other message,fe fe 03 21 01 fa
+slow,6700.5,asked,
+slow,6725.6,no answer,
+slow,6725.8,order,119.24
+slow,6734.3,asked,
+slow,6747.5,answer,120.76
+slow,6747.7,order,119.00
+slow,6767.1,other message,fe fe 03 21 01 fa
+slow,6767.2,asked,
+slow,6792.8,no answer,
+slow,6793.0,order,118.76
+slow,6800.3,asked,
+slow,6807.4,answer,120.76
+slow,6807.6,order,118.52
+slow,6833.8,other message,fe fe 03 21 01 fa
+slow,6834.0,asked,
+slow,6846.7,answer,120.23
+slow,6846.9,order,118.26
+slow,6867.3,other message,fe fe 03 21 01 fa
+slow,6867.3,asked,
+slow,6881.6,answer,119.88
+slow,6881.7,order,118.01
+slow,6900.6,other message,fe fe 03 21 01 fa
+slow,6900.7,asked,
+slow,6913.8,answer,119.26
+slow,6913.9,order,117.75
+slow,6933.8,other message,fe fe 03 21 01 fa
+slow,6933.9,asked,
+slow,6959.1,no answer,
+slow,6959.4,order,117.49
+slow,6967.2,asked,
+slow,6992.2,no answer,
+slow,6992.5,order,117.23
+slow,7000.5,answer,119.00
+slow,7000.8,asked,
+slow,7014.8,answer,118.47
+slow,7014.9,order,116.97
+slow,7033.9,other message,fe fe 03 21 01 fa
+slow,7034.0,asked,
+slow,7047.0,answer,118.47
+slow,7047.2,order,116.71
+slow,7066.9,other message,fe fe 03 21 01 fa
+slow,7067.1,asked,
+slow,7080.8,answer,118.38
+slow,7081.0,order,116.45
+slow,7100.5,other message,fe fe 03 21 01 fa
+slow,7100.7,asked,
+slow,7126.6,no answer,
+slow,7126.9,order,116.19
+slow,7133.7,asked,
+slow,7159.2,no answer,
+slow,7159.4,order,115.93
+slow,7167.3,asked,
+slow,7193.4,no answer,
+slow,7193.7,order,115.68
+slow,7200.3,other message,fe fe 03 21 01 fa
+slow,7200.4,asked,
+slow,7220.6,answer,117.42
+slow,7220.7,order,115.42
+slow,7234.0,asked,
+slow,7259.7,no answer,
+slow,7260.3,order,115.18
+slow,7267.1,other message,fe fe 03 21 01 fa
+slow,7267.3,asked,
+slow,7293.3,no answer,
+slow,7293.7,order,114.94
+slow,7300.7,asked,
+slow,7325.9,no answer,
+slow,7327.5,order,114.70
+slow,7333.8,answer,117.42
+slow,7333.9,asked,
+slow,7359.3,no answer,
+slow,7359.4,order,114.47
+slow,7367.1,other message,fe fe 03 21 01 fa
+slow,7367.3,asked,
+slow,7392.7,no answer,
+slow,7392.9,order,114.25
+slow,7400.6,asked,
+slow,7422.6,answer,116.71
+slow,7422.9,order,114.03
+slow,7433.8,asked,
+slow,7459.1,no answer,
+slow,7459.3,order,113.82
+slow,7467.4,asked,
+slow,7493.2,no answer,
+slow,7493.5,order,113.62
+slow,7500.5,asked,
+slow,7525.9,no answer,
+slow,7526.5,order,113.43
+slow,7533.6,answer,116.71
+slow,7533.7,asked,
+slow,7548.2,answer,114.96
+slow,7548.3,order,113.25
+slow,7567.2,other message,fe fe 03 21 01 fa
+slow,7567.4,asked,
+slow,7592.7,no answer,
+slow,7592.9,order,113.08
+slow,7600.6,asked,
+slow,7626.5,no answer,
+slow,7626.8,order,112.92
+slow,7633.5,answer,114.96
+slow,7633.5,other message,fe fe 03 21 01 fa
+slow,7633.6,asked,
+slow,7659.0,no answer,
+slow,7659.3,order,112.78
+slow,7666.9,asked,
+slow,7692.9,no answer,
+slow,7693.4,order,112.64
+slow,7700.3,asked,
+slow,7713.7,answer,113.99
+slow,7713.8,order,112.51
+slow,7733.8,other message,fe fe 03 21 01 fa
+slow,7733.9,asked,
+slow,7747.4,answer,113.99
+slow,7747.7,order,112.40
+slow,7766.9,other message,fe fe 03 21 01 fa
+slow,7767.1,asked,
+slow,7780.5,answer,113.81
+slow,7780.7,order,112.30
+slow,7800.3,other message,fe fe 03 21 01 fa
+slow,7800.5,asked,
+slow,7826.5,no answer,
+slow,7826.8,order,112.21
+slow,7834.2,asked,
+slow,7859.3,no answer,
+slow,7859.5,order,112.14
+slow,7866.8,answer,113.37
+slow,7866.8,asked,
+slow,7881.7,answer,113.02
+slow,7881.9,order,112.08
+slow,7900.1,other message,fe fe 03 21 01 fa
+slow,7900.3,asked,
+slow,7912.9,answer,113.02
+slow,7913.1,order,112.03
+slow,7933.7,other message,fe fe 03 21 01 fa
+slow,7933.9,asked,
+slow,7959.2,no answer,
+slow,7959.5,order,112.00
+slow,7967.0,other message,fe fe 03 21 01 fa
+slow,7967.1,asked,
+slow,7992.9,no answer,
+slow,7993.2,order,111.98
+slow,8000.7,asked,
+slow,8025.7,no answer,
+slow,8025.9,order,111.97
+slow,8033.7,answer,113.02
+slow,8033.9,asked,
+slow,8059.7,no answer,
+slow,8060.0,order,111.98
+slow,8067.1,other message,fe fe 03 21 01 fa
+slow,8067.6,asked,
+slow,8092.8,no answer,
+slow,8093.0,order,112.00
+slow,8100.2,other message,fe fe 03 21 01 fa
+slow,8100.4,asked,
+slow,8125.7,no answer,
+slow,8126.0,order,112.03
+slow,8133.9,asked,
+slow,8139.0,answer,112.76
+slow,8139.2,order,112.08
+slow,8167.4,asked,
+slow,8192.7,no answer,
+slow,8193.0,order,112.14
+slow,8200.8,other message,fe fe 03 21 01 fa
+slow,8201.0,asked,
+slow,8226.9,no answer,
+slow,8227.1,order,112.21
+slow,8233.5,other message,fe fe 03 21 01 fa
+slow,8233.6,asked,
+slow,8258.8,no answer,
+slow,8259.1,order,112.30
+slow,8267.4,asked,
+slow,8292.5,no answer,
+slow,8292.6,order,112.40
+slow,8300.5,answer,112.76
+slow,8300.5,other message,fe fe 03 21 01 fa
+slow,8300.6,asked,
+slow,8326.9,no answer,
+slow,8327.2,order,112.51
+slow,8333.7,asked,
+slow,8359.0,no answer,
+slow,8359.3,order,112.64
+slow,8367.3,asked,
+slow,8392.8,no answer,
+slow,8393.0,order,112.78
+slow,8400.4,answer,112.76
+slow,8400.4,other message,fe fe 03 21 01 fa
+slow,8400.5,asked,
+slow,8425.8,no answer,
+slow,8426.1,order,112.92
+slow,8433.8,asked,
+slow,8459.2,no answer,
+slow,8459.4,order,113.08
+slow,8467.3,answer,112.76
+slow,8467.4,asked,
+slow,8482.1,answer,112.76
+slow,8482.3,order,113.25
+slow,8500.1,other message,fe fe 03 21 01 fa
+slow,8500.3,asked,
+slow,8525.4,no answer,
+slow,8525.6,order,113.43
+slow,8534.0,asked,
+slow,8559.4,no answer,
+slow,8559.5,order,113.62
+slow,8567.1,answer,112.76
+slow,8567.2,asked,
+slow,8581.2,answer,112.76
+slow,8581.3,order,113.82
+slow,8600.4,other message,fe fe 03 21 01 fa
+slow,8600.5,asked,
+slow,8614.7,answer,112.76
+slow,8615.0,order,114.03
+slow,8633.8,other message,fe fe 03 21 01 fa
+slow,8633.9,asked,
+slow,8658.9,no answer,
+slow,8659.1,order,114.25
+slow,8667.0,asked,
+slow,8692.3,no answer,
+slow,8692.5,order,114.47
+slow,8700.4,answer,112.76
+slow,8700.6,asked,
+slow,8714.1,answer,113.46
+slow,8714.3,order,114.70
+slow,8733.5,other message,fe fe 03 21 01 fa
+slow,8733.6,asked,
+slow,8747.0,answer,113.46
+slow,8747.3,order,114.94
+slow,8767.2,other message,fe fe 03 21 01 fa
+slow,8767.3,asked,
+slow,8793.0,no answer,
+slow,8793.3,order,115.18
+slow,8800.2,other message,fe fe 03 21 01 fa
+slow,8800.4,asked,
+slow,8826.3,no answer,
+slow,8826.6,order,115.42
+slow,8834.0,asked,
+slow,8859.7,no answer,
+slow,8860.0,order,115.68
+slow,8866.8,answer,113.46
+slow,8866.9,asked,
+slow,8892.4,no answer,
+slow,8892.5,order,115.93
+slow,8900.5,other message,fe fe 03 21 01 fa
+slow,8900.6,asked,
+slow,8926.5,no answer,
+slow,8927.1,order,116.19
+slow,8934.0,asked,
+slow,8959.6,no answer,
+slow,8959.8,order,116.45
+slow,8967.2,answer,114.34
+slow,8967.4,asked,
+slow,8979.8,answer,115.13
+slow,8980.1,order,116.71
+slow,9000.4,other message,fe fe 03 21 01 fa
+slow,9000.7,asked,
+slow,9015.5,answer,115.40
+slow,9015.7,order,116.97
+slow,9033.7,other message,fe fe 03 21 01 fa
+slow,9033.8,asked,
+slow,9059.0,no answer,
+slow,9059.3,order,117.23
+slow,9067.0,asked,
+slow,9092.1,no answer,
+slow,9092.3,order,117.49
+slow,9100.1,answer,115.40
+slow,9100.3,asked,
+slow,9113.1,answer,116.27
+slow,9113.3,order,117.75
+slow,9133.9,other message,fe fe 03 21 01 fa
+slow,9134.0,asked,
+slow,9147.7,answer,116.36
+slow,9147.8,order,118.01
+slow,9167.3,other message,fe fe 03 21 01 fa
+slow,9167.4,asked,
+slow,9180.9,answer,116.45
+slow,9181.0,order,118.26
+slow,9200.5,other message,fe fe 03 21 01 fa
+slow,9200.7,asked,
+slow,9226.2,no answer,
+slow,9226.3,order,118.52
+slow,9233.7,other message,fe fe 03 21 01 fa
+slow,9233.7,asked,
+slow,9259.1,no answer,
+slow,9259.5,order,118.76
+slow,9267.3,asked,
+slow,9293.1,no answer,
+slow,9293.4,order,119.00
+slow,9300.2,answer,117.42
+slow,9300.5,asked,
+slow,9314.1,answer,117.86
+slow,9314.3,order,119.24
+slow,9333.7,other message,fe fe 03 21 01 fa
+slow,9333.9,asked,
+slow,9348.5,answer,117.86
+slow,9348.8,order,119.47
+slow,9367.0,other message,fe fe 03 21 01 fa
+slow,9367.1,asked,
+slow,9392.8,no answer,
+slow,9393.0,order,119.69
+slow,9400.5,asked,
+slow,9425.7,no answer,
+slow,9426.0,order,119.91
+slow,9433.7,answer,117.94
+slow,9433.7,other message,fe fe 03 21 01 fa
+slow,9433.8,asked,
+slow,9452.7,answer,118.82
+slow,9452.9,order,120.12
+slow,9466.9,other message,fe fe 03 21 01 fa
+slow,9467.0,asked,
+slow,9480.7,answer,118.91
+slow,9481.1,order,120.32
+slow,9500.2,other message,fe fe 03 21 01 fa
+slow,9500.3,asked,
+slow,9514.8,answer,119.26
+slow,9514.9,order,120.51
+slow,9533.9,other message,fe fe 03 21 01 fa
+slow,9534.0,asked,
+slow,9560.1,no answer,
+slow,9560.3,order,120.69
+slow,9567.2,other message,fe fe 03 21 01 fa
+slow,9567.3,asked,
+slow,9592.8,no answer,
+slow,9593.1,order,120.86
+slow,9600.3,other message,fe fe 03 21 01 fa
+slow,9600.6,asked,
+slow,9627.0,no answer,
+slow,9627.4,order,121.02
+slow,9634.0,asked,
+slow,9659.7,no answer,
+slow,9660.2,order,121.16
+slow,9666.9,answer,119.61
+slow,9667.1,asked,
+slow,9692.8,no answer,
+slow,9693.4,order,121.30
+slow,9700.3,other message,fe fe 03 21 01 fa
+slow,9700.4,asked,
+slow,9721.1,answer,119.61
+slow,9721.3,order,121.43
+slow,9734.1,asked,
+slow,9759.1,no answer,
+slow,9759.3,order,121.54
+slow,9767.0,asked,
+slow,9780.6,answer,120.23
+slow,9780.8,order,121.64
+slow,9800.4,other message,fe fe 03 21 01 fa
+slow,9800.5,asked,
+slow,9814.9,answer,120.41
+slow,9815.1,order,121.73
+slow,9833.8,other message,fe fe 03 21 01 fa
+slow,9834.0,asked,
+slow,9859.5,no answer,
+slow,9859.8,order,121.80
+slow,9867.2,other message,fe fe 03 21 01 fa
+slow,9867.3,asked,
+slow,9892.8,no answer,
+slow,9893.1,order,121.86
+slow,9900.2,other message,fe fe 03 21 01 fa
+slow,9900.4,asked,
+slow,9914.0,answer,121.02
+slow,9914.2,order,121.91
+slow,9934.0,asked,
+slow,9959.5,no answer,
+slow,9959.7,order,121.94
+slow,9967.1,asked,
+slow,9980.3,answer,121.11
+slow,9980.5,order,121.96
+slow,10000.2,other message,fe fe 03 21 01 fa
+slow,10000.3,asked,
+slow,10014.6,answer,121.20
+slow,10014.8,order,121.97
+slow,10033.5,other message,fe fe 03 21 01 fa
+slow,10033.8,asked,
+slow,10059.5,no answer,
+slow,10059.8,order,121.96
+slow,10066.8,other message,fe fe 03 21 01 fa
+slow,10066.9,asked,
+slow,10092.5,no answer,
+slow,10092.7,order,121.94
+slow,10100.7,other message,fe fe 03 21 01 fa
+slow,10100.9,asked,
+slow,10126.7,no answer,
+slow,10127.0,order,121.91
+slow,10133.7,asked,
+slow,10150.1,answer,121.28
+slow,10150.3,order,121.86
+slow,10167.3,asked,
+slow,10193.1,no answer,
+slow,10193.4,order,121.80
+slow,10200.2,other message,fe fe 03 21 01 fa
+slow,10200.3,asked,
+slow,10226.1,no answer,
+slow,10226.3,order,121.73
+slow,10233.9,asked,
+slow,10247.9,answer,121.28
+slow,10248.2,order,121.64
+slow,10267.1,asked,
+slow,10292.9,no answer,
+slow,10293.4,order,121.54
+slow,10300.6,asked,
+slow,10326.2,no answer,
+slow,10326.5,order,121.43
+slow,10333.7,asked,
+slow,10359.5,no answer,
+slow,10359.7,order,121.30
+slow,10367.0,answer,121.28
+slow,10367.0,other message,fe fe 03 21 01 fa
+slow,10367.1,asked,
+slow,10393.4,no answer,
+slow,10393.7,order,121.16
+slow,10400.6,asked,
+slow,10426.0,no answer,
+slow,10426.3,order,121.02
+slow,10433.6,answer,121.28
+slow,10433.8,asked,
+slow,10459.8,no answer,
+slow,10460.1,order,120.86
+slow,10467.2,other message,fe fe 03 21 01 fa
+slow,10467.4,asked,
+slow,10492.5,no answer,
+slow,10492.8,order,120.69
+slow,10500.5,other message,fe fe 03 21 01 fa
+slow,10500.7,asked,
+slow,10525.8,no answer,
+slow,10526.1,order,120.51
+slow,10534.0,asked,
+slow,10559.6,no answer,
+slow,10559.9,order,120.32
+slow,10567.6,answer,121.28
+slow,10567.8,asked,
+slow,10581.3,answer,121.28
+slow,10581.5,order,120.12
+slow,10600.3,other message,fe fe 03 21 01 fa
+slow,10600.4,asked,
+slow,10614.9,answer,121.28
+slow,10615.3,order,119.91
+slow,10633.5,other message,fe fe 03 21 01 fa
+slow,10633.7,asked,
+slow,10659.7,no answer,
+slow,10660.0,order,119.69
+slow,10667.2,asked,
+slow,10692.7,no answer,
+slow,10693.0,order,119.47
+slow,10700.3,answer,121.28
+slow,10700.3,other message,fe fe 03 21 01 fa
+slow,10700.5,asked,
+slow,10725.7,no answer,
+slow,10725.9,order,119.24
+slow,10733.9,asked,
+slow,10759.6,no answer,
+slow,10759.8,order,119.00
+slow,10766.8,answer,120.58
+slow,10767.0,asked,
+slow,10780.9,answer,120.49
+slow,10781.2,order,118.76
+slow,10800.4,other message,fe fe 03 21 01 fa
+slow,10800.6,asked,
+slow,10813.9,answer,120.32
+slow,10814.1,order,118.52
+slow,10833.6,other message,fe fe 03 21 01 fa
+slow,10833.7,asked,
+slow,10859.7,no answer,
+slow,10859.9,order,118.26
+slow,10867.3,asked,
+slow,10892.6,no answer,
+slow,10892.8,order,118.01
+slow,10900.2,answer,120.23
+slow,10900.2,other message,fe fe 03 21 01 fa
+slow,10900.4,asked,
+slow,10925.9,no answer,
+slow,10926.1,order,117.75
+slow,10933.6,asked,
+slow,10959.4,no answer,
+slow,10959.7,order,117.49
+slow,10967.1,asked,
+slow,10992.2,no answer,
+slow,10992.4,order,117.23
+slow,11000.3,answer,119.53
+slow,11000.4,asked,
+slow,11014.8,answer,119.09
+slow,11015.1,order,116.97
+slow,11033.8,other message,fe fe 03 21 01 fa
+slow,11034.0,asked,
+slow,11047.7,answer,118.74
+slow,11047.9,order,116.71
+slow,11067.1,other message,fe fe 03 21 01 fa
+slow,11067.2,asked,
+slow,11092.8,no answer,
+slow,11093.1,order,116.45
+slow,11100.4,other message,fe fe 03 21 01 fa
+slow,11100.6,asked,
+slow,11125.8,no answer,
+slow,11126.1,order,116.19
+slow,11134.2,asked,
+slow,11159.2,no answer,
+slow,11159.4,order,115.93
+slow,11167.0,answer,117.77
+slow,11167.0,other message,fe fe 03 21 01 fa
+slow,11167.1,asked,
+slow,11192.9,no answer,
+slow,11193.3,order,115.68
+slow,11200.8,other message,fe fe 03 21 01 fa
+slow,11201.0,asked,
+slow,11226.4,no answer,
+slow,11226.6,order,115.42
+slow,11233.5,asked,
+slow,11258.9,no answer,
+slow,11259.2,order,115.18
+slow,11267.1,answer,117.42
+slow,11267.3,asked,
+slow,11280.1,answer,116.63
+slow,11280.4,order,114.94
+slow,11300.2,other message,fe fe 03 21 01 fa
+slow,11300.5,asked,
+slow,11315.8,answer,116.45
+slow,11316.2,order,114.70
+slow,11333.9,other message,fe fe 03 21 01 fa
+slow,11334.0,asked,
+slow,11359.2,no answer,
+slow,11359.4,order,114.47
+slow,11367.3,asked,
+slow,11392.3,no answer,
+slow,11392.6,order,114.25
+slow,11400.4,answer,116.45
+slow,11400.7,asked,
+slow,11414.4,answer,115.57
+slow,11414.5,order,114.03
+slow,11434.0,other message,fe fe 03 21 01 fa
+slow,11434.1,asked,
+slow,11447.0,answer,115.48
+slow,11447.2,order,113.82
+slow,11467.4,other message,fe fe 03 21 01 fa
+slow,11467.6,asked,
+slow,11493.5,no answer,
+slow,11493.8,order,113.62
+slow,11500.1,asked,
+slow,11526.1,no answer,
+slow,11526.3,order,113.43
+slow,11533.7,answer,115.40
+slow,11533.8,asked,
+slow,11547.5,answer,114.60
+slow,11547.8,order,113.25
+slow,11567.0,other message,fe fe 03 21 01 fa
+slow,11567.1,asked,
+slow,11580.5,answer,114.60
+slow,11580.7,order,113.08
+slow,11600.5,other message,fe fe 03 21 01 fa
+slow,11600.6,asked,
+slow,11626.2,no answer,
+slow,11626.4,order,112.92
+slow,11633.5,other message,fe fe 03 21 01 fa
+slow,11633.6,asked,
+slow,11659.1,no answer,
+slow,11659.6,order,112.78
+slow,11667.2,other message,fe fe 03 21 01 fa
+slow,11667.3,asked,
+slow,11692.9,no answer,
+slow,11693.2,order,112.64
+slow,11700.6,asked,
+slow,11726.4,no answer,
+slow,11727.0,order,112.51
+slow,11734.0,answer,113.73
+slow,11734.4,asked,
+slow,11759.5,no answer,
+slow,11759.8,order,112.40
+slow,11766.7,other message,fe fe 03 21 01 fa
+slow,11766.9,asked,
+slow,11792.4,no answer,
+slow,11792.6,order,112.30
+slow,11800.6,asked,
+slow,11807.8,answer,113.64
+slow,11807.9,order,112.21
+slow,11834.1,asked,
+slow,11859.2,no answer,
+slow,11859.7,order,112.14
+slow,11867.2,other message,fe fe 03 21 01 fa
+slow,11867.3,asked,
+slow,11892.7,no answer,
+slow,11892.8,order,112.08
+slow,11900.0,other message,fe fe 03 21 01 fa
+slow,11900.1,asked,
+slow,11913.7,answer,113.29
+slow,11914.0,order,112.03
+slow,11934.2,other message,fe fe 03 21 01 fa
+slow,11934.9,asked,
+slow,11949.3,answer,112.85
+slow,11949.5,order,112.00
+slow,11966.9,other message,fe fe 03 21 01 fa
+slow,11967.0,asked,
+slow,11979.7,answer,112.85
+slow,11979.8,order,111.98
+slow,12000.7,other message,fe fe 03 21 01 fa
+slow,12000.9,asked,
+slow,12026.1,no answer,
+slow,12026.4,order,111.97
+slow,12033.8,other message,fe fe 03 21 01 fa
+slow,12034.0,asked,
+slow,12059.9,no answer,
+slow,12060.1,order,111.98
+slow,12067.2,asked,
+slow,12092.3,no answer,
+slow,12092.5,order,112.00
+slow,12100.5,answer,112.76
+slow,12100.6,asked,
+slow,12125.7,no answer,
+slow,12126.3,order,112.03
+slow,12134.5,other message,fe fe 03 21 01 fa
+slow,12134.7,asked,
+slow,12160.6,no answer,
+slow,12160.8,order,112.08
+slow,12166.9,asked,
+slow,12192.3,no answer,
+slow,12192.4,order,112.14
+slow,12200.6,answer,112.76
+slow,12200.6,other message,fe fe 03 21 01 fa
+slow,12200.7,asked,
+slow,12225.9,no answer,
+slow,12226.1,order,112.21
+slow,12233.4,other message,fe fe 03 21 01 fa
+slow,12233.5,asked,
+slow,12259.3,no answer,
+slow,12259.7,order,112.30
+slow,12267.0,asked,
+slow,12273.5,answer,112.67
+slow,12273.7,order,112.40
+slow,12300.1,other message,fe fe 03 21 01 fa
+slow,12300.4,asked,
+slow,12314.3,answer,112.67
+slow,12314.6,order,112.51
+slow,12333.5,other message,fe fe 03 21 01 fa
+slow,12333.6,asked,
+slow,12347.3,answer,112.67
+slow,12347.5,order,112.64
+slow,12366.8,other message,fe fe 03 21 01 fa
+slow,12367.1,asked,
+slow,12380.1,answer,112.67
+slow,12380.3,order,112.78
+slow,12400.5,other message,fe fe 03 21 01 fa
+slow,12400.6,asked,
+slow,12426.1,no answer,
+slow,12426.3,order,112.92
+slow,12434.0,asked,
+slow,12459.6,no answer,
+slow,12460.0,order,113.08
+slow,12467.3,answer,112.67
+slow,12467.3,other message,fe fe 03 21 01 fa
+slow,12467.4,asked,
+slow,12493.3,no answer,
+slow,12493.5,order,113.25
+slow,12500.4,asked,
+slow,12525.9,no answer,
+slow,12526.2,order,113.43
+slow,12533.7,asked,
+slow,12558.8,no answer,
+slow,12559.2,order,113.62
+slow,12567.5,answer,112.67
+slow,12567.5,other message,fe fe 03 21 01 fa
+slow,12567.7,asked,
+slow,12593.6,no answer,
+slow,12593.9,order,113.82
+slow,12600.5,other message,fe fe 03 21 01 fa
+slow,12600.7,asked,
+slow,12626.1,no answer,
+slow,12626.4,order,114.03
+slow,12633.7,other message,fe fe 03 21 01 fa
+slow,12633.9,asked,
+slow,12659.1,no answer,
+slow,12659.5,order,114.25
+slow,12667.2,other message,fe fe 03 21 01 fa
+slow,12667.5,asked,
+slow,12692.7,no answer,
+slow,12693.0,order,114.47
+slow,12700.7,asked,
+slow,12715.4,answer,113.46
+slow,12715.7,order,114.70
+slow,12733.5,other message,fe fe 03 21 01 fa
+slow,12733.6,asked,
+slow,12758.7,no answer,
+slow,12759.1,order,114.94
+slow,12767.0,asked,
+slow,12792.4,no answer,
+slow,12792.6,order,115.18
+slow,12800.4,answer,113.55
+slow,12800.4,other message,fe fe 03 21 01 fa
+slow,12800.5,asked,
+slow,12825.8,no answer,
+slow,12826.0,order,115.42
+slow,12833.8,asked,
+slow,12859.2,no answer,
+slow,12859.5,order,115.68
+slow,12867.3,asked,
+slow,12892.5,no answer,
+slow,12892.8,order,115.93
+slow,12900.6,answer,113.99
+slow,12900.6,other message,fe fe 03 21 01 fa
+slow,12900.8,asked,
+slow,12926.4,no answer,
+slow,12926.7,order,116.19
+slow,12933.4,other message,fe fe 03 21 01 fa
+slow,12933.6,asked,
+slow,12959.1,no answer,
+slow,12959.4,order,116.45
+slow,12967.0,other message,fe fe 03 21 01 fa
+slow,12967.2,asked,
+slow,12992.8,no answer,
+slow,12993.1,order,116.71
+slow,13000.5,asked,
+slow,13014.9,answer,115.48
+slow,13015.0,order,116.97
+slow,13033.7,other message,fe fe 03 21 01 fa
+slow,13033.8,asked,
+slow,13050.6,answer,115.66
+slow,13050.8,order,117.23
+slow,13067.3,other message,fe fe 03 21 01 fa
+slow,13067.6,asked,
+slow,13081.0,answer,115.83
+slow,13081.3,order,117.49
+slow,13100.2,other message,fe fe 03 21 01 fa
+slow,13100.3,asked,
+slow,13115.9,answer,116.36
+slow,13116.1,order,117.75
+slow,13134.3,other message,fe fe 03 21 01 fa
+slow,13134.4,asked,
+slow,13149.1,answer,116.63
+slow,13149.4,order,118.01
+slow,13166.7,other message,fe fe 03 21 01 fa
+slow,13167.0,asked,
+slow,13192.7,no answer,
+slow,13193.0,order,118.26
+slow,13200.7,other message,fe fe 03 21 01 fa
+slow,13201.0,asked,
+slow,13226.9,no answer,
+slow,13227.1,order,118.52
+slow,13233.7,other message,fe fe 03 21 01 fa
+slow,13233.8,asked,
+slow,13247.8,answer,117.15
+slow,13248.0,order,118.76
+slow,13266.9,other message,fe fe 03 21 01 fa
+slow,13267.2,asked,
+slow,13293.1,no answer,
+slow,13293.4,order,119.00
+slow,13300.7,other message,fe fe 03 21 01 fa
+slow,13301.1,asked,
+slow,13318.7,answer,117.86
+slow,13319.0,order,119.24
+slow,13333.6,other message,fe fe 03 21 01 fa
+slow,13333.9,asked,
+slow,13359.6,no answer,
+slow,13360.1,order,119.47
+slow,13367.2,asked,
+slow,13392.2,no answer,
+slow,13392.8,order,119.69
+slow,13400.3,answer,117.94
+slow,13400.3,other message,fe fe 03 21 01 fa
+slow,13400.4,asked,
+slow,13426.0,no answer,
+slow,13426.2,order,119.91
+slow,13433.9,asked,
+slow,13459.8,no answer,
+slow,13459.9,order,120.12
+slow,13466.9,answer,118.65
+slow,13467.0,asked,
+slow,13492.7,no answer,
+slow,13492.9,order,120.32
+slow,13500.0,other message,fe fe 03 21 01 fa
+slow,13500.1,asked,
+slow,13522.2,answer,118.65
+slow,13522.4,order,120.51
+slow,13534.3,asked,
+slow,13559.8,no answer,
+slow,13560.0,order,120.69
+slow,13567.4,asked,
+slow,13593.4,no answer,
+slow,13593.9,order,120.86
+slow,13600.6,other message,fe fe 03 21 01 fa
+slow,13600.8,asked,
+slow,13620.7,answer,118.65
+slow,13621.0,order,121.02
+slow,13633.6,asked,
+slow,13658.8,no answer,
+slow,13659.1,order,121.16
+slow,13667.0,asked,
+slow,13692.2,no answer,
+slow,13692.5,order,121.30
+slow,13700.5,other message,fe fe 03 21 01 fa
+slow,13700.6,asked,
+slow,13725.8,no answer,
+slow,13726.0,order,121.43
+slow,13733.8,other message,fe fe 03 21 01 fa
+slow,13733.8,asked,
+slow,13759.3,no answer,
+slow,13759.5,order,121.54
+slow,13768.1,asked,
+slow,13793.3,no answer,
+slow,13793.5,order,121.64
+slow,13800.3,answer,120.14
+slow,13800.4,asked,
+slow,13814.2,answer,120.84
+slow,13814.4,order,121.73
+slow,13834.2,other message,fe fe 03 21 01 fa
+slow,13834.3,asked,
+slow,13847.2,answer,120.84
+slow,13847.5,order,121.80
+slow,13867.3,other message,fe fe 03 21 01 fa
+slow,13867.7,asked,
+slow,13883.0,answer,120.93
+slow,13883.2,order,121.86
+slow,13900.3,other message,fe fe 03 21 01 fa
+slow,13900.5,asked,
+slow,13926.2,no answer,
+slow,13926.4,order,121.91
+slow,13933.6,other message,fe fe 03 21 01 fa
+slow,13933.8,asked,
+slow,13959.1,no answer,
+slow,13959.4,order,121.94
+slow,13966.9,asked,
+slow,13992.8,no answer,
+slow,13992.9,order,121.96
+slow,14000.4,asked,
+slow,14025.7,no answer,
+slow,14026.1,order,121.97
+slow,14033.9,answer,121.28
+slow,14033.9,other message,fe fe 03 21 01 fa
+slow,14034.0,asked,
+slow,14059.5,no answer,
+slow,14060.1,order,121.96
+slow,14067.3,asked,
+slow,14093.3,no answer,
+slow,14093.7,order,121.94
+slow,14100.3,asked,
+slow,14125.4,no answer,
+slow,14125.7,order,121.91
+slow,14133.9,other message,fe fe 03 21 01 fa
+slow,14134.0,asked,
+slow,14160.0,no answer,
+slow,14160.3,order,121.86
+slow,14167.3,asked,
+slow,14193.0,no answer,
+slow,14193.2,order,121.80
+slow,14200.7,answer,121.28
+slow,14200.8,asked,
+slow,14214.2,answer,121.28
+slow,14214.3,order,121.73
+slow,14233.8,other message,fe fe 03 21 01 fa
+slow,14234.0,asked,
+slow,14248.0,answer,121.28
+slow,14248.3,order,121.64
+slow,14267.1,other message,fe fe 03 21 01 fa
+slow,14267.7,asked,
+slow,14293.2,no answer,
+slow,14293.4,order,121.54
+slow,14300.4,asked,
+slow,14326.0,no answer,
+slow,14326.1,order,121.43
+slow,14333.6,answer,121.28
+slow,14333.6,other message,fe fe 03 21 01 fa
+slow,14334.0,asked,
+slow,14359.7,no answer,
+slow,14359.9,order,121.30
+slow,14366.9,other message,fe fe 03 21 01 fa
+slow,14367.0,asked,
+slow,14387.7,answer,121.28
+slow,14387.8,order,121.16
+slow,14400.7,asked,
+slow,14426.6,no answer,
+slow,14426.7,order,121.02
+slow,14433.5,asked,
+slow,14447.9,answer,121.28
+slow,14448.0,order,120.86
+slow,14467.2,other message,fe fe 03 21 01 fa
+slow,14467.4,asked,
+slow,14483.7,answer,121.28
+slow,14484.0,order,120.69
+slow,14500.3,other message,fe fe 03 21 01 fa
+slow,14500.5,asked,
+slow,14526.0,no answer,
+slow,14526.2,order,120.51
+slow,14534.2,asked,
+slow,14559.4,no answer,
+slow,14559.7,order,120.32
+slow,14567.0,answer,121.28
+slow,14567.0,other message,fe fe 03 21 01 fa
+slow,14567.1,asked,
+slow,14593.0,no answer,
+slow,14593.3,order,120.12
+slow,14600.5,other message,fe fe 03 21 01 fa
+slow,14600.6,asked,
+slow,14621.3,answer,121.28
+slow,14621.7,order,119.91
+slow,14633.9,asked,
+slow,14659.3,no answer,
+slow,14659.6,order,119.69
+slow,14667.9,asked,
+slow,14681.3,answer,121.28
+slow,14681.6,order,119.47
+slow,14700.3,other message,fe fe 03 21 01 fa
+slow,14700.4,asked,
+slow,14726.6,no answer,
+slow,14726.8,order,119.24
+slow,14733.9,asked,
+slow,14740.4,answer,121.11
+slow,14740.6,order,119.00
+slow,14766.9,other message,fe fe 03 21 01 fa
+slow,14767.1,asked,
+slow,14780.1,answer,120.76
+slow,14780.4,order,118.76
+slow,14800.1,other message,fe fe 03 21 01 fa
+slow,14800.2,asked,
+slow,14812.9,answer,120.58
+slow,14813.3,order,118.52
+slow,14833.9,other message,fe fe 03 21 01 fa
+slow,14834.1,asked,
+slow,14860.0,no answer,
+slow,14860.5,order,118.26
+slow,14866.8,other message,fe fe 03 21 01 fa
+slow,14867.0,asked,
+slow,14892.1,no answer,
+slow,14892.3,order,118.01
+slow,14900.1,other message,fe fe 03 21 01 fa
+slow,14900.4,asked,
+slow,14920.7,answer,119.53
+slow,14920.9,order,117.75
+slow,14933.8,asked,
+slow,14959.2,no answer,
+slow,14959.5,order,117.49
+slow,14967.1,other message,fe fe 03 21 01 fa
+slow,14967.3,asked,
+slow,14992.5,no answer,
+slow,14992.7,order,117.23
+slow,15000.3,asked,
+slow,15025.4,no answer,
+slow,15025.7,order,116.97
+slow,15034.0,answer,119.00
+slow,15034.0,other message,fe fe 03 21 01 fa
+slow,15034.0,asked,
+slow,15059.2,no answer,
+slow,15059.4,order,116.71
+slow,15066.8,asked,
+slow,15087.0,answer,118.38
+slow,15087.2,order,116.45
+slow,15100.5,asked,
+slow,15125.5,no answer,
+slow,15125.8,order,116.19
+slow,15134.0,asked,
+slow,15159.9,no answer,
+slow,15160.0,order,115.93
+slow,15167.2,other message,fe fe 03 21 01 fa
+slow,15167.3,asked,
+slow,15192.8,no answer,
+slow,15193.0,order,115.68
+slow,15200.5,other message,fe fe 03 21 01 fa
+slow,15200.6,asked,
+slow,15225.9,no answer,
+slow,15226.2,order,115.42
+slow,15234.0,asked,
+slow,15259.7,no answer,
+slow,15259.8,order,115.18
+slow,15266.7,answer,117.50
+slow,15267.0,asked,
+slow,15293.0,no answer,
+slow,15293.7,order,114.94
+slow,15300.8,other message,fe fe 03 21 01 fa
+slow,15301.1,asked,
+slow,15326.4,no answer,
+slow,15326.7,order,114.70
+slow,15334.0,answer,117.50
+slow,15334.2,asked,
+slow,15359.4,no answer,
+slow,15359.7,order,114.47
+slow,15367.1,asked,
+slow,15381.0,answer,116.45
+slow,15381.2,order,114.25
+slow,15400.3,other message,fe fe 03 21 01 fa
+slow,15400.6,asked,
+slow,15414.4,answer,116.36
+slow,15414.7,order,114.03
+slow,15434.1,other message,fe fe 03 21 01 fa
+slow,15434.4,asked,
+slow,15460.3,no answer,
+slow,15460.6,order,113.82
+slow,15467.0,other message,fe fe 03 21 01 fa
+slow,15467.4,asked,
+slow,15492.9,no answer,
+slow,15493.3,order,113.62
+slow,15500.3,asked,
+slow,15526.2,no answer,
+slow,15526.6,order,113.43
+slow,15533.7,asked,
+slow,15559.6,no answer,
+slow,15559.8,order,113.25
+slow,15567.0,answer,114.78
+slow,15567.1,asked,
+slow,15581.5,answer,114.60
+slow,15581.7,order,113.08
+slow,15600.7,other message,fe fe 03 21 01 fa
+slow,15600.9,asked,
+slow,15626.4,no answer,
+slow,15626.7,order,112.92
+slow,15634.0,asked,
+slow,15659.3,no answer,
+slow,15659.5,order,112.78
+slow,15667.4,answer,114.60
+slow,15667.8,asked,
+slow,15681.5,answer,113.99
+slow,15681.7,order,112.64
+slow,15700.3,other message,fe fe 03 21 01 fa
+slow,15700.4,asked,
+slow,15714.7,answer,113.81
+slow,15714.9,order,112.51
+slow,15733.8,other message,fe fe 03 21 01 fa
+slow,15733.9,asked,
+slow,15758.9,no answer,
+slow,15759.1,order,112.40
+slow,15766.9,other message,fe fe 03 21 01 fa
+slow,15766.9,asked,
+slow,15792.7,no answer,
+slow,15792.9,order,112.30
+slow,15800.4,asked,
+slow,15826.4,no answer,
+slow,15826.6,order,112.21
+slow,15833.6,answer,113.29
+slow,15833.6,other message,fe fe 03 21 01 fa
+slow,15833.9,asked,
+slow,15859.9,no answer,
+slow,15860.1,order,112.14
+slow,15867.0,asked,
+slow,15881.8,answer,113.11
+slow,15882.0,order,112.08
+slow,15900.3,other message,fe fe 03 21 01 fa
+slow,15900.4,asked,
+slow,15925.6,no answer,
+slow,15925.9,order,112.03
+slow,15933.6,asked,
+slow,15959.0,no answer,
+slow,15959.2,order,112.00
+slow,15966.9,answer,113.02
+slow,15967.1,asked,
+slow,15981.0,answer,112.85
+slow,15981.4,order,111.98
+slow,16000.4,other message,fe fe 03 21 01 fa
+slow,16000.6,asked,
+slow,16014.3,answer,112.85
+slow,16014.6,order,111.97
+quicker,0.1,other message,fe fe 03 21 01 fa
+quicker,0.2,asked,
+quicker,12.7,answer,112.67
+quicker,12.8,order,111.97
+quicker,33.6,other message,fe fe 03 21 01 fa
+quicker,33.7,asked,
+quicker,46.7,answer,112.67
+quicker,47.0,order,112.00
+quicker,67.3,other message,fe fe 03 21 01 fa
+quicker,67.4,asked,
+quicker,81.4,answer,112.67
+quicker,81.5,order,112.08
+quicker,100.4,other message,fe fe 03 21 01 fa
+quicker,100.7,asked,
+quicker,125.8,no answer,
+quicker,126.0,order,112.21
+quicker,134.0,asked,
+quicker,159.6,no answer,
+quicker,159.8,order,112.40
+quicker,166.9,answer,112.67
+quicker,166.9,other message,fe fe 03 21 01 fa
+quicker,167.0,asked,
+quicker,192.4,no answer,
+quicker,192.6,order,112.64
+quicker,200.4,other message,fe fe 03 21 01 fa
+quicker,200.6,asked,
+quicker,226.3,no answer,
+quicker,226.5,order,112.92
+quicker,233.6,asked,
+quicker,241.4,answer,112.67
+quicker,241.7,order,113.25
+quicker,267.5,asked,
+quicker,293.5,no answer,
+quicker,293.7,order,113.62
+quicker,300.2,other message,fe fe 03 21 01 fa
+quicker,300.4,asked,
+quicker,325.9,no answer,
+quicker,326.2,order,114.03
+quicker,334.5,asked,
+quicker,359.9,no answer,
+quicker,360.1,order,114.47
+quicker,367.3,asked,
+quicker,393.3,no answer,
+quicker,393.4,order,114.94
+quicker,400.5,asked,
+quicker,413.6,answer,112.67
+quicker,413.8,order,115.42
+quicker,433.9,other message,fe fe 03 21 01 fa
+quicker,434.2,asked,
+quicker,447.5,answer,112.93
+quicker,447.6,order,115.93
+quicker,467.3,other message,fe fe 03 21 01 fa
+quicker,467.6,asked,
+quicker,493.3,no answer,
+quicker,493.8,order,116.45
+quicker,500.7,asked,
+quicker,526.2,no answer,
+quicker,526.4,order,116.97
+quicker,533.7,answer,113.46
+quicker,533.8,asked,
+quicker,548.1,answer,115.22
+quicker,548.3,order,117.49
+quicker,567.2,other message,fe fe 03 21 01 fa
+quicker,567.4,asked,
+quicker,580.7,answer,115.31
+quicker,580.8,order,118.01
+quicker,600.2,other message,fe fe 03 21 01 fa
+quicker,600.3,asked,
+quicker,625.8,no answer,
+quicker,626.4,order,118.52
+quicker,634.2,asked,
+quicker,660.0,no answer,
+quicker,660.2,order,119.00
+quicker,666.9,answer,115.40
+quicker,666.9,other message,fe fe 03 21 01 fa
+quicker,667.0,asked,
+quicker,692.9,no answer,
+quicker,693.1,order,119.47
+quicker,700.7,other message,fe fe 03 21 01 fa
+quicker,700.8,asked,
+quicker,726.3,no answer,
+quicker,726.4,order,119.91
+quicker,733.9,asked,
+quicker,759.8,no answer,
+quicker,760.0,order,120.32
+quicker,766.9,answer,117.50
+quicker,766.9,other message,fe fe 03 21 01 fa
+quicker,767.0,asked,
+quicker,792.1,no answer,
+quicker,792.5,order,120.69
+quicker,800.5,other message,fe fe 03 21 01 fa
+quicker,800.6,asked,
+quicker,826.2,no answer,
+quicker,826.5,order,121.02
+quicker,834.0,asked,
+quicker,860.5,no answer,
+quicker,860.7,order,121.30
+quicker,867.1,answer,119.00
+quicker,867.1,other message,fe fe 03 21 01 fa
+quicker,867.2,asked,
+quicker,892.8,no answer,
+quicker,893.0,order,121.54
+quicker,900.5,asked,
+quicker,926.4,no answer,
+quicker,926.7,order,121.73
+quicker,933.8,asked,
+quicker,959.2,no answer,
+quicker,959.4,order,121.86
+quicker,966.9,answer,120.14
+quicker,967.1,asked,
+quicker,992.4,no answer,
+quicker,992.7,order,121.94
+quicker,1001.2,other message,fe fe 03 21 01 fa
+quicker,1002.0,asked,
+quicker,1027.9,no answer,
+quicker,1028.3,order,121.97
+quicker,1033.8,asked,
+quicker,1059.6,no answer,
+quicker,1059.9,order,121.94
+quicker,1067.2,asked,
+quicker,1093.1,no answer,
+quicker,1093.3,order,121.86
+quicker,1100.6,answer,120.76
+quicker,1100.6,other message,fe fe 03 21 01 fa
+quicker,1100.9,asked,
+quicker,1118.0,answer,120.84
+quicker,1118.3,order,121.73
+quicker,1133.7,other message,fe fe 03 21 01 fa
+quicker,1133.9,asked,
+quicker,1159.6,no answer,
+quicker,1159.8,order,121.54
+quicker,1167.0,asked,
+quicker,1192.6,no answer,
+quicker,1192.9,order,121.30
+quicker,1200.2,answer,120.84
+quicker,1200.2,other message,fe fe 03 21 01 fa
+quicker,1200.4,asked,
+quicker,1225.5,no answer,
+quicker,1225.8,order,121.02
+quicker,1233.7,asked,
+quicker,1259.6,no answer,
+quicker,1259.8,order,120.69
+quicker,1267.2,other message,fe fe 03 21 01 fa
+quicker,1267.3,asked,
+quicker,1292.6,no answer,
+quicker,1292.9,order,120.32
+quicker,1300.1,asked,
+quicker,1325.9,no answer,
+quicker,1326.1,order,119.91
+quicker,1333.5,other message,fe fe 03 21 01 fa
+quicker,1333.7,asked,
+quicker,1359.2,no answer,
+quicker,1359.6,order,119.47
+quicker,1367.6,other message,fe fe 03 21 01 fa
+quicker,1368.9,asked,
+quicker,1394.3,no answer,
+quicker,1394.5,order,119.00
+quicker,1400.4,asked,
+quicker,1425.4,no answer,
+quicker,1426.0,order,118.52
+quicker,1433.7,answer,121.20
+quicker,1434.1,asked,
+quicker,1446.6,answer,120.49
+quicker,1446.7,order,118.01
+quicker,1467.0,other message,fe fe 03 21 01 fa
+quicker,1467.0,asked,
+quicker,1480.2,answer,120.14
+quicker,1480.5,order,117.49
+quicker,1500.4,other message,fe fe 03 21 01 fa
+quicker,1500.8,asked,
+quicker,1526.1,no answer,
+quicker,1526.3,order,116.97
+quicker,1533.8,asked,
+quicker,1559.3,no answer,
+quicker,1559.8,order,116.45
+quicker,1567.2,answer,120.05
+quicker,1567.2,other message,fe fe 03 21 01 fa
+quicker,1567.6,asked,
+quicker,1593.0,no answer,
+quicker,1593.3,order,115.93
+quicker,1600.6,asked,
+quicker,1626.2,no answer,
+quicker,1626.5,order,115.42
+quicker,1633.5,answer,118.56
+quicker,1633.7,asked,
+quicker,1646.9,answer,118.21
+quicker,1647.1,order,114.94
+quicker,1666.9,other message,fe fe 03 21 01 fa
+quicker,1667.1,asked,
+quicker,1682.9,answer,118.21
+quicker,1683.1,order,114.47
+quicker,1700.4,other message,fe fe 03 21 01 fa
+quicker,1700.5,asked,
+quicker,1714.2,answer,118.21
+quicker,1714.3,order,114.03
+quicker,1733.9,other message,fe fe 03 21 01 fa
+quicker,1734.1,asked,
+quicker,1759.6,no answer,
+quicker,1760.0,order,113.62
+quicker,1768.5,asked,
+quicker,1775.1,answer,117.86
+quicker,1775.2,order,113.25
+quicker,1800.4,other message,fe fe 03 21 01 fa
+quicker,1800.5,asked,
+quicker,1814.9,answer,115.83
+quicker,1815.1,order,112.92
+quicker,1834.2,other message,fe fe 03 21 01 fa
+quicker,1834.6,asked,
+quicker,1848.4,answer,115.13
+quicker,1848.7,order,112.64
+quicker,1867.8,other message,fe fe 03 21 01 fa
+quicker,1868.7,asked,
+quicker,1894.4,no answer,
+quicker,1894.7,order,112.40
+quicker,1900.6,asked,
+quicker,1926.1,no answer,
+quicker,1926.3,order,112.21
+quicker,1933.9,answer,114.52
+quicker,1934.1,asked,
+quicker,1947.8,answer,113.64
+quicker,1948.0,order,112.08
+quicker,1966.8,other message,fe fe 03 21 01 fa
+quicker,1966.9,asked,
+quicker,1980.1,answer,113.64
+quicker,1980.2,order,112.00
+quicker,2000.2,other message,fe fe 03 21 01 fa
+quicker,2000.3,asked,
+quicker,2013.5,answer,113.46
+quicker,2013.7,order,111.97
+quicker,2033.7,other message,fe fe 03 21 01 fa
+quicker,2034.0,asked,
+quicker,2046.7,answer,112.93
+quicker,2046.8,order,112.00
+quicker,2067.2,other message,fe fe 03 21 01 fa
+quicker,2067.2,asked,
+quicker,2092.2,no answer,
+quicker,2092.7,order,112.08
+quicker,2100.7,asked,
+quicker,2126.2,no answer,
+quicker,2126.4,order,112.21
+quicker,2134.0,answer,112.76
+quicker,2134.3,asked,
+quicker,2148.4,answer,112.67
+quicker,2148.6,order,112.40
+quicker,2167.0,other message,fe fe 03 21 01 fa
+quicker,2167.2,asked,
+quicker,2179.7,answer,112.67
+quicker,2179.9,order,112.64
+quicker,2200.2,other message,fe fe 03 21 01 fa
+quicker,2200.5,asked,
+quicker,2226.1,no answer,
+quicker,2226.4,order,112.92
+quicker,2233.6,other message,fe fe 03 21 01 fa
+quicker,2233.8,asked,
+quicker,2255.3,answer,112.67
+quicker,2255.5,order,113.25
+quicker,2267.2,asked,
+quicker,2293.1,no answer,
+quicker,2293.5,order,113.62
+quicker,2301.2,asked,
+quicker,2327.1,no answer,
+quicker,2327.3,order,114.03
+quicker,2333.6,other message,fe fe 03 21 01 fa
+quicker,2333.9,asked,
+quicker,2359.1,no answer,
+quicker,2359.3,order,114.47
+quicker,2367.2,asked,
+quicker,2392.2,no answer,
+quicker,2392.4,order,114.94
+quicker,2400.4,answer,112.67
+quicker,2400.4,other message,fe fe 03 21 01 fa
+quicker,2400.6,asked,
+quicker,2425.7,no answer,
+quicker,2426.0,order,115.42
+quicker,2433.7,other message,fe fe 03 21 01 fa
+quicker,2433.9,asked,
+quicker,2451.3,answer,112.67
+quicker,2451.4,order,115.93
+quicker,2466.9,other message,fe fe 03 21 01 fa
+quicker,2467.2,asked,
+quicker,2492.9,no answer,
+quicker,2493.2,order,116.45
+quicker,2500.5,asked,
+quicker,2526.0,no answer,
+quicker,2526.2,order,116.97
+quicker,2533.6,answer,112.67
+quicker,2533.6,other message,fe fe 03 21 01 fa
+quicker,2533.8,asked,
+quicker,2560.0,no answer,
+quicker,2560.2,order,117.49
+quicker,2567.1,asked,
+quicker,2593.1,no answer,
+quicker,2593.2,order,118.01
+quicker,2600.8,asked,
+quicker,2626.3,no answer,
+quicker,2626.4,order,118.52
+quicker,2633.6,answer,113.90
+quicker,2633.6,other message,fe fe 03 21 01 fa
+quicker,2633.8,asked,
+quicker,2659.3,no answer,
+quicker,2659.4,order,119.00
+quicker,2667.0,asked,
+quicker,2681.7,answer,116.19
+quicker,2681.9,order,119.47
+quicker,2700.7,other message,fe fe 03 21 01 fa
+quicker,2700.9,asked,
+quicker,2726.0,no answer,
+quicker,2726.3,order,119.91
+quicker,2733.8,asked,
+quicker,2759.5,no answer,
+quicker,2759.7,order,120.32
+quicker,2766.8,answer,116.45
+quicker,2766.8,other message,fe fe 03 21 01 fa
+quicker,2766.9,asked,
+quicker,2792.2,no answer,
+quicker,2792.4,order,120.69
+quicker,2800.6,other message,fe fe 03 21 01 fa
+quicker,2800.7,asked,
+quicker,2819.2,answer,118.21
+quicker,2819.4,order,121.02
+quicker,2834.3,asked,
+quicker,2860.6,no answer,
+quicker,2861.1,order,121.30
+quicker,2867.0,other message,fe fe 03 21 01 fa
+quicker,2867.1,asked,
+quicker,2892.4,no answer,
+quicker,2892.6,order,121.54
+quicker,2900.5,other message,fe fe 03 21 01 fa
+quicker,2900.6,asked,
+quicker,2926.3,no answer,
+quicker,2926.4,order,121.73
+quicker,2934.0,asked,
+quicker,2959.9,no answer,
+quicker,2960.2,order,121.86
+quicker,2967.1,answer,119.70
+quicker,2967.3,asked,
+quicker,2980.7,answer,120.67
+quicker,2980.9,order,121.94
+quicker,3000.5,other message,fe fe 03 21 01 fa
+quicker,3000.8,asked,
+quicker,3014.3,answer,120.76
+quicker,3014.6,order,121.97
+quicker,3033.8,other message,fe fe 03 21 01 fa
+quicker,3034.1,asked,
+quicker,3049.2,answer,120.84
+quicker,3049.4,order,121.94
+quicker,3067.3,other message,fe fe 03 21 01 fa
+quicker,3067.4,asked,
+quicker,3092.6,no answer,
+quicker,3092.7,order,121.86
+quicker,3100.5,other message,fe fe 03 21 01 fa
+quicker,3100.8,asked,
+quicker,3126.5,no answer,
+quicker,3126.7,order,121.73
+quicker,3134.1,other message,fe fe 03 21 01 fa
+quicker,3134.4,asked,
+quicker,3148.6,answer,121.37
+quicker,3148.9,order,121.54
+quicker,3168.5,asked,
+quicker,3194.4,no answer,
+quicker,3194.6,order,121.30
+quicker,3200.3,asked,
+quicker,3214.4,answer,121.37
+quicker,3214.6,order,121.02
+quicker,3233.7,other message,fe fe 03 21 01 fa
+quicker,3233.8,asked,
+quicker,3246.9,answer,121.37
+quicker,3247.1,order,120.69
+quicker,3267.1,other message,fe fe 03 21 01 fa
+quicker,3267.3,asked,
+quicker,3292.6,no answer,
+quicker,3292.8,order,120.32
+quicker,3300.7,other message,fe fe 03 21 01 fa
+quicker,3300.9,asked,
+quicker,3326.8,no answer,
+quicker,3326.9,order,119.91
+quicker,3334.0,other message,fe fe 03 21 01 fa
+quicker,3334.3,asked,
+quicker,3359.8,no answer,
+quicker,3360.1,order,119.47
+quicker,3366.9,asked,
+quicker,3367.0,answer,121.37
+quicker,3367.1,order,119.00
+quicker,3400.5,asked,
+quicker,3415.6,answer,121.28
+quicker,3415.7,order,118.52
+quicker,3433.6,other message,fe fe 03 21 01 fa
+quicker,3433.8,asked,
+quicker,3446.9,answer,121.02
+quicker,3447.1,order,118.01
+quicker,3467.3,other message,fe fe 03 21 01 fa
+quicker,3467.6,asked,
+quicker,3492.8,no answer,
+quicker,3493.0,order,117.49
+quicker,3500.4,other message,fe fe 03 21 01 fa
+quicker,3500.6,asked,
+quicker,3525.7,no answer,
+quicker,3526.5,order,116.97
+quicker,3534.8,asked,
+quicker,3560.8,no answer,
+quicker,3560.9,order,116.45
+quicker,3567.0,answer,119.79
+quicker,3567.1,asked,
+quicker,3579.6,answer,118.38
+quicker,3579.8,order,115.93
+quicker,3600.5,other message,fe fe 03 21 01 fa
+quicker,3600.7,asked,
+quicker,3615.2,answer,118.21
+quicker,3615.4,order,115.42
+quicker,3633.6,other message,fe fe 03 21 01 fa
+quicker,3633.7,asked,
+quicker,3659.2,no answer,
+quicker,3659.5,order,114.94
+quicker,3667.2,asked,
+quicker,3692.2,no answer,
+quicker,3692.5,order,114.47
+quicker,3700.3,answer,118.12
+quicker,3700.3,other message,fe fe 03 21 01 fa
+quicker,3700.4,asked,
+quicker,3725.8,no answer,
+quicker,3726.0,order,114.03
+quicker,3733.8,other message,fe fe 03 21 01 fa
+quicker,3733.9,asked,
+quicker,3759.0,no answer,
+quicker,3759.2,order,113.62
+quicker,3766.9,other message,fe fe 03 21 01 fa
+quicker,3767.1,asked,
+quicker,3792.8,no answer,
+quicker,3792.9,order,113.25
+quicker,3800.4,other message,fe fe 03 21 01 fa
+quicker,3800.5,asked,
+quicker,3826.4,no answer,
+quicker,3826.7,order,112.92
+quicker,3833.7,asked,
+quicker,3847.8,answer,114.43
+quicker,3848.0,order,112.64
+quicker,3867.2,other message,fe fe 03 21 01 fa
+quicker,3867.3,asked,
+quicker,3883.0,answer,114.25
+quicker,3884.4,order,112.40
+quicker,3900.2,other message,fe fe 03 21 01 fa
+quicker,3900.4,asked,
+quicker,3914.2,answer,113.99
+quicker,3914.5,order,112.21
+quicker,3933.9,other message,fe fe 03 21 01 fa
+quicker,3934.0,asked,
+quicker,3949.8,answer,113.46
+quicker,3950.0,order,112.08
+quicker,3967.3,other message,fe fe 03 21 01 fa
+quicker,3967.5,asked,
+quicker,3992.8,no answer,
+quicker,3993.0,order,112.00
+quicker,4000.3,other message,fe fe 03 21 01 fa
+quicker,4000.5,asked,
+quicker,4025.8,no answer,
+quicker,4026.0,order,111.97
+quicker,4033.6,asked,
+quicker,4048.0,answer,112.93
+quicker,4048.2,order,112.00
+quicker,4067.0,other message,fe fe 03 21 01 fa
+quicker,4067.1,asked,
+quicker,4092.9,no answer,
+quicker,4093.2,order,112.08
+quicker,4100.6,asked,
+quicker,4126.8,no answer,
+quicker,4127.0,order,112.21
+quicker,4133.8,answer,112.93
+quicker,4133.8,other message,fe fe 03 21 01 fa
+quicker,4134.0,asked,
+quicker,4159.6,no answer,
+quicker,4159.8,order,112.40
+quicker,4166.9,other message,fe fe 03 21 01 fa
+quicker,4167.0,asked,
+quicker,4192.5,no answer,
+quicker,4192.7,order,112.64
+quicker,4201.9,asked,
+quicker,4204.5,answer,112.76
+quicker,4204.9,order,112.92
+quicker,4233.8,asked,
+quicker,4259.3,no answer,
+quicker,4259.4,order,113.25
+quicker,4266.8,other message,fe fe 03 21 01 fa
+quicker,4266.9,asked,
+quicker,4292.0,no answer,
+quicker,4292.3,order,113.62
+quicker,4300.5,other message,fe fe 03 21 01 fa
+quicker,4300.7,asked,
+quicker,4313.8,answer,112.76
+quicker,4313.9,order,114.03
+quicker,4334.4,asked,
+quicker,4359.4,no answer,
+quicker,4359.6,order,114.47
+quicker,4367.3,asked,
+quicker,4392.6,no answer,
+quicker,4392.8,order,114.94
+quicker,4400.4,asked,
+quicker,4425.7,no answer,
+quicker,4425.9,order,115.42
+quicker,4434.0,answer,112.76
+quicker,4434.0,other message,fe fe 03 21 01 fa
+quicker,4434.3,asked,
+quicker,4449.0,answer,112.76
+quicker,4449.3,order,115.93
+quicker,4467.0,asked,
+quicker,4492.4,no answer,
+quicker,4492.6,order,116.45
+quicker,4500.6,asked,
+quicker,4525.9,no answer,
+quicker,4526.1,order,116.97
+quicker,4533.6,other message,fe fe 03 21 01 fa
+quicker,4533.8,asked,
+quicker,4552.0,answer,112.76
+quicker,4552.2,order,117.49
+quicker,4567.6,asked,
+quicker,4593.3,no answer,
+quicker,4593.6,order,118.01
+quicker,4600.7,other message,fe fe 03 21 01 fa
+quicker,4601.0,asked,
+quicker,4627.0,no answer,
+quicker,4627.5,order,118.52
+quicker,4633.6,other message,fe fe 03 21 01 fa
+quicker,4633.9,asked,
+quicker,4659.7,no answer,
+quicker,4659.8,order,119.00
+quicker,4667.1,asked,
+quicker,4692.8,no answer,
+quicker,4693.0,order,119.47
+quicker,4700.7,answer,112.76
+quicker,4700.9,asked,
+quicker,4713.8,answer,113.99
+quicker,4713.9,order,119.91
+quicker,4733.9,other message,fe fe 03 21 01 fa
+quicker,4734.2,asked,
+quicker,4746.9,answer,115.04
+quicker,4747.1,order,120.32
+quicker,4767.2,other message,fe fe 03 21 01 fa
+quicker,4767.4,asked,
+quicker,4792.4,no answer,
+quicker,4792.6,order,120.69
+quicker,4801.3,asked,
+quicker,4826.3,no answer,
+quicker,4826.6,order,121.02
+quicker,4833.7,answer,115.66
+quicker,4833.7,other message,fe fe 03 21 01 fa
+quicker,4833.8,asked,
+quicker,4859.2,no answer,
+quicker,4859.5,order,121.30
+quicker,4867.3,other message,fe fe 03 21 01 fa
+quicker,4867.5,asked,
+quicker,4892.6,no answer,
+quicker,4892.9,order,121.54
+quicker,4900.7,asked,
+quicker,4917.4,answer,119.44
+quicker,4917.5,order,121.73
+quicker,4934.0,other message,fe fe 03 21 01 fa
+quicker,4934.2,asked,
+quicker,4947.2,answer,120.23
+quicker,4947.4,order,121.86
+quicker,4966.9,other message,fe fe 03 21 01 fa
+quicker,4967.0,asked,
+quicker,4980.3,answer,120.93
+quicker,4980.5,order,121.94
+quicker,5000.6,other message,fe fe 03 21 01 fa
+quicker,5000.8,asked,
+quicker,5025.9,no answer,
+quicker,5026.3,order,121.97
+quicker,5033.8,other message,fe fe 03 21 01 fa
+quicker,5034.0,asked,
+quicker,5059.3,no answer,
+quicker,5059.6,order,121.94
+quicker,5066.9,other message,fe fe 03 21 01 fa
+quicker,5067.0,asked,
+quicker,5092.6,no answer,
+quicker,5092.8,order,121.86
+quicker,5100.2,asked,
+quicker,5125.3,no answer,
+quicker,5125.6,order,121.73
+quicker,5133.9,answer,121.28
+quicker,5134.0,asked,
+quicker,5159.3,no answer,
+quicker,5159.5,order,121.54
+quicker,5166.9,other message,fe fe 03 21 01 fa
+quicker,5167.0,asked,
+quicker,5192.4,no answer,
+quicker,5192.6,order,121.30
+quicker,5200.2,other message,fe fe 03 21 01 fa
+quicker,5200.3,asked,
+quicker,5226.3,no answer,
+quicker,5226.5,order,121.02
+quicker,5233.8,asked,
+quicker,5259.4,no answer,
+quicker,5259.6,order,120.69
+quicker,5267.1,answer,121.28
+quicker,5267.2,asked,
+quicker,5292.7,no answer,
+quicker,5293.0,order,120.32
+quicker,5300.2,other message,fe fe 03 21 01 fa
+quicker,5300.3,asked,
+quicker,5326.0,no answer,
+quicker,5326.3,order,119.91
+quicker,5334.1,asked,
+quicker,5360.0,no answer,
+quicker,5360.3,order,119.47
+quicker,5367.6,asked,
+quicker,5393.0,no answer,
+quicker,5393.3,order,119.00
+quicker,5400.4,answer,121.28
+quicker,5400.6,asked,
+quicker,5415.2,answer,121.28
+quicker,5415.5,order,118.52
+quicker,5433.7,other message,fe fe 03 21 01 fa
+quicker,5433.8,asked,
+quicker,5450.6,answer,121.20
+quicker,5450.8,order,118.01
+quicker,5467.2,other message,fe fe 03 21 01 fa
+quicker,5467.4,asked,
+quicker,5481.9,answer,120.58
+quicker,5482.3,order,117.49
+quicker,5500.5,other message,fe fe 03 21 01 fa
+quicker,5500.6,asked,
+quicker,5526.2,no answer,
+quicker,5526.5,order,116.97
+quicker,5533.7,asked,
+quicker,5559.7,no answer,
+quicker,5559.9,order,116.45
+quicker,5567.3,answer,120.32
+quicker,5567.3,other message,fe fe 03 21 01 fa
+quicker,5567.4,asked,
+quicker,5592.9,no answer,
+quicker,5593.1,order,115.93
+quicker,5600.3,asked,
+quicker,5625.5,no answer,
+quicker,5626.1,order,115.42
+quicker,5634.6,asked,
+quicker,5660.3,no answer,
+quicker,5660.5,order,114.94
+quicker,5667.2,answer,118.56
+quicker,5667.2,other message,fe fe 03 21 01 fa
+quicker,5667.3,asked,
+quicker,5681.7,answer,117.59
+quicker,5681.9,order,114.47
+quicker,5700.5,asked,
+quicker,5715.6,answer,117.15
+quicker,5715.8,order,114.03
+quicker,5733.6,other message,fe fe 03 21 01 fa
+quicker,5733.9,asked,
+quicker,5758.9,no answer,
+quicker,5759.1,order,113.62
+quicker,5767.0,other message,fe fe 03 21 01 fa
+quicker,5767.2,asked,
+quicker,5793.1,no answer,
+quicker,5793.3,order,113.25
+quicker,5800.8,asked,
+quicker,5826.7,no answer,
+quicker,5826.9,order,112.92
+quicker,5833.9,answer,117.15
+quicker,5834.2,asked,
+quicker,5859.8,no answer,
+quicker,5860.0,order,112.64
+quicker,5867.4,other message,fe fe 03 21 01 fa
+quicker,5867.6,asked,
+quicker,5893.9,no answer,
+quicker,5894.2,order,112.40
+quicker,5900.6,other message,fe fe 03 21 01 fa
+quicker,5901.0,asked,
+quicker,5927.0,no answer,
+quicker,5927.3,order,112.21
+quicker,5933.7,asked,
+quicker,5942.1,answer,117.15
+quicker,5942.3,order,112.08
+quicker,5967.6,asked,
+quicker,5993.4,no answer,
+quicker,5993.6,order,112.00
+quicker,6000.8,other message,fe fe 03 21 01 fa
+quicker,6000.9,asked,
+quicker,6026.4,no answer,
+quicker,6026.7,order,111.97
+quicker,6033.7,asked,
+quicker,6059.1,no answer,
+quicker,6059.3,order,112.00
+quicker,6067.3,answer,117.15
+quicker,6067.3,other message,fe fe 03 21 01 fa
+quicker,6067.3,asked,
+quicker,6092.5,no answer,
+quicker,6092.8,order,112.08
+quicker,6100.2,answer,117.15
+quicker,6100.4,asked,
+quicker,6125.7,no answer,
+quicker,6125.9,order,112.21
+quicker,6133.7,asked,
+quicker,6159.2,no answer,
+quicker,6159.5,order,112.40
+quicker,6167.3,other message,fe fe 03 21 01 fa
+quicker,6167.5,asked,
+quicker,6192.7,no answer,
+quicker,6192.9,order,112.64
+quicker,6200.6,other message,fe fe 03 21 01 fa
+quicker,6200.7,asked,
+quicker,6226.5,no answer,
+quicker,6226.7,order,112.92
+quicker,6233.8,asked,
+quicker,6259.8,no answer,
+quicker,6260.0,order,113.25
+quicker,6267.0,answer,112.76
+quicker,6267.3,asked,
+quicker,6281.2,answer,112.76
+quicker,6281.4,order,113.62
+quicker,6300.7,other message,fe fe 03 21 01 fa
+quicker,6300.9,asked,
+quicker,6314.5,answer,112.76
+quicker,6314.6,order,114.03
+quicker,6334.3,other message,fe fe 03 21 01 fa
+quicker,6334.9,asked,
+quicker,6360.2,no answer,
+quicker,6360.4,order,114.47
+quicker,6367.3,other message,fe fe 03 21 01 fa
+quicker,6367.3,asked,
+quicker,6393.3,no answer,
+quicker,6393.6,order,114.94
+quicker,6400.7,asked,
+quicker,6426.4,no answer,
+quicker,6426.6,order,115.42
+quicker,6433.6,answer,112.76
+quicker,6433.7,asked,
+quicker,6447.2,answer,113.37
+quicker,6447.4,order,115.93
+quicker,6467.0,other message,fe fe 03 21 01 fa
+quicker,6467.3,asked,
+quicker,6482.0,answer,113.90
+quicker,6482.2,order,116.45
+quicker,6500.4,other message,fe fe 03 21 01 fa
+quicker,6500.5,asked,
+quicker,6526.2,no answer,
+quicker,6526.5,order,116.97
+quicker,6533.7,asked,
+quicker,6559.4,no answer,
+quicker,6559.6,order,117.49
+quicker,6566.8,answer,113.90
+quicker,6566.9,other message,fe fe 03 21 01 fa
+quicker,6566.9,asked,
+quicker,6592.7,no answer,
+quicker,6593.1,order,118.01
+quicker,6600.6,asked,
+quicker,6614.0,answer,115.75
+quicker,6614.2,order,118.52
+quicker,6633.9,other message,fe fe 03 21 01 fa
+quicker,6634.0,asked,
+quicker,6647.7,answer,115.92
+quicker,6647.9,order,119.00
+quicker,6667.2,other message,fe fe 03 21 01 fa
+quicker,6667.3,asked,
+quicker,6693.3,no answer,
+quicker,6693.6,order,119.47
+quicker,6700.3,other message,fe fe 03 21 01 fa
+quicker,6700.4,asked,
+quicker,6725.5,no answer,
+quicker,6725.7,order,119.91
+quicker,6733.7,other message,fe fe 03 21 01 fa
+quicker,6733.8,asked,
+quicker,6759.9,no answer,
+quicker,6760.1,order,120.32
+quicker,6767.1,asked,
+quicker,6792.2,no answer,
+quicker,6792.6,order,120.69
+quicker,6800.2,answer,117.86
+quicker,6800.3,asked,
+quicker,6814.2,answer,119.17
+quicker,6814.5,order,121.02
+quicker,6833.9,other message,fe fe 03 21 01 fa
+quicker,6834.0,asked,
+quicker,6846.6,answer,119.35
+quicker,6846.8,order,121.30
+quicker,6867.4,other message,fe fe 03 21 01 fa
+quicker,6867.7,asked,
+quicker,6893.5,no answer,
+quicker,6893.6,order,121.54
+quicker,6900.6,asked,
+quicker,6926.4,no answer,
+quicker,6926.6,order,121.73
+quicker,6933.7,answer,119.35
+quicker,6933.7,other message,fe fe 03 21 01 fa
+quicker,6933.7,asked,
+quicker,6959.2,no answer,
+quicker,6959.5,order,121.86
+quicker,6967.0,other message,fe fe 03 21 01 fa
+quicker,6967.2,asked,
+quicker,6992.3,no answer,
+quicker,6992.7,order,121.94
+quicker,7000.4,asked,
+quicker,7026.1,no answer,
+quicker,7026.4,order,121.97
+quicker,7033.8,asked,
+quicker,7047.2,answer,121.11
+quicker,7047.4,order,121.94
+quicker,7067.3,other message,fe fe 03 21 01 fa
+quicker,7067.4,asked,
+quicker,7081.3,answer,121.20
+quicker,7081.4,order,121.86
+quicker,7100.4,other message,fe fe 03 21 01 fa
+quicker,7100.7,asked,
+quicker,7126.0,no answer,
+quicker,7126.7,order,121.73
+quicker,7133.7,other message,fe fe 03 21 01 fa
+quicker,7133.8,asked,
+quicker,7147.7,answer,121.28
+quicker,7147.8,order,121.54
+quicker,7167.3,asked,
+quicker,7192.7,no answer,
+quicker,7193.0,order,121.30
+quicker,7200.5,asked,
+quicker,7226.1,no answer,
+quicker,7226.3,order,121.02
+quicker,7233.8,other message,fe fe 03 21 01 fa
+quicker,7234.0,asked,
+quicker,7259.3,no answer,
+quicker,7259.5,order,120.69
+quicker,7266.9,answer,121.28
+quicker,7267.3,asked,
+quicker,7292.4,no answer,
+quicker,7292.7,order,120.32
+quicker,7300.1,other message,fe fe 03 21 01 fa
+quicker,7300.2,asked,
+quicker,7326.0,no answer,
+quicker,7326.2,order,119.91
+quicker,7334.0,other message,fe fe 03 21 01 fa
+quicker,7334.0,asked,
+quicker,7359.7,no answer,
+quicker,7359.9,order,119.47
+quicker,7366.9,asked,
+quicker,7392.3,no answer,
+quicker,7392.5,order,119.00
+quicker,7400.7,answer,121.28
+quicker,7400.9,asked,
+quicker,7414.1,answer,121.28
+quicker,7414.2,order,118.52
+quicker,7435.2,other message,fe fe 03 21 01 fa
+quicker,7435.9,asked,
+quicker,7449.3,answer,121.20
+quicker,7449.6,order,118.01
+quicker,7467.4,other message,fe fe 03 21 01 fa
+quicker,7467.5,asked,
+quicker,7493.4,no answer,
+quicker,7494.0,order,117.49
+quicker,7500.6,asked,
+quicker,7525.6,no answer,
+quicker,7525.8,order,116.97
+quicker,7533.6,answer,120.58
+quicker,7533.8,asked,
+quicker,7547.2,answer,119.00
+quicker,7547.4,order,116.45
+quicker,7567.2,other message,fe fe 03 21 01 fa
+quicker,7567.3,asked,
+quicker,7581.6,answer,118.82
+quicker,7581.7,order,115.93
+quicker,7600.6,other message,fe fe 03 21 01 fa
+quicker,7600.9,asked,
+quicker,7614.4,answer,118.65
+quicker,7614.7,order,115.42
+quicker,7633.7,other message,fe fe 03 21 01 fa
+quicker,7633.8,asked,
+quicker,7659.2,no answer,
+quicker,7659.4,order,114.94
+quicker,7667.1,other message,fe fe 03 21 01 fa
+quicker,7668.2,asked,
+quicker,7693.3,no answer,
+quicker,7693.5,order,114.47
+quicker,7700.6,asked,
+quicker,7707.7,answer,117.15
+quicker,7707.9,order,114.03
+quicker,7733.7,other message,fe fe 03 21 01 fa
+quicker,7733.8,asked,
+quicker,7748.0,answer,116.19
+quicker,7748.2,order,113.62
+quicker,7766.9,other message,fe fe 03 21 01 fa
+quicker,7767.0,asked,
+quicker,7783.4,answer,116.01
+quicker,7783.5,order,113.25
+quicker,7800.3,other message,fe fe 03 21 01 fa
+quicker,7800.6,asked,
+quicker,7813.8,answer,115.22
+quicker,7814.0,order,112.92
+quicker,7833.9,other message,fe fe 03 21 01 fa
+quicker,7834.4,asked,
+quicker,7860.0,no answer,
+quicker,7860.2,order,112.64
+quicker,7866.8,other message,fe fe 03 21 01 fa
+quicker,7866.9,asked,
+quicker,7892.0,no answer,
+quicker,7892.3,order,112.40
+quicker,7901.2,asked,
+quicker,7926.5,no answer,
+quicker,7926.7,order,112.21
+quicker,7933.8,answer,113.90
+quicker,7933.8,other message,fe fe 03 21 01 fa
+quicker,7933.9,asked,
+quicker,7959.7,no answer,
+quicker,7959.9,order,112.08
+quicker,7967.0,asked,
+quicker,7981.8,answer,113.37
+quicker,7982.0,order,112.00
+quicker,8000.1,other message,fe fe 03 21 01 fa
+quicker,8000.2,asked,
+quicker,8026.2,no answer,
+quicker,8026.6,order,111.97
+quicker,8034.0,asked,
+quicker,8059.5,no answer,
+quicker,8059.6,order,112.00
+quicker,8067.3,answer,113.37
+quicker,8067.4,asked,
+quicker,8080.9,answer,112.76
+quicker,8081.0,order,112.08
+quicker,8100.3,other message,fe fe 03 21 01 fa
+quicker,8100.6,asked,
+quicker,8114.1,answer,112.76
+quicker,8114.3,order,112.21
+quicker,8133.6,other message,fe fe 03 21 01 fa
+quicker,8133.9,asked,
+quicker,8159.4,no answer,
+quicker,8159.5,order,112.40
+quicker,8167.0,asked,
+quicker,8192.9,no answer,
+quicker,8193.1,order,112.64
+quicker,8200.2,answer,112.76
+quicker,8200.2,other message,fe fe 03 21 01 fa
+quicker,8200.4,asked,
+quicker,8225.7,no answer,
+quicker,8226.0,order,112.92
+quicker,8233.9,asked,
+quicker,8259.6,no answer,
+quicker,8259.8,order,113.25
+quicker,8266.9,answer,112.76
+quicker,8267.0,asked,
+quicker,8280.1,answer,112.76
+quicker,8280.2,order,113.62
+quicker,8300.3,other message,fe fe 03 21 01 fa
+quicker,8300.6,asked,
+quicker,8313.7,answer,112.76
+quicker,8313.9,order,114.03
+quicker,8333.9,other message,fe fe 03 21 01 fa
+quicker,8334.0,asked,
+quicker,8359.3,no answer,
+quicker,8359.6,order,114.47
+quicker,8367.4,asked,
+quicker,8393.4,no answer,
+quicker,8393.7,order,114.94
+quicker,8400.5,answer,112.76
+quicker,8400.5,other message,fe fe 03 21 01 fa
+quicker,8400.6,asked,
+quicker,8426.6,no answer,
+quicker,8427.0,order,115.42
+quicker,8433.8,asked,
+quicker,8458.9,no answer,
+quicker,8459.2,order,115.93
+quicker,8466.9,answer,112.76
+quicker,8467.1,asked,
+quicker,8480.6,answer,113.90
+quicker,8480.8,order,116.45
+quicker,8500.3,other message,fe fe 03 21 01 fa
+quicker,8500.4,asked,
+quicker,8513.7,answer,114.25
+quicker,8514.0,order,116.97
+quicker,8534.0,other message,fe fe 03 21 01 fa
+quicker,8534.2,asked,
+quicker,8546.6,answer,114.43
+quicker,8546.8,order,117.49
+quicker,8567.1,other message,fe fe 03 21 01 fa
+quicker,8567.2,asked,
+quicker,8581.8,answer,115.13
+quicker,8582.0,order,118.01
+quicker,8600.4,other message,fe fe 03 21 01 fa
+quicker,8600.7,asked,
+quicker,8613.9,answer,116.01
+quicker,8614.4,order,118.52
+quicker,8633.9,other message,fe fe 03 21 01 fa
+quicker,8634.1,asked,
+quicker,8659.2,no answer,
+quicker,8659.5,order,119.00
+quicker,8666.8,asked,
+quicker,8691.8,no answer,
+quicker,8692.0,order,119.47
+quicker,8700.5,answer,116.54
+quicker,8700.6,asked,
+quicker,8714.4,answer,117.86
+quicker,8714.8,order,119.91
+quicker,8734.4,other message,fe fe 03 21 01 fa
+quicker,8734.7,asked,
+quicker,8748.4,answer,117.94
+quicker,8748.7,order,120.32
+quicker,8766.9,other message,fe fe 03 21 01 fa
+quicker,8767.1,asked,
+quicker,8792.4,no answer,
+quicker,8792.7,order,120.69
+quicker,8800.7,asked,
+quicker,8826.5,no answer,
+quicker,8826.8,order,121.02
+quicker,8834.0,answer,117.94
+quicker,8834.0,other message,fe fe 03 21 01 fa
+quicker,8834.2,asked,
+quicker,8860.6,no answer,
+quicker,8860.9,order,121.30
+quicker,8867.4,asked,
+quicker,8880.8,answer,119.61
+quicker,8880.9,order,121.54
+quicker,8901.1,other message,fe fe 03 21 01 fa
+quicker,8901.3,asked,
+quicker,8915.2,answer,119.79
+quicker,8915.4,order,121.73
+quicker,8933.6,other message,fe fe 03 21 01 fa
+quicker,8933.7,asked,
+quicker,8959.5,no answer,
+quicker,8959.6,order,121.86
+quicker,8967.0,other message,fe fe 03 21 01 fa
+quicker,8967.1,asked,
+quicker,8992.8,no answer,
+quicker,8993.4,order,121.94
+quicker,9000.7,asked,
+quicker,9014.0,answer,121.20
+quicker,9014.2,order,121.97
+quicker,9033.8,other message,fe fe 03 21 01 fa
+quicker,9033.9,asked,
+quicker,9059.3,no answer,
+quicker,9059.6,order,121.94
+quicker,9066.8,other message,fe fe 03 21 01 fa
+quicker,9066.9,asked,
+quicker,9085.0,answer,121.28
+quicker,9085.3,order,121.86
+quicker,9100.2,other message,fe fe 03 21 01 fa
+quicker,9100.4,asked,
+quicker,9113.8,answer,121.28
+quicker,9114.1,order,121.73
+quicker,9133.7,other message,fe fe 03 21 01 fa
+quicker,9134.0,asked,
+quicker,9159.1,no answer,
+quicker,9159.5,order,121.54
+quicker,9167.0,other message,fe fe 03 21 01 fa
+quicker,9167.2,asked,
+quicker,9193.0,no answer,
+quicker,9193.3,order,121.30
+quicker,9200.6,asked,
+quicker,9226.7,no answer,
+quicker,9227.0,order,121.02
+quicker,9233.7,answer,121.28
+quicker,9233.8,asked,
+quicker,9246.5,answer,121.28
+quicker,9246.6,order,120.69
+quicker,9267.2,other message,fe fe 03 21 01 fa
+quicker,9267.4,asked,
+quicker,9280.9,answer,121.28
+quicker,9281.1,order,120.32
+quicker,9300.3,other message,fe fe 03 21 01 fa
+quicker,9300.5,asked,
+quicker,9326.0,no answer,
+quicker,9326.4,order,119.91
+quicker,9333.7,asked,
+quicker,9358.9,no answer,
+quicker,9359.1,order,119.47
+quicker,9366.9,answer,121.28
+quicker,9367.1,asked,
+quicker,9380.5,answer,121.28
+quicker,9380.8,order,119.00
+quicker,9400.3,other message,fe fe 03 21 01 fa
+quicker,9400.4,asked,
+quicker,9414.0,answer,121.28
+quicker,9414.2,order,118.52
+quicker,9433.9,other message,fe fe 03 21 01 fa
+quicker,9434.0,asked,
+quicker,9449.1,answer,121.28
+quicker,9449.4,order,118.01
+quicker,9467.1,other message,fe fe 03 21 01 fa
+quicker,9467.2,asked,
+quicker,9481.8,answer,120.93
+quicker,9482.0,order,117.49
+quicker,9500.5,other message,fe fe 03 21 01 fa
+quicker,9500.7,asked,
+quicker,9514.6,answer,119.61
+quicker,9514.8,order,116.97
+quicker,9533.5,other message,fe fe 03 21 01 fa
+quicker,9533.6,asked,
+quicker,9559.4,no answer,
+quicker,9559.6,order,116.45
+quicker,9567.4,asked,
+quicker,9593.0,no answer,
+quicker,9593.2,order,115.93
+quicker,9600.4,answer,118.82
+quicker,9600.4,other message,fe fe 03 21 01 fa
+quicker,9600.5,asked,
+quicker,9626.0,no answer,
+quicker,9626.3,order,115.42
+quicker,9634.1,asked,
+quicker,9647.8,answer,117.77
+quicker,9648.1,order,114.94
+quicker,9666.9,other message,fe fe 03 21 01 fa
+quicker,9667.3,asked,
+quicker,9692.7,no answer,
+quicker,9693.0,order,114.47
+quicker,9700.4,asked,
+quicker,9708.5,answer,117.68
+quicker,9708.6,order,114.03
+quicker,9734.0,other message,fe fe 03 21 01 fa
+quicker,9734.1,asked,
+quicker,9747.5,answer,116.71
+quicker,9747.6,order,113.62
+quicker,9767.1,other message,fe fe 03 21 01 fa
+quicker,9767.2,asked,
+quicker,9793.1,no answer,
+quicker,9793.3,order,113.25
+quicker,9800.3,asked,
+quicker,9807.7,answer,116.71
+quicker,9807.9,order,112.92
+quicker,9833.6,other message,fe fe 03 21 01 fa
+quicker,9833.8,asked,
+quicker,9847.6,answer,115.04
+quicker,9847.8,order,112.64
+quicker,9867.0,other message,fe fe 03 21 01 fa
+quicker,9867.1,asked,
+quicker,9879.6,answer,114.60
+quicker,9879.7,order,112.40
+quicker,9900.6,other message,fe fe 03 21 01 fa
+quicker,9900.8,asked,
+quicker,9914.1,answer,113.81
+quicker,9914.4,order,112.21
+quicker,9933.7,other message,fe fe 03 21 01 fa
+quicker,9933.8,asked,
+quicker,9947.2,answer,113.29
+quicker,9947.3,order,112.08
+quicker,9967.6,other message,fe fe 03 21 01 fa
+quicker,9968.2,asked,
+quicker,9993.2,no answer,
+quicker,9993.4,order,112.00
+quicker,10000.8,asked,
+quicker,10026.1,no answer,
+quicker,10026.4,order,111.97
+quicker,10033.5,answer,113.11
+quicker,10033.5,other message,fe fe 03 21 01 fa
+quicker,10033.6,asked,
+quicker,10051.7,answer,112.85
+quicker,10051.9,order,112.00
+quicker,10067.1,other message,fe fe 03 21 01 fa
+quicker,10067.3,asked,
+quicker,10080.9,answer,112.85
+quicker,10081.2,order,112.08
+quicker,10100.4,other message,fe fe 03 21 01 fa
+quicker,10100.7,asked,
+quicker,10114.0,answer,112.76
+quicker,10114.3,order,112.21
+quicker,10133.9,other message,fe fe 03 21 01 fa
+quicker,10134.0,asked,
+quicker,10159.6,no answer,
+quicker,10159.8,order,112.40
+quicker,10167.2,other message,fe fe 03 21 01 fa
+quicker,10167.2,asked,
+quicker,10193.1,no answer,
+quicker,10193.4,order,112.64
+quicker,10200.4,other message,fe fe 03 21 01 fa
+quicker,10200.5,asked,
+quicker,10225.6,no answer,
+quicker,10225.9,order,112.92
+quicker,10233.8,asked,
+quicker,10259.8,no answer,
+quicker,10260.0,order,113.25
+quicker,10266.8,answer,112.76
+quicker,10266.9,asked,
+quicker,10280.3,answer,112.76
+quicker,10280.5,order,113.62
+quicker,10300.4,other message,fe fe 03 21 01 fa
+quicker,10300.6,asked,
+quicker,10314.7,answer,112.76
+quicker,10315.0,order,114.03
+quicker,10333.7,other message,fe fe 03 21 01 fa
+quicker,10333.9,asked,
+quicker,10359.6,no answer,
+quicker,10359.9,order,114.47
+quicker,10367.4,asked,
+quicker,10392.9,no answer,
+quicker,10393.1,order,114.94
+quicker,10400.9,answer,112.76
+quicker,10400.9,other message,fe fe 03 21 01 fa
+quicker,10400.9,asked,
+quicker,10426.3,no answer,
+quicker,10426.5,order,115.42
+quicker,10433.6,asked,
+quicker,10459.6,no answer,
+quicker,10459.9,order,115.93
+quicker,10467.2,asked,
+quicker,10493.0,no answer,
+quicker,10493.2,order,116.45
+quicker,10500.1,answer,112.93
+quicker,10500.1,other message,fe fe 03 21 01 fa
+quicker,10500.3,asked,
+quicker,10514.2,answer,113.99
+quicker,10514.3,order,116.97
+quicker,10533.7,other message,fe fe 03 21 01 fa
+quicker,10533.8,asked,
+quicker,10559.6,no answer,
+quicker,10559.8,order,117.49
+quicker,10567.4,asked,
+quicker,10581.4,answer,114.34
+quicker,10581.6,order,118.01
+quicker,10600.5,asked,
+quicker,10626.1,no answer,
+quicker,10626.2,order,118.52
+quicker,10633.8,asked,
+quicker,10658.8,no answer,
+quicker,10659.0,order,119.00
+quicker,10667.0,asked,
+quicker,10693.0,no answer,
+quicker,10693.3,order,119.47
+quicker,10700.1,answer,114.34
+quicker,10700.1,other message,fe fe 03 21 01 fa
+quicker,10700.3,asked,
+quicker,10714.8,answer,116.27
+quicker,10715.1,order,119.91
+quicker,10733.7,asked,
+quicker,10747.2,answer,116.36
+quicker,10747.4,order,120.32
+quicker,10767.3,other message,fe fe 03 21 01 fa
+quicker,10767.4,asked,
+quicker,10781.6,answer,116.36
+quicker,10781.8,order,120.69
+quicker,10800.6,other message,fe fe 03 21 01 fa
+quicker,10800.7,asked,
+quicker,10814.2,answer,116.36
+quicker,10814.4,order,121.02
+quicker,10833.6,other message,fe fe 03 21 01 fa
+quicker,10833.8,asked,
+quicker,10858.9,no answer,
+quicker,10859.2,order,121.30
+quicker,10867.0,asked,
+quicker,10874.0,answer,116.80
+quicker,10874.3,order,121.54
+quicker,10900.6,other message,fe fe 03 21 01 fa
+quicker,10900.7,asked,
+quicker,10913.8,answer,118.91
+quicker,10914.1,order,121.73
+quicker,10933.9,other message,fe fe 03 21 01 fa
+quicker,10934.0,asked,
+quicker,10947.1,answer,119.79
+quicker,10947.3,order,121.86
+quicker,10967.3,other message,fe fe 03 21 01 fa
+quicker,10967.4,asked,
+quicker,10993.3,no answer,
+quicker,10993.6,order,121.94
+quicker,11000.5,asked,
+quicker,11007.4,answer,120.67
+quicker,11007.6,order,121.97
+quicker,11033.6,other message,fe fe 03 21 01 fa
+quicker,11033.8,asked,
+quicker,11047.1,answer,121.20
+quicker,11047.4,order,121.94
+quicker,11067.3,other message,fe fe 03 21 01 fa
+quicker,11067.6,asked,
+quicker,11081.7,answer,121.28
+quicker,11082.0,order,121.86
+quicker,11100.4,other message,fe fe 03 21 01 fa
+quicker,11100.7,asked,
+quicker,11114.0,answer,121.28
+quicker,11114.3,order,121.73
+quicker,11133.6,other message,fe fe 03 21 01 fa
+quicker,11133.7,asked,
+quicker,11159.0,no answer,
+quicker,11159.3,order,121.54
+quicker,11167.1,other message,fe fe 03 21 01 fa
+quicker,11167.3,asked,
+quicker,11192.4,no answer,
+quicker,11192.8,order,121.30
+quicker,11200.6,asked,
+quicker,11225.9,no answer,
+quicker,11226.2,order,121.02
+quicker,11233.9,answer,121.28
+quicker,11234.1,asked,
+quicker,11260.2,no answer,
+quicker,11260.4,order,120.69
+quicker,11267.3,other message,fe fe 03 21 01 fa
+quicker,11267.6,asked,
+quicker,11293.3,no answer,
+quicker,11293.5,order,120.32
+quicker,11300.6,other message,fe fe 03 21 01 fa
+quicker,11300.7,asked,
+quicker,11325.8,no answer,
+quicker,11326.0,order,119.91
+quicker,11334.0,asked,
+quicker,11360.0,no answer,
+quicker,11360.5,order,119.47
+quicker,11367.3,asked,
+quicker,11381.4,answer,121.28
+quicker,11381.5,order,119.00
+quicker,11400.6,other message,fe fe 03 21 01 fa
+quicker,11400.7,asked,
+quicker,11413.8,answer,121.28
+quicker,11414.0,order,118.52
+quicker,11433.9,other message,fe fe 03 21 01 fa
+quicker,11434.0,asked,
+quicker,11459.3,no answer,
+quicker,11459.5,order,118.01
+quicker,11466.8,other message,fe fe 03 21 01 fa
+quicker,11467.0,asked,
+quicker,11493.1,no answer,
+quicker,11493.3,order,117.49
+quicker,11500.4,other message,fe fe 03 21 01 fa
+quicker,11500.6,asked,
+quicker,11521.1,answer,119.88
+quicker,11521.3,order,116.97
+quicker,11533.6,asked,
+quicker,11558.7,no answer,
+quicker,11558.9,order,116.45
+quicker,11567.4,asked,
+quicker,11581.8,answer,118.74
+quicker,11582.0,order,115.93
+quicker,11600.2,other message,fe fe 03 21 01 fa
+quicker,11600.3,asked,
+quicker,11625.8,no answer,
+quicker,11626.1,order,115.42
+quicker,11633.9,asked,
+quicker,11659.3,no answer,
+quicker,11659.6,order,114.94
+quicker,11666.9,answer,118.74
+quicker,11666.9,other message,fe fe 03 21 01 fa
+quicker,11667.1,asked,
+quicker,11692.8,no answer,
+quicker,11692.9,order,114.47
+quicker,11700.4,other message,fe fe 03 21 01 fa
+quicker,11700.5,asked,
+quicker,11725.6,no answer,
+quicker,11725.8,order,114.03
+quicker,11734.2,asked,
+quicker,11760.2,no answer,
+quicker,11760.4,order,113.62
+quicker,11766.8,answer,116.63
+quicker,11767.1,asked,
+quicker,11792.7,no answer,
+quicker,11793.0,order,113.25
+quicker,11800.7,other message,fe fe 03 21 01 fa
+quicker,11800.9,asked,
+quicker,11826.0,no answer,
+quicker,11826.2,order,112.92
+quicker,11833.8,asked,
+quicker,11859.1,no answer,
+quicker,11859.4,order,112.64
+quicker,11867.2,answer,115.66
+quicker,11867.3,asked,
+quicker,11892.5,no answer,
+quicker,11892.7,order,112.40
+quicker,11900.3,other message,fe fe 03 21 01 fa
+quicker,11900.4,asked,
+quicker,11925.9,no answer,
+quicker,11926.2,order,112.21
+quicker,11934.0,asked,
+quicker,11959.7,no answer,
+quicker,11959.9,order,112.08
+quicker,11967.3,answer,115.66
+quicker,11967.5,asked,
+quicker,11981.3,answer,115.48
+quicker,11981.7,order,112.00
+quicker,12000.4,other message,fe fe 03 21 01 fa
+quicker,12000.6,asked,
+quicker,12014.4,answer,114.69
+quicker,12014.6,order,111.97
+quicker,12033.4,other message,fe fe 03 21 01 fa
+quicker,12033.6,asked,
+quicker,12047.6,answer,113.81
+quicker,12047.8,order,112.00
+quicker,12066.9,other message,fe fe 03 21 01 fa
+quicker,12067.0,asked,
+quicker,12092.1,no answer,
+quicker,12092.4,order,112.08
+quicker,12100.4,other message,fe fe 03 21 01 fa
+quicker,12100.5,asked,
+quicker,12125.7,no answer,
+quicker,12126.0,order,112.21
+quicker,12133.9,other message,fe fe 03 21 01 fa
+quicker,12134.2,asked,
+quicker,12154.4,answer,112.76
+quicker,12154.6,order,112.40
+quicker,12167.2,asked,
+quicker,12192.6,no answer,
+quicker,12192.9,order,112.64
+quicker,12200.4,asked,
+quicker,12214.4,answer,112.67
+quicker,12214.6,order,112.92
+quicker,12233.6,other message,fe fe 03 21 01 fa
+quicker,12233.8,asked,
+quicker,12247.1,answer,112.67
+quicker,12247.3,order,113.25
+quicker,12266.9,other message,fe fe 03 21 01 fa
+quicker,12266.9,asked,
+quicker,12292.4,no answer,
+quicker,12292.7,order,113.62
+quicker,12300.6,other message,fe fe 03 21 01 fa
+quicker,12300.8,asked,
+quicker,12326.3,no answer,
+quicker,12326.4,order,114.03
+quicker,12334.0,other message,fe fe 03 21 01 fa
+quicker,12334.3,asked,
+quicker,12360.1,no answer,
+quicker,12360.3,order,114.47
+quicker,12367.2,asked,
+quicker,12392.6,no answer,
+quicker,12393.1,order,114.94
+quicker,12400.5,answer,112.67
+quicker,12400.7,asked,
+quicker,12425.8,no answer,
+quicker,12426.0,order,115.42
+quicker,12433.8,other message,fe fe 03 21 01 fa
+quicker,12434.0,asked,
+quicker,12459.2,no answer,
+quicker,12459.5,order,115.93
+quicker,12467.2,asked,
+quicker,12493.2,no answer,
+quicker,12493.5,order,116.45
+quicker,12500.4,answer,113.02
+quicker,12500.7,asked,
+quicker,12514.7,answer,113.37
+quicker,12514.8,order,116.97
+quicker,12533.9,other message,fe fe 03 21 01 fa
+quicker,12534.1,asked,
+quicker,12559.1,no answer,
+quicker,12559.3,order,117.49
+quicker,12566.9,asked,
+quicker,12592.5,no answer,
+quicker,12592.7,order,118.01
+quicker,12600.6,answer,113.46
+quicker,12600.6,other message,fe fe 03 21 01 fa
+quicker,12600.7,asked,
+quicker,12626.3,no answer,
+quicker,12626.5,order,118.52
+quicker,12633.7,asked,
+quicker,12647.4,answer,116.01
+quicker,12647.6,order,119.00
+quicker,12666.9,other message,fe fe 03 21 01 fa
+quicker,12667.0,asked,
+quicker,12680.6,answer,116.54
+quicker,12680.7,order,119.47
+quicker,12700.5,other message,fe fe 03 21 01 fa
+quicker,12700.6,asked,
+quicker,12726.4,no answer,
+quicker,12726.6,order,119.91
+quicker,12733.5,other message,fe fe 03 21 01 fa
+quicker,12733.6,asked,
+quicker,12759.0,no answer,
+quicker,12759.2,order,120.32
+quicker,12767.0,other message,fe fe 03 21 01 fa
+quicker,12767.2,asked,
+quicker,12792.7,no answer,
+quicker,12792.9,order,120.69
+quicker,12800.4,asked,
+quicker,12806.0,answer,118.21
+quicker,12806.2,order,121.02
+quicker,12833.8,asked,
+quicker,12859.2,no answer,
+quicker,12859.4,order,121.30
+quicker,12866.8,other message,fe fe 03 21 01 fa
+quicker,12866.9,asked,
+quicker,12892.4,no answer,
+quicker,12892.7,order,121.54
+quicker,12900.2,other message,fe fe 03 21 01 fa
+quicker,12900.3,asked,
+quicker,12925.4,no answer,
+quicker,12925.5,order,121.73
+quicker,12933.6,asked,
+quicker,12959.5,no answer,
+quicker,12959.7,order,121.86
+quicker,12967.2,other message,fe fe 03 21 01 fa
+quicker,12967.2,asked,
+quicker,12992.8,no answer,
+quicker,12993.0,order,121.94
+quicker,13000.5,asked,
+quicker,13026.5,no answer,
+quicker,13026.7,order,121.97
+quicker,13033.6,answer,120.76
+quicker,13033.6,other message,fe fe 03 21 01 fa
+quicker,13033.8,asked,
+quicker,13058.9,no answer,
+quicker,13059.0,order,121.94
+quicker,13066.9,other message,fe fe 03 21 01 fa
+quicker,13067.0,asked,
+quicker,13084.5,answer,121.28
+quicker,13084.7,order,121.86
+quicker,13100.4,other message,fe fe 03 21 01 fa
+quicker,13100.5,asked,
+quicker,13125.5,no answer,
+quicker,13125.7,order,121.73
+quicker,13133.7,asked,
+quicker,13159.2,no answer,
+quicker,13159.5,order,121.54
+quicker,13167.0,answer,121.28
+quicker,13167.0,other message,fe fe 03 21 01 fa
+quicker,13167.1,asked,
+quicker,13192.2,no answer,
+quicker,13192.5,order,121.30
+quicker,13200.4,other message,fe fe 03 21 01 fa
+quicker,13200.6,asked,
+quicker,13223.8,answer,121.28
+quicker,13224.1,order,121.02
+quicker,13233.7,asked,
+quicker,13259.1,no answer,
+quicker,13259.4,order,120.69
+quicker,13267.1,asked,
+quicker,13281.0,answer,121.28
+quicker,13281.1,order,120.32
+quicker,13300.4,other message,fe fe 03 21 01 fa
+quicker,13300.5,asked,
+quicker,13314.0,answer,121.28
+quicker,13314.1,order,119.91
+quicker,13333.7,other message,fe fe 03 21 01 fa
+quicker,13333.8,asked,
+quicker,13359.1,no answer,
+quicker,13359.2,order,119.47
+quicker,13367.6,asked,
+quicker,13393.1,no answer,
+quicker,13393.4,order,119.00
+quicker,13400.1,answer,121.28
+quicker,13400.1,other message,fe fe 03 21 01 fa
+quicker,13400.2,asked,
+quicker,13425.2,no answer,
+quicker,13425.5,order,118.52
+quicker,13433.6,other message,fe fe 03 21 01 fa
+quicker,13433.7,asked,
+quicker,13459.4,no answer,
+quicker,13459.6,order,118.01
+quicker,13467.4,asked,
+quicker,13492.8,no answer,
+quicker,13493.0,order,117.49
+quicker,13500.3,answer,120.93
+quicker,13500.3,other message,fe fe 03 21 01 fa
+quicker,13500.4,asked,
+quicker,13526.5,no answer,
+quicker,13526.6,order,116.97
+quicker,13533.8,other message,fe fe 03 21 01 fa
+quicker,13533.9,asked,
+quicker,13559.7,no answer,
+quicker,13560.0,order,116.45
+quicker,13567.1,asked,
+quicker,13592.6,no answer,
+quicker,13593.0,order,115.93
+quicker,13600.6,answer,119.61
+quicker,13600.7,asked,
+quicker,13614.9,answer,118.30
+quicker,13615.1,order,115.42
+quicker,13633.4,other message,fe fe 03 21 01 fa
+quicker,13633.7,asked,
+quicker,13659.1,no answer,
+quicker,13659.3,order,114.94
+quicker,13667.5,asked,
+quicker,13692.9,no answer,
+quicker,13693.1,order,114.47
+quicker,13700.3,answer,118.21
+quicker,13700.3,other message,fe fe 03 21 01 fa
+quicker,13700.4,asked,
+quicker,13725.6,no answer,
+quicker,13725.9,order,114.03
+quicker,13733.6,asked,
+quicker,13759.1,no answer,
+quicker,13759.4,order,113.62
+quicker,13767.1,asked,
+quicker,13793.1,no answer,
+quicker,13793.3,order,113.25
+quicker,13800.5,answer,116.89
+quicker,13800.5,other message,fe fe 03 21 01 fa
+quicker,13800.6,asked,
+quicker,13814.5,answer,115.57
+quicker,13814.6,order,112.92
+quicker,13833.8,other message,fe fe 03 21 01 fa
+quicker,13833.9,asked,
+quicker,13859.1,no answer,
+quicker,13859.3,order,112.64
+quicker,13867.3,asked,
+quicker,13881.3,answer,115.22
+quicker,13881.5,order,112.40
+quicker,13900.4,asked,
+quicker,13925.5,no answer,
+quicker,13925.7,order,112.21
+quicker,13933.9,asked,
+quicker,13959.8,no answer,
+quicker,13960.1,order,112.08
+quicker,13967.2,asked,
+quicker,13992.7,no answer,
+quicker,13992.9,order,112.00
+quicker,14000.2,answer,115.22
+quicker,14000.2,other message,fe fe 03 21 01 fa
+quicker,14000.3,asked,
+quicker,14025.6,no answer,
+quicker,14026.2,order,111.97
+quicker,14033.9,other message,fe fe 03 21 01 fa
+quicker,14034.1,asked,
+quicker,14060.0,no answer,
+quicker,14060.5,order,112.00
+quicker,14067.2,other message,fe fe 03 21 01 fa
+quicker,14067.4,asked,
+quicker,14092.6,no answer,
+quicker,14092.8,order,112.08
+quicker,14100.4,asked,
+quicker,14115.6,answer,112.76
+quicker,14115.8,order,112.21
+quicker,14133.8,other message,fe fe 03 21 01 fa
+quicker,14134.1,asked,
+quicker,14149.9,answer,112.67
+quicker,14150.0,order,112.40
+quicker,14166.8,other message,fe fe 03 21 01 fa
+quicker,14166.9,asked,
+quicker,14192.7,no answer,
+quicker,14192.9,order,112.64
+quicker,14200.1,other message,fe fe 03 21 01 fa
+quicker,14200.2,asked,
+quicker,14226.1,no answer,
+quicker,14226.3,order,112.92
+quicker,14233.8,other message,fe fe 03 21 01 fa
+quicker,14233.9,asked,
+quicker,14246.9,answer,112.67
+quicker,14247.0,order,113.25
+quicker,14267.2,asked,
+quicker,14292.6,no answer,
+quicker,14292.8,order,113.62
+quicker,14300.4,asked,
+quicker,14313.9,answer,112.67
+quicker,14314.1,order,114.03
+quicker,14333.5,other message,fe fe 03 21 01 fa
+quicker,14333.6,asked,
+quicker,14347.1,answer,112.67
+quicker,14347.4,order,114.47
+quicker,14367.2,other message,fe fe 03 21 01 fa
+quicker,14367.3,asked,
+quicker,14393.0,no answer,
+quicker,14393.3,order,114.94
+quicker,14400.3,other message,fe fe 03 21 01 fa
+quicker,14400.4,asked,
+quicker,14425.5,no answer,
+quicker,14425.7,order,115.42
+quicker,14433.6,other message,fe fe 03 21 01 fa
+quicker,14433.7,asked,
+quicker,14451.9,answer,113.64
+quicker,14452.0,order,115.93
+quicker,14466.9,other message,fe fe 03 21 01 fa
+quicker,14467.0,asked,
+quicker,14492.6,no answer,
+quicker,14493.0,order,116.45
+quicker,14500.5,asked,
+quicker,14516.8,answer,114.78
+quicker,14517.2,order,116.97
+quicker,14533.9,other message,fe fe 03 21 01 fa
+quicker,14534.0,asked,
+quicker,14559.7,no answer,
+quicker,14559.9,order,117.49
+quicker,14567.3,asked,
+quicker,14593.0,no answer,
+quicker,14593.4,order,118.01
+quicker,14600.3,answer,114.96
+quicker,14600.3,other message,fe fe 03 21 01 fa
+quicker,14600.6,asked,
+quicker,14626.2,no answer,
+quicker,14626.5,order,118.52
+quicker,14634.0,other message,fe fe 03 21 01 fa
+quicker,14634.2,asked,
+quicker,14659.3,no answer,
+quicker,14659.5,order,119.00
+quicker,14667.1,asked,
+quicker,14692.5,no answer,
+quicker,14692.8,order,119.47
+quicker,14700.6,answer,116.45
+quicker,14700.7,asked,
+quicker,14726.3,no answer,
+quicker,14726.5,order,119.91
+quicker,14733.7,other message,fe fe 03 21 01 fa
+quicker,14733.9,asked,
+quicker,14759.5,no answer,
+quicker,14759.6,order,120.32
+quicker,14767.2,other message,fe fe 03 21 01 fa
+quicker,14767.3,asked,
+quicker,14792.5,no answer,
+quicker,14792.8,order,120.69
+quicker,14801.0,asked,
+quicker,14826.9,no answer,
+quicker,14827.1,order,121.02
+quicker,14833.5,other message,fe fe 03 21 01 fa
+quicker,14833.7,asked,
+quicker,14859.1,no answer,
+quicker,14859.4,order,121.30
+quicker,14867.3,asked,
+quicker,14870.7,answer,117.42
+quicker,14870.9,order,121.54
+quicker,14900.8,asked,
+quicker,14925.8,no answer,
+quicker,14926.0,order,121.73
+quicker,14933.7,other message,fe fe 03 21 01 fa
+quicker,14933.8,asked,
+quicker,14959.2,no answer,
+quicker,14959.4,order,121.86
+quicker,14967.1,other message,fe fe 03 21 01 fa
+quicker,14967.2,asked,
+quicker,14993.2,no answer,
+quicker,14993.4,order,121.94
+quicker,15000.2,asked,
+quicker,15025.8,no answer,
+quicker,15026.0,order,121.97
+quicker,15033.9,answer,120.23
+quicker,15033.9,asked,
+quicker,15059.3,no answer,
+quicker,15059.5,order,121.94
+quicker,15067.2,other message,fe fe 03 21 01 fa
+quicker,15067.5,asked,
+quicker,15093.3,no answer,
+quicker,15093.4,order,121.86
+quicker,15100.2,other message,fe fe 03 21 01 fa
+quicker,15100.3,asked,
+quicker,15125.9,no answer,
+quicker,15126.1,order,121.73
+quicker,15133.7,asked,
+quicker,15159.2,no answer,
+quicker,15159.3,order,121.54
+quicker,15167.2,answer,121.28
+quicker,15167.2,other message,fe fe 03 21 01 fa
+quicker,15167.3,asked,
+quicker,15193.0,no answer,
+quicker,15193.5,order,121.30
+quicker,15200.3,asked,
+quicker,15225.4,no answer,
+quicker,15225.6,order,121.02
+quicker,15233.9,answer,121.28
+quicker,15233.9,other message,fe fe 03 21 01 fa
+quicker,15234.0,asked,
+quicker,15259.8,no answer,
+quicker,15260.0,order,120.69
+quicker,15266.9,other message,fe fe 03 21 01 fa
+quicker,15267.1,asked,
+quicker,15285.8,answer,121.28
+quicker,15285.9,order,120.32
+quicker,15300.3,other message,fe fe 03 21 01 fa
+quicker,15300.4,asked,
+quicker,15326.2,no answer,
+quicker,15326.4,order,119.91
+quicker,15333.7,asked,
+quicker,15359.1,no answer,
+quicker,15359.4,order,119.47
+quicker,15367.0,answer,121.28
+quicker,15367.0,other message,fe fe 03 21 01 fa
+quicker,15367.0,asked,
+quicker,15392.8,no answer,
+quicker,15393.0,order,119.00
+quicker,15400.5,other message,fe fe 03 21 01 fa
+quicker,15400.6,asked,
+quicker,15426.0,no answer,
+quicker,15426.2,order,118.52
+quicker,15433.8,asked,
+quicker,15459.8,no answer,
+quicker,15460.0,order,118.01
+quicker,15466.9,answer,121.28
+quicker,15466.9,asked,
+quicker,15481.4,answer,120.32
+quicker,15481.5,order,117.49
+quicker,15500.4,other message,fe fe 03 21 01 fa
+quicker,15500.6,asked,
+quicker,15525.8,no answer,
+quicker,15526.0,order,116.97
+quicker,15533.8,asked,
+quicker,15559.7,no answer,
+quicker,15559.9,order,116.45
+quicker,15567.0,answer,120.14
+quicker,15567.0,other message,fe fe 03 21 01 fa
+quicker,15567.1,asked,
+quicker,15593.0,no answer,
+quicker,15593.3,order,115.93
+quicker,15601.0,other message,fe fe 03 21 01 fa
+quicker,15601.3,asked,
+quicker,15627.1,no answer,
+quicker,15627.3,order,115.42
+quicker,15633.6,other message,fe fe 03 21 01 fa
+quicker,15633.7,asked,
+quicker,15652.8,answer,117.42
+quicker,15653.0,order,114.94
+quicker,15667.1,other message,fe fe 03 21 01 fa
+quicker,15667.2,asked,
+quicker,15681.2,answer,116.80
+quicker,15681.3,order,114.47
+quicker,15700.5,other message,fe fe 03 21 01 fa
+quicker,15700.6,asked,
+quicker,15714.3,answer,116.10
+quicker,15714.5,order,114.03
+quicker,15734.0,other message,fe fe 03 21 01 fa
+quicker,15734.2,asked,
+quicker,15750.1,answer,115.57
+quicker,15750.4,order,113.62
+quicker,15767.1,other message,fe fe 03 21 01 fa
+quicker,15767.2,asked,
+quicker,15792.9,no answer,
+quicker,15793.2,order,113.25
+quicker,15800.3,other message,fe fe 03 21 01 fa
+quicker,15800.4,asked,
+quicker,15825.9,no answer,
+quicker,15826.0,order,112.92
+quicker,15833.6,other message,fe fe 03 21 01 fa
+quicker,15833.7,asked,
+quicker,15858.8,no answer,
+quicker,15858.9,order,112.64
+quicker,15866.9,asked,
+quicker,15892.4,no answer,
+quicker,15892.7,order,112.40
+quicker,15900.6,answer,114.69
+quicker,15900.6,other message,fe fe 03 21 01 fa
+quicker,15900.7,asked,
+quicker,15926.3,no answer,
+quicker,15926.6,order,112.21
+quicker,15933.7,other message,fe fe 03 21 01 fa
+quicker,15934.0,asked,
+quicker,15947.2,answer,113.64
+quicker,15947.3,order,112.08
+quicker,15967.2,asked,
+quicker,15992.8,no answer,
+quicker,15993.1,order,112.00
+quicker,16000.9,asked,
+quicker,16014.5,answer,113.11
+quicker,16014.7,order,111.97
