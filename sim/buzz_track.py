@@ -42,7 +42,7 @@ TRACK_R = 0.003             # the track is a rod 6 mm thick
 POST_R = 0.005              # the posts are rods 10 mm thick
 
 STICK = 0.080               # from the flange to the middle of the ring
-RING_INNER_R = 0.025        # the hole in the ring is 50 mm wide
+RING_INNER_R = 0.025        # the hole in the ring is 50 mm wide (less if you choose so: ring_task/track_parts.py)
 RING_WIRE_R = 0.002         # the ring is made of rod 4 mm thick
 STICK_R = 0.004             # the stick is 8 mm thick
 
@@ -52,7 +52,6 @@ POINTS = 101                # how many places along the track the plan covers
 ARM_ERROR_DEG = 0.9         # the largest joint error seen on the real arm B (docs, 2026-12-16 and 2026-12-26)
 
 TABLE_Z = -MOUNT_H                          # height of the table's surface, seen from the arm
-RING_R = RING_INNER_R + RING_WIRE_R         # from the ring's middle to the middle of its metal
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -112,31 +111,49 @@ def track_mesh() -> trimesh.Trimesh:
     return trimesh.util.concatenate([tube(line, TRACK_R), *posts])
 
 
-def ring_mesh() -> trimesh.Trimesh:
-    """Build the ring and its stick, as seen from the flange: the stick points along the flange's z direction."""
-    ring = trimesh.creation.torus(major_radius=RING_R, minor_radius=RING_WIRE_R, major_sections=64, minor_sections=12)
+def ring_mesh(inner_r: float = RING_INNER_R) -> trimesh.Trimesh:
+    """Build the ring and its stick, as seen from the flange: the stick points along the flange's z direction.
+
+    The middle of the ring always stays STICK away from the flange, so a smaller ring hangs on a longer stick.
+
+    Args:
+        inner_r: Half the width of the hole.
+    """
+    ring_r = inner_r + RING_WIRE_R          # from the ring's middle to the middle of its metal
+    ring = trimesh.creation.torus(major_radius=ring_r, minor_radius=RING_WIRE_R, major_sections=64, minor_sections=12)
     ring.apply_transform(rotation_matrix(math.pi / 2, [0, 1, 0]))      # stand it up, so that the track passes along x
     ring.apply_translation([0, 0, STICK])
-    stick = trimesh.creation.cylinder(radius=STICK_R, segment=([0, 0, 0], [0, 0, STICK - RING_R]), sections=20)
+    stick = trimesh.creation.cylinder(radius=STICK_R, segment=([0, 0, 0], [0, 0, STICK - ring_r]), sections=20)
     return trimesh.util.concatenate([ring, stick])
 
 
-_turn = np.linspace(0, 2 * math.pi, 73)[:-1]
-RING_POINTS = np.c_[np.zeros(72), RING_R * np.cos(_turn), STICK + RING_R * np.sin(_turn)]       # seen from the flange
+def ring_points(inner_r: float = RING_INNER_R) -> np.ndarray:
+    """Describe the ring's wire as 72 points around the hole, as seen from the flange.
+
+    Args:
+        inner_r: Half the width of the hole.
+    """
+    turn = np.linspace(0, 2 * math.pi, 73)[:-1]
+    ring_r = inner_r + RING_WIRE_R
+    return np.c_[np.zeros(72), ring_r * np.cos(turn), STICK + ring_r * np.sin(turn)]
+
+
+RING_POINTS = ring_points()
 TRACK_POINTS = track_line()[0]
 
 
-def ring_gap(flange: np.ndarray, line: np.ndarray = TRACK_POINTS) -> float:
+def ring_gap(flange: np.ndarray, line: np.ndarray = TRACK_POINTS, points: np.ndarray = RING_POINTS) -> float:
     """Measure the space left between the ring's metal and the track.
 
     Args:
         flange: The pose of the flange.
         line: The points of the track. The design above, unless another track is given.
+        points: The points of the ring, from ring_points(). The design above, unless another ring is given.
 
     Returns:
         The gap in metres. Zero or less means they touch.
     """
-    ring = RING_POINTS @ flange[:3, :3].T + flange[:3, 3]
+    ring = points @ flange[:3, :3].T + flange[:3, 3]
     distance = np.linalg.norm(ring[:, None] - line[None], axis=2).min()
     return float(distance) - RING_WIRE_R - TRACK_R
 

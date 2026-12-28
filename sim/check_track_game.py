@@ -29,7 +29,7 @@ import numpy as np  # noqa: E402
 import ring_task  # noqa: E402
 import torch  # noqa: E402
 from arm_model import part_poses  # noqa: E402
-from buzz_track import END_MARGIN, STICK, ring_gap  # noqa: E402
+from buzz_track import END_MARGIN, STICK, ring_gap, ring_points  # noqa: E402
 from ring_task import track_parts as parts  # noqa: E402
 from ring_task.env_cfg import JOINTS  # noqa: E402
 from ring_task.track_cfg import BuzzWireEnvCfg  # noqa: E402
@@ -122,6 +122,43 @@ def check(env) -> None:
            "every trip to an end is counted, and only once")
     report(torch.allclose(bonus, game.trips), "the bonus for reaching an end is paid once per trip")
     report((moved / (2 * way) - 1).abs().max() < 0.05, "the distance moved ahead adds up to the track there and back")
+
+    # Other ring sizes: the same rings, off-centre and tilted, and then carried along every track by hand.
+    lines = [np.c_[[np.interp(np.linspace(0, 127, 1500), np.arange(128), line[:, k]) for k in range(3)]].T
+             for line in game.lines.cpu().numpy()]
+    for hole in (40, 30, 20, 10):
+        game.use_ring(hole)
+        fresh(1.0)
+        # Less off-centre for a small ring, as at the start of a try, so that most rings are still around their track.
+        q = game.plans[:, 20] + 0.04 * game.room * (2 * torch.rand(COUNT, 6, device=env.device) - 1)
+        gap = pose(q)["gap"].cpu().numpy()
+        ring = ring_points(hole / 2000)
+        own = np.array([ring_gap(part_poses(a)[-1], line, ring) for a, line in zip(q.cpu().numpy().astype(float), lines)])
+        worst = np.abs(gap - own).max() * 1000
+        report(worst < 0.5, f"{hole} mm hole: the gap agrees with buzz_track.py (from {own.min() * 1000:.1f} to "
+                            f"{own.max() * 1000:.1f} mm; largest difference {worst:.2f} mm)")
+        middle = pose(game.plans[:, 20])["gap"].mean().item() * 1000
+        report(abs(middle - (hole - 6) / 2) < 0.6, f"{hole} mm hole: a centred ring has {middle:.1f} mm of space all round")
+        fresh(1.0)
+        least = min(pose(torch.lerp(game.plans[:, int(spot)], game.plans[:, int(spot) + 1], spot % 1))["gap"].min().item()
+                    for spot in np.linspace(0, 39.99, 161))
+        report(least > 0, f"{hole} mm hole: a ring carried along all {COUNT} tracks never touches "
+                          f"(smallest gap {least * 1000:.1f} mm)")
+        env.reset()
+        now = game.look_now()
+        report(not now["touching"].any(), f"{hole} mm hole: no ring of a perfect arm touches at the start "
+                                          f"(smallest gap {now['gap'].min() * 1000:.1f} mm)")
+    for wrong in (6, 60):
+        try:
+            game.use_ring(wrong)
+            report(False, f"a hole of {wrong} mm is refused")
+        except ValueError:
+            report(True, f"a hole of {wrong} mm is refused")
+    game.use_ring(env.cfg.commands.track.ring_hole_mm)
+    drawn = np.asarray(env.cfg.scene.ring.spawn.mesh.vertices)
+    drawn = drawn[drawn[:, 2] > STICK]              # the half of the ring that is away from the stick
+    width = 2000 * np.hypot(drawn[:, 1], drawn[:, 2] - STICK).min()
+    report(abs(width - env.cfg.commands.track.ring_hole_mm) < 0.5, f"the ring in the picture has a hole of {width:.1f} mm")
 
     # Moving backwards must cost points, and standing still must earn none.
     fresh(-1.0)

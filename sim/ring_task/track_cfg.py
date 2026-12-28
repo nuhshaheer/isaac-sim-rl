@@ -15,6 +15,7 @@ Where to change things
     How wild the tracks are    make_tracks.py (run it again afterwards)
     How long a try lasts       BuzzWireEnvCfg, episode_length_s
     How imperfect the arm is   ArmErrorsCfg in arm_errors.py
+    How wide the ring is       ring_hole_mm of TrackGameCfg in track_parts.py, or in the training command
 
 Two versions, for a fair comparison
     BuzzWireEnvCfg is a perfect arm. BuzzWireErrorsEnvCfg has the errors of a real arm. Nothing else is different.

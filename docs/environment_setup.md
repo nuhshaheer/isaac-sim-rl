@@ -379,6 +379,20 @@ where they were; messages in `hardware/mycobot/measurements/stream_test_2026-12-
 A receipt came 7 to 8 ms after the order (median; 95% within 8 ms). The game now makes 20 decisions a second (D-016). Not measured: joints 1 to 5 while moving,
 several joints moving at once, and speed settings above 15.
 
+**Faster waves, 2026-12-28** (run by the user: `stream_test.py COM5 fast`; joint 6, 20 orders a second to all six joints, speed setting 35 instead of 15;
+8 waves of 2 s of each size; messages in `hardware/mycobot/measurements/stream_test_2026-12-28_18-23-31.csv`). **The arm keeps up with 47 degrees a second,
+and the delay that a policy would notice does not grow:**
+
+| Wave | Fastest asked / seen | No receipt | Never answered | Seen late (median; 8 out of 10) | Shifted wave | Stays behind | Fit error |
+|---|---|---|---|---|---|---|---|
+| 10 degrees | 16 / 19 degrees/s | 0% | 0% | 157 ms; 145 to 228 | 106 ms | 0.69 degrees | 0.11 degrees |
+| 20 degrees | 31 / 33 degrees/s | 0% | 0% | 142 ms; 136 to 165 | 122 ms | 0.51 degrees | 0.11 degrees |
+| 30 degrees | 47 / 48 degrees/s | 0% | 0% | 148 ms; 139 to 156 | 141 ms | 0.21 degrees | 0.20 degrees |
+
+In fast waves the program cannot separate the delay from the staying behind well: on a pretend arm with a limited top speed it also gave a longer delay
+and a smaller miss than the true ones. So use "seen late" here. The simulated delay (1 to 3 decisions, about 110 to 210 ms in all) still covers it.
+Speed setting 35 is enough for at least 47 degrees a second; its top speed is not measured. Whether the plate moved smoothly was not reported.
+
 **The official URDF, read 2026-12-18** (`mycobot_280_m5.urdf` at commit `98fe056bdb9c`; only our corrected copy was imported, section 8):
 
 - **Structure:** a fixed root link `g_base`, carrying the official G Base clamp mesh (which the user does not have),

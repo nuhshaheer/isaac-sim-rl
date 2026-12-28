@@ -16,9 +16,12 @@ How to run it (PowerShell)
     Add "--errors 1" to score the policies on arms with the errors of a real one (ring_task/arm_errors.py). Without it, the
     arms are perfect.
 
+    Each policy plays with the ring size it learned with. "--hole 30" gives them all a ring with a 30 mm hole instead.
+
     It uses the validation tracks. "--track_set test" uses the final exam instead. Do that once, at the very end.
 
 How to read the table
+    hole         How wide the hole in the ring was, in mm. The track is 6 mm thick.
     clean        Share of tries without any touch in the whole 20 seconds. The most important number.
     there+back   Share of tries that reached the far end and came back before any touch.
     trips        Average number of ends reached per try.
@@ -37,6 +40,7 @@ parser = argparse.ArgumentParser(description="Score saved policies on tracks the
 parser.add_argument("policies", nargs="+", help="one or more model_*.pt files")
 parser.add_argument("--track_set", default="validation", choices=("train", "validation", "test"))
 parser.add_argument("--errors", type=float, default=0.0, help="size of the real-arm errors: 0 is a perfect arm, 1 is normal")
+parser.add_argument("--hole", type=float, help="width of the ring's hole in mm, instead of the one each policy learned with")
 parser.add_argument("--seconds", type=float, default=20.0, help="how long each try lasts")
 add_launcher_args(parser)
 args = parser.parse_args()
@@ -51,6 +55,7 @@ for name in args.policies:
 
 import importlib.metadata  # noqa: E402
 import json  # noqa: E402
+import re  # noqa: E402
 
 import gymnasium as gym  # noqa: E402
 import numpy as np  # noqa: E402
@@ -64,6 +69,8 @@ from ring_task.track_parts import TrackGame  # noqa: E402
 
 from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper, create_rsl_rl_runner, handle_deprecated_rsl_rl_cfg  # noqa: E402
 
+FIRST_RING_MM = 50.0    # the ring of every policy from before the size became a setting (EXP-016 and earlier)
+AT_THE_START_S = 0.25   # a touch within this time comes from the starting position: the policy has hardly moved yet
 TRIES = 10              # how often each track is played, each time starting slightly off-centre in a different way
 LOOK_EVERY_S = 0.5      # how often to check the arm itself, in the first try on each track
 
@@ -99,7 +106,8 @@ def describe_touches(playing, time, tracks) -> str:
     when, count = time[lost], torch.bincount(lost % tracks, minlength=tracks)
     worst = ", ".join(f"{number} ({count[number]}x)" for number in count.topk(min(5, tracks)).indices.tolist() if count[number])
     return (f"  {len(lost)} tries touched, on {int((count > 0).sum())} tracks. First touch after {when.min():.1f} s, "
-            f"half of them before {when.median():.1f} s. Most touches on track {worst}.")
+            f"half of them before {when.median():.1f} s, {int((when <= AT_THE_START_S).sum())} right at the start. "
+            f"Most touches on track {worst}.")
 
 
 def play(env, policy) -> dict:
@@ -165,6 +173,20 @@ def label(file: Path) -> str:
     return f"{file.resolve().parent.name.split('_', 2)[-1]}/{file.stem}"
 
 
+def learned_hole(file: Path) -> float:
+    """Look up the ring size that a policy learned with, in the settings saved next to it.
+
+    Args:
+        file: The policy's file.
+
+    Returns:
+        The width of the hole, in mm.
+    """
+    settings = file.parent / "params" / "env.yaml"
+    found = re.search(r"^ +ring_hole_mm: (\S+)$", settings.read_text(encoding="utf-8"), re.M) if settings.exists() else None
+    return float(found.group(1)) if found else FIRST_RING_MM
+
+
 def main() -> None:
     """Build the game, score every policy, print the table and save the numbers."""
     cfg, agent = BuzzWireEnvCfg(), BuzzWireAgentCfg()
@@ -191,21 +213,24 @@ def main() -> None:
         with torch.inference_mode():
             for file in map(Path, args.policies):
                 runner.load(str(file))
+                hole = args.hole or learned_hole(file)
+                env.unwrapped.command_manager.get_term("track").use_ring(hole)
                 print(f"Playing with {label(file)} (the arm check at the end takes about a minute) ...", flush=True)
-                scores[file] = play(env, runner.get_inference_policy(device=args.device))
+                scores[file] = {"ring_hole_mm": hole, **play(env, runner.get_inference_policy(device=args.device))}
         env.close()
 
     print(f"\n{COUNTS[args.track_set]} {args.track_set} tracks, {TRIES} tries each, {args.seconds:g} seconds per try, "
           f"real-arm errors: {args.errors:g}")
-    kind = f"errors{args.errors:g}_" if args.errors else ""
     wide = max(len(label(file)) for file in scores)
-    print(f"{'policy':{wide}s}  clean  there+back  trips  speed    gap  joints  arm hits")
+    print(f"{'policy':{wide}s}  hole  clean  there+back  trips  speed    gap  joints  arm hits")
     for file, s in scores.items():
-        print(f"{label(file):{wide}s} {s['clean']:6.1%}  {s['there+back']:10.1%}  {s['trips']:5.1f}  {s['speed']:5.0f}  "
-              f"{s['gap']:5.1f}  {s['joints']:6.0f}  {s['arm hits']:8d}")
+        print(f"{label(file):{wide}s}  {s['ring_hole_mm']:4g} {s['clean']:6.1%}  {s['there+back']:10.1%}  "
+              f"{s['trips']:5.1f}  {s['speed']:5.0f}  {s['gap']:5.1f}  {s['joints']:6.0f}  {s['arm hits']:8d}")
         if args.seconds > 0:
             result = {"track_set": args.track_set, "tries_per_track": TRIES, "seconds": args.seconds, "errors": args.errors,
                       "seed": 0, **s}
+            kind = f"errors{args.errors:g}_" if args.errors else ""
+            kind += f"hole{s['ring_hole_mm']:g}_" if s["ring_hole_mm"] != learned_hole(file) else ""
             out = file.with_name(f"score_{args.track_set}_{kind}{file.stem}.json")
             out.write_text(json.dumps(result, indent=2), encoding="utf-8")
 

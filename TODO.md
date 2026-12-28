@@ -72,13 +72,21 @@ The user runs these; the agent walks them through each command and its output.
 
 ## P3: The buzz wire game and the real arm (build steps 3 and 4)
 
-- [ ] **Train the version with errors again and score it (user; D-015).** Only `MyCobot-Buzz-Wire-Errors` (the user, 2026-12-28): it is the one
-  meant for the real arm. Start with one short run of 400 iterations, `exp016_errors_20hz`, to see whether it learns with the longer delay.
-  - If it does not learn well: tell the policy its own last orders, so that it can allow for the delay.
-  - EXP-014 cannot be scored any more, because the pace changed (D-016). The comparison of D-015 needs a new perfect-arm run, and in the end several
-    seeds of each (P4).
-  - Commit the code first, so that all runs share a clean revision.
-  - Done when: EXP entries with status `evaluated` give clean tries of the new policy, with and without errors, on the validation tracks.
+- [x] 2026-12-28: **trained the version with errors again and scored it (user; D-015).** EXP-016: 99.8% clean tries on arms with errors, 100% on perfect
+  arms. If the real arm does much worse: tell the policy more of its own last orders, so that it can allow for the delay.
+- [x] 2026-12-28: **tested faster moves on arm B (user).** Joint 6 followed waves of up to 47 degrees/s with nothing lost and no longer delay, so EXP-016 stays
+  valid. Evidence: environment_setup.md section 9. Joints 1 to 5 are not covered: they move weight, so they wait for the mount test.
+- [ ] **Find out how small the ring can get (the user's idea, 2026-12-28).** Train and score one policy per ring size: holes of 40, 30, 20 and 10 mm (the
+  user asked for 10), on the same tracks and with the same errors as EXP-016 (50 mm). Plot clean tries against the size. It also decides which ring to print.
+  - The size is a setting now (agent, 2026-12-28): `env.commands.track.ring_hole_mm=30` at the end of the training command (training_protocol.md section 3).
+  - What to expect (calculated without physics, 100 validation tracks, 10 random sets of errors each, posts left out; scratch script, 2026-12-28): an arm that
+    follows its own readings perfectly still ends up off centre by 3.2 mm (median of the worst moment per try; 95% within 5.4 mm), because it cannot
+    know its reading offset or the track's misplacement. It would play 100% of tries clean with a 30 mm hole, 99.8% with 20, 91.6% with 16 and
+    15.5% with 10 mm. With errors half as large, 76% with 10 mm. The sizes of these errors are guesses, so the smallest ring depends on measuring them.
+  - Done when: each size has an EXP entry with status `evaluated`, and the ring to print is chosen.
+- [ ] **A perfect-arm run at 20 decisions a second (user; D-015).** Only for the comparison. EXP-014 cannot be scored any more, because the pace changed
+  (D-016). In the end several seeds of each (P4).
+  - Done when: it is scored on the validation tracks, with and without errors, like EXP-016.
 - [ ] **Look at the weak spots of the current policies (agent).** EXP-014 touches on validation tracks 7 and 24 in every try; the ring is not kept
   square; the arm's own parts are not checked against the track during training.
   - Done when: each is fixed, or has a reason in training_protocol.md for leaving it.

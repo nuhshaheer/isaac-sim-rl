@@ -13,10 +13,10 @@ real arm) has only its first measurements. No policy has run on the real arm.
   touching it. It replaced pointing around a box (D-012).
 - **Evaluated in simulation, 100 validation tracks:** practising on arms with errors gave 99.8% clean tries on arms with errors, against
   61.3% for practice on a perfect arm (EXP-015 and EXP-014; one seed each, short runs; D-015).
-- **That result does not hold for the real arm yet.** Almost all of the difference comes from the delay of the readings, simulated as 0 to
+- **That comparison does not hold for the real arm.** Almost all of the difference comes from the delay of the readings, simulated as 0 to
   67 ms. On arm B, measured on 2026-12-28, 140 to 225 ms pass between an order and the first visible movement. The arm also cannot
-  follow the 30 decisions a second used there. The game now makes 20, with the measured delay (D-016), and **no policy has been trained with that
-  yet**. The version with errors comes first (the user, 2026-12-28).
+  follow the 30 decisions a second used there. The game now makes 20, with the measured delay (D-016). **EXP-016 learned that
+  version and gets 99.8% clean tries on arms with errors, 100% on perfect arms** (one seed, 2026-12-28). It is the policy meant for the real arm.
 - **Real arm:** arm B works. It is slow-tested in front of its mount, but not since the mount moved to the middle of the table's longer
   side (D-010). Arm A is out of the project (the user, 2026-12-28: broken and not repairable).
 - **How the user wants to work (2026-12-18, repeated 2026-12-28):** they run tests and training themselves, and the agent walks them
@@ -45,7 +45,7 @@ real arm) has only its first measurements. No policy has run on the real arm.
   D-012). The build order is Accepted (2026-12-18): a stock Franka reach run as a one-time pipeline test, then a myCobot
   environment written in this repo, then the real arm, then the experiment.
 - **Experiment (D-015, Accepted 2026-12-27):** does training with real-arm errors reduce touches?
-- **Stage:** the pipeline test (EXP-007) is done, and our own game has been trained and scored in simulation (EXP-010, EXP-014, EXP-015).
+- **Stage:** the pipeline test (EXP-007) is done, and our own game has been trained and scored in simulation (EXP-010, EXP-014 to EXP-016).
   The project-management infrastructure (Git repo, private GitHub remote, handoff documents, `/catchup`, `/wrap`) is Verified
   (2026-10-29 session log).
 
@@ -67,7 +67,7 @@ real arm) has only its first measurements. No policy has run on the real arm.
 
 - **Isaac Lab installed (Verified, 2026-12-18):** `release/3.0.0` at `0e073af84d22` (`v3.0.0-10-g0e073af84`) in
   `C:\dev\IsaacLab`, with its uv environment `.venv` (4.4 GB). The physics is Newton (`physics=newton_mjwarp`),
-  without Isaac Sim (D-005, Accepted). EXP-001 to EXP-015 ran on it.
+  without Isaac Sim (D-005, Accepted). EXP-001 to EXP-016 ran on it.
 - **Our own scene (Verified):** the table, the printed desk mount, the arm with its ring, and a track per arm, in `sim/ring_task/`. The ring
   and the track do not collide in the simulator: touches are calculated from the distance between them, 20 times a second (30 until EXP-015).
 - Windows 11 first, with a Linux dual boot only if a trigger occurs (D-009, Accepted 2026-12-18).
@@ -115,7 +115,7 @@ real arm) has only its first measurements. No policy has run on the real arm.
 
 - PPO in Isaac Lab (D-008, Accepted, carried over from D-001).
 - The library is RSL-RL (D-007, Accepted 2026-12-26), `rsl-rl-lib` 5.5.1. It trained Cartpole
-  (EXP-001), the Franka reach (EXP-002 to EXP-007) and our own tasks (EXP-008 to EXP-015).
+  (EXP-001), the Franka reach (EXP-002 to EXP-007) and our own tasks (EXP-008 to EXP-016).
 - The training CLI flags are confirmed in [docs/training_protocol.md](docs/training_protocol.md) section 2.
 
 ## 6. Environment configuration and key hyperparameters
@@ -192,7 +192,7 @@ closed for real training.
 | 2026-12-26 URDF session committed and pushed | Verified | commit `a87871b`; `git_sync.sh` on 2026-12-28: `RESULT: up-to-date`, ahead 0, behind 0 |
 | Joint range test, `sim/joint_range_test.py` | Verified (simulation) | run by the user, 2026-12-27: every joint reached every target, at most 0.36° error at rest (environment_setup.md section 8) |
 | Track design and fixed-plan test, `sim/buzz_track.py` and `sim/follow_track_test.py` | Verified (simulation) | run by the user, 2026-12-27: 0 touches both ways, smallest gap 20.6 mm |
-| Our own tasks, `sim/ring_task/`: `MyCobot-Ring-Reach`, `MyCobot-Buzz-Wire`, `MyCobot-Buzz-Wire-Errors` | Verified (they train); the warm-up only smoke-tested | EXP-008 to EXP-015. `sim/check_ring_task.py`: 16 checks, `sim/check_track_game.py`: 44 checks, both 0 failures on 2026-12-28, without physics steps |
+| Our own tasks, `sim/ring_task/`: `MyCobot-Ring-Reach`, `MyCobot-Buzz-Wire`, `MyCobot-Buzz-Wire-Errors` | Verified (they train); the warm-up only smoke-tested | EXP-008 to EXP-016. `sim/check_ring_task.py`: 16 checks, `sim/check_track_game.py`: 65 checks, both 0 failures on 2026-12-28, without physics steps |
 | 800 random tracks (600 training, 100 validation, 100 test), `sim/make_tracks.py` | Verified | fixed seed; the arm can follow all of them (kinematics). The file is not in Git |
 | Simulated real-arm errors, `sim/ring_task/arm_errors.py` (D-015) | Implemented; sizes not verified | the delay and the staying behind are measured on joint 6 of arm B (2026-12-28); the other sizes are guesses |
 | Scoring program, `sim/score_track_game.py` | Verified | used for EXP-010, EXP-014 and EXP-015 |
@@ -217,10 +217,11 @@ closed for real training.
 | EXP-013 | Perfect arm, 400 iterations, gentle penalties throughout | trained-not-evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
 | EXP-014 | Perfect arm, 400 iterations, gentle then strict | evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
 | EXP-015 | Arms with errors, 400 iterations, gentle then strict | evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
+| EXP-016 | Arms with errors, 20 decisions a second, measured delay, 400 iterations | evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
 
 EXP-001 to EXP-005 are too short to show learning, and EXP-006 had only started to learn. EXP-007 learned the task: its training
 success rate was 0.99 at iteration 150 and 1.00 over the last 50 iterations, with a position error of 0.047 m (TensorBoard). These
-are training metrics from one seed, not an evaluation. EXP-010 to EXP-015 used 4096 environments and seed 42.
+are training metrics from one seed, not an evaluation. EXP-010 to EXP-016 used 4096 environments and seed 42.
 
 ## 10. Evaluation procedures and results
 
@@ -233,17 +234,18 @@ real arm.
 | EXP-010, `model_200` to `model_1499` (older code, not comparable with the two below) | 100% | no valid score |
 | EXP-014, `model_399` (practised on a perfect arm) | 98.0% | 61.3% |
 | EXP-015, `model_399` (practised with errors) | 100% | 99.8% |
+| **EXP-016, `model_399`** (20 decisions a second, measured delay; not comparable with the rows above) | 100% | 99.8% |
 
-- One seed per policy, 400 iterations each for EXP-014 and EXP-015.
+- One seed per policy, 400 iterations each for EXP-014 to EXP-016.
 - A test without physics, one error at a time, shows that almost only the delay matters: EXP-014 had 66.3% clean tries with the delay alone
-  and 98.5 to 98.8% with each of the others. The simulated delay is shorter than arm B's (section 11).
+  and 98.5 to 98.8% with each of the others. The delay simulated then was shorter than arm B's (section 11).
 - The stock Franka policy (EXP-007) was only watched, not measured.
 
 ## 11. Bugs, blockers, limitations and risks
 
 | Item | Status | Notes |
 |---|---|---|
-| **The simulated delay was shorter than arm B's** | Corrected in the code (2026-12-28); **no policy trained with it yet** | Until EXP-015: readings 0 to 67 ms late (0 to 2 decisions). Measured on 2026-12-28: 140 to 225 ms from an order to the first visible movement (4 to 7 decisions), for single orders from standing still, and about 230 to 290 ms in a stream of 30 orders a second, which the arm cannot keep up with (next row). Now 1 to 3 decisions of 50 ms. Until the version with errors is trained again, no policy should run on the arm |
+| **The simulated delay was shorter than arm B's** | Resolved in simulation (2026-12-28): EXP-016 learned and was scored with the measured delay | Until EXP-015: readings 0 to 67 ms late (0 to 2 decisions). Measured on 2026-12-28: 140 to 225 ms from an order to the first visible movement (4 to 7 decisions), for single orders from standing still, and about 230 to 290 ms in a stream of 30 orders a second, which the arm cannot keep up with (next row). Now 1 to 3 decisions of 50 ms. Before EXP-016, no policy should run on the arm |
 | **Arm B cannot keep up with 30 orders and 30 questions a second** | Resolved: the game now decides 20 times a second (D-016) | Stream test, 2026-12-28: 41 to 43% of the orders got no receipt, and 47 to 49% of the questions were never answered. At 10, 15 and 20 a second nothing was lost (joint 6 only). With all six joints in every order, 20 to 23 a second still lost nothing, and 24 lost 5% of the questions |
 | Arm B stopped answering for 3.0 s once | Open | 2026-12-28, in the last turn of the second delay test; the movement was completed. Cause unknown. Any program that plays the game must stop the arm when readings stay away |
 | A question sent right after an order often gets no answer | Fact to account for | In 13 of 20 turns. `pymycobot` then waits about 215 ms before it asks again. A reader of our own with a shorter wait (`stream_test.py`) avoids the long wait, but not the lost questions |
@@ -277,7 +279,7 @@ real arm.
 | The mount's strength over time is not tested | Risk | It held at full reach on 2026-12-26 with 8 pins. Check the pins, bolts and clamps before each session. Four 4.4 mm holes at ±22 mm are a possible screw fixing (untested) |
 | The mount needs four M3 × 25 mm bolts and four M3 nuts | Resolved (2026-12-26) | The user bolted the halves together; the bolt size used was not stated |
 | The arm could tip over when it reaches out | Mitigated (2026-12-26) | It is on the clamped mount. The user wants to avoid damaging arm B (2026-12-16) |
-| myCobot 280 servos: position control only, limited accuracy and command rate | Risk | Partly measured (2026-12-28): answers take 13.0 ms (about 75 a second), and an order takes 140 to 225 ms to show. It follows at most 23 orders a second (D-016). Still to measure: the other joints (TODO P3) |
+| myCobot 280 servos: position control only, limited accuracy and command rate | Risk | Partly measured (2026-12-28): answers take 13.0 ms (about 75 a second), and an order takes 140 to 225 ms to show. It follows at most 23 orders a second (D-016), and joint 6 at least 47 degrees/s. Still to measure: the other joints (TODO P3) |
 | Arm B's servos run at two voltages: joints 1–3 read 12.2–12.3 V, joints 4–6 read 7.4–7.6 V | Fact to account for | `get_servo_voltages`, 2026-12-16. The wrist servos are probably a lower-voltage type fed through a converter inside the arm (hypothesis). A replacement servo must match its joint's group |
 | Importing the myCobot URDF into Isaac Lab 3.0 | Resolved (2026-12-27) | The user ran it; command and result in environment_setup.md section 8 |
 | A touch in the game is calculated, not simulated | Fact to account for | The ring and track do not push each other in the simulator, and the check runs 20 times a second. Real contact is not modelled |
@@ -308,7 +310,8 @@ regenerated with the commands in their entries.
   trained policy. Its `exported` subfolder holds `policy.pt` and `policy.onnx`, written at 18:56 on 2026-12-26, after training ended.
 
 - EXP-008: `C:\dev\IsaacLab\logs\rsl_rl\mycobot_ring_reach\2026-12-27_20-29-06_smoke`.
-- EXP-009 to EXP-015: in `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\`. The current policies are `model_399.pt` in
+- EXP-009 to EXP-016: in `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\`. **The current policy is `model_399.pt` in
+  `2026-12-28_17-43-27_exp016_errors_20hz`.** Older ones, for the 30 a second game: `model_399.pt` in
   `2026-12-27_23-17-13_exp014_stricter` and `2026-12-27_23-56-36_exp015_errors_short`, each with its `score_validation_*.json` files.
   EXP-011 saved no checkpoint.
 - The tracks and goals (`sim/random_tracks.npz`, `sim/ring_goals.npz`) are not in Git. `sim/make_tracks.py` and `sim/make_goals.py` make them
@@ -343,10 +346,10 @@ section 9. The readings of the second delay test are in `hardware/mycobot/measur
 
 See [TODO.md](TODO.md) for details and verification criteria.
 
-1. **User:** train the version with errors again at 20 decisions a second with the measured delay (`exp016_errors_20hz`, 400 iterations), and score it on
-   the validation tracks (D-015, D-016).
-2. **User:** the same for the perfect-arm version, if the comparison of D-015 goes ahead.
-3. **Together:** settle the ring and track sizes, then design and print them. Repeat the slow mount test in its new place.
+1. **User:** find out how small the ring can get (the user's idea): train and score one policy each for holes of 40, 30, 20 and 10 mm. Then choose the
+   ring to print together.
+2. **User at arm B:** repeat the slow mount test in its new place.
+3. **User:** a perfect-arm run at 20 decisions a second, if the comparison of D-015 goes ahead.
 4. **Then:** the program that lets the policy move the real arm, slowly at first, with an automatic stop.
 
 ## 15. Last documented update

@@ -34,6 +34,7 @@ a session log says what an agent did, while this file says what each run was and
 | EXP-013 | 2026-12-27 | Buzz wire game, perfect arm, short run with gentle penalties throughout | trained-not-evaluated | `2026-12-27_23-10-18_exp013_gentle` | It learned the game: mean reward 40.2, 4.57 trips per try, 0.4% of tries ending in a touch (training tracks, mean of iterations 350 to 399, TensorBoard) |
 | EXP-014 | 2026-12-27 | Buzz wire game, perfect arm, short run with penalties that become strict | evaluated | `2026-12-27_23-17-13_exp014_stricter` | It learned the game and kept playing when the penalties rose: 3.90 trips per try, 0.8% of tries ending in a touch (training tracks, mean of iterations 350 to 399, TensorBoard). Validation tracks: 98.0% clean on a perfect arm, 61.3% with real-arm errors (`score_validation_*.json`) |
 | EXP-015 | 2026-12-27 | Buzz wire game, arms with errors, short run | evaluated | `2026-12-27_23-56-36_exp015_errors_short` | It learned the game with real-arm errors about as well as the perfect arm did in EXP-014: 3.78 trips per try, 1.0% of tries ending in a touch (training tracks, mean of iterations 350 to 399, TensorBoard). Validation tracks: 100% clean on a perfect arm, 99.8% with real-arm errors (`score_validation_*.json`) |
+| EXP-016 | 2026-12-28 | Buzz wire game, arms with errors, 20 decisions a second and the measured delay, short run | evaluated | `2026-12-28_17-43-27_exp016_errors_20hz` | It learned the game: mean reward 36.35, 3.65 trips per try, 0.1% of tries ending in a touch (training tracks, mean of iterations 350 to 399, TensorBoard). On 100 validation tracks: 99.8% clean tries on arms with errors, 100% on perfect arms |
 
 *The real-arm hardware checks of 2026-12-16 (state readout and a joint 6 move, no policy) are not experiments; they are recorded in [training_protocol.md](training_protocol.md) section 17 and [environment_setup.md](environment_setup.md) section 9.*
 
@@ -624,3 +625,46 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
   - One training seed per policy, and 400 iterations instead of 1500. EXP-014 ran before two code changes that should not matter for a perfect arm
 - **Follow-up:** arm B's delay was measured on 2026-12-28 and is longer (140 to 225 ms, docs/environment_setup.md section 9). Correct the error
   sizes, then repeat both trainings with several seeds
+
+### EXP-016: Buzz wire game, arms with errors, 20 decisions a second and the measured delay, short run
+- **Status:** evaluated (validation tracks, simulation)
+- **Dates:** started 2026-12-28 17:43:27 −05:00 (run-folder name); last event written 17:50:47 (file time)
+- **Objective:** can the arm still learn the game at the pace arm B can follow, with the delay measured on it? (D-015, D-016)
+- **Code revision:** isaac-sim-rl `f740577`, committed 50 s before the start; the only uncommitted files were four photos. Isaac Lab `release/3.0.0` at
+  `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Task / environment:** `MyCobot-Buzz-Wire-Errors` (`sim/ring_task/`), 4096 environments, 600 training tracks, Newton MJWarp, `cuda:0`, no viewer
+- **Config:** task defaults. Changed since EXP-015: `decimation` 6 (was 4), delay of the readings 1 to 3 decisions of 50 ms (was 0 to 2 of 33 ms), joints
+  stop 0.5 to 0.9 degrees short on the side they come from (was a fixed offset), one-off weights 20 and -100 (were 30 and -150, the same
+  points). Dumped config: `params/` in the run folder, where `decimation: 6` and `delay` 1 to 3 were confirmed
+- **Command:** given by the agent and run by the user in PowerShell, from `C:\dev\IsaacLab` with `PYTHONPATH` set to `sim`; the user has not pasted it back:
+  `uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire-Errors --num_envs 4096 --max_iterations 400 --seed 42 --run_name exp016_errors_20hz`
+- **Seed(s):** 42
+- **Packages (audit, same day):** isaaclab 28.0.2, isaaclab_rl 1.5.1, isaaclab_tasks 25.2.0, torch 2.11.0+cu130, warp-lang 1.17.0, newton 1.6.1, driver 592.15
+- **Duration:** 400 of 400 iterations, 431 s between the first and last logged iterations
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-28_17-43-27_exp016_errors_20hz`
+- **Checkpoint location:** `model_*.pt` in the run folder, the last is `model_399.pt`
+- **Training metrics** (TensorBoard events; training tracks, with exploration noise; mean of iterations 350 to 399):
+
+  | Metric | EXP-015 (old delay, 30 a second) | EXP-016 (measured delay, 20 a second) |
+  |---|---|---|
+  | `Train/mean_reward` | 36.28 | 36.35 |
+  | `Metrics/track/trips` | 3.78 | 3.65 |
+  | `Episode_Termination/touch` | 0.0097 | 0.0011 |
+  | `Metrics/track/smallest_gap_mm` | 10.1 | 11.3 |
+- **Evaluation:** 2026-12-28, run by the user with `sim/score_track_game.py`, once with `--errors 1` and once with `--errors 0` (files written 17:59:38 and
+  18:00:34). 100 validation tracks, 10 tries each, 20 s per try, seed 0, best action, 1000 environments, `cuda:0`. Source: the console output and
+  `score_validation_errors1_model_399.json` and `score_validation_model_399.json` in the run folder. The test tracks have not been used
+
+  | Policy (`model_399.pt`) | Errors | Clean tries | There and back | Trips | Speed (mm/s) | Median smallest gap (mm) | Fastest joint (deg/s) | Tracks with arm hits |
+  |---|---|---|---|---|---|---|---|---|
+  | EXP-016 | 1 (the new sizes) | 99.8% | 99.8% | 3.17 | 40.3 | 10.7 | 42 | 0 |
+  | EXP-016 | 0 | 100% | 100% | 3.49 | 42.2 | 12.0 | 22 | 0 |
+- **Results:** with the measured delay it plays 998 of 1000 tries without a touch. In training, touches were 0.6% of tries by iterations 100 to 109, and stayed at 0.2% or less from iteration 150 (means of 10
+  iterations, read every 50)
+- **Interpretation and limitations:**
+  - The two touches (tracks 17 and 22, once each) both came about 0.2 s after the start, when hardly any reading had arrived. Probably an unlucky starting
+    position (hypothesis, not looked into)
+  - EXP-015 also scored 99.8%, but on smaller errors and at another pace, so the two scores do not show which policy is better
+  - The fastest joint reached 42 degrees/s with errors. Arm B's stream test covered only about 23 degrees/s, at speed setting 15
+  - One seed. The delay was measured on joint 6 only, and the motor strength, noise and track misplacement are still guesses
+- **Follow-up:** test faster moves on arm B, then let the policy move the real arm. For the comparison of D-015: a perfect-arm run at the same pace

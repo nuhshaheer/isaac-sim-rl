@@ -1,4 +1,5 @@
-"""Stream test ("test 3"): how far does the real arm lag behind a stream of orders? THE ARM MOVES: joint 6 only, 10 degrees.
+"""Stream test ("test 3"): how far does the real arm lag behind a stream of orders? THE ARM MOVES: joint 6 only, 10 degrees,
+or up to 30 degrees and three times as fast with the word "fast".
 
 What this program does
     It lets joint 6 (the round end plate) swing slowly between where it is now and 10 degrees further, like a wave. It does
@@ -10,11 +11,13 @@ Why
     delay_test.py measured single orders from standing still: 140 to 225 milliseconds until we see a movement. The policy
     never plays like that. This measures the delay while the orders keep coming, which is the number that the simulation
     needs (sim/ring_task/arm_errors.py).
-    The first run (2026-12-28) used 30 orders a second, the pace of the policy until then. That was too much for the arm: it never
-    answered about half of the questions, and gave no receipt for about 4 in 10 orders. So now we look for a pace that it
-    can keep up with. The slowest pace comes first, because a pace that is too fast can end the test. The second run showed
-    that 20 a second works for orders to one joint. The policy orders all six joints at once, so that was tried too: 20 still
-    works, and at 24 the arm starts to miss questions. The policy now uses 20.
+    The first run (2026-12-28) used 30 orders a second, the pace of the policy until then. That was too much for the arm: it
+    never answered about half of the questions, and gave no receipt for about 4 in 10 orders. So now we look for a pace that
+    it can keep up with. The slowest pace comes first, because a pace that is too fast can end the test. The next runs showed
+    that up to 23 a second work, also when every order names all six joints as the policy's orders do, and that at 24 the
+    arm starts to miss questions. The policy now uses 20.
+    Those waves were slow, at most 16 degrees a second. In the simulation the trained policy (EXP-016) turned a joint at up
+    to 42. "fast" finds out whether the arm still keeps up then, and whether the delay stays the same. It did, on 2026-12-28.
 
 How to run it (PowerShell, from the project's main folder). Stand next to the arm, one hand near the power plug, with nothing
 attached to the end plate.
@@ -23,10 +26,14 @@ attached to the end plate.
     ... stream_test.py COM5 12 30       plays at the paces that you name, from 5 to 30
     ... stream_test.py COM5 15 20 all   the same, but every order names all six joints, as the policy's orders will.
                                         The other five are told to stay where they are; they may twitch by up to a degree.
+    ... stream_test.py COM5 fast        the faster test: 20 orders a second to all six joints, with waves of 10, 20 and then 30
+                                        degrees. A wave always takes 2 seconds, so a bigger wave is a faster one: at most 16,
+                                        31 and 47 degrees a second. The arm gets a higher speed setting, 35 instead of 15.
 
 How it stays safe
     Only joint 6 is told to move. It spins the end plate in place and moves no weight outward, no faster than 16 degrees a
-    second. The program checks the arm first and waits for you to press Enter. It tells the arm to stop when
+    second, or 47 with "fast", which starts with the smallest wave. The program checks the arm first and waits for you to
+    press Enter. It tells the arm to stop when
         - no answer has come for one second,
         - joint 6 leaves the wave's range, or another joint moves by more than 2 degrees,
         - anything goes wrong in the program, or you press Ctrl+C.
@@ -37,11 +44,15 @@ How the delay is worked out, in two ways
     Shifted wave  The arm draws the same wave as our orders, only later. The program shifts the wave of orders in time
                   until it fits the answers best. In the same sum it works out how many degrees the arm stays behind on the
                   side it comes from (0.6 in delay_test.py). This is only right if the delay is always about the same.
+    The program also prints how fast joint 6 really turned. Much slower than the wave means that the arm cannot keep up. Much
+    faster means that it stands still and then jumps. Small jerks between two answers do not show up in the numbers, so
+    watch the end plate too.
 
 Words used below
     Order         A command from the computer to the arm: "turn joint 6 to this angle".
     Question      A message that asks the arm for its six joint angles. The reply is an answer.
     Receipt       A short message from the arm: "I have your order".
+    Speed setting A number from 1 to 100 in every order: how fast the arm may turn to get there. 15 gave 26 degrees a second.
     Round         One question, one answer, one order. The policy calls this a decision, and makes 20 a second.
     Millisecond   A thousandth of a second (ms).
     Refresh mode  A setting of the arm. On: a new order replaces the old one. Off: orders wait in a line, and the arm would
@@ -52,6 +63,7 @@ import sys
 import time
 from collections import Counter
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 from pymycobot import MyCobot280
@@ -61,7 +73,12 @@ SWING_DEG = 10.0            # how far the wave goes, from one side to the other
 SPEED = 15                  # pymycobot speed, 1-100; the same as in delay_test.py, where it gave 26 degrees per second
 WAVE_S, WAVE_COUNT = 2.0, 8     # seconds for one wave, there and back, and how many waves at each pace
 PACES = (10, 15, 20)        # orders a second, unless you name others
-DECISION_MS = 1000 / 20     # the policy decides 20 times a second
+DECISIONS = 20              # the policy decides 20 times a second
+DECISION_MS = 1000 / DECISIONS
+FAST_SWINGS_DEG = (10.0, 20.0, 30.0)    # how far the waves go in the faster test, smallest and slowest first
+FAST_SPEED = 35             # its speed setting. It was enough for 47 degrees per second (2026-12-28). If speed grows in step
+                            # with the setting, it gives about 61 (not measured). The policy may order up to 57: 0.05
+                            # radians, 20 times a second
 ANSWER_WAIT_S = 0.025       # wait at least this long for an answer before the order goes out (normal is 0.013) ...
 ANSWER_WAIT_PART = 0.4      # ... and at a slow pace, up to this part of the round
 SILENCE_S = 1.0             # stop the arm when no answer has come for this long
@@ -82,10 +99,30 @@ QUESTION = bytes([0xFE, 0xFE, 0x02, ANGLES, 0xFA])          # "where are you?"
 # Safety: stop right here if somebody changes the numbers above to something risky.
 assert JOINT == 6 and 0 < SWING_DEG <= 15 and SPEED <= 15, "this program only makes small, slow turns with joint 6"
 assert np.pi * SWING_DEG / WAVE_S <= 20, "the wave is too fast for this speed setting"
+assert max(FAST_SWINGS_DEG) <= 30 and FAST_SPEED <= 35, "the faster test goes too far, or its speed setting is too high"
+assert np.pi * max(FAST_SWINGS_DEG) / WAVE_S <= 50, "the waves of the faster test are too fast"
 
 
 class ArmSilent(Exception):
     """Raised when the arm has not answered for too long."""
+
+
+class Waves(NamedTuple):
+    """One set of waves to play.
+
+    Attributes:
+        pace: How many orders to send in a second.
+        swing: How far the wave goes, from one side to the other, in degrees.
+        speed: The speed setting that goes with every order, 1 to 100.
+    """
+
+    pace: int
+    swing: float
+    speed: int
+
+    def fastest(self) -> float:
+        """Return the highest speed that the wave asks for, halfway between its two sides, in degrees a second."""
+        return np.pi * self.swing / WAVE_S
 
 
 class Line:
@@ -122,7 +159,7 @@ class Line:
         """Write one line into the notes.
 
         Args:
-            what: "asked", "answer", "no answer", "order", "receipt", "other message" or "stop".
+            what: "plan", "asked", "answer", "no answer", "order", "receipt", "other message" or "stop".
             value: The angle of joint 6, or the contents of another message.
         """
         self.notes.append((self.wave, f"{self.now() * 1000:.1f}", what, value))
@@ -201,18 +238,18 @@ def check_arm(mc) -> list[float]:
     return angles
 
 
-def play_waves(mc, line: Line, start: list[float], swing: float, round_s: float, all_joints: bool) -> None:
-    """Send one set of waves at one pace, and watch the arm.
+def play_waves(mc, line: Line, start: list[float], waves: Waves, way: int, all_joints: bool) -> None:
+    """Send one set of waves, and watch the arm.
 
     Args:
         mc: The connection to the arm, used for the orders.
         line: Our own connection to the arm, used for the questions.
         start: The six joint angles before the first wave.
-        swing: How far to turn, in degrees. Negative turns the other way.
-        round_s: The time from one order to the next, in seconds.
+        waves: The pace, the size and the speed setting.
+        way: 1 to turn towards larger angles first, -1 to turn the other way.
         all_joints: True to name all six joints in every order. Only joint 6 gets a new angle.
     """
-    home = start[JOINT - 1]
+    home, swing, round_s = start[JOINT - 1], way * waves.swing, 1 / waves.pace
     low, high = min(home, home + swing) - OUTSIDE_DEG, max(home, home + swing) + OUTSIDE_DEG
     heard = 0.0                                     # when the last answer came
     for number in range(round(WAVE_COUNT * WAVE_S / round_s) + 1):
@@ -232,9 +269,9 @@ def play_waves(mc, line: Line, start: list[float], swing: float, round_s: float,
         target = home + swing * (1 - np.cos(2 * np.pi * number * round_s / WAVE_S)) / 2
         # "_async" sends the order once and does not wait for a receipt.
         if all_joints:
-            mc.send_angles([*start[:JOINT - 1], round(float(target), 2)], SPEED, _async=True)
+            mc.send_angles([*start[:JOINT - 1], round(float(target), 2)], waves.speed, _async=True)
         else:
-            mc.send_angle(JOINT, round(float(target), 2), SPEED, _async=True)
+            mc.send_angle(JOINT, round(float(target), 2), waves.speed, _async=True)
         line.note("order", f"{target:.2f}")
 
 
@@ -317,12 +354,27 @@ def seen_late(orders: np.ndarray, answers: np.ndarray) -> np.ndarray:
     return np.array(late)
 
 
-def report(notes: list, name: str):
-    """Print what the waves at one pace showed.
+def fastest_seen(answers: np.ndarray) -> float:
+    """Return the highest speed of joint 6 that the answers show, in degrees a second.
+
+    Each speed is taken over at least a tenth of a second. Over a shorter time, a small error in an angle would look like speed.
+
+    Args:
+        answers: Two columns: when each answer arrived (ms), and its angle.
+    """
+    before = np.searchsorted(answers[:, 0], answers[:, 0] - 100, side="right") - 1      # the last answer at least 100 ms older
+    now = np.flatnonzero(before >= 0)
+    change = answers[now] - answers[before[now]]
+    return float(np.abs(change[:, 1] / change[:, 0]).max() * 1000)
+
+
+def report(notes: list, name: str, waves: Waves):
+    """Print what one set of waves showed.
 
     Args:
         notes: All the notes.
-        name: The pace to look at.
+        name: The name of the set to look at.
+        waves: What was played in it.
 
     Returns:
         One line for the summary at the end, or None if there was too little to look at.
@@ -337,8 +389,9 @@ def report(notes: list, name: str):
     in_time = count["asked"] - count["no answer"]
     never, ignored = 100 * (1 - len(answers) / count["asked"]), 100 * (1 - count["receipt"] / len(orders))
     print(f"\n{name}: {len(orders)} orders, {ignored:.0f}% without a receipt; {count['other message']} other messages")
+    longest = np.diff(np.append(answers[:, 0], mine[-1][0])).max()
     print(f"  {count['asked']} questions: {in_time} answered in time, {len(answers) - in_time} answered late, "
-          f"{never:.0f}% never answered; the longest wait for news was {np.diff(np.append(answers[:, 0], mine[-1][0])).max():.0f} ms")
+          f"{never:.0f}% never answered; the longest wait for news was {longest:.0f} ms")
     receipts = np.array([ms for ms, what, _ in mine if what == "receipt"])
     if len(receipts):
         order_before = orders[np.searchsorted(orders[:, 0], receipts).clip(1) - 1, 0]
@@ -346,6 +399,8 @@ def report(notes: list, name: str):
         print(f"  a receipt came {middle:.0f} ms after the order (median), 95% within {slow:.0f} ms")
     pace = np.diff(orders[:, 0])
     print(f"  time between two orders: median {np.median(pace):.0f} ms, longest {pace.max():.0f} ms")
+    print(f"  joint 6 turned at up to {fastest_seen(answers):.0f} degrees a second; "
+          f"the wave asked for up to {waves.fastest():.0f}")
     late, fit = seen_late(orders, answers), fit_delay(orders, answers)
     if len(late) < 20 or fit is None:
         print("  too few new angles to work out a delay")
@@ -354,18 +409,28 @@ def report(notes: list, name: str):
     print(f"  SEEN LATE: the angles we saw had been ordered {middle:.0f} ms before (median); "
           f"8 out of 10 between {low:.0f} and {high:.0f} ms")
     delay, behind, error = fit
+    # A fast wave turns a tiny difference in time into a larger angle, so allow more on a bigger wave: 0.2 degrees on one of 10.
+    verdict = "this can be trusted" if error < 0.02 * waves.swing else "do NOT trust this line: the delay keeps changing"
     print(f"  shifted wave: {delay} ms late, and {behind:.2f} degrees behind on top of that. "
-          f"The answers are {error:.2f} degrees off on average, so {'this can be trusted' if error < 0.2 else 'do NOT trust this line: the delay keeps changing'}")
-    return f"{name:14s} {ignored:9.0f}% {never:14.0f}% {middle:12.0f} ms {low:9.0f} to {high:.0f} ms"
+          f"The answers are {error:.2f} degrees off on average, so {verdict}")
+    return f"{name:24s} {ignored:9.0f}% {never:14.0f}% {middle:12.0f} ms {low:9.0f} to {high:.0f} ms"
 
 
 def main() -> None:
-    """Check the arm, play the waves at every pace, save the messages and print the delays."""
+    """Check the arm, play every set of waves, save the messages and print the delays."""
     port = sys.argv[1] if len(sys.argv) > 1 else "COM5"
     words = sys.argv[2:]
-    all_joints = "all" in words
-    paces = {f"{pace} a second": pace for pace in sorted([int(word) for word in words if word != "all"] or PACES)}
-    if not all(5 <= pace <= 30 for pace in paces.values()):
+    if words == ["fast"]:
+        all_joints = True
+        plan = [Waves(DECISIONS, swing, FAST_SPEED) for swing in FAST_SWINGS_DEG]
+        sets = {f"{waves.swing:.0f} deg, up to {waves.fastest():.0f} deg/s": waves for waves in plan}
+    elif "fast" in words:
+        sys.exit('"fast" always uses 20 orders a second to all six joints, so it goes alone; nothing was moved')
+    else:
+        all_joints = "all" in words
+        paces = sorted([int(word) for word in words if word != "all"] or PACES)
+        sets = {f"{pace} a second": Waves(pace, SWING_DEG, SPEED) for pace in paces}
+    if not all(5 <= waves.pace <= 30 for waves in sets.values()):
         sys.exit("a pace must be from 5 to 30 orders a second; nothing was moved")
     mc = MyCobot280(port, 115200)
     time.sleep(0.5)                                 # give the connection a moment to settle
@@ -373,9 +438,10 @@ def main() -> None:
     try:
         start = check_arm(mc)
         home = start[JOINT - 1]
-        swing = SWING_DEG if home + SWING_DEG <= LIMIT_DEG else -SWING_DEG
-        print(f"\njoint 6 will swing between {home:.1f} and {home + swing:.1f} degrees for about "
-              f"{len(paces) * (WAVE_S * WAVE_COUNT + 1):.0f} seconds, slowly. "
+        widest, fastest = max(waves.swing for waves in sets.values()), max(waves.fastest() for waves in sets.values())
+        way = 1 if home + widest <= LIMIT_DEG else -1
+        print(f"\njoint 6 will swing between {home:.1f} and {home + way * widest:.1f} degrees for about "
+              f"{len(sets) * (WAVE_S * WAVE_COUNT + 1):.0f} seconds, at up to {fastest:.0f} degrees a second. "
               f"{'The other joints are told to stay where they are.' if all_joints else 'Nothing else moves.'}")
         if input("Stand next to the arm. Press Enter to start, or type q to quit: ").strip():
             sys.exit("nothing was moved")
@@ -389,10 +455,12 @@ def main() -> None:
             if mc.get_fresh_mode() != 1:
                 sys.exit("refresh mode could not be switched on; nothing was moved")
         moving = True
-        for name, pace in paces.items():
+        for name, waves in sets.items():
             print(f"{name}: {WAVE_COUNT} waves of {WAVE_S:.0f} seconds ...")
-            line.start_wave(name, 1 / pace)
-            play_waves(mc, line, start, swing, 1 / pace, all_joints)
+            line.start_wave(name, 1 / waves.pace)
+            line.note("plan", f"{waves.pace} orders a second, {waves.swing:.0f} degrees, speed setting {waves.speed}, "
+                              f"{'all joints' if all_joints else 'joint 6 only'}")
+            play_waves(mc, line, start, waves, way, all_joints)
             time.sleep(1.0)                         # let the arm come to rest before the next set
         moving = False
         end = mc.get_angles()
@@ -421,8 +489,8 @@ def main() -> None:
             print("refresh mode is off again" if restored else "could not confirm that refresh mode is off again")
         mc._serial_port.close()
 
-    lines = [report(line.notes, name) for name in paces if any(note[0] == name for note in line.notes)]
-    print("\norders         no receipt   never answered   seen late      8 out of 10")
+    lines = [report(line.notes, name, waves) for name, waves in sets.items() if any(note[0] == name for note in line.notes)]
+    print("\nwaves                    no receipt   never answered   seen late      8 out of 10")
     for text in filter(None, lines):
         print(text)
 

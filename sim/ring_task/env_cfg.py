@@ -37,6 +37,7 @@ USD = "C:/dev/mycobot-usd/mycobot_280_m5/mycobot_280_m5.usda"      # the arm, co
 JOINTS = [f"joint{i}" for i in range(1, 7)]
 STEP = 0.05             # the most a joint may move per decision: 0.05 rad, 20 times a second = 57 degrees per second
 
+RING_COLOUR = (0.10, 0.35, 0.85)
 ARM = SceneEntityCfg("robot", joint_names=JOINTS, preserve_order=True)
 
 
@@ -86,7 +87,7 @@ class SceneCfg(InteractiveSceneCfg):
         # The converter's default motor strength. It has not been matched to the real arm yet.
         actuators={"arm": ImplicitActuatorCfg(joint_names_expr=["joint[1-6]"], stiffness=100.0, damping=1.0)})
     ring = AssetBaseCfg(prim_path="{ENV_REGEX_NS}/Robot/Geometry/base_link/link1/link2/link3/link4/link5/flange/Ring",
-                        spawn=shape(ring_mesh(), (0.10, 0.35, 0.85)))
+                        spawn=shape(ring_mesh(), RING_COLOUR))
 
 
 @configclass

@@ -31,7 +31,7 @@ from __future__ import annotations
 
 import numpy as np
 import torch
-from buzz_track import END_MARGIN, POST_R, RING_INNER_R, RING_R, RING_WIRE_R, STICK, TABLE_Z, TRACK_R
+from buzz_track import END_MARGIN, POST_R, RING_INNER_R, RING_WIRE_R, STICK, TABLE_Z, TRACK_R
 from make_tracks import FILE
 
 import isaaclab.sim as sim_utils
@@ -79,6 +79,7 @@ class TrackGame(CommandTerm):
         self.flange = self.robot.body_names.index("flange")
         self.errors = ArmErrors(cfg.errors, env, self.robot, cfg.joint_names)
         self.stick = torch.tensor([[0.0, 0.0, STICK]], device=self.device)
+        self.use_ring(cfg.ring_hole_mm)
         self.look = torch.tensor([cfg.look_ahead], device=self.device)
 
         # The referee's notes, one entry per env.
@@ -94,6 +95,20 @@ class TrackGame(CommandTerm):
             self.metrics[name] = notes(0.0)
         self.starting = notes(True, torch.bool)     # True until the referee has had its first look at a new try
         self._seen, self._seen_at = None, -1
+
+    def use_ring(self, hole_mm: float) -> None:
+        """Choose the size of the ring that the referee judges with. The middle of the ring stays in the same place.
+
+        Args:
+            hole_mm: How wide the hole in the ring is, in millimetres.
+        """
+        least, most = 2000 * TRACK_R, 2000 * RING_INNER_R       # the tracks were only checked with the largest ring
+        if not least < hole_mm <= most:
+            raise ValueError(f"the hole must be wider than the track ({least:g} mm) and at most {most:g} mm, not {hole_mm:g}")
+        self.hole_r = hole_mm / 2000                    # half the width of the hole, in metres
+        # How much space there is around a centred track, compared with the largest ring.
+        self.room = (self.hole_r - TRACK_R) / (RING_INNER_R - TRACK_R)
+        self._seen = None                               # anything seen with another ring no longer counts
 
     def new_track(self, envs: torch.Tensor) -> torch.Tensor:
         """Give some envs a new random track, and choose where on it and in which direction they start.
@@ -188,15 +203,14 @@ class TrackGame(CommandTerm):
             "facing": (through * direction).sum(dim=1).abs(),
             "upright": -stick[:, 2],
             # If the ring jumped right past the track in one step, the gap alone would not show it. Its middle would.
-            "touching": (gap <= 0) | (off > RING_INNER_R),
+            "touching": (gap <= 0) | (off > self.hole_r),
             "arrived": finish,
         }
         self._seen_at = self._env.common_step_counter
         self.least_gap = torch.minimum(self.least_gap, gap)
         return self._seen
 
-    @staticmethod
-    def _wire_distance(points, middle, turn) -> torch.Tensor:
+    def _wire_distance(self, points, middle, turn) -> torch.Tensor:
         """Find the smallest distance from a row of points to the circle that runs through the ring's wire.
 
         Seen from the ring, x points straight through the hole. So a point's distance to the circle follows from how far
@@ -208,7 +222,7 @@ class TrackGame(CommandTerm):
             turn: Which way each ring is turned.
         """
         seen = quat_apply_inverse(turn[:, None], points - middle[:, None])
-        return torch.hypot(seen[..., 1:].norm(dim=2) - RING_R, seen[..., 0]).amin(dim=1)
+        return torch.hypot(seen[..., 1:].norm(dim=2) - self.hole_r - RING_WIRE_R, seen[..., 0]).amin(dim=1)
 
     @property
     def command(self) -> torch.Tensor:
@@ -300,6 +314,8 @@ class TrackGameCfg(CommandTermCfg):
             practised from the first minute. False always starts at the right-hand end, like the real game.
         joint_names: The names of joints 1 to 6.
         errors: How imperfect the arm is. See arm_errors.py.
+        ring_hole_mm: How wide the hole in the ring is: more than 6 (the track's thickness) and at most 50. To train with
+            another size, add for example  env.commands.track.ring_hole_mm=30  to the end of the training command.
         look_ahead: How far ahead of the ring the policy is told about the track.
         picture: The beads, posts and ball that draw the track in the viewer.
     """
@@ -311,6 +327,7 @@ class TrackGameCfg(CommandTermCfg):
     start_anywhere: bool = True
     joint_names: list[str] = [f"joint{i}" for i in range(1, 7)]
     errors: ArmErrorsCfg = ArmErrorsCfg()
+    ring_hole_mm: float = 2000 * RING_INNER_R
     look_ahead: tuple[float, ...] = (0.0, 0.015, 0.030, 0.045, 0.060)
     picture: VisualizationMarkersCfg = VisualizationMarkersCfg(
         prim_path="/Visuals/Command/track",
@@ -378,11 +395,13 @@ def start_on_track(env, env_ids, asset_cfg: SceneEntityCfg, wobble: float) -> No
         env: The running environment.
         env_ids: Which envs are starting a new try.
         asset_cfg: The arm and its joints.
-        wobble: Turn every joint by a random angle up to this size, so the ring does not start perfectly centred.
+        wobble: Turn every joint by a random angle up to this size, so the ring does not start perfectly centred. This is
+            for the 50 mm ring. A smaller ring gets less, in step with the space around the track. Otherwise it would
+            often start with a touch, which says nothing about how well the arm plays.
     """
     envs = torch.arange(env.num_envs, device=env.device)[env_ids]
     angles = _game(env).new_track(envs)
-    angles = angles + wobble * (2 * torch.rand_like(angles) - 1)
+    angles = angles + wobble * _game(env).room * (2 * torch.rand_like(angles) - 1)
     angles = _game(env).errors.start(angles, envs)          # an imperfect arm does not start exactly where it was sent
     robot = env.scene[asset_cfg.name]
     robot.write_joint_position_to_sim_index(position=angles, joint_ids=asset_cfg.joint_ids, env_ids=envs.int())
@@ -431,7 +450,7 @@ def reached_end(env) -> torch.Tensor:
 
 def off_centre(env) -> torch.Tensor:
     """0 when the track runs through the middle of the ring, rising to 1 at the edge of the hole."""
-    return (_game(env).look_now()["off"] / RING_INNER_R).clamp(max=1.0).square()
+    return (_game(env).look_now()["off"] / _game(env).hole_r).clamp(max=1.0).square()
 
 
 def not_square(env) -> torch.Tensor:

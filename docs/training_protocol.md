@@ -134,7 +134,7 @@ track; the referee uses the true positions. Reaching an end is decided from the 
 | Staying behind, per joint | 0.5 to 0.9 degrees short of the target, on the side the joint comes from | measured on arm B (joint 6 moving; joints 1 to 3 at rest) |
 | Reading offset, per joint | up to 0.5 degrees | guess |
 | Reading noise, every reading | up to 0.1 degrees | guess |
-| Delay of the readings | 1 to 3 decisions (50 to 150 ms), on top of the 50 ms until the next decision and the motors' own lag | measured on arm B: 107 ms in all in a stream of 20 orders a second, 140 to 225 ms from standing still (2026-12-28, environment_setup.md section 9) |
+| Delay of the readings | 1 to 3 decisions (50 to 150 ms), on top of the 50 ms until the next decision and the motors' own lag | measured on arm B: 107 ms in all in a stream of 20 orders a second, 140 to 225 ms from standing still. No longer at up to 47 degrees/s (2026-12-28, environment_setup.md section 9) |
 | Motor stiffness / damping, per joint | 0.3 to 1.2 / 0.7 to 3.0 times the default | guess |
 | Track shifted in x and y / in z / turned | up to 3 mm / 2 mm / 1 degree | guess |
 
@@ -149,10 +149,17 @@ were a random motor offset of up to 0.9 degrees that stayed the same during a tr
 **The start of a try with errors:** the small steps go on from the angles the arm was *sent* to, not from the angles it reports. Before this was
 fixed (2026-12-27), an order to stand still moved the ring by up to 8.6 mm, because the motors' miss counted twice (calculated, 4000 arms).
 
+**The ring's size is a setting (2026-12-28):** `ring_hole_mm` of `TrackGameCfg`, 50 by default, more than 6 and at most 50. Add for example
+`env.commands.track.ring_hole_mm=30` to the end of a training or `play` command. Its middle stays 80 mm from the flange, so the tracks and plans stay the
+same. Two things follow the size: `off_centre` counts compared with the hole, and the random joint angles at the start of a try (up to 0.02 rad at 50 mm)
+shrink in step with the space around the track. With errors, 0% of tries begin with a touch at 50 and 40 mm, 0.1% at 30, about 4% at 20 and 72% at
+10 mm (4000 starts each, no physics steps). `score_track_game.py` gives each policy the ring it learned with; `--hole 30` overrides that. It also says
+how many touches came right at the start.
+
 **Known gap:** the weakest motors (0.3 times the default) also sag under the arm's weight, by roughly 1.2 degrees (estimated from the follow-track
 test). Together with the motor offset that is more than was measured on arm B. The arm sees it in its readings. To be replaced by measurements.
 
-`check_track_game.py`: 0 failures, 46 checks (2026-12-28, both track sets on the CPU, and the test set on the GPU; no physics steps).
+`check_track_game.py`: 0 failures, 65 checks, 19 of them for the ring sizes (2026-12-28, both track sets on the CPU, and the test set on the GPU; no physics steps).
 
 ## 4. Rewards and terminations (stock Franka reach; same sources as section 3)
 

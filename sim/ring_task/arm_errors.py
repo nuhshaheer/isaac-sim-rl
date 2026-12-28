@@ -21,7 +21,8 @@ Where the numbers come from
     Two are measured on arm B (docs/environment_setup.md, section 9):
         Staying behind   0.5 to 0.9 degrees, always on the side the joint comes from (2026-12-26 and 2026-12-28)
         Delay            with 20 orders a second, an answer shows what was ordered about 107 ms, or 2 decisions, earlier
-                         (stream_test.py, joint 6, 2026-12-28). From standing still it took 140 to 225 ms (delay_test.py)
+                         (stream_test.py, joint 6, 2026-12-28). It is no longer at up to 47 degrees a second. From standing
+                         still it took 140 to 225 ms (delay_test.py)
     All the others are guesses, to be replaced once the real arm has been measured.
 
     How the delay is counted: even with a delay of 0, the policy sees the result of an order only at its next decision, 50 ms
