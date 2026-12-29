@@ -33,8 +33,9 @@ The project has one real arm: **arm B**, a myCobot 280 M5 (PROJECT_STATUS sectio
   - Also measure from the clamped table edge to the arm's centre. `sim/arm_model.py` uses 55 mm, which is calculated.
   - Done when: `mount_reach_test.py` has run there, and the result and the distance are in environment_setup.md section 9.
 - [ ] **Print and fit the ring and the track (user).** Designed by the agent on 2026-12-28 at the user's request (D-019); files, print order and assembly are in
-  [cad/README.md](cad/README.md). Everything is on nine plates in `cad/track/buzz-wire_P1S.3mf` (Bambu Studio). **Plate 1, the fit tests, is printing since 2026-12-29 (the user).** Next: plates 2 and 3.
-  Do the ruler test (P3) before printing plate 4, the legs. The simulation uses (`sim/buzz_track.py`):
+  [cad/README.md](cad/README.md). Everything is on eight plates in `cad/track/buzz-wire_P1S.3mf` (Bambu Studio). **The first fit tests are printed (2026-12-29). The user asked for a
+  tighter fit and then to go on without a second test.** Plate 1, the bottom half, is printing (2026-12-29). Next: plate 2, the rings.
+  Do the ruler test (P3) before printing plate 3, the legs. The simulation uses (`sim/buzz_track.py`):
   - ring: 50 mm wide inside unless set otherwise, made of 4 mm rod; its centre 80 mm from the model's `flange` frame, on an 8 mm stick. That
     frame is about 1.7 mm inside the flange's outermost face, so measure 78.3 mm from the face
   - track: a 6 mm rod on two 10 mm posts, on average 200 mm from the arm's centre and 110 mm above the table
@@ -88,7 +89,7 @@ The user runs these; the agent walks them through each command and its output.
   - Scored by the user on 2026-12-28, clean tries with errors / on perfect arms: 30 mm 95.6 / 98.0%, 20 mm 84.0 / 100%. Shaky on perfect arms: 0.8 and 2.2%. **The 20 mm
     policy with a 30 mm ring: 100% with errors.**
   - The ring to print: 40 mm first, then 30 mm, both with the 20 mm policy (EXP-022), which played 100% of tries clean with either (exams of 2026-12-28; D-019). Both are on
-    plate 3. After EXP-024 the 30 mm ring looks too small for Extra hard on the real arm.
+    plate 2. After EXP-024 the 30 mm ring looks too small for Extra hard on the real arm.
   - More training is not expected to help at 20 mm: the arm's errors limit it now, above all the reading offset and the track's misplacement, both guesses (EXP-022).
   - The size is a setting now (agent, 2026-12-28): `env.commands.track.ring_hole_mm=30` at the end of the training command (training_protocol.md section 3).
   - What to expect (calculated without physics, 100 validation tracks, 10 random sets of errors each, posts left out; scratch script, 2026-12-28): an arm that

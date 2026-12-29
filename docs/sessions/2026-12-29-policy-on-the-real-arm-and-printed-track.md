@@ -4,7 +4,7 @@
 **Session ID:** 835b055d-3130-45e9-ad99-0f8c8ddda59d
 **Agent:** Claude Code (claude-opus-5-6), VS Code extension
 **Starting commit:** 026154d Build, train and score a buzz wire game for the myCobot (EXP-008 to EXP-015, D-014, D-015) and measure arm B's delay
-**Ending commit:** uncommitted: see Commit section. Three commits were made on the way: `f740577`, `c9639ba` and `476504a`
+**Ending commit:** `ddeb060`, plus a follow-up on the fit of the printed parts, uncommitted at the time of writing (see Commit section). Commits on the way: `f740577`, `c9639ba` and `476504a`
 
 ## Starting state and objective
 
@@ -27,7 +27,10 @@
 8. **CAD in SolidCraft** (D-019): a new bottom half with slots (the user's idea), two legs with posts, five rods, the ring on its stick, and four fit-test pieces.
 9. **Bambu Studio project** with nine plates for the user's P1S.
 10. **The Extra hard track on arm B** (EXP-024), at full speed in the air.
-11. The user started printing plate 1, the fit tests. `/wrap`.
+11. The user started printing plate 1, the fit tests. `/wrap`, and commit `ddeb060`.
+12. **After the wrap:** the user tried the fit tests (three photos) and asked for a tighter rod end and a slightly tighter leg end. The slot for the leg went from 18.4 to 18.2 mm and the
+    rod channel from 8.6 to 8.4 mm. In the first photo the rod end was rolled a quarter turn, which caused most of its play.
+13. The user decided not to test the new sizes. The print project now has eight plates, without the fit tests, and the user started printing plate 1, the bottom half.
 
 ## Files changed
 
@@ -89,8 +92,8 @@ All by the user. The exact commands are in the entries EXP-016 to EXP-024 of [ex
   | EXP-024 | Extra hard, 425 mm | 19.4 s | 1.8 / 5.6 mm | 3.8 mm | 0.5 mm |
 
 - **Rehearsed only** (pretend arm, full speed): Easy, Medium, Hard and Extra hard went there and back. Brutal is refused by the program's table limit.
-- **CAD, by calculation only:** no overlaps in SolidCraft; `check_stand.py`: everything fits on all five tracks, at least 8.1 mm between ring and stand. All nine plates slice
-  without warnings, and the 14 shapes in the project are identical to the STL files.
+- **CAD, by calculation only:** no overlaps in SolidCraft; `check_stand.py`: everything fits on all five tracks, at least 8.1 mm between ring and stand (7.9 mm after the
+  channel was made tighter). All plates slice without warnings, and the shapes in the project are identical to the STL files.
 - **Checks at the wrap** (Isaac Lab's Python, CPU, no physics steps): `check_ring_task.py` 16 checks, `check_track_game.py` 69, `check_policy_brain.py` with EXP-022's
   `model_999.pt` 5, all without a failure. `check_stand.py`: "Everything fits." All 34 Python files in `sim/`, `assets/`, `hardware/mycobot/` and `cad/track/` compile.
   `git_sync.sh --check-only`: `up-to-date`. `check_docs.sh` and `audit_project.sh`: 0 failures. The audit's 4 warnings were the user's photos, which were moved afterwards.
@@ -143,11 +146,11 @@ See [TODO.md](../../TODO.md) P0-hardware and P3.
 
 ## Recommended first task for the next agent
 
-Ask how the four fit-test pieces fit (screws, nuts, leg end in the slot, rod end in its holder), and for the two measurements: table to the middle of the end plate with the arm
+Ask how the new bottom half fits the mount's old top half, and for the two measurements: table to the middle of the end plate with the arm
 upright, and the length of the table's longer side. Change the sizes if needed. **Done when** the fits are recorded in `cad/README.md`, the height is in
-environment_setup.md section 9, and the user knows whether plate 4 can be printed.
+environment_setup.md section 9, and the user knows whether plate 3 (the legs) can be printed.
 
 ## Commit
 
-Uncommitted at the time of writing; nothing is staged. The commands for the user are in the `/wrap` report. Suggested message: "Run a policy on the real arm (D-018, EXP-023, EXP-024), score
+The main work is `ddeb060`, pushed by the user (`git_sync.sh`: ahead 0, behind 0). The follow-up (points 12 and 13) is uncommitted at the time of writing. Message of `ddeb060`: "Run a policy on the real arm (D-018, EXP-023, EXP-024), score
 EXP-021 and EXP-022, and design the printed track (D-019)".

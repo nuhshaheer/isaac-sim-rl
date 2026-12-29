@@ -93,7 +93,7 @@ the track are designed, and the user is printing the first test pieces (2026-12-
     the edge of a 762 × 381 mm table. It raises the arm 32 mm above the table. The slow test was done on the short side. On 2026-12-27 the
     user said it now sits in the middle of the longer side; the test has not been repeated there. Results are in
     environment_setup.md section 9.
-  - **Ring and track (Designed; test pieces printing since 2026-12-29; D-019):** the ring, its stick and a holder plate are one part, held on the joint 6 flange by
+  - **Ring and track (Designed; first test pieces printed 2026-12-29; D-019):** the ring, its stick and a holder plate are one part, held on the joint 6 flange by
     LEGO Technic pins. The track is a rod that lifts out of two posts, whose legs slide into a new bottom half of the mount. Files, plates and assembly:
     [cad/README.md](cad/README.md). Four optional screw holes fit the flange's brass inserts, whose thread (M2 or M2.5) is still not confirmed.
   - **Touch counter (bench-tested, 2026-12-27):** `hardware/buzz_wire/buzz_wire.ino` on the user's Arduino Mega 2560 with a buzzer. Five
@@ -187,7 +187,7 @@ closed for real training.
 | `hardware/mycobot/mount_reach_test.py` | Verified (run on arm B: full route once, `--fold` once) | Also run offline against a simulated arm, including a stuck joint, a hot servo and a user stop. No unit tests in the repo |
 | Pin hole size for the mount: 5.0 mm | Chosen by the user | the user, 2026-12-26, after a test strip with 4.8, 4.9, 5.0 and 5.1 mm holes was prepared. How each hole fitted was not reported |
 | 2026-12-18 speed-test session committed and pushed | Verified | commit `c328a22`; `git_sync.sh` on 2026-12-25 and 2026-12-26: `RESULT: up-to-date`, ahead 0, behind 0 |
-| Ring, stand and five printed tracks (D-019): `cad/ring/`, `cad/track/` | Designed; plate 1 (fit tests) is printing since 2026-12-29 (the user) | Volumes, overlaps, screws and nuts checked in SolidCraft; `cad/track/check_stand.py`: everything fits around the arm's model, smallest space between ring and stand 8.1 mm (2026-12-29, after a brace was added to the ring). Bambu Studio slices all nine plates of `cad/track/buzz-wire_P1S.3mf` without warnings. Strength not checked |
+| Ring, stand and five printed tracks (D-019): `cad/ring/`, `cad/track/` | Designed; first fit tests printed (the user, 2026-12-29), slot and rod channel then made 0.2 mm narrower. The user prints the real parts without a second test; the bottom half is printing since 2026-12-29 | Volumes, overlaps, screws and nuts checked in SolidCraft; `cad/track/check_stand.py`: everything fits around the arm's model, smallest space between ring and stand 7.9 mm (2026-12-29, with the ring's brace and the tighter channel). Bambu Studio slices all eight plates of `cad/track/buzz-wire_P1S.3mf` without warnings. Strength not checked |
 | The five tracks as numbers: `sim/show_tracks.py`, `pack_policy.py --show` | Works without physics | Run 2026-12-28: the arm can follow all five, and all five can be packed with EXP-022. Rehearsed with the pretend arm: four play, Brutal is refused by the old table limit (TODO P3). Not evaluated |
 | 2026-12-25 mount design session committed and pushed | Verified | commit `5b05acc`; `git_sync.sh` on 2026-12-26: `RESULT: up-to-date`, ahead 0, behind 0 |
 | 2026-12-26 mount test and Franka session committed and pushed | Verified | commit `c9cbdfe`; `git_sync.sh` on 2026-12-26: `RESULT: up-to-date`, ahead 0, behind 0 |
@@ -383,12 +383,12 @@ section 9. The readings of the second delay test are in `hardware/mycobot/measur
 
 See [TODO.md](TODO.md) for details and verification criteria.
 
-1. **User:** plate 1 (fit tests) of `cad/track/buzz-wire_P1S.3mf` is printing (2026-12-29). Try the screws, nuts, leg end and rod end, and say how they fit (D-019;
-   [cad/README.md](cad/README.md)). Then print plates 2 (bottom half) and 3 (rings).
+1. **User:** plate 1 (bottom half) of `cad/track/buzz-wire_P1S.3mf` is printing (2026-12-29). Then print plate 2 (rings), and say how the bottom half fits the mount's old top half (D-019;
+   [cad/README.md](cad/README.md)).
 2. **User at arm B:** repeat the slow mount test in its new place.
 3. **User:** a perfect-arm run at 20 decisions a second, if the comparison of D-015 goes ahead.
 4. **User at arm B:** measure the height of the end plate's middle above the table with the arm upright. Our model says about 443 mm, the firmware about 452 mm.
-   This comes before printing the legs (plate 4).
+   This comes before printing the legs (plate 3).
 5. **User at arm B:** run Easy, Medium and Hard in the air too (`pack_policy.py --show`). Extra hard is done (EXP-024); Brutal waits for the table's length.
 
 ## 15. Last documented update

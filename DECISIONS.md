@@ -477,5 +477,5 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 - **Consequences:** the mount must pass its slow test again. The height of the posts waits for the ruler test: our model and the firmware disagree by about 10 mm.
 - **Evidence:** 200 tries per track there and back without physics, with the arm's errors, policy EXP-022; clean tries with a 40 / 30 mm ring: Easy, Medium and Hard
   100 / 100%, Extra hard 98.5 / 67%, Brutal 19 / 1% (scratch script, 2026-12-28; not an evaluation). `cad/track/check_stand.py`: everything fits, smallest space between
-  ring and stand 8.1 mm (2026-12-29, with a brace added between the stick and the ring). The user started printing the fit tests on 2026-12-29.
+  ring and stand 7.9 mm (2026-12-29). The first fit tests were a little loose (the user, 2026-12-29), so the leg slot went from 18.4 to 18.2 mm and the rod channel from 8.6 to 8.4 mm. The user chose to print the real parts without testing these sizes.
 
