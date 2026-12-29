@@ -132,8 +132,12 @@ The project code:
   `--external_callback ring_task.register` (training_protocol.md section 3).
 - `hardware/mycobot/`: real-arm scripts that use `pymycobot` from the venv `C:\dev\mycobot-venv` (D-011). Never send a motion
   command to the real arm without the user's go-ahead in the current session: the user must be at the arm. Its desk mount is
-  tested only for slow moves in front of the arm (D-010).
+  tested only for slow moves in front of the arm (D-010), plus two full-speed policy runs in the air (EXP-023, EXP-024).
+  `play_policy.py` runs a trained policy on the arm (D-018). It repeats the game's sums in `policy_brain.py`, so after any change to what the policy sees or does,
+  run `sim/check_policy_brain.py` too.
 - `hardware/buzz_wire/`: the Arduino touch counter.
+- `cad/ring/` and `cad/track/`: the printed ring, stand and rods (D-019). `sim/show_tracks.py` holds the five tracks' numbers. After changing them or a part, run
+  `cad/track/build_rods.py` and `cad/track/check_stand.py` with Isaac Lab's Python (under a minute).
 
 Conventions:
 

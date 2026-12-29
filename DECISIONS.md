@@ -438,4 +438,44 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 - **Alternatives:** -0.2 from the start was rejected. A beginner's random movements would cost more than touching and stopping, as in EXP-012.
 - **Consequences:** every training from now on uses this, also for larger rings. EXP-017 (40 mm) stays usable: in a test without physics it was clean in 100% of
   tries on tight arms with each delay from 1 to 3 decisions. The 20 mm policy (EXP-019) had 82%, 0.1% and 39% there.
-- **Evidence:** the EXP-017 entry in [docs/experiment_log.md](docs/experiment_log.md); `sim/check_track_game.py`, 69 checks. No policy has been trained with it yet.
+- **Evidence:** the EXP-017 entry in [docs/experiment_log.md](docs/experiment_log.md); `sim/check_track_game.py`, 69 checks. **Result (2026-12-28):** the two
+  policies trained with it (EXP-021, EXP-022) no longer shake: about 1% of their orders turn back on perfect arms in a test without physics, against 64 to 70%
+  before. In the exam: 0.8 and 2.2% shaky, 98.0 and 100% clean on perfect arms (before: 74.0 and 0.0%).
+
+### D-018: How the policy runs on the real arm
+
+- **Date:** 2026-12-28
+- **Status:** Accepted (the user: "yes start writing the program for the real arm"). The details below are the agent's choices. Run on the arm twice, in the air, at full speed (EXP-023, 2026-12-28; EXP-024, 2026-12-29).
+- **Question:** How do we let a policy trained in Isaac Lab move arm B, safely?
+- **Decision:**
+  - `sim/pack_policy.py` puts the network, one track and the arm's measurements into one file. `hardware/mycobot/policy_brain.py` does the sums of the game
+    again with numpy only, so that the arm's own Python setup (D-011) needs neither torch nor Isaac Lab.
+  - `sim/check_policy_brain.py` compares it with Isaac Lab. Run it after every change to what the policy sees or does.
+  - The first runs are in the air, without a ring and a track, at a quarter, then half, then full speed.
+  - Slow motion slows the policy's clock: it decides 5 or 10 times a second instead of 20, and each step is sent as 4 or 2 smaller ones. The arm always gets 20
+    orders a second, and the policy sees the same kind of numbers as in training.
+- **Rationale:** a policy only works with the numbers that it practised with. Making its steps smaller instead would show it lower speeds than it knows. Every
+  order is at most 3 degrees, so the arm stops almost at once when the orders end, whatever the reason.
+- **Alternatives:** torch in the arm's setup (large, and the track sums would still have to be written again); smaller steps for slow motion (see above).
+- **Evidence:** `check_policy_brain.py`, 3871 decisions on 12 tracks: largest difference 0.000013 in what it sees and chooses. Rehearsals with a pretend arm
+  (`play_policy.py --pretend`) at all three speeds, and 12 cases in which something goes wrong or the arm starts elsewhere, all ended as intended. The pretend arm is modelled on joint 6 only.
+
+### D-019: The printed track: legs that slide into the mount, and five rods that lift out
+
+- **Date:** 2026-12-28
+- **Status:** Tentative until the fit tests are printed. The shape is the user's idea; the sizes are the agent's.
+- **Question:** How do we hold a printed track in exactly the place that the policy is told, and which tracks do we print?
+- **Decision:**
+  - The mount gets a new bottom half with a U-shaped slot in each front corner. Two separate legs with posts slide in, and the corner screws hold them.
+  - The track is a separate rod with a square block at each end. Five rods fit the same posts: Easy, Medium, Hard, Extra hard and Brutal.
+  - The numbers of the five tracks are in `sim/show_tracks.py`. The rods (`cad/track/build_rods.py`) and the policy (`pack_policy.py --show`) both use them.
+  - The ring, its stick and its holder plate are one part, held by LEGO Technic pins like the mount. First ring: 40 mm, then 30 mm.
+- **Rationale:** the policy cannot see the track, so the posts must be fixed to the arm's own base. Posts 282 mm apart leave room for tracks of 314 to 425 mm with real
+  bends, which show more of what the policy can do (the user). A rod must lift out, because it has to go through a closed ring.
+- **Alternatives:** posts on a new one-piece bottom half (too large for the 256 mm bed, or a short track); a track called Impossible (0 of 2000 tries clean, so
+  Brutal replaced it: 38 of 200 with a 40 mm ring).
+- **Consequences:** the mount must pass its slow test again. The height of the posts waits for the ruler test: our model and the firmware disagree by about 10 mm.
+- **Evidence:** 200 tries per track there and back without physics, with the arm's errors, policy EXP-022; clean tries with a 40 / 30 mm ring: Easy, Medium and Hard
+  100 / 100%, Extra hard 98.5 / 67%, Brutal 19 / 1% (scratch script, 2026-12-28; not an evaluation). `cad/track/check_stand.py`: everything fits, smallest space between
+  ring and stand 8.1 mm (2026-12-29, with a brace added between the stick and the ring). The user started printing the fit tests on 2026-12-29.
+

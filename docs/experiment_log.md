@@ -39,6 +39,10 @@ a session log says what an agent did, while this file says what each run was and
 | EXP-018 | 2026-12-28 | Buzz wire game, arms with errors, ring with a 30 mm hole | evaluated | `2026-12-28_18-41-17_ring30mm` | It learned the game, less safely: 8.2% of tries ending in a touch, and still falling at the end (training tracks, mean of iterations 350 to 399, TensorBoard). On 100 validation tracks: 94.0% clean tries on arms with errors, 74.0% on perfect arms |
 | EXP-019 | 2026-12-28 | Buzz wire game, arms with errors, ring with a 20 mm hole | evaluated | `2026-12-28_18-50-31_ring20mm` | It learned the game partly: 25.0% of tries ending in a touch, still falling slowly at the end (training tracks, mean of iterations 350 to 399, TensorBoard). On 100 validation tracks: 87.0% clean tries on arms with errors, 0.0% on perfect arms |
 | EXP-020 | 2026-12-28 | Buzz wire game, arms with errors, ring with a 10 mm hole | evaluated | `2026-12-28_19-03-39_ring10mm` | It did not learn the game: every try ended in a touch, from the first iteration to the last (training tracks, mean of iterations 350 to 399, TensorBoard). On 100 validation tracks: 0.0% clean tries on arms with errors, 0.0% on perfect arms |
+| EXP-021 | 2026-12-28 | Buzz wire game, 30 mm hole again, with tight arms and expensive shaking (D-017) | evaluated | `2026-12-28_20-38-21_ring30mm_smooth` | It learned the game: 1.6% of tries ending in a touch (training tracks, mean of iterations 950 to 999, TensorBoard), against 8.2% in EXP-018. On 100 validation tracks: 95.6% clean tries on arms with errors, 98.0% on perfect arms. It no longer shakes (0.8% on perfect arms) |
+| EXP-022 | 2026-12-28 | Buzz wire game, 20 mm hole again, with tight arms and expensive shaking (D-017) | evaluated | `2026-12-28_20-56-53_ring20mm_smooth` | On 100 validation tracks: 84.0% clean tries on arms with errors, 100% on perfect arms, and **100% with errors when it plays with a 30 or 40 mm ring**. It no longer shakes (2.2% on perfect arms). Touches in training hardly fell: 21.4% of tries (training tracks, mean of iterations 950 to 999, TensorBoard), against 25.0% in EXP-019, and level since about iteration 500 |
+| EXP-023 | 2026-12-28 | First run of a policy on the real arm: EXP-022's, in the air, at full speed | evaluated | none (readings in `hardware/mycobot/measurements/`) | There and back once in 16.6 s without a stop. By the arm's own readings a 40 mm ring would have kept at least 11.0 mm of space, a 30 mm ring 7.2 mm. No ring, no track, one try |
+| EXP-024 | 2026-12-29 | The Extra hard track on the real arm: EXP-022's policy, in the air, at full speed | evaluated | none (readings in `hardware/mycobot/measurements/`) | There and back once in 19.4 s without a stop. By the arm's own readings a 40 mm ring would have kept at least 3.8 mm of space, a 30 mm ring 0.5 mm. No ring, no track, one try |
 
 *The real-arm hardware checks of 2026-12-16 (state readout and a joint 6 move, no policy) are not experiments; they are recorded in [training_protocol.md](training_protocol.md) section 17 and [environment_setup.md](environment_setup.md) section 9.*
 
@@ -455,8 +459,8 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
     speed over the decision (`reported_speeds`). For this motor (stiffness 100, damping 1) the second is about 8 times larger (calculated)
   - Evidence: a test without physics, with the joints placed exactly where the policy asks, 100 validation tracks, 300 decisions. With the
     average speed all 100 arms touched within 31 decisions; with the calculated end-of-decision speed none touched. Same for both policies
-  - `score_validation_model_200.json` and `score_validation_model_1499.json` now hold those invalid zeros. The valid numbers are in the table
-    above. `sim/score_track_game.py` now refuses policies that learned with the old speed
+  - `score_validation_model_200.json` and `score_validation_model_1499.json` now hold those invalid zeros, and so do `score_validation_errors1_model_200.json` and
+    `score_validation_errors1_model_1499.json`. The valid numbers are in the table above. `sim/score_track_game.py` now refuses policies that learned with the old speed
 - **Interpretation and limitations:**
   - It learned the task on the training tracks. The reward had almost levelled off by iteration 200
   - Around iteration 40 it raced from end to end (about 22 trips per try) with almost no gap, then slowed down
@@ -783,3 +787,145 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Evaluation:** 0.0% clean tries on arms with errors, 0.0% on perfect arms, with the 10 mm ring. Conditions and the full table: EXP-017 entry
 - **Results:** it did not learn the game: every try ended in a touch, from the first iteration to the last (training tracks)
 - **Failures / anomalies:** it never got past the start. About 72% of tries begin with a touch (4000 starts without physics, training_protocol.md section 3), and a beginner's random movements end the others at once, so it hardly ever saw a try go well (hypothesis)
+
+### EXP-021: Buzz wire game, 30 mm hole again, with tight arms and expensive shaking
+- **Status:** evaluated (validation tracks, simulation)
+- **Dates:** started 2026-12-28 20:38:21 −05:00 (run-folder name); last event written 20:56:48 (file time)
+- **Objective:** does the changed training (D-017) give a policy for the 30 mm ring that does not shake? Compare with EXP-018
+- **Code revision:** isaac-sim-rl `476504a`, committed 20:16:58; Isaac Lab `release/3.0.0` at `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Task / environment:** `MyCobot-Buzz-Wire-Errors`, 4096 environments, 600 training tracks, Newton MJWarp, `cuda:0`, no viewer
+- **Config:** as EXP-018, with the two changes of D-017 (`tight_arms: 0.25`; `jerky` from -0.01 to -0.2 between iterations 150 and 300) and 1000 iterations
+  instead of 400. All confirmed in the dumped config, `params/` in the run folder
+- **Command:** given by the agent as a PowerShell loop over 30 and 20, and run by the user from `C:\dev\IsaacLab`; not pasted back:
+  `uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire-Errors --num_envs 4096 --max_iterations 1000 --seed 42 --run_name "ring${hole}mm_smooth" env.commands.track.ring_hole_mm=$hole`
+- **Seed(s):** 42. **Packages:** as in EXP-016 (same day)
+- **Duration:** 1000 of 1000 iterations, 1099 s between the first and last logged iterations
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-28_20-38-21_ring30mm_smooth`
+- **Checkpoint location:** `model_*.pt` in the run folder, the last is `model_999.pt`
+- **Evaluation:** 95.6% clean tries on arms with errors, 98.0% on perfect arms, with the 30 mm ring. 2026-12-28, run by the user with
+  `sim/score_track_game.py` at `476504a`: 100 validation tracks, 10 tries each, 20 s per try, seed 0, best action (files written 21:28 to 21:30; console
+  output not pasted). Source: the `score_validation_*model_999.json` files in the run folders. The test tracks have not been used. With EXP-022:
+
+  | Policy | Played with | Arms | Clean tries | Trips | Speed (mm/s) | Median smallest gap (mm) | Fastest joint (deg/s) | Shaky |
+  |---|---|---|---|---|---|---|---|---|
+  | EXP-021 (30 mm) | 30 mm | with errors | 95.6% | 3.03 | 40.1 | 4.5 | 43 | 1.0% |
+  | EXP-021 (30 mm) | 30 mm | perfect | 98.0% | 3.34 | 41.0 | 7.2 | 15 | 0.8% |
+  | EXP-022 (20 mm) | 20 mm | with errors | 84.0% | 2.72 | 39.1 | 1.8 | 42 | 3.5% |
+  | EXP-022 (20 mm) | 20 mm | perfect | 100% | 3.36 | 40.6 | 5.0 | 11 | 2.2% |
+  | EXP-022 (20 mm) | 30 mm | with errors | **100%** | 3.08 | 39.0 | 6.3 | 43 | 3.4% |
+  | EXP-022 (20 mm) | 40 mm | with errors | **100%** | 3.1 | 39 | 10.9 | 43 | 3.4% |
+
+  The last row was run later the same evening; its numbers come from the console output that the user pasted. No track had an arm hit in any of these. In the same exam the older policies had 94.0% and 74.0% (EXP-018), and 87.0% and 0.0% (EXP-019)
+- **Results:** it learned the game: 1.6% of tries ending in a touch at the end, and the space left during a try grew (training tracks)
+- **Failures / anomalies:** none
+- **Training metrics, with EXP-022 and the runs they repeat** (TensorBoard events; training tracks, with exploration noise):
+
+  | Run | Hole | Iterations | `Train/mean_reward` | `Metrics/track/trips` | `Episode_Termination/touch` | `Metrics/track/smallest_gap_mm` | `Policy/mean_std` |
+  |---|---|---|---|---|---|---|---|
+  | EXP-018 | 30 mm | 350 to 399 | 24.90 | 3.56 | 0.0822 | 2.6 | 0.17 |
+  | EXP-021 | 30 mm | 350 to 399 | 35.01 | 3.63 | 0.0207 | 4.5 | 0.05 |
+  | EXP-021 | 30 mm | 950 to 999 | 36.82 | 3.59 | 0.0162 | 5.0 | 0.04 |
+  | EXP-019 | 20 mm | 350 to 399 | 24.46 | 2.92 | 0.2502 | 1.0 | 0.19 |
+  | EXP-022 | 20 mm | 350 to 399 | 26.10 | 3.14 | 0.2275 | 1.2 | 0.09 |
+  | EXP-022 | 20 mm | 500 to 549 | 27.19 | 3.14 | 0.2147 | 1.2 | 0.09 |
+  | EXP-022 | 20 mm | 950 to 999 | 27.69 | 3.06 | 0.2136 | 1.2 | 0.09 |
+
+  The rewards of the old and new runs are not directly comparable, because the weight of `jerky` changed
+- **Test without physics (the agent, 2026-12-28; not an evaluation).** Joints placed exactly where the motors aim; 1000 tries of 8 s on the validation tracks;
+  scratch script. "Shaky" is the share of joint orders that turn back at the next decision. The old policies are from the same kind of test:
+
+  | Policy | Ring played with | Clean, perfect arm | Clean, all errors | Clean, all errors but tight, delay 1 / 2 / 3 | Shaky, perfect arm | Shaky, all errors |
+  |---|---|---|---|---|---|---|
+  | EXP-018 (30 mm, old) | 30 mm | 78.8% | 96.6% | 96.4 / 71.5 / 93.7% | 63.6% | 17.7% |
+  | EXP-021 (30 mm, new) | 30 mm | 98.0% | 96.0% | 97.2 / 97.7 / 97.7% | 0.7% | 1.1% |
+  | EXP-019 (20 mm, old) | 20 mm | 0.0% | 88.2% | 81.9 / 0.1 / 38.6% | 69.5% | 26.5% |
+  | EXP-022 (20 mm, new) | 20 mm | 100% | 85.4% | 95.3 / 95.0 / 94.9% | 1.1% | 2.7% |
+  | EXP-021 (30 mm, new) | 20 mm | 89.0% | 50.0% | not tested | 0.7% | 1.0% |
+  | EXP-022 (20 mm, new) | 30 mm | 100% | 99.9% | not tested | 1.1% | 2.7% |
+  | EXP-017 (40 mm) | 30 mm | 99.9% | 97.5% | not tested | 2.3% | 3.3% |
+- **Interpretation and limitations:**
+  - The changes of D-017 did what they were made for: neither policy shakes, and neither depends on joints that stay behind
+  - They were made together, with more iterations, on one seed each, so this does not show which of them did it
+  - **Practising with a smaller ring than the one played with helped:** with a 30 mm ring and errors, the 20 mm policy played 1000 of 1000 tries clean, the 30 mm
+    policy 956. One seed each. No touch in 1000 tries still allows a true share of up to about 0.3% (95% confidence)
+  - With errors, each new policy scores about the same as the old one with its own ring (95.6 against 94.0%, 84.0 against 87.0%). The gain is on perfect arms, where
+    nothing hides the shaking
+  - All 20 touches of the 30 mm policy on a perfect arm came within the first half second, so it sometimes starts badly. Not looked into yet
+- **Follow-up:** the 20 mm policy (EXP-022) is the best candidate for the real arm, with a 40 or 30 mm ring. Its first run on the arm is in the air, with
+  `hardware/mycobot/play_policy.py` (D-018)
+
+### EXP-022: Buzz wire game, 20 mm hole again, with tight arms and expensive shaking
+- **Status:** evaluated (validation tracks, simulation)
+- **Dates:** started 2026-12-28 20:56:53 −05:00 (run-folder name); last event written 21:15:21 (file time)
+- **Objective:** as EXP-021, with a 20 mm hole. Compare with EXP-019
+- **Code revision:** isaac-sim-rl `476504a`; Isaac Lab as in EXP-021
+- **Config:** as EXP-021, with `env.commands.track.ring_hole_mm=20`
+- **Command:** the same loop as EXP-021, with `$hole` = 20
+- **Seed(s):** 42
+- **Training metrics, test without physics and follow-up:** in the EXP-021 entry, for both sizes together
+- **Duration:** 1000 of 1000 iterations, 1100 s between the first and last logged iterations
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-28_20-56-53_ring20mm_smooth`
+- **Checkpoint location:** `model_*.pt` in the run folder, the last is `model_999.pt`
+- **Evaluation:** 84.0% clean tries on arms with errors, 100% on perfect arms, with the 20 mm ring; 100% on arms with errors with a 30 mm and with a 40 mm ring. Conditions and
+  the full table: EXP-021 entry
+- **Results:** it learned to play without shaking, but 21.4% of tries still ended in a touch at the end (training tracks)
+- **Failures / anomalies:** none. The share of tries ending in a touch stayed level from about iteration 500 (21.5%) to the end (21.4%)
+- **Interpretation and limitations:** what limits the 20 mm ring now is the arm's errors, not the policy's skill (test without physics, 1000 tries of 8 s):
+  - perfect arm 100% clean; only the delay 100%; all errors 85.4%
+  - all errors but one: without the delay 90.2%, without the reading offset 94.8%, with the track exactly in its place 95.9%, without staying behind about 95%
+  - with all errors, 4.0% of tries begin with a touch, and 8.0% have touched within half a second
+  - The reading offset and the track's misplacement are guesses. The policy cannot see either, so longer training is not expected to help (hypothesis)
+- **Follow-up:** measure those two errors on arm B before spending more training on rings of 20 mm or less
+
+### EXP-023: First run of a policy on the real arm, in the air
+- **Status:** evaluated (real arm, without a ring and a track; one try of two trips)
+- **Dates:** 2026-12-28; the readings were saved at 22:52:19 (file name)
+- **Objective:** can the policy of EXP-022 move arm B along the track as it does in simulation?
+- **Code revision:** isaac-sim-rl `476504a`, dirty: yes (`play_policy.py`, `policy_brain.py` and `pack_policy.py` were not committed yet); Isaac Lab was not used for the run
+- **Task / environment:** arm B on its mount, nothing on the end plate, no track on the table. The track is the design in `sim/buzz_track.py`, 385 mm, which the policy did not practise on
+- **Config:** `play_policy.py full`: 20 decisions and orders a second, speed setting 35, refresh mode on
+- **Command:** `C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py full`, from the main folder, run by the user
+- **Seed(s):** n/a (the policy makes no random choices when it plays)
+- **Duration:** 2 of 2 trips, 332 rounds in 16.6 s
+- **Checkpoint location:** `model_999.pt` of EXP-022, packed in `hardware/mycobot/policy_pack.npz` (not in Git)
+- **Evaluation:** this run. Readings: `hardware/mycobot/measurements/play_policy_2026-12-28_22-52-19.csv`
+- **Results:** from the console, and from a scratch script that read the same file; all by the arm's own joint readings
+  - It reached the left end and came back, at 38 mm a second on average, and never stopped by itself. 0 of 753 questions got no answer in time
+  - The ring's middle would have been 1.3 mm from the track's middle (median), 3.6 mm at worst, which was at the very start
+  - Least space left for a ring with a hole of 40 / 30 / 20 mm: 11.0 / 7.2 / 3.1 mm
+  - Shaky: 0.8% of the steps turned back. Fastest joint: joint 6, at 53 degrees a second; joints 1 to 5 stayed below about 25
+- **Failures / anomalies:** an earlier start the same evening stopped while the arm was unfolding, before the policy played (error information 19, PROJECT_STATUS.md section 11).
+  The user went straight to full speed: no saved run at a quarter or half speed exists
+- **Interpretation and limitations:**
+  - The policy handles the real arm's delay and its joints that stop short, on this one track, in this one try
+  - It is **not** proof that a real ring would not touch. The arm's readings do not show errors in the arm's own measurements, bending, or a track that is not exactly in its
+    place. The firmware and our model already disagree by about 10 mm about the end plate's height when upright
+  - There was no ring and stick, so no extra weight
+- **Follow-up:** measure the end plate's height with a ruler; run the tracks to be printed in the air; then a real ring on a real track
+
+### EXP-024: The Extra hard track on the real arm, in the air
+- **Status:** evaluated (real arm, without a ring and a track; one try of two trips)
+- **Dates:** 2026-12-29; the readings were saved at 00:16:10 (file name)
+- **Objective:** can arm B follow the hardest track that the program allows at the moment, before it is printed (D-019)?
+- **Code revision:** isaac-sim-rl `476504a`, dirty: yes (`play_policy.py`, `policy_brain.py`, `pack_policy.py` and `show_tracks.py` were not committed yet); Isaac Lab `0e073af84`, only to pack the policy
+- **Task / environment:** arm B on its mount, nothing on the end plate, no track on the table. The track is Extra hard from `sim/show_tracks.py`, 425 mm
+- **Config:** as in EXP-023: 20 decisions and orders a second, speed setting 35, refresh mode on
+- **Command:** two, run by the user:
+  - from `C:\dev\IsaacLab`: `uv run --locked python "<this repo>\sim\pack_policy.py" C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-28_20-56-53_ring20mm_smooth\model_999.pt --show extra-hard`
+  - from the main folder: `C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py full`
+- **Seed(s):** n/a (the policy makes no random choices when it plays)
+- **Duration:** 2 of 2 trips, 390 rounds in 19.4 s
+- **Checkpoint location:** `model_999.pt` of EXP-022, packed in `hardware/mycobot/policy_pack.npz` (not in Git)
+- **Evaluation:** this run. Readings: `hardware/mycobot/measurements/play_policy_2026-12-29_00-16-10.csv`
+- **Results:** from the console, repeated with a scratch script from the same file; all by the arm's own joint readings
+  - It reached the left end and came back, at 36 mm a second on average, and never stopped by itself. 0 of 956 questions got no answer in time. The user: "it did well"
+  - The ring's middle would have been 1.8 mm from the track's middle (median), 5.6 mm at worst
+  - Least space left for a ring with a hole of 40 / 30 mm: 3.8 / 0.5 mm. A 20 mm ring would have touched
+  - The tight places are near the two ends. Least space for a 40 mm ring: 3.8 mm about 40 mm from the left end, just after turning round, and 5.8 mm in the first 100 mm of the first trip. Between
+    100 and 350 mm along the track it was at least 11.3 mm
+  - Shaky: 1.1% of the steps turned back. Fastest joint: joint 6, at 56 degrees a second; joints 1 to 5 stayed below 30
+  - The rehearsal with the pretend arm (agent, 2026-12-28) had given 1.6 mm (median), 4.5 mm at worst and 6.2 mm of space for a 40 mm ring, so the real arm did a little worse
+- **Failures / anomalies:** none. The arm was folded at the start (joint 4 at -136.7 degrees), and unfolding joint 4 first worked (PROJECT_STATUS.md section 11)
+- **Interpretation and limitations:** as in EXP-023: no real ring or track, no extra weight, and the arm's own errors and bending do not show. With 3.8 mm to spare, an error of a few
+  millimetres in the place of the track or the ring could cause a touch here, so start with Easy. A 30 mm ring is probably too small for this track on the real arm
+- **Follow-up:** the same as for EXP-023. Easy, Medium and Hard have not run on the real arm

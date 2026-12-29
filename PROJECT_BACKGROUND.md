@@ -147,6 +147,11 @@ All verified on 2026-10-29:
 - The pipeline was proven on the stock Franka reach (EXP-007, 2026-12-26), and the project's own game first trained on 2026-12-27 (EXP-010).
 - Sim-to-real lesson (2026-12-28): measure the real robot's delay before training. Of all the simulated errors, only the delay made the policy
   that had practised on a perfect arm fail (66.3% clean tries; 98.5 to 98.8% with each of the others; EXP-015), and the guess for it was too short.
+- Training lesson (2026-12-28): a simulated error can hide a fault. Joints that stay behind swallowed the shaking of the small-ring policies, so they scored 87 to 94% on arms with
+  errors and 0 to 74% on perfect arms (EXP-018, EXP-019). Score both, and watch how often the orders turn back (D-017).
+- Training lesson (2026-12-28): practising on a harder version pays. The policy that learned with a 20 mm ring played 100% of tries clean with a 30 mm ring, better than the
+  policy that learned with 30 mm (95.6%; EXP-021, EXP-022; one seed each).
+- Hardware lesson (2026-12-28): arm B refuses a move when its end plate rests against the upper arm (error 19; inference). Open joint 4 first.
 - Training lesson (2026-12-27): strict penalties from the start can make quitting cheaper than playing. The arm first ended its tries within 1.5
   decisions, and never learned the game well (EXP-012). Gentle penalties that become strict after it has learned worked (EXP-014).
 - Training lesson (2026-12-27): changing what an observation means makes every older policy useless. After joint speeds changed from the simulator's

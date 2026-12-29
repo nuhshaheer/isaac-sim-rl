@@ -1,7 +1,7 @@
 # Training and Evaluation Protocol
 
-**Status (2026-12-28): this repo's own task, a buzz wire game (D-014), trains and has been evaluated in simulation** (EXP-010, EXP-014,
-EXP-015). No policy has run on the real arm. The robot is the user's myCobot 280 (D-008). Isaac Lab's Cartpole and Franka reach tasks
+**Status (2026-12-29): this repo's own task, a buzz wire game (D-014), trains and has been evaluated in simulation** (EXP-010 and
+EXP-014 to EXP-022). One policy has run on the real arm, twice in the air (EXP-023, EXP-024). The robot is the user's myCobot 280 (D-008). Isaac Lab's Cartpole and Franka reach tasks
 were used to check the pipeline (EXP-001 to EXP-007); the sections about the Franka reach are kept as a reference.
 Each section is labeled **Planned** (the intended procedure, from Isaac Lab documentation or standard practice) or
 **Verified** (run and recorded). When a step is exercised, replace the plan with what actually worked, and cite the
@@ -349,6 +349,18 @@ that servo (PROJECT_STATUS section 11, [environment_setup.md](environment_setup.
   Arduino Mega 2560, with two loose wires standing in for the ring (pin 2) and the track (GND), and a Murata PKM22EPP-40 buzzer on pin 8.
   The user reported that it buzzes, and 5 separate taps gave 5 touches of 141, 132, 134, 117 and 72 ms, 596 ms in total (the user's
   Serial Monitor output). Not tested: a long hold, scraping, or a real ring and track on the arm.
+- **Running a policy (D-018; first run on the arm: EXP-023):** pack it, rehearse, then run it in the air at a quarter of the speed, with nothing on the end plate:
+
+  ```powershell
+  cd C:\dev\IsaacLab
+  uv run --locked python "<this repo>\sim\pack_policy.py" <path to model_999.pt>
+  cd "<this repo>"
+  C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py --pretend
+  C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py quarter
+  ```
+
+  To play one of the five tracks to be printed, add `--show easy` (or `medium`, `hard`, `extra-hard`, `brutal`) after the model's path (`sim/show_tracks.py`, D-019).
+  It saves every reading and order in `hardware/mycobot/measurements/`. What makes it stop by itself is listed at the top of the file.
 - **Power:** a 12 V 5 A wall adapter, not a battery, so that the supply voltage is the same in every measurement (D-010).
 - **Measure before designing the simulated task**, and record each value with its command and date:
   - the highest command rate the arm reliably follows

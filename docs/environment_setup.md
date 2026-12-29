@@ -3,7 +3,7 @@
 How to reproduce the development and simulation environment. Every value is marked as either
 **verified on this machine** (with the date and command) or **from official docs, untested here**.
 
-**Status (2026-12-28): Isaac Lab 3.0 is installed and trains this repo's own tasks** (EXP-008 to EXP-015). It is at `C:\dev\IsaacLab` (`release/3.0.0` at
+**Status (2026-12-29): Isaac Lab 3.0 is installed and trains this repo's own tasks** (EXP-008 to EXP-022). It is at `C:\dev\IsaacLab` (`release/3.0.0` at
 `0e073af84`, Newton physics). **Isaac Sim is not installed** (D-005). Steps 1–6 of section 5 are Verified; step 7
 (Isaac Sim) is optional and untested.
 
@@ -99,13 +99,13 @@ It was chosen and installed on 2026-12-18 (D-005, Accepted).
 
 | Gap | Severity | Action |
 |---|---|---|
-| Driver 592.15 vs the driver minimum | **Resolved for 3.0.0:** 592.15 is above 3.0.0's 580.88, and EXP-001 to EXP-015 trained on it. It is below the 595.97 that `main` lists | Update only after a CUDA or driver error, or before moving to a later release. 592.15 is the rollback version |
+| Driver 592.15 vs the driver minimum | **Resolved for 3.0.0:** 592.15 is above 3.0.0's 580.88, and EXP-001 to EXP-022 trained on it. It is below the 595.97 that `main` lists | Update only after a CUDA or driver error, or before moving to a later release. 592.15 is the rollback version |
 | 8 GB VRAM is below Isaac Sim's 16 GB minimum | **Not a limit for the Franka reach:** 4096 environments peaked at 792 MiB (EXP-005) | The buzz wire game also trains with 4096 (3146 MiB in one start-up sample, EXP-010); record its peak once. Treat Isaac Sim GUI and rendering as optional |
 | RAM is 31.7 GB against a 32 GB minimum | Minor | Close heavy apps during simulation |
 | `uv` | **Resolved:** 0.14.0 installed 2026-12-18 | None |
 | The repo is in OneDrive and its path has spaces | Mitigated | Isaac Lab and its logs are at `C:\dev\IsaacLab` (D-006, Accepted) |
 | Windows rather than Linux | Accepted | Windows 11 first; a Linux dual boot only if a D-009 trigger occurs (D-009, Accepted) |
-| Arm B is on its desk mount, tested for slow moves in front of the arm only (2026-12-26); arm A has a failed joint 3 servo | Limits real-arm motion to slow moves over the table | Section 9 |
+| Arm B is on its desk mount, tested for slow moves in front of the arm (2026-12-26); two policy runs in the air followed (EXP-023, EXP-024); arm A has a failed joint 3 servo | Limits other real-arm motion to slow moves over the table | Section 9 |
 
 ## 4. Python environment manager
 
@@ -298,7 +298,7 @@ On 2026-12-16 the first two scripts were run from their scratchpad copies, which
 | LEGO reference parts | `cad/lego/technic-friction-pin.stl`, a Technic friction pin, 6.1 × 6.2 × 15.9 mm; `cad/lego/technic-beam-1x5.stl`, a 1 × 5 Technic beam, 39.4 × 7.4 × 7.9 mm (about 8 mm hole pitch). Both binary STL in mm. The user added them as `connector.stl` and `1x5 piece.stl` on 2026-12-18; they were moved and renamed at the user's request ("make a cad folder"). The user downloaded them and did not make them, so they are kept locally and ignored by Git | the user; bounding boxes measured with a standard-library STL reader |
 | Reference photos | `hardware/mycobot/photos/`, ignored by Git: `2026-12-16_armB_base-menu.jpeg` (was `WhatsApp Image 2026-12-16 at 22.44.06.jpeg`), `2026-12-18_base-underside.jpeg` (was `... 2026-12-18 at 18.26.24.jpeg`) and `2026-12-18_end-flange.jpeg` (was `... 18.26.33.jpeg`). Moved from the repo root on 2026-12-18 | `mv`, sizes unchanged (49,001, 359,319 and 408,641 bytes) |
 | Control software | **verified on arm B:** `pymycobot` 4.0.8, class `MyCobot280(port, 115200)`, over USB serial through the base's USB-C port, from `C:\dev\mycobot-venv` (D-011). Opening the port sends nothing; `get_*` and `is_*` calls only query | 2026-12-16; library source read with `inspect.getsource` |
-| Simulation model | **Found (2026-12-18):** Elephant Robotics' official `mycobot_280_m5.urdf` in [`elephantrobotics/mycobot_ros2`](https://github.com/elephantrobotics/mycobot_ros2), branch `humble`, path `mycobot_description/urdf/mycobot_280_m5/`. The file was last changed in commit `98fe056bdb9c` (2026-01-21, "updated motion range parameters for all 280 series URDF files"). The same folder has Collada meshes (`joint1.dae` to `joint7.dae`, `G_base.dae`), a `mycobot_step.STEP` CAD file, and variants with the adaptive gripper, camera flange and pump. **Not imported yet.** What the file contains, and what must be fixed before training: see the note below this table | `gh api` tree and file download, 2026-12-18; the agent read the 207-line file |
+| Simulation model | **Found (2026-12-18):** Elephant Robotics' official `mycobot_280_m5.urdf` in [`elephantrobotics/mycobot_ros2`](https://github.com/elephantrobotics/mycobot_ros2), branch `humble`, path `mycobot_description/urdf/mycobot_280_m5/`. The file was last changed in commit `98fe056bdb9c` (2026-01-21, "updated motion range parameters for all 280 series URDF files"). The same folder has Collada meshes (`joint1.dae` to `joint7.dae`, `G_base.dae`), a `mycobot_step.STEP` CAD file, and variants with the adaptive gripper, camera flange and pump. **A corrected copy was imported on 2026-12-27** (section 8, D-013). What the original contains, and what had to be fixed: see the note below this table | `gh api` tree and file download, 2026-12-18; the agent read the 207-line file |
 
 **The mount's place on the table (the user, 2026-12-27):** "now its on the table in the middle of the longer side". The table is 18.2 mm thick. The
 simulation places the arm's centre 55 mm from the clamped edge (`sim/arm_model.py`; calculated, not measured). The mount test below was done in the
@@ -514,7 +514,9 @@ on a seller page, its 12 V output is limited to 3 A, which is below the arm's 5 
 
 **CAD and printing tools (2026-12-25):** SolidCraft v0.64.0 for the design, and Bambu Studio 02.07.01.62 with the user's Bambu
 Lab P1S (0.4 mm nozzle) for the print. SolidCraft's agent connection can save only to its own temporary folder unless it is
-started with `--allow-path DIR`, so the agent copied the files into `cad/mount/`.
+started with `--allow-path DIR`, so the agent copied the files into `cad/mount/`,
+and on 2026-12-28 into `cad/ring/` and `cad/track/`. Bambu Studio also works from a command line (`bambu-studio.exe --slice 0`, verified 2026-12-29); the agent
+used that to make and slice `cad/track/buzz-wire_P1S.3mf`. It cannot start a print this way, and nothing was sent to the printer.
 
 **The official G Base, measured from its mesh (2026-12-25):** `G_base.dae` at commit `98fe056bdb9c` (the same folder as the
 URDF above) is 150 × 110 × 32 mm, in two 16 mm halves with 2.5 mm plates and 10 mm corner radii. It has:
@@ -544,6 +546,8 @@ at a time in steps of at most 20°.
   leans forward, as in the URDF.
 - **Error information 2** means joint 2 is past its limit (`pymycobot` docstring). The arm had been folded to −141.76° (limit ±140°).
   The code stayed at 2 after the joint was back in range and did not block any move.
+- **Error information 16 to 19** means collision protection (`pymycobot` docstring). Seen as 19 on 2026-12-28, when the end plate was folded back
+  against the upper arm (joint 4 at −136.4°, joint 2 at 7.1°) and joint 2 was told to turn 3.5°. It did not move (PROJECT_STATUS.md section 11).
 - **Not tested:** straight sideways (±90°), backwards over the clamps, higher speeds, or a payload.
 
 **Mount references** (untested here): Elephant Robotics' Flat Base and G Base attach to the arm with LEGO connectors

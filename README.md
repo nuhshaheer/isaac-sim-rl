@@ -17,19 +17,19 @@ original legged-locomotion plan (D-008) and a pointing task (D-012).
 The deliverable is **a trained policy plus a measured finding about how it was trained**. The full brief and
 background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 
-## Current state (2026-12-28)
+## Current state (2026-12-29)
 
 | Part | Status |
 |---|---|
 | Isaac Lab 3.0 (`release/3.0.0`, Newton physics, no Isaac Sim) on Windows 11, RTX 5070 Laptop GPU (8 GB) | **Installed and working** (EXP-001) |
 | Stock Franka reach pipeline test | **Trained** in full (EXP-007). Not formally evaluated |
 | myCobot 280 M5 simulation model | **Working** in Isaac Lab ([assets/mycobot_280_m5/](assets/mycobot_280_m5/)) |
-| Buzz wire game: environment, reward, training ([sim/](sim/)) | **Evaluated in simulation** on 100 tracks it never practised on (EXP-010, EXP-014, EXP-015) |
-| Experiment: practice with real-arm errors | **First result, simulation only:** 99.8% clean tries on arms with errors, against 61.3% without such practice. One seed each |
-| Real arm (arm B) | Works over USB. Its delay was measured and is longer than simulated, so the policies must be trained again before they run on it |
+| Buzz wire game: environment, reward, training ([sim/](sim/)) | **Evaluated in simulation** on 100 tracks it never practised on. The best policy plays 100% of tries clean with a 30 or 40 mm ring and real-arm errors (EXP-022, one seed) |
+| Experiment: practice with real-arm errors | **First result, simulation only:** 99.8% clean tries on arms with errors, against 61.3% without such practice (EXP-015, EXP-014). One seed each, and an older version of the game |
+| Real arm (arm B) | **The policy moved it twice at full speed, in the air** (EXP-023, EXP-024). Not yet with a real ring and track |
 | Desk mount | Built and tested for slow moves ([cad/](cad/)) |
 | Touch counter (Arduino) | Works on the bench ([hardware/buzz_wire/](hardware/buzz_wire/)) |
-| Printed ring and track | Planned |
+| Printed ring and track | Designed ([cad/README.md](cad/README.md)); the first test pieces are printing |
 
 The authoritative, detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, the next tasks are in
 **[TODO.md](TODO.md)**, and every training run is in **[docs/experiment_log.md](docs/experiment_log.md)**.
@@ -45,18 +45,20 @@ isaac-sim-rl/
 ├── DECISIONS.md            # numbered technical decisions (D-NNN) with status and rationale
 ├── TODO.md                 # prioritized tasks with "Done when" criteria
 ├── assets/mycobot_280_m5/  # simulation model of the arm: corrected URDF, meshes, build and check scripts
-├── cad/                    # 3D models: the desk mount; the ring and track to come (downloaded LEGO parts stay local)
+├── cad/                    # 3D models: the desk mount, the ring, the stand and five tracks (downloaded LEGO parts stay local)
 ├── sim/                    # the buzz wire game in simulation
 │   ├── ring_task/          # the Isaac Lab tasks: scene, observations, rewards, simulated real-arm errors, PPO settings
 │   ├── arm_model.py, buzz_track.py          # the arm's geometry; the track's design
 │   ├── make_goals.py, make_tracks.py        # make the practice goals and the random tracks (run once)
 │   ├── check_ring_task.py, check_track_game.py, route_check.py   # checks without physics
 │   ├── joint_range_test.py, follow_track_test.py                 # simulator tests without a policy
-│   └── score_track_game.py # scores trained policies
+│   ├── score_track_game.py # scores trained policies
+│   ├── show_tracks.py      # the five tracks to print, as numbers
+│   └── pack_policy.py, check_policy_brain.py   # get a policy ready for the real arm; check that it chooses the same there
 ├── hardware/
 │   ├── buzz_wire/          # Arduino sketch that counts and sounds touches
-│   └── mycobot/            # real-arm scripts (pymycobot): state, first motion, mount test, delay tests
-│       ├── measurements/   # readings saved by the delay test
+│   └── mycobot/            # real-arm scripts (pymycobot): state, mount test, delay and stream tests, play_policy.py (runs a policy)
+│       ├── measurements/   # readings saved by the tests and by play_policy.py
 │       └── photos/         # reference photos of the arm, kept locally (git-ignored)
 ├── docs/
 │   ├── environment_setup.md    # machine facts, the verified Isaac Lab install, robot hardware
@@ -95,7 +97,7 @@ See [docs/training_protocol.md](docs/training_protocol.md), which lists the conf
 ```powershell
 # train a stock task (verified, EXP-001 to EXP-007); runs without a window unless --viz newton_gl is given
 uv run --locked isaaclab train --rl_library rsl_rl --task <TASK_ID> --num_envs <N> --max_iterations <N> --seed <N> physics=newton_mjwarp
-# train the game: first point Python at this repo's sim folder; run sim/make_tracks.py once before (verified, EXP-009 to EXP-015)
+# train the game: first point Python at this repo's sim folder; run sim/make_tracks.py once before (verified, EXP-009 to EXP-022)
 $env:PYTHONPATH = "C:\Users\nuhbm\OneDrive\Desktop\nuhs projects\3 - RL in Isaac Lab\sim"
 uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire-Errors --num_envs 4096 --max_iterations 400 --seed 42 --run_name <expNNN_name>
 # watch a trained policy (verified, EXP-007)

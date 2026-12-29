@@ -4,11 +4,12 @@
 > History lives in [docs/sessions/SESSION_LOG.md](docs/sessions/SESSION_LOG.md) and runs in
 > [docs/experiment_log.md](docs/experiment_log.md).
 
-**Last updated:** 2026-12-28, by session [2026-12-28-buzz-wire-game-and-arm-delay](docs/sessions/2026-12-28-buzz-wire-game-and-arm-delay.md)
-**Code revision:** `a87871b` on `main`, which is on GitHub (`origin/main`, ahead 0 and behind 0 by `git_sync.sh` on
-2026-12-28). The changes of the session above come after it; its log says whether they are committed.
+**Last updated:** 2026-12-29, by session [2026-12-29-policy-on-the-real-arm-and-printed-track](docs/sessions/2026-12-29-policy-on-the-real-arm-and-printed-track.md)
+**Code revision:** `476504a` on `main`, which is on GitHub (`origin/main`, ahead 0 and behind 0 by `git_sync.sh` on
+2026-12-29). The later changes of the session above are not in it; its log says whether they are committed.
 **Stage:** Phase 1, build step 3 (our own myCobot environment and reward) **trains and is evaluated in simulation**. Build step 4 (the
-real arm) has only its first measurements. No policy has run on the real arm.
+real arm) is under way: **a policy has moved the real arm twice at full speed** (EXP-023, EXP-024), in the air, without a ring or a track. The ring and
+the track are designed, and the user is printing the first test pieces (2026-12-29).
 - **The task is now a buzz wire game (D-014, 2026-12-27):** the arm carries a ring along a curved track in the air and back without
   touching it. It replaced pointing around a box (D-012).
 - **Evaluated in simulation, 100 validation tracks:** practising on arms with errors gave 99.8% clean tries on arms with errors, against
@@ -16,7 +17,10 @@ real arm) has only its first measurements. No policy has run on the real arm.
 - **That comparison does not hold for the real arm.** Almost all of the difference comes from the delay of the readings, simulated as 0 to
   67 ms. On arm B, measured on 2026-12-28, 140 to 225 ms pass between an order and the first visible movement. The arm also cannot
   follow the 30 decisions a second used there. The game now makes 20, with the measured delay (D-016). **EXP-016 learned that
-  version and gets 99.8% clean tries on arms with errors, 100% on perfect arms** (one seed, 2026-12-28). It is the policy meant for the real arm.
+  version and gets 99.8% clean tries on arms with errors, 100% on perfect arms** (one seed, 2026-12-28).
+- **Best candidate for the real arm: EXP-022** (2026-12-28). It practised with a 20 mm ring. With a 30 mm and with a 40 mm ring and real-arm errors it played 1000 of 1000 tries
+  clean in simulation, without shaking. One seed. **On arm B it went there and back once at full speed, in the air** (EXP-023; D-018): by the arm's own readings a 40 mm ring would have kept 11.0 mm of space.
+  On the Extra hard track to be printed it also went there and back once, with 3.8 mm (EXP-024, 2026-12-29).
 - **Real arm:** arm B works. It is slow-tested in front of its mount, but not since the mount moved to the middle of the table's longer
   side (D-010). Arm A is out of the project (the user, 2026-12-28: broken and not repairable).
 - **How the user wants to work (2026-12-18, repeated 2026-12-28):** they run tests and training themselves, and the agent walks them
@@ -45,13 +49,13 @@ real arm) has only its first measurements. No policy has run on the real arm.
   D-012). The build order is Accepted (2026-12-18): a stock Franka reach run as a one-time pipeline test, then a myCobot
   environment written in this repo, then the real arm, then the experiment.
 - **Experiment (D-015, Accepted 2026-12-27):** does training with real-arm errors reduce touches?
-- **Stage:** the pipeline test (EXP-007) is done, and our own game has been trained and scored in simulation (EXP-010, EXP-014 to EXP-016).
-  The project-management infrastructure (Git repo, private GitHub remote, handoff documents, `/catchup`, `/wrap`) is Verified
+- **Stage:** the pipeline test (EXP-007) is done, and our own game has been trained and scored in simulation (EXP-010, EXP-014 to EXP-022).
+  A policy has run on the real arm in the air (EXP-023, EXP-024). The project-management infrastructure (Git repo, private GitHub remote, handoff documents, `/catchup`, `/wrap`) is Verified
   (2026-10-29 session log).
 
 ## 2. Task the robot is intended to learn
 
-- **Buzz wire game (Evaluated in simulation; D-014, 2026-12-27):** a closed ring, 50 mm wide inside, sits on a stick with its centre
+- **Buzz wire game (Evaluated in simulation; D-014, 2026-12-27):** a closed ring (50 mm wide inside at first; the first real one gets 40 mm) sits on a stick with its centre
   80 mm from the joint 6 flange. The arm carries it along a track held in the air by two posts, to one end and back, for 20 s. The
   track is given to the policy as numbers; there is no camera. In simulation each try uses one of 600 random training tracks. The real
   track will be 3D-printed with a conductor along it, and an Arduino counts the touches.
@@ -67,7 +71,7 @@ real arm) has only its first measurements. No policy has run on the real arm.
 
 - **Isaac Lab installed (Verified, 2026-12-18):** `release/3.0.0` at `0e073af84d22` (`v3.0.0-10-g0e073af84`) in
   `C:\dev\IsaacLab`, with its uv environment `.venv` (4.4 GB). The physics is Newton (`physics=newton_mjwarp`),
-  without Isaac Sim (D-005, Accepted). EXP-001 to EXP-016 ran on it.
+  without Isaac Sim (D-005, Accepted). EXP-001 to EXP-022 ran on it.
 - **Our own scene (Verified):** the table, the printed desk mount, the arm with its ring, and a track per arm, in `sim/ring_task/`. The ring
   and the track do not collide in the simulator: touches are calculated from the distance between them, 20 times a second (30 until EXP-015).
 - Windows 11 first, with a Linux dual boot only if a trigger occurs (D-009, Accepted 2026-12-18).
@@ -89,9 +93,9 @@ real arm) has only its first measurements. No policy has run on the real arm.
     the edge of a 762 × 381 mm table. It raises the arm 32 mm above the table. The slow test was done on the short side. On 2026-12-27 the
     user said it now sits in the middle of the longer side; the test has not been repeated there. Results are in
     environment_setup.md section 9.
-  - **Ring holder and track (Planned, D-014):** they replace the pointer tip. The holder mounts on the joint 6 flange, which has a
-    3 × 3 grid of Technic holes and 4 brass inserts. The inserts' holes measure about 1.8 mm, and the user thinks they are M2; to be
-    confirmed by test-fitting a screw. Sizes are in TODO P0-hardware.
+  - **Ring and track (Designed; test pieces printing since 2026-12-29; D-019):** the ring, its stick and a holder plate are one part, held on the joint 6 flange by
+    LEGO Technic pins. The track is a rod that lifts out of two posts, whose legs slide into a new bottom half of the mount. Files, plates and assembly:
+    [cad/README.md](cad/README.md). Four optional screw holes fit the flange's brass inserts, whose thread (M2 or M2.5) is still not confirmed.
   - **Touch counter (bench-tested, 2026-12-27):** `hardware/buzz_wire/buzz_wire.ino` on the user's Arduino Mega 2560 with a buzzer. Five
     taps of two loose wires gave five touches. Not tested with a ring and track, or on the arm.
 
@@ -115,7 +119,7 @@ real arm) has only its first measurements. No policy has run on the real arm.
 
 - PPO in Isaac Lab (D-008, Accepted, carried over from D-001).
 - The library is RSL-RL (D-007, Accepted 2026-12-26), `rsl-rl-lib` 5.5.1. It trained Cartpole
-  (EXP-001), the Franka reach (EXP-002 to EXP-007) and our own tasks (EXP-008 to EXP-020).
+  (EXP-001), the Franka reach (EXP-002 to EXP-007) and our own tasks (EXP-008 to EXP-022).
 - The training CLI flags are confirmed in [docs/training_protocol.md](docs/training_protocol.md) section 2.
 
 ## 6. Environment configuration and key hyperparameters
@@ -131,11 +135,11 @@ real arm) has only its first measurements. No policy has run on the real arm.
 ## 7. Simulation, physics, rendering and compute
 
 Machine facts, **Verified** on 2026-10-29 by command output (details in [docs/environment_setup.md](docs/environment_setup.md)).
-The OS, driver, uv and Isaac Lab rows were re-checked by `audit_project.sh` at each session, last on 2026-12-28.
+The OS, driver, uv and Isaac Lab rows were re-checked by `audit_project.sh` at each session, last on 2026-12-29.
 
 | Item | Value |
 |---|---|
-| OS | Windows 11 Home 10.0.26300 (audit, 2026-12-07 to 2026-12-28); it was 10.0.26200 on 2026-10-29 |
+| OS | Windows 11 Home 10.0.26300 (audit, 2026-12-07 to 2026-12-29); it was 10.0.26200 on 2026-10-29 |
 | CPU / RAM | Intel Core i9-14900HX (24 cores, 32 threads) / 31.7 GB |
 | GPU | NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB VRAM, compute capability 12.0 (Blackwell); Intel UHD integrated GPU also present |
 | NVIDIA driver | 592.15 (`nvidia-smi` reports CUDA 13.1 driver API), unchanged since 2026-10-29. It meets Isaac Lab 3.0.0's Windows minimum of 580.88 (audit PASS, 2026-12-18) |
@@ -183,7 +187,8 @@ closed for real training.
 | `hardware/mycobot/mount_reach_test.py` | Verified (run on arm B: full route once, `--fold` once) | Also run offline against a simulated arm, including a stuck joint, a hot servo and a user stop. No unit tests in the repo |
 | Pin hole size for the mount: 5.0 mm | Chosen by the user | the user, 2026-12-26, after a test strip with 4.8, 4.9, 5.0 and 5.1 mm holes was prepared. How each hole fitted was not reported |
 | 2026-12-18 speed-test session committed and pushed | Verified | commit `c328a22`; `git_sync.sh` on 2026-12-25 and 2026-12-26: `RESULT: up-to-date`, ahead 0, behind 0 |
-| Ring holder and 3D-printed track (D-014) | Planned | requirements in TODO P0-hardware. They replace the pointer tip |
+| Ring, stand and five printed tracks (D-019): `cad/ring/`, `cad/track/` | Designed; plate 1 (fit tests) is printing since 2026-12-29 (the user) | Volumes, overlaps, screws and nuts checked in SolidCraft; `cad/track/check_stand.py`: everything fits around the arm's model, smallest space between ring and stand 8.1 mm (2026-12-29, after a brace was added to the ring). Bambu Studio slices all nine plates of `cad/track/buzz-wire_P1S.3mf` without warnings. Strength not checked |
+| The five tracks as numbers: `sim/show_tracks.py`, `pack_policy.py --show` | Works without physics | Run 2026-12-28: the arm can follow all five, and all five can be packed with EXP-022. Rehearsed with the pretend arm: four play, Brutal is refused by the old table limit (TODO P3). Not evaluated |
 | 2026-12-25 mount design session committed and pushed | Verified | commit `5b05acc`; `git_sync.sh` on 2026-12-26: `RESULT: up-to-date`, ahead 0, behind 0 |
 | 2026-12-26 mount test and Franka session committed and pushed | Verified | commit `c9cbdfe`; `git_sync.sh` on 2026-12-26: `RESULT: up-to-date`, ahead 0, behind 0 |
 | Corrected myCobot 280 M5 URDF, `build_urdf.py` and `check_urdf.py` in `assets/mycobot_280_m5/` | Verified | `check_urdf.py`: 0 failures, 2026-12-26. Imported into Isaac Lab by the user on 2026-12-27: upright and in one piece (screenshot), 0.85 kg, limits kept (read from the USD) |
@@ -192,15 +197,18 @@ closed for real training.
 | 2026-12-26 URDF session committed and pushed | Verified | commit `a87871b`; `git_sync.sh` on 2026-12-28: `RESULT: up-to-date`, ahead 0, behind 0 |
 | Joint range test, `sim/joint_range_test.py` | Verified (simulation) | run by the user, 2026-12-27: every joint reached every target, at most 0.36° error at rest (environment_setup.md section 8) |
 | Track design and fixed-plan test, `sim/buzz_track.py` and `sim/follow_track_test.py` | Verified (simulation) | run by the user, 2026-12-27: 0 touches both ways, smallest gap 20.6 mm |
-| Our own tasks, `sim/ring_task/`: `MyCobot-Ring-Reach`, `MyCobot-Buzz-Wire`, `MyCobot-Buzz-Wire-Errors` | Verified (they train); the warm-up only smoke-tested | EXP-008 to EXP-020. `sim/check_ring_task.py`: 16 checks, `sim/check_track_game.py`: 69 checks, both 0 failures on 2026-12-28, without physics steps |
+| Our own tasks, `sim/ring_task/`: `MyCobot-Ring-Reach`, `MyCobot-Buzz-Wire`, `MyCobot-Buzz-Wire-Errors` | Verified (they train); the warm-up only smoke-tested | EXP-008 to EXP-022. `sim/check_ring_task.py`: 16 checks, `sim/check_track_game.py`: 69 checks, both 0 failures on 2026-12-29, without physics steps |
 | 800 random tracks (600 training, 100 validation, 100 test), `sim/make_tracks.py` | Verified | fixed seed; the arm can follow all of them (kinematics). The file is not in Git |
 | Simulated real-arm errors, `sim/ring_task/arm_errors.py` (D-015) | Implemented; sizes not verified | the delay and the staying behind are measured on joint 6 of arm B (2026-12-28); the other sizes are guesses |
-| Scoring program, `sim/score_track_game.py` | Verified | used for EXP-010, EXP-014 and EXP-015 |
+| Scoring program, `sim/score_track_game.py` | Verified | used for EXP-010 and EXP-014 to EXP-022 |
 | Trained game policies | Evaluated (simulation, validation tracks) | section 10 |
+| The policy on the real arm: `sim/pack_policy.py`, `hardware/mycobot/policy_brain.py`, `play_policy.py`, `pretend_arm.py` (D-018) | Works in the air: two runs at full speed (EXP-023, EXP-024). Not tested with a ring or a track | `sim/check_policy_brain.py`: 5 checks, 0 failures (2026-12-29); rehearsals with a pretend arm |
 | Touch counter, `hardware/buzz_wire/buzz_wire.ino` | Verified on the bench only | the user's Serial Monitor output, 2026-12-27: 5 taps, 5 touches, 596 ms |
 | Delay tests, `hardware/mycobot/read_speed_test.py` and `delay_test.py` | Verified (run on arm B, 2026-12-28: the first once, the second twice) | environment_setup.md section 9; every reading of the second run is in `hardware/mycobot/measurements/` |
 | Plain-language documentation in all project code | Done | the user's request, 2026-12-27. In the five older scripts only documentation changed (their code compared equal to `a87871b`) |
-| A policy on the real arm, the full D-015 experiment | Planned | — |
+| Stream test, `hardware/mycobot/stream_test.py` | Verified (run on arm B five times, 2026-12-28) | environment_setup.md section 9; the messages are in `hardware/mycobot/measurements/` |
+| The work of 2026-12-27 and 2026-12-28 committed and pushed | Verified | commits `026154d`, `f740577`, `c9639ba` and `476504a`; `git_sync.sh` on 2026-12-29: `RESULT: up-to-date`, ahead 0, behind 0 |
+| The game with a real ring and track, the full D-015 experiment | Planned | — |
 
 ## 9. Training runs completed
 
@@ -219,16 +227,18 @@ closed for real training.
 | EXP-015 | Arms with errors, 400 iterations, gentle then strict | evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
 | EXP-016 | Arms with errors, 20 decisions a second, measured delay, 400 iterations | evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
 | EXP-017 to EXP-020 | The same with a smaller ring: holes of 40, 30, 20 and 10 mm | evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
+| EXP-021, EXP-022 | Holes of 30 and 20 mm again, with tight arms and expensive shaking (D-017), 1000 iterations | evaluated | [docs/experiment_log.md](docs/experiment_log.md) |
+
+Runs of a policy on the real arm, not trainings: EXP-023 and EXP-024 (section 10).
 
 EXP-001 to EXP-005 are too short to show learning, and EXP-006 had only started to learn. EXP-007 learned the task: its training
 success rate was 0.99 at iteration 150 and 1.00 over the last 50 iterations, with a position error of 0.047 m (TensorBoard). These
-are training metrics from one seed, not an evaluation. EXP-010 to EXP-020 used 4096 environments and seed 42.
+are training metrics from one seed, not an evaluation. EXP-010 to EXP-022 used 4096 environments and seed 42.
 
 ## 10. Evaluation procedures and results
 
-All results are from simulation, on the 100 validation tracks, 10 tries of 20 s each (`sim/score_track_game.py`, run by the user; sources and
-conditions in the experiment log). The 100 test tracks are **unused** and stay so until the final score. Nothing has been evaluated on the
-real arm.
+The table is from simulation, on the 100 validation tracks, 10 tries of 20 s each (`sim/score_track_game.py`, run by the user; sources and
+conditions in the experiment log). The 100 test tracks are **unused** and stay so until the final score.
 
 | Policy | Clean tries, perfect arm | Clean tries, arms with errors |
 |---|---|---|
@@ -240,8 +250,21 @@ real arm.
 | EXP-018, `model_399` (as EXP-016, ring with a 30 mm hole) | 74.0% | 94.0% |
 | EXP-019, `model_399` (as EXP-016, ring with a 20 mm hole) | 0.0% | 87.0% |
 | EXP-020, `model_399` (as EXP-016, ring with a 10 mm hole) | 0.0% | 0.0% |
+| EXP-021, `model_999` (30 mm hole, trained so that shaking does not pay, D-017) | 98.0% | 95.6% |
+| EXP-022, `model_999` (20 mm hole, same training) | 100% | 84.0% |
+| **EXP-022, `model_999`, playing with a 30 mm ring** | not scored | **100%** |
+| **EXP-022, `model_999`, playing with a 40 mm ring** | not scored | **100%** |
 
-- One seed per policy, 400 iterations each for EXP-014 to EXP-016.
+**On the real arm** (arm B, EXP-022's policy, full speed, in the air without a ring and a track; one try each, by the arm's own readings):
+
+| Run | Track | There and back | Ring's middle off the track, median / worst | Space a 40 / 30 mm ring would have kept |
+|---|---|---|---|---|
+| EXP-023 | the 385 mm design in `sim/buzz_track.py` | yes, 16.6 s | 1.3 / 3.6 mm | 11.0 / 7.2 mm |
+| EXP-024 | Extra hard, 425 mm | yes, 19.4 s | 1.8 / 5.6 mm | 3.8 / 0.5 mm |
+
+No touch can be counted this way, so there is still **no score with a real ring and track**.
+
+- One seed per policy. 400 iterations each for EXP-014 to EXP-020, 1000 for EXP-021 and EXP-022.
 - A test without physics, one error at a time, shows that almost only the delay matters: EXP-014 had 66.3% clean tries with the delay alone
   and 98.5 to 98.8% with each of the others. The delay simulated then was shorter than arm B's (section 11).
 - The stock Franka policy (EXP-007) was only watched, not measured.
@@ -254,7 +277,12 @@ real arm.
 | **Arm B cannot keep up with 30 orders and 30 questions a second** | Resolved: the game now decides 20 times a second (D-016) | Stream test, 2026-12-28: 41 to 43% of the orders got no receipt, and 47 to 49% of the questions were never answered. At 10, 15 and 20 a second nothing was lost (joint 6 only). With all six joints in every order, 20 to 23 a second still lost nothing, and 24 lost 5% of the questions |
 | Arm B stopped answering for 3.0 s once | Open | 2026-12-28, in the last turn of the second delay test; the movement was completed. Cause unknown. Any program that plays the game must stop the arm when readings stay away |
 | A question sent right after an order often gets no answer | Fact to account for | In 13 of 20 turns. `pymycobot` then waits about 215 ms before it asks again. A reader of our own with a shorter wait (`stream_test.py`) avoids the long wait, but not the lost questions |
-| **The policies for the 30 and 20 mm rings shake** | Training changed (D-017); **not trained with it yet** | Found on 2026-12-28 (EXP-017 entry): on perfect arms 64 to 70% of their joint orders turn back at the next decision, and the 20 mm policy fails every try. Joints that stay behind hide it in simulation. Do not run these two on the real arm |
+| **The first policies for the 30 and 20 mm rings (EXP-018, EXP-019) shake** | Resolved in simulation (2026-12-28): in the exam on perfect arms, 0.8 and 2.2% of the orders of the new ones (EXP-021, EXP-022) turn back | Found on 2026-12-28 (EXP-017 entry): on perfect arms 64 to 70% of their joint orders turn back at the next decision, and the 20 mm policy fails every try. Joints that stay behind hide it in simulation. Do not run EXP-018 and EXP-019 on the real arm |
+| **The legs cannot be printed yet** | Blocked by a measurement (user) | The model and the firmware disagree by about 10 mm about the height of the end plate, so the posts could come out too low or too high. The ruler test decides (TODO P3) |
+| Little room on the harder tracks | Risk | EXP-024: 3.8 mm left for a 40 mm ring near the left end of Extra hard, by the arm's own readings. A track or ring a few millimetres out of place could touch. Start with Easy |
+| `play_policy.py` refuses the Brutal track | Open | Its start is 191.6 mm to the side; `TABLE_HALF_W` in `mount_reach_test.py` allows 190.5 mm, half of the table's shorter side. The mount now sits on the longer side, whose length is needed |
+| `play_policy.py` does not notice a touch | Open | The Arduino is not connected to it yet. The user must watch and stop it |
+| The strength of the posts, the slot joint and the ring's stick is not checked | Risk | Only fits and spaces were calculated (D-019) |
 | The ring is not kept square to the track | Open | The stricter penalty did not improve it (EXP-013 against EXP-014) |
 | The arm's own parts are not checked against the track during training | Risk | The scoring program checks a sample of poses and found no hits (EXP-010, EXP-014, EXP-015). It is not a complete check |
 | EXP-014's policy touches on validation tracks 7 and 24 in every try | Open | On a perfect arm, about 4.8 s after the start. Look at it again after the next training |
@@ -264,7 +292,7 @@ real arm.
 | Strict penalties from the start stop the arm from learning | Resolved | EXP-012; a gradual change works (EXP-014) |
 | EXP-010's policies do not work with the current code | Fact to account for | Joint speeds are now averages over a decision. `score_track_game.py` refuses older policies. `score_validation_model_200.json` and `_1499.json` in EXP-010's folder hold invalid zeros; the valid numbers are in the experiment log |
 | Restarting only some arms crashed, and with errors a try began with a jump of up to 8.6 mm | Resolved (2026-12-27) | Both found and fixed before EXP-015; `check_track_game.py` covers them |
-| Four WhatsApp photos of the user's are in the repository root | Open (the user's choice) | Not ignored by Git, so `git add .` would publish them. Suggested place: `hardware/mycobot/photos/`, which Git ignores |
+| Four WhatsApp photos of the user's were in the repository root | Resolved (2026-12-29) | Moved to `hardware/mycobot/photos/`, which Git ignores. They hold no location or other EXIF data |
 | NVIDIA driver 592.15 vs Isaac Lab's minimum | Resolved (2026-12-18) | The 3.0.0 docs at the tag ask for 580.88 or newer on Windows. The 595.97 recorded on 2026-10-29 came from the `main` branch docs (environment_setup.md section 2). EXP-001 trained on 592.15, and the audit passes. Update the driver only if a CUDA or driver error appears, or before moving past 3.0.0. One user report (not official) describes Isaac Sim 5.1 GUI crashes on an RTX 5070 Ti with driver 595.79, a reason not to update without need |
 | Isaac Lab runs crash at start-up with `UnicodeEncodeError` ('charmap' codec) when their output is redirected to a file | Resolved (workaround) | EXP-001 attempt 1. The start-up summary contains non-ASCII characters, and Python on Windows writes redirected output as cp1252. Set `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8` before such runs (training_protocol.md section 2). An interactive PowerShell window is probably unaffected (hypothesis; the user's own `--help` run printed fine) |
 | `ISAACLAB_PATH` was not visible in VS Code's shells | Resolved (2026-12-18) | Visible since VS Code was restarted: the audit finds the checkout without it being passed by hand |
@@ -277,6 +305,7 @@ real arm.
 | Arm B stops up to about 0.9° from its targets | Risk (sim-to-real) | Joint 6 always stops 0.59 to 0.62° short, in the direction of the movement (2026-12-28, 10° turns at speed 15). Joints 1 to 3: up to 0.88° (2026-12-26, single readings). The simulation now does the same, 0.5 to 0.9° (2026-12-28) |
 | The firmware's flange height and the URDF's differ by about 10 mm with the arm upright | Open | 420.3 against 410.6 mm; 6.2 mm total difference when folded (2026-12-26). Cause unknown. Resolve it before measuring real reach error |
 | Error information 2 on arm B | Resolved (explained) | It means joint 2 is past its limit. The arm had been folded to −141.76° (limit ±140°). The code stayed after the joint was back in range and blocked no move |
+| Error information 19 on arm B: joint 2 did not move | Resolved (2026-12-29) | First real run of `play_policy.py` (user, 2026-12-28): it stopped at the first unfolding step, before the policy played. The arm stood at [−6.67, 7.11, −26.54, −136.4, 1.84, 113.55] and joint 2 did not move at all. `pymycobot` says 16 to 19 is collision protection. In the simulation's shapes the end plate touches the upper arm in that pose, and still did after each of the first four planned moves; so the arm probably refused (inference). The program now opens joint 4 first in such a pose. On 2026-12-29 the arm unfolded from a similar pose (joint 4 at −136.7°, joint 3 at −0.4°) in the new order without an error (EXP-024). `mount_reach_test.py` still unfolds joint 2 first: use `play_policy.py --home` before it |
 | The stock reach task accepts a 5 cm error | Fact to account for | An episode ends in success within 0.05 m and 0.2 rad, so EXP-007's error stays near 0.047 m. The myCobot task needs a tighter tolerance |
 | The user's photos and LEGO STLs | Resolved (2026-12-18) | The photos are in `hardware/mycobot/photos/` and the two STLs in `cad/lego/`; Git ignores both folders, so they stay local. The user downloaded the STLs, and their source and licence are not recorded. They were pushed in `a00f256` and removed the same day (section 8). GitHub may keep the erased commit reachable by its hash for a while (general knowledge); the repo is private |
 | The Franka reach's penalties jump at iteration 188 | Resolved (observed) | In EXP-007 the reward dipped from −0.06 (iteration 185) to −0.28 (iteration 200) and was positive by iteration 250 |
@@ -304,7 +333,7 @@ real arm.
 
 ## 12. Checkpoints and experiment artifacts
 
-Fifteen run folders exist, outside Git (D-003); the audit on 2026-12-28 matched all of them to the experiment log. All can be
+Twenty-two run folders exist, outside Git (D-003); the audit on 2026-12-29 matched all of them to the experiment log. All can be
 regenerated with the commands in their entries.
 
 - EXP-001: `C:\dev\IsaacLab\logs\rsl_rl\cartpole_direct\2026-12-18_19-44-22_exp001_smoke`. Console logs, VRAM samples and the
@@ -316,8 +345,8 @@ regenerated with the commands in their entries.
   trained policy. Its `exported` subfolder holds `policy.pt` and `policy.onnx`, written at 18:56 on 2026-12-26, after training ended.
 
 - EXP-008: `C:\dev\IsaacLab\logs\rsl_rl\mycobot_ring_reach\2026-12-27_20-29-06_smoke`.
-- EXP-009 to EXP-020: in `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\`. **The current policy is `model_399.pt` in
-  `2026-12-28_17-43-27_exp016_errors_20hz`.** Older ones, for the 30 a second game: `model_399.pt` in
+- EXP-009 to EXP-022: in `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\`. **The best candidate for the real arm is `model_999.pt` in
+  `2026-12-28_20-56-53_ring20mm_smooth` (EXP-022).** For the 50 mm ring: `model_399.pt` in `2026-12-28_17-43-27_exp016_errors_20hz`. Older ones, for the 30 a second game: `model_399.pt` in
   `2026-12-27_23-17-13_exp014_stricter` and `2026-12-27_23-56-36_exp015_errors_short`, each with its `score_validation_*.json` files.
   EXP-011 saved no checkpoint.
 - The tracks and goals (`sim/random_tracks.npz`, `sim/ring_goals.npz`) are not in Git. `sim/make_tracks.py` and `sim/make_goals.py` make them
@@ -341,8 +370,10 @@ section 9. The readings of the second delay test are in `hardware/mycobot/measur
 - D-013 (Accepted 2026-12-27): the simulation model is a scripted, corrected copy of the official URDF.
 - D-014 (Accepted 2026-12-27): the buzz wire game. Its sizes are still Tentative.
 - D-015 (Accepted 2026-12-27): the experiment, training with against without real-arm errors. The error sizes are Tentative.
+- D-016 to D-018 (Accepted 2026-12-28): 20 decisions a second; practice on tight arms with expensive shaking; how a policy runs on the real arm.
+- D-019 (Tentative 2026-12-28): the printed track: legs that slide into the mount, and five rods that lift out.
 - Open, not yet a decision:
-  - the final ring size and track shape, before anything is printed
+  - the height of the track's posts: it waits for the ruler test (D-019)
   - how many seeds and iterations the D-015 comparison gets, and a pass mark for the real arm
   - how the policy should cope with the delay: only practise with it, or also be told its own recent orders
   - whether to use Weights & Biases in addition to TensorBoard
@@ -352,13 +383,21 @@ section 9. The readings of the second delay test are in `hardware/mycobot/measur
 
 See [TODO.md](TODO.md) for details and verification criteria.
 
-1. **Together:** choose the ring to print. In simulation the 40 mm ring works (99.9% clean tries, EXP-017); 30 and 20 mm need a policy that does not shake:
-   **the user trains them again** with the changed training (D-017), 1000 iterations each, and scores them.
+1. **User:** plate 1 (fit tests) of `cad/track/buzz-wire_P1S.3mf` is printing (2026-12-29). Try the screws, nuts, leg end and rod end, and say how they fit (D-019;
+   [cad/README.md](cad/README.md)). Then print plates 2 (bottom half) and 3 (rings).
 2. **User at arm B:** repeat the slow mount test in its new place.
 3. **User:** a perfect-arm run at 20 decisions a second, if the comparison of D-015 goes ahead.
-4. **Then:** the program that lets the policy move the real arm, slowly at first, with an automatic stop.
+4. **User at arm B:** measure the height of the end plate's middle above the table with the arm upright. Our model says about 443 mm, the firmware about 452 mm.
+   This comes before printing the legs (plate 4).
+5. **User at arm B:** run Easy, Medium and Hard in the air too (`pack_policy.py --show`). Extra hard is done (EXP-024); Brutal waits for the table's length.
 
 ## 15. Last documented update
+
+- 2026-12-28 to 2026-12-29: a policy on the real arm, smaller rings, and the printed track.
+  - The user found that arm B follows 20 orders a second. The game was changed to that pace (D-016) and trained again (EXP-016: 99.8% clean tries on arms with errors).
+  - Smaller rings were trained and scored (EXP-017 to EXP-022). The policy that practised with a 20 mm ring (EXP-022) plays 100% of tries clean with a 30 or 40 mm ring.
+  - It ran on the real arm twice, at full speed in the air (EXP-023, EXP-024).
+  - The agent designed the ring, a stand that slides into the mount and five tracks (D-019), and made a Bambu Studio project with nine plates. The user is printing plate 1.
 
 - 2026-12-27 to 2026-12-28: catch-up, the buzz wire game and arm B's delay.
   - The user imported the robot. The task changed to a buzz wire game (D-014), and the experiment was chosen (D-015).
