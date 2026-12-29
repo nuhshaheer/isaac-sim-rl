@@ -44,6 +44,9 @@ The project has one real arm: **arm B**, a myCobot 280 M5 (PROJECT_STATUS sectio
     user thinks they take M2 screws. That reading falls between the inner thread diameters of M2 (about 1.6 mm) and M2.5 (about 2.0 mm)
     (inference). **Test-fit an M2 screw first and do not force it**; if it does not bite, try M2.5. Also measure the insert
     circle: centre to centre across two opposite inserts.
+  - The user's idea for the conductor (2026-12-28): print the track in plastic and wrap it in a spiral with the thin copper strands of a 14 gauge wire they already have.
+    The printed shape stays exact, and nothing has to be bought. Print the rod thinner by two strands, so that it is 6 mm when wrapped. First try a
+    5 cm piece with the Arduino counter. Not tried yet.
   - Both need a conductor and a wire to the Arduino. Weigh the printed ring and stick: the simulation gives them no weight yet.
   - Save the designs in `cad/ring/` and `cad/track/` ([cad/README.md](cad/README.md)).
   - Done when: both are printed and fitted, and their sizes, mass and screw size are recorded in environment_setup.md section 9.
@@ -78,12 +81,15 @@ The user runs these; the agent walks them through each command and its output.
   valid. Evidence: environment_setup.md section 9. Joints 1 to 5 are not covered: they move weight, so they wait for the mount test.
 - [ ] **Find out how small the ring can get (the user's idea, 2026-12-28).** Train and score one policy per ring size: holes of 40, 30, 20 and 10 mm (the
   user asked for 10), on the same tracks and with the same errors as EXP-016 (50 mm). Plot clean tries against the size. It also decides which ring to print.
+  - Trained and scored by the user on 2026-12-28 (EXP-017 to EXP-020), clean tries on arms with errors: 40 mm 99.9%, 30 mm 94.0%, 20 mm 87.0%, 10 mm 0%.
+  - **Next: train 30 and 20 mm again (user), 1000 iterations each, and score them.** The training is changed so that shaking does not pay (agent, 2026-12-28; D-017).
+    Look at the new `shaky` column with `--errors 0`: a few percent is fine. The shaking policies had 64 to 70% in a similar test.
   - The size is a setting now (agent, 2026-12-28): `env.commands.track.ring_hole_mm=30` at the end of the training command (training_protocol.md section 3).
   - What to expect (calculated without physics, 100 validation tracks, 10 random sets of errors each, posts left out; scratch script, 2026-12-28): an arm that
     follows its own readings perfectly still ends up off centre by 3.2 mm (median of the worst moment per try; 95% within 5.4 mm), because it cannot
     know its reading offset or the track's misplacement. It would play 100% of tries clean with a 30 mm hole, 99.8% with 20, 91.6% with 16 and
     15.5% with 10 mm. With errors half as large, 76% with 10 mm. The sizes of these errors are guesses, so the smallest ring depends on measuring them.
-  - Done when: each size has an EXP entry with status `evaluated`, and the ring to print is chosen.
+  - Done when: the 30 and 20 mm policies no longer shake and are scored again, and the ring to print is chosen.
 - [ ] **A perfect-arm run at 20 decisions a second (user; D-015).** Only for the comparison. EXP-014 cannot be scored any more, because the pace changed
   (D-016). In the end several seeds of each (P4).
   - Done when: it is scored on the validation tracks, with and without errors, like EXP-016.

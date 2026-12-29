@@ -420,3 +420,22 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 - **Consequences:** policies from before cannot be used or scored any more (`score_track_game.py` refuses them). The comparison of D-015 needs a new
   perfect-arm policy too. The weights of the one-off points changed from 30 and -150 to 20 and -100, for the same 1 and -5 points.
 - **Evidence:** four runs of `stream_test.py` on arm B ([docs/environment_setup.md](docs/environment_setup.md) section 9). Measured with joint 6 moving only.
+
+### D-017: Practise on tight arms too, and make shaking expensive
+
+- **Date:** 2026-12-28
+- **Status:** Accepted (the user: "yes make those two changes for the smaller rings").
+- **Question:** How do we stop the policies for small rings from shaking (EXP-018, EXP-019)?
+- **Decision:**
+  - `MyCobot-Buzz-Wire-Errors`: a quarter of the practice arms has joints that do not stay behind, a quarter something in between, and half the
+    measured 0.5 to 0.9 degrees (`tight_arms = 0.25`).
+  - Both versions of the game: the penalty for jerky movement rises from -0.01 to -0.2 between iterations 150 and 300 (`StricterCfg.smoother`).
+  - The scoring program keeps all arms at the measured 0.5 to 0.9 degrees, so new scores can be compared with those of EXP-016 to EXP-020. It has a
+    new column, `shaky`: the share of joint orders that go the opposite way from the one before.
+- **Rationale:** joints that stay behind hide small movements back and forth, and shaking cost almost nothing. The size was measured on joint 6 moving and joints
+  1 to 3 at rest only, so a policy may not depend on it. Jerkiness before its weight was about 0.03 for smooth policies and 3.3 to 5.6 for the shaking
+  ones on perfect arms. At -0.2 that is less than 0.01 against 0.7 to 1.1 points per second; moving ahead earns 2.
+- **Alternatives:** -0.2 from the start was rejected. A beginner's random movements would cost more than touching and stopping, as in EXP-012.
+- **Consequences:** every training from now on uses this, also for larger rings. EXP-017 (40 mm) stays usable: in a test without physics it was clean in 100% of
+  tries on tight arms with each delay from 1 to 3 decisions. The 20 mm policy (EXP-019) had 82%, 0.1% and 39% there.
+- **Evidence:** the EXP-017 entry in [docs/experiment_log.md](docs/experiment_log.md); `sim/check_track_game.py`, 69 checks. No policy has been trained with it yet.

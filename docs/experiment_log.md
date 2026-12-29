@@ -35,6 +35,10 @@ a session log says what an agent did, while this file says what each run was and
 | EXP-014 | 2026-12-27 | Buzz wire game, perfect arm, short run with penalties that become strict | evaluated | `2026-12-27_23-17-13_exp014_stricter` | It learned the game and kept playing when the penalties rose: 3.90 trips per try, 0.8% of tries ending in a touch (training tracks, mean of iterations 350 to 399, TensorBoard). Validation tracks: 98.0% clean on a perfect arm, 61.3% with real-arm errors (`score_validation_*.json`) |
 | EXP-015 | 2026-12-27 | Buzz wire game, arms with errors, short run | evaluated | `2026-12-27_23-56-36_exp015_errors_short` | It learned the game with real-arm errors about as well as the perfect arm did in EXP-014: 3.78 trips per try, 1.0% of tries ending in a touch (training tracks, mean of iterations 350 to 399, TensorBoard). Validation tracks: 100% clean on a perfect arm, 99.8% with real-arm errors (`score_validation_*.json`) |
 | EXP-016 | 2026-12-28 | Buzz wire game, arms with errors, 20 decisions a second and the measured delay, short run | evaluated | `2026-12-28_17-43-27_exp016_errors_20hz` | It learned the game: mean reward 36.35, 3.65 trips per try, 0.1% of tries ending in a touch (training tracks, mean of iterations 350 to 399, TensorBoard). On 100 validation tracks: 99.8% clean tries on arms with errors, 100% on perfect arms |
+| EXP-017 | 2026-12-28 | Buzz wire game, arms with errors, ring with a 40 mm hole | evaluated | `2026-12-28_18-34-20_ring40mm` | It learned the game as well as with the 50 mm ring: 0.1% of tries ending in a touch (training tracks, mean of iterations 350 to 399, TensorBoard). On 100 validation tracks: 99.9% clean tries on arms with errors, 100% on perfect arms |
+| EXP-018 | 2026-12-28 | Buzz wire game, arms with errors, ring with a 30 mm hole | evaluated | `2026-12-28_18-41-17_ring30mm` | It learned the game, less safely: 8.2% of tries ending in a touch, and still falling at the end (training tracks, mean of iterations 350 to 399, TensorBoard). On 100 validation tracks: 94.0% clean tries on arms with errors, 74.0% on perfect arms |
+| EXP-019 | 2026-12-28 | Buzz wire game, arms with errors, ring with a 20 mm hole | evaluated | `2026-12-28_18-50-31_ring20mm` | It learned the game partly: 25.0% of tries ending in a touch, still falling slowly at the end (training tracks, mean of iterations 350 to 399, TensorBoard). On 100 validation tracks: 87.0% clean tries on arms with errors, 0.0% on perfect arms |
+| EXP-020 | 2026-12-28 | Buzz wire game, arms with errors, ring with a 10 mm hole | evaluated | `2026-12-28_19-03-39_ring10mm` | It did not learn the game: every try ended in a touch, from the first iteration to the last (training tracks, mean of iterations 350 to 399, TensorBoard). On 100 validation tracks: 0.0% clean tries on arms with errors, 0.0% on perfect arms |
 
 *The real-arm hardware checks of 2026-12-16 (state readout and a joint 6 move, no policy) are not experiments; they are recorded in [training_protocol.md](training_protocol.md) section 17 and [environment_setup.md](environment_setup.md) section 9.*
 
@@ -668,3 +672,114 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
   - The fastest joint reached 42 degrees/s with errors. Arm B's stream test covered only about 23 degrees/s, at speed setting 15
   - One seed. The delay was measured on joint 6 only, and the motor strength, noise and track misplacement are still guesses
 - **Follow-up:** test faster moves on arm B, then let the policy move the real arm. For the comparison of D-015: a perfect-arm run at the same pace
+
+### EXP-017: Buzz wire game, arms with errors, ring with a 40 mm hole
+- **Status:** evaluated (validation tracks, simulation)
+- **Dates:** started 2026-12-28 18:34:20 −05:00 (run-folder name); last event written 18:41:12 (file time)
+- **Objective:** how do touches change when the ring gets smaller? Compare with EXP-016 (50 mm)
+- **Code revision:** isaac-sim-rl `c9639ba`, committed 12 s before the first start; Isaac Lab `release/3.0.0` at `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Task / environment:** `MyCobot-Buzz-Wire-Errors`, 4096 environments, 600 training tracks, Newton MJWarp, `cuda:0`, no viewer
+- **Config:** as in EXP-016, except `commands.track.ring_hole_mm`. A smaller ring also starts closer to the centre and counts `off_centre` compared with
+  its own hole (training_protocol.md section 3). Dumped config: `params/` in each run folder; hole, `decimation: 6` and error size 1.0 were confirmed there
+- **Command:** given by the agent as a PowerShell loop over 40, 30, 20 and 10, and run by the user from `C:\dev\IsaacLab`; not pasted back:
+  `uv run --locked isaaclab train --rl_library rsl_rl --external_callback ring_task.register --task MyCobot-Buzz-Wire-Errors --num_envs 4096 --max_iterations 400 --seed 42 --run_name "ring${hole}mm" env.commands.track.ring_hole_mm=$hole`
+- **Seed(s):** 42. **Packages:** as in EXP-016 (same day)
+- **Duration:** 400 of 400 iterations, 403 s between the first and last logged iterations
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-28_18-34-20_ring40mm`
+- **Checkpoint location:** `model_*.pt` in the run folder, the last is `model_399.pt`
+- **Evaluation:** 99.9% clean tries on arms with errors, 100% on perfect arms, with the 40 mm ring. 2026-12-28, run by the user with
+  `sim/score_track_game.py`: 100 validation tracks, 10 tries each, 20 s per try, seed 0, best action (files written 19:28 to 19:34; console output not
+  pasted). Source: the `score_validation_*.json` files in the run folders. The test tracks have not been used. All sizes together, arms with errors:
+
+  | Policy | Learned with | Played with | Clean tries | Trips | Speed (mm/s) | Median smallest gap (mm) | Fastest joint (deg/s) |
+  |---|---|---|---|---|---|---|---|
+  | EXP-016 | 50 mm | 50 mm | 99.8% | 3.17 | 40.3 | 10.7 | 42 |
+  | EXP-016 | 50 mm | 40 mm | 95.9% | 3.07 | 40.3 | 6.3 | 41 |
+  | EXP-016 | 50 mm | 30 mm | 70.6% | 2.31 | 40.1 | 2.7 | 41 |
+  | EXP-016 | 50 mm | 20 mm | 13.2% | 0.49 | 40.3 | 0.8 | 40 |
+  | EXP-017 | 40 mm | 40 mm | 99.9% | 3.17 | 40.1 | 9.0 | 42 |
+  | EXP-018 | 30 mm | 30 mm | 94.0% | 3.13 | 40.9 | 4.0 | 43 |
+  | EXP-019 | 20 mm | 20 mm | 87.0% | 2.67 | 38.0 | 1.8 | 42 |
+  | EXP-020 | 10 mm | 10 mm | 0.0% | 0.00 | 62.0 | none | 42 |
+
+  No track had an arm hit in any of these
+- **Results:** it learned the game as well as with the 50 mm ring: 0.1% of tries ending in a touch (training tracks)
+- **Failures / anomalies:** none
+- **Training metrics of all four sizes** (TensorBoard events; training tracks, with exploration noise; mean of iterations 350 to 399):
+
+  | Run | Hole | `Train/mean_reward` | `Metrics/track/trips` | `Episode_Termination/touch` | `Metrics/track/smallest_gap_mm` |
+  |---|---|---|---|---|---|
+  | EXP-016 | 50 mm | 36.35 | 3.65 | 0.0011 | 11.3 |
+  | EXP-017 | 40 mm | 36.98 | 3.65 | 0.0012 | 8.6 |
+  | EXP-018 | 30 mm | 24.90 | 3.56 | 0.0822 | 2.6 |
+  | EXP-019 | 20 mm | 24.46 | 2.92 | 0.2502 | 1.0 |
+  | EXP-020 | 10 mm | -4.89 | 0.02 | 1.0000 | -1.6 |
+- **Interpretation and limitations:**
+  - Training numbers only, one seed each. The policies for 30 and 20 mm still tried out larger random movements (`Policy/mean_std` 0.17 and 0.19, against
+    0.05 and 0.06 for 50 and 40 mm), so without that noise they may touch less than these numbers say
+  - 400 iterations were not enough for 30 and 20 mm. Differences between sizes are partly differences in how far the learning had got
+  - Practising with a small ring made the arm more precise: with a 30 mm ring 94.0% against 70.6% for the 50 mm policy, with 20 mm 87.0% against 13.2%
+- **The policies for 30 and 20 mm shake (test by the agent, 2026-12-28; no physics: joints placed exactly where the motors aim; 1000 tries of 8 s on the
+  validation tracks; scratch script).** They change direction from one decision to the next. Joints that stay behind hide most of it, which is why they
+  score worse on perfect arms:
+
+  | Policy | Orders that turn back, perfect arms | Orders that turn back, arms with errors | Clean on perfect arms |
+  |---|---|---|---|
+  | 50 mm (EXP-016) | 13.0% | 3.3% | 100% |
+  | 40 mm (EXP-017) | 2.3% | 3.3% | 100% |
+  | 30 mm (EXP-018) | 63.6% | 17.7% | 78.8% |
+  | 20 mm (EXP-019) | 69.5% | 26.5% | 0.0% |
+
+  - With only the staying behind switched on, the 20 mm policy was clean in 100% of tries; with no errors in 0%
+  - In the same test, with errors, the 20 mm policy played a 30 mm ring with 99.9% clean tries, the 40 mm policy with 97.6% and the 30 mm policy with 96.6%
+  - The staying behind was measured on joint 6 moving and joints 1 to 3 at rest only. A real joint with less of it could start to shake
+- **Follow-up:** make the policy unable to rely on the staying behind (some arms with little or none) and make shaking cost more, then train the small
+  sizes again, for longer
+
+### EXP-018: Buzz wire game, arms with errors, ring with a 30 mm hole
+- **Status:** evaluated (validation tracks, simulation)
+- **Dates:** started 2026-12-28 18:41:17 −05:00 (run-folder name); last event written 18:50:16 (file time)
+- **Objective:** as EXP-017, with a 30 mm hole
+- **Code revision:** isaac-sim-rl `c9639ba`; Isaac Lab as in EXP-017
+- **Config:** as EXP-017, with `env.commands.track.ring_hole_mm=30`
+- **Command:** the same loop as EXP-017, with `$hole` = 30
+- **Seed(s):** 42
+- **Training metrics, interpretation and follow-up:** in the EXP-017 entry, for all four sizes together
+- **Duration:** 400 of 400 iterations, 530 s between the first and last logged iterations
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-28_18-41-17_ring30mm`
+- **Checkpoint location:** `model_*.pt` in the run folder, the last is `model_399.pt`
+- **Evaluation:** 94.0% clean tries on arms with errors, 74.0% on perfect arms, with the 30 mm ring. Conditions and the full table: EXP-017 entry
+- **Results:** it learned the game, less safely: 8.2% of tries ending in a touch, and still falling at the end (training tracks)
+- **Failures / anomalies:** none; it was still improving: 15% of tries ended in a touch around iteration 300, and 6.6% at 390 to 399
+
+### EXP-019: Buzz wire game, arms with errors, ring with a 20 mm hole
+- **Status:** evaluated (validation tracks, simulation)
+- **Dates:** started 2026-12-28 18:50:31 −05:00 (run-folder name); last event written 19:03:33 (file time)
+- **Objective:** as EXP-017, with a 20 mm hole
+- **Code revision:** isaac-sim-rl `c9639ba`; Isaac Lab as in EXP-017
+- **Config:** as EXP-017, with `env.commands.track.ring_hole_mm=20`
+- **Command:** the same loop as EXP-017, with `$hole` = 20
+- **Seed(s):** 42
+- **Training metrics, interpretation and follow-up:** in the EXP-017 entry, for all four sizes together
+- **Duration:** 400 of 400 iterations, 762 s between the first and last logged iterations
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-28_18-50-31_ring20mm`
+- **Checkpoint location:** `model_*.pt` in the run folder, the last is `model_399.pt`
+- **Evaluation:** 87.0% clean tries on arms with errors, 0.0% on perfect arms, with the 20 mm ring. Conditions and the full table: EXP-017 entry
+- **Results:** it learned the game partly: 25.0% of tries ending in a touch, still falling slowly at the end (training tracks)
+- **Failures / anomalies:** none; it was still improving slowly: 28% around iteration 300, and 24% at 390 to 399
+
+### EXP-020: Buzz wire game, arms with errors, ring with a 10 mm hole
+- **Status:** evaluated (validation tracks, simulation)
+- **Dates:** started 2026-12-28 19:03:39 −05:00 (run-folder name); last event written 19:14:08 (file time)
+- **Objective:** as EXP-017, with a 10 mm hole
+- **Code revision:** isaac-sim-rl `c9639ba`; Isaac Lab as in EXP-017
+- **Config:** as EXP-017, with `env.commands.track.ring_hole_mm=10`
+- **Command:** the same loop as EXP-017, with `$hole` = 10
+- **Seed(s):** 42
+- **Training metrics, interpretation and follow-up:** in the EXP-017 entry, for all four sizes together
+- **Duration:** 400 of 400 iterations, 620 s between the first and last logged iterations
+- **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-28_19-03-39_ring10mm`
+- **Checkpoint location:** `model_*.pt` in the run folder, the last is `model_399.pt`
+- **Evaluation:** 0.0% clean tries on arms with errors, 0.0% on perfect arms, with the 10 mm ring. Conditions and the full table: EXP-017 entry
+- **Results:** it did not learn the game: every try ended in a touch, from the first iteration to the last (training tracks)
+- **Failures / anomalies:** it never got past the start. About 72% of tries begin with a touch (4000 starts without physics, training_protocol.md section 3), and a beginner's random movements end the others at once, so it hardly ever saw a try go well (hypothesis)

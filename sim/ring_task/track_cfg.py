@@ -97,7 +97,8 @@ class RewardsCfg:
         off_centre: A penalty for letting the track drift away from the middle of the ring.
         not_square: A penalty for turning the ring edge-on to the track. Gets stricter too.
         leaning: A small penalty for swinging the stick sideways.
-        jerky: A small penalty for changing the movement suddenly.
+        jerky: A penalty for changing the movement suddenly. It starts small and gets 20 times stricter, so that shaking
+            never pays.
         effort: A small penalty for large movements.
     """
 
@@ -116,13 +117,22 @@ class RewardsCfg:
 class StricterCfg:
     """Gentle rules for a beginner, strict rules later. Isaac Lab calls this a "curriculum".
 
+    Attributes:
+        stricter: Raises the penalties for going too fast and for a ring that is not square.
+        smoother: Raises the penalty for jerky movements. Until EXP-020 it stayed at -0.01, and the policies for small rings
+            learned to shake. Shaking on a tight arm then cost at most 0.06 points per second, against 2 for moving
+            ahead. Now it costs about 0.7 to 1.1, and smooth movement still costs less than 0.01 (measured with
+            EXP-016 to EXP-019, without physics).
+
     A beginner makes jerky movements, and many of those are too fast. With the strict penalty from the start, playing cost
     more points than touching the wire and stopping (EXP-012). So the two penalties start at the weights in RewardsCfg,
-    and move bit by bit to the strict weight between training rounds 150 and 300.
+    and move bit by bit to the strict weight between training rounds 150 and 300. The penalty for jerky movements does the same.
     """
 
     stricter = CurriculumTermCfg(func=game.stricter, params={
         "names": ("too_fast", "not_square"), "strict": -2.0, "start": 150 * ROUND, "end": 300 * ROUND})
+    smoother = CurriculumTermCfg(func=game.stricter, params={
+        "names": ("jerky",), "strict": -0.2, "start": 150 * ROUND, "end": 300 * ROUND})
 
 
 @configclass
@@ -156,9 +166,10 @@ class BuzzWireErrorsEnvCfg(BuzzWireEnvCfg):
     """The same game, played by arms that are as imperfect as the real one."""
 
     def __post_init__(self):
-        """Switch the errors on."""
+        """Switch the errors on. A quarter of the arms is tight, a quarter in between, and half as loose as the real one."""
         super().__post_init__()
         self.commands.track.errors.size = 1.0
+        self.commands.track.errors.tight_arms = 0.25
 
 
 @configclass

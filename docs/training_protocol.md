@@ -112,7 +112,7 @@ Carry the ring along a random track to one end and back again, without touching 
 - **One try:** up to 20 s, from a random place and direction on a random track. It ends at once on a touch. The ring turns around 35 mm
   from each end.
 - **Touch:** calculated from the distance between ring and track or post, 20 times a second. The simulator does not collide them.
-- **Reward weights** (per second): forward +2.0 (full at 40 mm/s), too_fast -0.5 for every 40 mm/s above that, off_centre -1.0, not_square -0.5, leaning -0.2, jerky -0.01, effort -0.005.
+- **Reward weights** (per second): forward +2.0 (full at 40 mm/s), too_fast -0.5 for every 40 mm/s above that, off_centre -1.0, not_square -0.5, leaning -0.2, jerky -0.01 (rising to -0.2 between iterations 150 and 300 since D-017), effort -0.005.
   One-off points: reaching an end +1, a touch -5. EXP-009 used +3 for an end and no too_fast; that made rushing pay
   (found by calculation, not seen in a trained policy).
 - **Logged:** `Metrics/track/trips` (ends reached per try), `touched` (share of tries ending in a touch), `smallest_gap_mm`.
@@ -131,7 +131,7 @@ track; the referee uses the true positions. Reaching an end is decided from the 
 
 | Error, per try | Size | Source |
 |---|---|---|
-| Staying behind, per joint | 0.5 to 0.9 degrees short of the target, on the side the joint comes from | measured on arm B (joint 6 moving; joints 1 to 3 at rest) |
+| Staying behind, per joint | 0.5 to 0.9 degrees short of the target, on the side the joint comes from. In training since D-017: a quarter of the arms 0, a quarter in between | measured on arm B (joint 6 moving; joints 1 to 3 at rest); the mix is a choice |
 | Reading offset, per joint | up to 0.5 degrees | guess |
 | Reading noise, every reading | up to 0.1 degrees | guess |
 | Delay of the readings | 1 to 3 decisions (50 to 150 ms), on top of the 50 ms until the next decision and the motors' own lag | measured on arm B: 107 ms in all in a stream of 20 orders a second, 140 to 225 ms from standing still. No longer at up to 47 degrees/s (2026-12-28, environment_setup.md section 9) |
@@ -159,7 +159,7 @@ how many touches came right at the start.
 **Known gap:** the weakest motors (0.3 times the default) also sag under the arm's weight, by roughly 1.2 degrees (estimated from the follow-track
 test). Together with the motor offset that is more than was measured on arm B. The arm sees it in its readings. To be replaced by measurements.
 
-`check_track_game.py`: 0 failures, 65 checks, 19 of them for the ring sizes (2026-12-28, both track sets on the CPU, and the test set on the GPU; no physics steps).
+`check_track_game.py`: 0 failures, 69 checks, 19 of them for the ring sizes (2026-12-28, both track sets on the CPU, and the test set on the GPU; no physics steps).
 
 ## 4. Rewards and terminations (stock Franka reach; same sources as section 3)
 

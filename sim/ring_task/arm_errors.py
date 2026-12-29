@@ -52,6 +52,10 @@ class ArmErrorsCfg:
     Attributes:
         size: Turns all the errors up or down together. 0 is a perfect arm, 1 uses the sizes below.
         stays_behind_deg: How far a joint stops short of its target, from least to most. Measured on arm B.
+        tight_arms: The share of arms whose joints do not stay behind at all. The same share gets something in between, and the
+            rest gets the sizes above. The policies for small rings had learned to shake, because joints that stay behind
+            hide small movements back and forth (EXP-018, EXP-019). On a tight arm, shaking leads to a touch. Used in training
+            only: the scoring program keeps it at 0, so that its scores can be compared with earlier ones.
         reading_offset_deg: How wrong a joint's reported angle may be, for the whole try. A guess.
         reading_noise_deg: How much each single reading may jump around. A guess.
         delay: How many decisions late the readings are, from least to most (one decision is 1/20 s). Measured on arm B.
@@ -64,6 +68,7 @@ class ArmErrorsCfg:
 
     size: float = 0.0
     stays_behind_deg: tuple[float, float] = (0.5, 0.9)
+    tight_arms: float = 0.0
     reading_offset_deg: float = 0.5
     reading_noise_deg: float = 0.1
     delay: tuple[int, int] = (1, 3)
@@ -125,7 +130,11 @@ class ArmErrors:
             return 1 + cfg.size * (low + (high - low) * torch.rand(count, 6, device=self.device) - 1)
 
         least, most = (math.radians(limit) for limit in cfg.stays_behind_deg)
-        self.behind[envs] = cfg.size * (least + (most - least) * torch.rand(count, 6, device=self.device))
+        # How loose each arm is, from 0 (tight: its joints go exactly where they are told) to 1 (like the real arm).
+        loose = torch.ones(count, 1, device=self.device)
+        if cfg.tight_arms > 0:
+            loose = (torch.rand(count, 1, device=self.device) / cfg.tight_arms - 1).clamp(0.0, 1.0)
+        self.behind[envs] = cfg.size * loose * (least + (most - least) * torch.rand(count, 6, device=self.device))
         self.reading_offset[envs] = either_way(math.radians(cfg.reading_offset_deg), 6)
         self.shift[envs] = either_way(1.0, 3) * torch.tensor([cfg.track_shift, cfg.track_shift, cfg.track_lift],
                                                              device=self.device)

@@ -480,8 +480,10 @@ def stricter(env, env_ids, names: tuple[str, ...], strict: float, start: int, en
     Returns:
         How far the change has got, from 0 to 1, for the training report.
     """
-    if not hasattr(env, "first_weights"):       # remember the gentle weights the first time
-        env.first_weights = {name: env.reward_manager.get_term_cfg(name).weight for name in names}
+    if not hasattr(env, "first_weights"):
+        env.first_weights = {}
+    for name in names:                          # remember each gentle weight the first time
+        env.first_weights.setdefault(name, env.reward_manager.get_term_cfg(name).weight)
     done = min(max((env.common_step_counter - start) / (end - start), 0.0), 1.0)
     for name in names:
         env.reward_manager.get_term_cfg(name).weight = (1 - done) * env.first_weights[name] + done * strict

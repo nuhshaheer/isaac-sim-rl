@@ -28,6 +28,8 @@ How to read the table
     speed        Average speed of the ring along the track, in mm per second. We want about 40.
     gap          The typical (median) smallest space left between ring and track during a clean try, in mm.
     joints       The fastest any joint turned, in degrees per second. The real arm's limit is about 180.
+    shaky        Share of the joint orders that go the opposite way from the order just before. A few percent is normal. Much
+                 more means that the arm shakes. Compare it on perfect arms: there, nothing hides the shaking.
     arm hits     Number of tracks, of those checked, where a part of the arm itself (not the ring) came within 5 mm of the
                  track, a post or the base, or hit another part of the arm. Training does not look at this.
 """
@@ -71,6 +73,7 @@ from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper, create_rsl_rl_runner, handle_
 
 FIRST_RING_MM = 50.0    # the ring of every policy from before the size became a setting (EXP-016 and earlier)
 AT_THE_START_S = 0.25   # a touch within this time comes from the starting position: the policy has hardly moved yet
+TINY_STEP = np.radians(0.05)    # smaller orders than this do not count when looking for shaking
 TRIES = 10              # how often each track is played, each time starting slightly off-centre in a different way
 LOOK_EVERY_S = 0.5      # how often to check the arm itself, in the first try on each track
 
@@ -123,6 +126,7 @@ def play(env, policy) -> dict:
     world = env.unwrapped
     game, robot = world.command_manager.get_term("track"), world.scene["robot"]
     ids = [robot.joint_names.index(name) for name in JOINTS]
+    motors = world.action_manager.get_term("joints")
     torch.manual_seed(0)                        # the same starting positions for every policy, so the comparison is fair
     world.reset()
     seen = env.get_observations()
@@ -133,6 +137,8 @@ def play(env, policy) -> dict:
     trips, gap, path, time, fastest = (torch.zeros(world.num_envs, device=world.device) for _ in range(5))
     gap += 1.0
     poses = []
+    aim = order = None                          # where the joints were told to go, and the latest change of that
+    turned_back = orders = 0.0
     for step in range(round(args.seconds / world.step_dt)):
         before = game.last_along.clone()
         seen, _, ended, _ = env.step(policy(seen))
@@ -141,6 +147,13 @@ def play(env, policy) -> dict:
         gap = torch.where(playing, game.least_gap, gap)
         path += torch.where(playing, (game.last_along - before).abs(), 0.0)
         time += playing * world.step_dt
+        new_aim = motors._aim.clone()
+        new_order = None if aim is None else new_aim - aim
+        if order is not None:
+            back = (new_order * order < 0) & (new_order.abs() > TINY_STEP) & (order.abs() > TINY_STEP)
+            turned_back += back[playing].sum().item()
+            orders += back[playing].numel()
+        aim, order = new_aim, new_order
         speed = robot.data.joint_vel.torch[:, ids].abs().amax(dim=1)
         fastest = torch.where(playing, torch.maximum(fastest, speed), fastest)
         if step % round(LOOK_EVERY_S / world.step_dt) == 0:
@@ -160,6 +173,7 @@ def play(env, policy) -> dict:
         "speed": (path.sum() / time.sum().clamp(min=1e-6)).item() * 1000,
         "gap": clean_gaps.median().item() * 1000 if len(clean_gaps) else float("nan"),
         "joints": np.degrees(fastest.max().item()),
+        "shaky": turned_back / max(orders, 1),
         "arm hits": hits,
     }
 
@@ -222,10 +236,11 @@ def main() -> None:
     print(f"\n{COUNTS[args.track_set]} {args.track_set} tracks, {TRIES} tries each, {args.seconds:g} seconds per try, "
           f"real-arm errors: {args.errors:g}")
     wide = max(len(label(file)) for file in scores)
-    print(f"{'policy':{wide}s}  hole  clean  there+back  trips  speed    gap  joints  arm hits")
+    print(f"{'policy':{wide}s}  hole  clean  there+back  trips  speed    gap  joints  shaky  arm hits")
     for file, s in scores.items():
         print(f"{label(file):{wide}s}  {s['ring_hole_mm']:4g} {s['clean']:6.1%}  {s['there+back']:10.1%}  "
-              f"{s['trips']:5.1f}  {s['speed']:5.0f}  {s['gap']:5.1f}  {s['joints']:6.0f}  {s['arm hits']:8d}")
+              f"{s['trips']:5.1f}  {s['speed']:5.0f}  {s['gap']:5.1f}  "
+              f"{s['joints']:6.0f}  {s['shaky']:5.1%}  {s['arm hits']:8d}")
         if args.seconds > 0:
             result = {"track_set": args.track_set, "tries_per_track": TRIES, "seconds": args.seconds, "errors": args.errors,
                       "seed": 0, **s}

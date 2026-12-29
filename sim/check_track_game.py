@@ -32,7 +32,7 @@ from arm_model import part_poses  # noqa: E402
 from buzz_track import END_MARGIN, STICK, ring_gap, ring_points  # noqa: E402
 from ring_task import track_parts as parts  # noqa: E402
 from ring_task.env_cfg import JOINTS  # noqa: E402
-from ring_task.track_cfg import BuzzWireEnvCfg  # noqa: E402
+from ring_task.track_cfg import BuzzWireEnvCfg, BuzzWireErrorsEnvCfg  # noqa: E402
 
 COUNT = 100         # one arm for each track of the chosen set
 failures = 0
@@ -188,6 +188,14 @@ def check(env) -> None:
         incomes = {mm: income(mm / 1000) for mm in (10, 20, 40, 60, 80, 160, 300)}
         report(max(incomes, key=incomes.get) == 40, f"with the {when} weights 40 mm/s earns the most points per second: "
                + ", ".join(f"{mm} mm/s {value:.2f}" for mm, value in incomes.items()))
+    rules = env.cfg.curriculum.smoother.params
+    for when, step, weight in (("first", 0, -0.01), ("halfway", (rules["start"] + rules["end"]) // 2, -0.105),
+                               ("last", rules["end"] + 1, -0.2)):
+        env.common_step_counter = step
+        parts.stricter(env, None, **rules)
+        report(np.isclose(env.reward_manager.get_term_cfg("jerky").weight, weight)
+               and np.isclose(env.reward_manager.get_term_cfg("too_fast").weight, -2.0),
+               f"the {when} weight of jerky is {weight}, and the other penalties stay as they were")
     env.common_step_counter = now_at
     fresh(1.0)
     pose(game.plans[:, 20])
@@ -236,6 +244,21 @@ def check(env) -> None:
     report(errors.behind.min() >= np.radians(0.4999) and 0.85 < degrees[0] <= 0.9001 and 0.45 < degrees[1] <= 0.5 and 0.9 < degrees[2] <= 1.0
            and 0.0025 < errors.shift[:, :2].abs().max() <= 0.003 and set(errors.delay.tolist()) == {1, 2, 3},
            "the errors have the intended sizes, and differ from arm to arm")
+    # The mix of tight and loose arms in training: a quarter tight, a quarter in between, half as measured on the real arm.
+    sizes = [cfg().commands.track.errors.tight_arms for cfg in (BuzzWireEnvCfg, BuzzWireErrorsEnvCfg)]
+    errors.cfg.tight_arms = sizes[1]
+    drawn = []
+    for _ in range(40):
+        errors.draw(torch.arange(COUNT, device=env.device))
+        drawn.append(torch.rad2deg(errors.behind).clone())
+    drawn = torch.cat(drawn)
+    tight, average = (drawn == 0).all(dim=1).float().mean().item(), drawn.mean().item()
+    # A quarter at 0, a quarter halfway on average, and half at 1 make 0.625 times the normal average of 0.7 degrees.
+    report(sizes == [0.0, 0.25] and abs(tight - 0.25) < 0.03 and abs(average - 0.625 * 0.7) < 0.02 and drawn.max() <= 0.9001,
+           f"in training {tight:.0%} of the arms are tight, and the joints stay {average:.3f} degrees behind on average "
+           "(intended: 25% and 0.438); the scoring program keeps all arms as loose as the real one")
+    errors.cfg.tight_arms = sizes[0]
+    fresh(1.0)
     strength = robot.data.joint_stiffness.torch[:, ids]
     report(29 < strength.min() < 45 and 110 < strength.max() < 121,
            f"the motors' strength varies in the simulator ({strength.min():.0f} to {strength.max():.0f}, normally 100)")
