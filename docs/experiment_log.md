@@ -963,7 +963,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (real arm, real ring, real track; seven laps)
 - **Dates:** 2026-12-30; recordings saved at 02:56:49, 02:57:54, 03:16:58, 03:17:17, 03:17:38, 03:17:57 and 03:18:16 (file names)
 - **Objective:** does the correction remove the touches of EXP-025?
-- **Code revision:** as in EXP-025, plus `turned()` and `RING_TURN_DEG = 45` in `play_policy.py` (not committed)
+- **Code revision:** as in EXP-025, plus `turned()` and `RING_TURN_DEG = 45` in `play_policy.py` (not committed at the time; both are in `915547e`)
 - **Command:** as in EXP-025
 - **Checkpoint location:** as in EXP-025
 - **Task / environment, config:** as in EXP-025. The ring and the rod were not refitted. In a check with 1885 recorded readings the policy saw and decided the same as before; only the real joint 6 turns 45 degrees further
@@ -1027,7 +1027,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (real arm, real ring, real track; eight laps)
 - **Dates:** 2026-12-30; recordings saved at 04:22:33, 04:23:43, 04:24:07, 04:24:27, 04:24:47, 04:25:07, 04:25:27 and 04:25:47 (file names)
 - **Objective:** does a better start pose remove the touch of EXP-028?
-- **Code revision:** as in EXP-028, plus `choose_start()` and a stricter rule for moving back in `play_policy.py` (not committed)
+- **Code revision:** as in EXP-028, plus `choose_start()` and a stricter rule for moving back in `play_policy.py`. Not committed at the time, but the same file as in `915547e`: it was last changed at 04:15, before these laps
 - **Task / environment:** as in EXP-028
 - **Config:** as in EXP-028. New: the program first plays two laps in its own sums, and begins in the pose in which a lap ends if the planned pose leaves a 30 mm ring less than 4 mm
 - **Command:** `C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py full --stay`

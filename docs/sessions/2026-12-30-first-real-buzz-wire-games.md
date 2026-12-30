@@ -4,7 +4,7 @@
 **Session ID:** 00531b62-e26c-4360-89bb-025b035b04a8
 **Agent:** Claude Code (claude-opus-5-6), VS Code extension
 **Starting commit:** 96cf1e8 Tighten the leg slot and rod channel after the fit test, and make the final print plates (D-019)
-**Ending commit:** uncommitted: see Commit section
+**Ending commit:** `915547e`, plus a follow-up on the documents, uncommitted at the time of writing (see Commit section)
 
 ## Starting state and objective
 
@@ -25,7 +25,9 @@
 8. **Extra hard (EXP-027).** Seven laps, no beeps. After the first one the user tested the buzzer by hand: it beeped, so the lap was clean.
 9. **Brutal (EXP-028, EXP-029).** Three laps with one long touch near each start, and about five more while the arm moved back. The first came from the planned start pose, the others from the agent's
    too loose rule for moving back. After both were fixed: eight laps, no beeps.
-10. **`/wrap`.**
+10. **`/wrap`.** The user committed and pushed the result as `915547e`.
+11. **Full update of the current state**, at the user's request ("This project was a big sucess"). The README and the top of PROJECT_STATUS now lead with the result and compare it with the original brief.
+    PROJECT_STATUS section 11 has open and solved problems in separate tables; the text of the rows was not changed.
 
 ## Files changed
 
@@ -107,5 +109,5 @@ exists in `docs/experiment_log.md`, and D-015 points to it. Useful alongside: le
 
 ## Commit
 
-Not committed, and nothing staged. The user was given the commands. Suggested message: "Play the real buzz wire game: correct the ring's 45 degree turn and pick a better start pose (D-020, EXP-025 to EXP-029)". The user's own
-change to `buzz_wire.ino` was listed separately.
+The main work is `915547e`, committed and pushed by the user (`git_sync.sh`: ahead 0, behind 0). It includes their own change to `buzz_wire.ino`. The follow-up (point 11) changes documents only and is uncommitted at the
+time of writing. Suggested message: "Update the project's current state: the policy plays the real game".

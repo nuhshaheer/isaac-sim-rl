@@ -5,25 +5,26 @@
 > [docs/experiment_log.md](docs/experiment_log.md).
 
 **Last updated:** 2026-12-30, by session [2026-12-30-first-real-buzz-wire-games](docs/sessions/2026-12-30-first-real-buzz-wire-games.md)
-**Code revision:** `96cf1e8` on `main`, which is on GitHub (`origin/main`, ahead 0 and behind 0 by `git_sync.sh` on
-2026-12-30). The later changes of the session above are not in it; its log says whether they are committed. **The real games need them** (the joint 6 correction in `play_policy.py`).
-**Stage:** Phase 1, build step 4 (the real arm). **The trained policy plays the real buzz wire game**: with a printed 30 mm ring and copper-taped tracks it
-played 22 laps there and back at full speed without a beep, on Hard, Extra hard and Brutal (EXP-026, EXP-027, EXP-029; 2026-12-30). Easy and Medium were not played.
-Build step 5, the experiment (D-015), is next.
-- **The task is now a buzz wire game (D-014, 2026-12-27):** the arm carries a ring along a curved track in the air and back without
-  touching it. It replaced pointing around a box (D-012).
-- **Evaluated in simulation, 100 validation tracks:** practising on arms with errors gave 99.8% clean tries on arms with errors, against
-  61.3% for practice on a perfect arm (EXP-015 and EXP-014; one seed each, short runs; D-015).
-- **That comparison does not hold for the real arm.** Almost all of the difference comes from the delay of the readings, simulated as 0 to
-  67 ms. On arm B, measured on 2026-12-28, 140 to 225 ms pass between an order and the first visible movement. The arm also cannot
-  follow the 30 decisions a second used there. The game now makes 20, with the measured delay (D-016). **EXP-016 learned that
-  version and gets 99.8% clean tries on arms with errors, 100% on perfect arms** (one seed, 2026-12-28).
-- **The policy on the real arm is EXP-022** (2026-12-28). It practised with a 20 mm ring. With a 30 mm and with a 40 mm ring and real-arm errors it played 1000 of 1000 tries
-  clean in simulation, without shaking. One seed. How it runs on the arm: D-018.
-- **Two things had to be put right on the real arm (D-020, 2026-12-30):** the ring sits about 45 degrees turned compared with the simulation, so joint 6 is corrected in software; and
-  on Brutal the arm must begin in another pose. Before that, laps had 4 to 7 touches on Hard (EXP-025) and one long touch on Brutal (EXP-028).
-- **Real arm:** arm B works, on its mount in the middle of the table's longer side, with the new bottom half and the track's legs (D-010, D-019). Arm A is out of the project
-  (the user, 2026-12-28: broken and not repairable).
+**Code revision:** `915547e` on `main`, which is on GitHub (`git_sync.sh`, 2026-12-30: ahead 0, behind 0). `play_policy.py` in it is the version that played EXP-029.
+**Stage:** build steps 1 to 4 are done. Step 5, the experiment, has first results.
+
+**The project is a success: the trained policy plays the real buzz wire game.** The user, 2026-12-30: "This project was a big sucess".
+
+- **On the real arm (Evaluated, 2026-12-30):** with a printed 30 mm ring, 22 of 22 recorded laps there and back at full speed without a beep: 7 on Hard, 7 on Extra hard and 8 on Brutal (EXP-026, EXP-027,
+  EXP-029). The user played more laps than were recorded, about ten on Hard. The policy had never practised on these tracks.
+- **In simulation (Evaluated):** the same policy, EXP-022, played 1000 of 1000 tries clean with a 30 mm ring, and 1000 of 1000 with a 40 mm ring, on 100 validation tracks with real-arm errors. One seed.
+- **What it took on the real arm (D-020):** two corrections in `play_policy.py`, and none in the policy. The ring sat about 45 degrees turned, which the user noticed first (EXP-025), and on Brutal the arm
+  began in a bad pose (EXP-028).
+
+| Goal (the brief, and D-008) | Status |
+|---|---|
+| 1. Isaac Lab installed, stock task trained | Done (EXP-001 to EXP-007) |
+| 2. Our own environment and reward | Done (D-014, `sim/ring_task/`) |
+| 3. Trained with PPO and scored on tracks never practised on | Done (EXP-010, EXP-014 to EXP-022) |
+| 4. The policy on the real arm | Done (EXP-023 to EXP-029) |
+| 5. A measured finding about training | First results in simulation, one seed each: practising with a smaller ring (EXP-021, EXP-022), and practising with arm errors (EXP-014, EXP-015; older game, delay too short). **Still open:** the comparison of D-015 with the present game, several seeds, and the real arm |
+
+- **The robot:** arm B, on its clamped mount with the printed stand (D-010, D-019). Arm A is out of the project (the user, 2026-12-28: broken and not repairable).
 - **How the user wants to work (2026-12-18, repeated 2026-12-28):** they run tests and training themselves, and the agent walks them
   through each command and its output (CLAUDE.md, "Compute and long-running jobs").
 
@@ -50,9 +51,7 @@ Build step 5, the experiment (D-015), is next.
   D-012). The build order is Accepted (2026-12-18): a stock Franka reach run as a one-time pipeline test, then a myCobot
   environment written in this repo, then the real arm, then the experiment.
 - **Experiment (D-015, Accepted 2026-12-27):** does training with real-arm errors reduce touches?
-- **Stage:** the pipeline test (EXP-007) is done, and our own game has been trained and scored in simulation (EXP-010, EXP-014 to EXP-022).
-  A policy has run on the real arm, first in the air (EXP-023, EXP-024), then with a real ring and track (EXP-025 to EXP-029). The project-management infrastructure (Git repo, private GitHub remote, handoff documents, `/catchup`, `/wrap`) is Verified
-  (2026-10-29 session log).
+- **Stage:** the pipeline test, our own game and the real arm are done; the experiment has first results (the table at the top of this file).
 
 ## 2. Task the robot is intended to learn
 
@@ -210,8 +209,9 @@ closed for real training.
 | Stream test, `hardware/mycobot/stream_test.py` | Verified (run on arm B five times, 2026-12-28) | environment_setup.md section 9; the messages are in `hardware/mycobot/measurements/` |
 | The work of 2026-12-27 and 2026-12-28 committed and pushed | Verified | commits `026154d`, `f740577`, `c9639ba` and `476504a`; `git_sync.sh` on 2026-12-29: `RESULT: up-to-date`, ahead 0, behind 0 |
 | The work of 2026-12-28 and 2026-12-29 committed and pushed | Verified | commits `ddeb060` and `96cf1e8`; `git_sync.sh` on 2026-12-30: `RESULT: up-to-date`, ahead 0, behind 0 |
+| The first real games of 2026-12-30 committed and pushed | Verified | commit `915547e`; `git_sync.sh` on 2026-12-30: `RESULT: up-to-date`, ahead 0, behind 0 |
 | The game with a real ring and track | Evaluated on three tracks, 30 mm ring | section 10, EXP-025 to EXP-029 |
-| The full D-015 experiment | Planned | — |
+| The full D-015 experiment | Planned; first result in simulation (EXP-014, EXP-015) | section 10 |
 
 ## 9. Training runs completed
 
@@ -286,71 +286,80 @@ conditions in the experiment log). The 100 test tracks are **unused** and stay s
 
 ## 11. Bugs, blockers, limitations and risks
 
+Nothing here stops the game from being played. The most important ones come first.
+
+### Open problems, risks and facts to account for
+
 | Item | Status | Notes |
 |---|---|---|
-| **The simulated delay was shorter than arm B's** | Resolved in simulation (2026-12-28): EXP-016 learned and was scored with the measured delay | Until EXP-015: readings 0 to 67 ms late (0 to 2 decisions). Measured on 2026-12-28: 140 to 225 ms from an order to the first visible movement (4 to 7 decisions), for single orders from standing still, and about 230 to 290 ms in a stream of 30 orders a second, which the arm cannot keep up with (next row). Now 1 to 3 decisions of 50 ms. Before EXP-016, no policy should run on the arm |
-| **Arm B cannot keep up with 30 orders and 30 questions a second** | Resolved: the game now decides 20 times a second (D-016) | Stream test, 2026-12-28: 41 to 43% of the orders got no receipt, and 47 to 49% of the questions were never answered. At 10, 15 and 20 a second nothing was lost (joint 6 only). With all six joints in every order, 20 to 23 a second still lost nothing, and 24 lost 5% of the questions |
+| **On the real arm the ring sits about 45 degrees away from where the simulation has it** | Worked around in software (D-020); cause open | Turned about its own stick. It caused the touches of EXP-025. `play_policy.py` turns joint 6 by 45 degrees more (`RING_TURN_DEG`). **That is right only while the ring's plate sits in the holes used on 2026-12-30, or half a turn away.** Mark the plate and the end plate with a pen. Possible causes: joint 6's zero, or the plate's place on the motor (hypotheses) |
+| `play_policy.py` does not notice a touch | Open | The Arduino is not connected to it yet. The user must watch and stop it |
+| Little room on the harder tracks | Risk | By the arm's own readings a 30 mm ring had only 0.3 to 1.0 mm to spare on Extra hard (EXP-027) and 1.8 mm on Brutal (EXP-029), and still no beep was heard. A ring or rod that sits a little differently could touch |
+| **The ring must come off before the arm is folded** | Fact to account for | In the 3D models the ring comes within 0.2 to 0.3 mm of the arm in the folding route (2026-12-30). Take the rod out, then the ring off, then fold |
 | Arm B stopped answering for 3.0 s once | Open | 2026-12-28, in the last turn of the second delay test; the movement was completed. Cause unknown. Any program that plays the game must stop the arm when readings stay away |
 | A question sent right after an order often gets no answer | Fact to account for | In 13 of 20 turns. `pymycobot` then waits about 215 ms before it asks again. A reader of our own with a shorter wait (`stream_test.py`) avoids the long wait, but not the lost questions |
-| **The first policies for the 30 and 20 mm rings (EXP-018, EXP-019) shake** | Resolved in simulation (2026-12-28): in the exam on perfect arms, 0.8 and 2.2% of the orders of the new ones (EXP-021, EXP-022) turn back | Found on 2026-12-28 (EXP-017 entry): on perfect arms 64 to 70% of their joint orders turn back at the next decision, and the 20 mm policy fails every try. Joints that stay behind hide it in simulation. Do not run EXP-018 and EXP-019 on the real arm |
-| The height of the track's legs | Resolved (2026-12-30) | At the start of Easy the end plate's underside is 186.7 mm above the table by ruler and 187.4 to 188.1 mm by our model, so the printed legs are right (environment_setup.md section 9) |
-| **On the real arm the ring sits about 45 degrees away from where the simulation has it** | Worked around in software (D-020); cause open | Turned about its own stick. It caused the touches of EXP-025. `play_policy.py` turns joint 6 by 45 degrees more (`RING_TURN_DEG`). **That is right only while the ring's plate sits in the holes used on 2026-12-30, or half a turn away.** Mark the plate and the end plate with a pen. Possible causes: joint 6's zero, or the plate's place on the motor (hypotheses) |
-| **The planned start pose touches on Brutal** | Resolved for the real arm (EXP-029, D-020) | The ring can be at the start with the arm bent in different ways. The policy soon left the planned pose, and the ring touched the rod meanwhile (EXP-028). `choose_start()` now plays two laps in its own sums first, and takes the pose in which a lap ends if the planned one is too tight. For Extra hard it would now also choose the other pose; that is only rehearsed, because EXP-027 was played before |
-| `--stay` once swung the arm back with the rod in | Resolved (2026-12-30) | The agent's mistake: about five touches after each lap of EXP-028. Now the rod may stay in only for moves of at most 45 degrees per joint that keep enough space; otherwise the program asks for the rod to be taken out |
 | Between laps on Brutal the ring waits about 9 mm off the middle | Open, small | By the arm's readings 1.8 to 2.4 mm of space for a 30 mm ring at the very start (EXP-029) |
 | A rod can go into the posts turned over | Fact to account for | It happened with Hard on 2026-12-30: the user turned it round. Mark each rod's right end |
-| **The ring must come off before the arm is folded** | Fact to account for | In the 3D models the ring comes within 0.2 to 0.3 mm of the arm in the folding route (2026-12-30). Take the rod out, then the ring off, then fold |
-| Little room on the harder tracks | Risk | By the arm's own readings a 30 mm ring had only 0.3 to 1.0 mm to spare on Extra hard (EXP-027) and 1.8 mm on Brutal (EXP-029), and still no beep was heard. A ring or rod that sits a little differently could touch |
-| `play_policy.py` refused the Brutal track | Resolved (2026-12-30) | `TABLE_HALF_W` in `mount_reach_test.py` was half of the table's shorter side. It is now 381 mm, half of the 762 mm long side on which the mount sits |
-| `play_policy.py` does not notice a touch | Open | The Arduino is not connected to it yet. The user must watch and stop it |
 | The strength of the posts, the slot joint and the ring's stick is not checked | Risk | Only fits and spaces were calculated (D-019). They held through the 31 laps of 2026-12-30, with touches of up to 2.5 s |
 | The ring is not kept square to the track | Open | The stricter penalty did not improve it (EXP-013 against EXP-014) |
 | The arm's own parts are not checked against the track during training | Risk | The scoring program checks a sample of poses and found no hits (EXP-010, EXP-014, EXP-015). It is not a complete check |
 | EXP-014's policy touches on validation tracks 7 and 24 in every try | Open | On a perfect arm, about 4.8 s after the start. Look at it again after the next training |
 | The simulated motors are not matched to arm B | Risk (sim-to-real) | Importer defaults: 100 N·m/rad, damping 1. The weakest simulated motors (0.3 times that) sag by roughly 1.2° (estimated), more than was measured |
 | The distance from the clamped edge to the arm's centre is calculated, not measured | Low risk | 55 mm in `sim/arm_model.py`. The user has been asked for it. The game does not depend on it: the track is fixed to the mount |
+| EXP-010's policies do not work with the current code | Fact to account for | Joint speeds are now averages over a decision. `score_track_game.py` refuses older policies. `score_validation_model_200.json` and `_1499.json` in EXP-010's folder hold invalid zeros; the valid numbers are in the experiment log |
+| The Isaac Lab checkout follows a branch (`release/3.0.0`) | Risk (reproducibility) | `git pull` in `C:\dev\IsaacLab` would change the code under every later run. Do not pull without recording the new commit (D-005). Each run folder's `git/IsaacLab.diff` records the commit it ran on |
+| The adapter's polarity symbol and model number are not read | Low risk | SANSUN, label 12V 5A. Measured +12.24 V unloaded (the user, 2026-12-16; probe orientation not stated). Arm B's servos report a positive 12.2–12.3 V on it, which a reversed supply would not give (inference). The plug works in arm B's socket; its fit was not described |
+| The desk mount's slow test in its new place has no recorded output | Low risk | The user said it was done (2026-12-30); neither the output nor whether the new bottom half was on is recorded. The full-speed games ran on it without a reported problem. Straight sideways (±90°), backwards over the clamps and heavier loads are untested. The table stands on carpet and shook very slightly on one move (the user, 2026-12-26) |
+| The arm's DC socket size and label polarity are not measured | Low risk | The SANSUN plug powers arm B, so it fits well enough to make contact. Elephant Robotics' parameters page gives 6.5 × 2.0 mm, most guides 5.5 × 2.1 mm. Neither arm's polarity symbol has been read |
+| Arm B stops up to about 0.9° from its targets | Risk (sim-to-real) | Joint 6 always stops 0.59 to 0.62° short, in the direction of the movement (2026-12-28, 10° turns at speed 15). Joints 1 to 3: up to 0.88° (2026-12-26, single readings). The simulation now does the same, 0.5 to 0.9° (2026-12-28) |
+| The firmware's flange height and the URDF's differ by about 10 mm with the arm upright | Open, but harmless for the game | 420.3 against 410.6 mm; 6.2 mm total difference when folded (2026-12-26). At the start of the Easy track the model is right to about 1 mm (ruler, 2026-12-30). Cause unknown |
+| The stock reach task accepts a 5 cm error | Fact to account for | An episode ends in success within 0.05 m and 0.2 rad, so EXP-007's error stays near 0.047 m. The myCobot task needs a tighter tolerance |
+| Runs with the same seed are not identical | Fact to account for | EXP-003 and EXP-006 drifted apart from iteration 2 (training_protocol.md section 8). Experiments need several seeds |
+| The mount's strength over time is not tested | Risk | It held at full reach on 2026-12-26 with 8 pins. Check the pins, bolts and clamps before each session. Four 4.4 mm holes at ±22 mm are a possible screw fixing (untested) |
+| myCobot 280 servos: position control only, limited accuracy and command rate | Risk | Partly measured (2026-12-28): answers take 13.0 ms (about 75 a second), and an order takes 140 to 225 ms to show. It follows at most 23 orders a second (D-016), and joint 6 at least 47 degrees/s. Still to measure: the other joints (TODO P3) |
+| Arm B's servos run at two voltages: joints 1–3 read 12.2–12.3 V, joints 4–6 read 7.4–7.6 V | Fact to account for | `get_servo_voltages`, 2026-12-16. The wrist servos are probably a lower-voltage type fed through a converter inside the arm (hypothesis). A replacement servo must match its joint's group |
+| A touch in the game is calculated, not simulated | Fact to account for | The ring and track do not push each other in the simulator, and the check runs 20 times a second. Real contact is not modelled |
+| The simulated masses, speed limit (3.14 rad/s) and torque limits (5 and 1.5 N·m) are estimates | Risk (sim-to-real) | No published speed or torque was found (2026-12-26). Replace them with measurements on arm B (TODO P3). The ring and stick have no weight in the simulation |
+| 8 GB VRAM | Low risk so far | The Franka reach peaked at 792 MiB with 4096 environments (EXP-005, `nvidia-smi` samples one second apart). The game showed 3146 MiB in one sample during start-up, with SolidCraft open (EXP-010); its peak was not recorded. Isaac Sim's 16 GB minimum does not apply to the Newton-only install |
+| 31.7 GB RAM vs Isaac Sim's 32 GB minimum | Low risk | Applies only if Isaac Sim is added. Avoid other heavy apps during simulation |
+| The repo is in OneDrive and its path has spaces | Risk (mitigated) | Isaac Lab and its logs live at `C:\dev\IsaacLab` (D-006, Accepted). Project code that runs from this repo must write its logs outside OneDrive |
+| Minor warnings in EXP-001 from stock code | Low risk | A Newton `FutureWarning` about shape-color replacement, and RSL-RL `UserWarning`s that `obs_groups` is empty (it falls back to the `policy` group). Revisit if they appear in this project's own task |
+
+### Solved (kept as a record)
+
+| Item | Status | Notes |
+|---|---|---|
+| **The simulated delay was shorter than arm B's** | Resolved in simulation (2026-12-28): EXP-016 learned and was scored with the measured delay | Until EXP-015: readings 0 to 67 ms late (0 to 2 decisions). Measured on 2026-12-28: 140 to 225 ms from an order to the first visible movement (4 to 7 decisions), for single orders from standing still, and about 230 to 290 ms in a stream of 30 orders a second, which the arm cannot keep up with (next row). Now 1 to 3 decisions of 50 ms. Before EXP-016, no policy should run on the arm |
+| **Arm B cannot keep up with 30 orders and 30 questions a second** | Resolved: the game now decides 20 times a second (D-016) | Stream test, 2026-12-28: 41 to 43% of the orders got no receipt, and 47 to 49% of the questions were never answered. At 10, 15 and 20 a second nothing was lost (joint 6 only). With all six joints in every order, 20 to 23 a second still lost nothing, and 24 lost 5% of the questions |
+| **The first policies for the 30 and 20 mm rings (EXP-018, EXP-019) shake** | Resolved in simulation (2026-12-28): in the exam on perfect arms, 0.8 and 2.2% of the orders of the new ones (EXP-021, EXP-022) turn back | Found on 2026-12-28 (EXP-017 entry): on perfect arms 64 to 70% of their joint orders turn back at the next decision, and the 20 mm policy fails every try. Joints that stay behind hide it in simulation. Do not run EXP-018 and EXP-019 on the real arm |
+| The height of the track's legs | Resolved (2026-12-30) | At the start of Easy the end plate's underside is 186.7 mm above the table by ruler and 187.4 to 188.1 mm by our model, so the printed legs are right (environment_setup.md section 9) |
+| **The planned start pose touches on Brutal** | Resolved for the real arm (EXP-029, D-020) | The ring can be at the start with the arm bent in different ways. The policy soon left the planned pose, and the ring touched the rod meanwhile (EXP-028). `choose_start()` now plays two laps in its own sums first, and takes the pose in which a lap ends if the planned one is too tight. For Extra hard it would now also choose the other pose; that is only rehearsed, because EXP-027 was played before |
+| `--stay` once swung the arm back with the rod in | Resolved (2026-12-30) | The agent's mistake: about five touches after each lap of EXP-028. Now the rod may stay in only for moves of at most 45 degrees per joint that keep enough space; otherwise the program asks for the rod to be taken out |
+| `play_policy.py` refused the Brutal track | Resolved (2026-12-30) | `TABLE_HALF_W` in `mount_reach_test.py` was half of the table's shorter side. It is now 381 mm, half of the 762 mm long side on which the mount sits |
 | Isaac Lab's `quat_from_matrix` returns NaN for slightly inexact rotations | Resolved (worked around) | EXP-011. Training switches on TF32, a faster and less exact multiplication. Our code now uses quaternions, and `check_track_game.py` tests with TF32 |
 | Strict penalties from the start stop the arm from learning | Resolved | EXP-012; a gradual change works (EXP-014) |
-| EXP-010's policies do not work with the current code | Fact to account for | Joint speeds are now averages over a decision. `score_track_game.py` refuses older policies. `score_validation_model_200.json` and `_1499.json` in EXP-010's folder hold invalid zeros; the valid numbers are in the experiment log |
 | Restarting only some arms crashed, and with errors a try began with a jump of up to 8.6 mm | Resolved (2026-12-27) | Both found and fixed before EXP-015; `check_track_game.py` covers them |
 | Four WhatsApp photos of the user's were in the repository root | Resolved (2026-12-29) | Moved to `hardware/mycobot/photos/`, which Git ignores. They hold no location or other EXIF data |
 | NVIDIA driver 592.15 vs Isaac Lab's minimum | Resolved (2026-12-18) | The 3.0.0 docs at the tag ask for 580.88 or newer on Windows. The 595.97 recorded on 2026-10-29 came from the `main` branch docs (environment_setup.md section 2). EXP-001 trained on 592.15, and the audit passes. Update the driver only if a CUDA or driver error appears, or before moving past 3.0.0. One user report (not official) describes Isaac Sim 5.1 GUI crashes on an RTX 5070 Ti with driver 595.79, a reason not to update without need |
 | Isaac Lab runs crash at start-up with `UnicodeEncodeError` ('charmap' codec) when their output is redirected to a file | Resolved (workaround) | EXP-001 attempt 1. The start-up summary contains non-ASCII characters, and Python on Windows writes redirected output as cp1252. Set `PYTHONUTF8=1` and `PYTHONIOENCODING=utf-8` before such runs (training_protocol.md section 2). An interactive PowerShell window is probably unaffected (hypothesis; the user's own `--help` run printed fine) |
 | `ISAACLAB_PATH` was not visible in VS Code's shells | Resolved (2026-12-18) | Visible since VS Code was restarted: the audit finds the checkout without it being passed by hand |
-| The Isaac Lab checkout follows a branch (`release/3.0.0`) | Risk (reproducibility) | `git pull` in `C:\dev\IsaacLab` would change the code under every later run. Do not pull without recording the new commit (D-005). Each run folder's `git/IsaacLab.diff` records the commit it ran on |
 | **Arm A: the joint 3 servo failed on the first power-up (2026-12-12): it overheated and an electrolytic capacitor inside it burst** | Closed (2026-12-28): the user retired arm A | The 2026-12-12 sequence (black screen, blinking adapter light, one hot motor, a smell of hot plastic, a burst capacitor found inside) is in environment_setup.md section 9. On 2026-12-16 the user said the failed motor is **joint 3**. **Cause classified as most likely a fault inside that servo**, not the adapter. Evidence (2026-12-16): the adapter reads +12.24 V unloaded; arm B, the same model with the same "DC 12 V 60 W" label, runs normally on it; arm B's joint 3 is one of its 12 V servos (reads 12.2 V), so arm A's joint 3 was most likely fed its normal voltage. Not confirmed: the capacitor's printed voltage (the user read "25 or 250"), the multimeter probe orientation, and arm A's internal wiring. Arm A stays unpowered until a joint 3 servo is fitted. The other five servos are untested |
-| The adapter's polarity symbol and model number are not read | Low risk | SANSUN, label 12V 5A. Measured +12.24 V unloaded (the user, 2026-12-16; probe orientation not stated). Arm B's servos report a positive 12.2–12.3 V on it, which a reversed supply would not give (inference). The plug works in arm B's socket; its fit was not described |
-| The desk mount's slow test in its new place has no recorded output | Low risk | The user said it was done (2026-12-30); neither the output nor whether the new bottom half was on is recorded. The full-speed games ran on it without a reported problem. Straight sideways (±90°), backwards over the clamps and heavier loads are untested. The table stands on carpet and shook very slightly on one move (the user, 2026-12-26) |
-| The arm's DC socket size and label polarity are not measured | Low risk | The SANSUN plug powers arm B, so it fits well enough to make contact. Elephant Robotics' parameters page gives 6.5 × 2.0 mm, most guides 5.5 × 2.1 mm. Neither arm's polarity symbol has been read |
 | Arm B's base boots into Wi-Fi mode, so USB commands get no reply | Resolved (procedure) | On power-up it tries Wi-Fi (fails), then shows the "Basic Transponder" menu with **WLAN Server** selected. In that mode every query returned −1, and the debug log showed the request `fe fe 02 20 fa` sent three times with zero bytes back. Selecting **USB UART** (UP, then OK) gives "connect test Atom:ok", after which all queries answer. Arm B powered on when the adapter was plugged in; no button press was reported. Procedure in environment_setup.md section 9 |
-| Arm B stops up to about 0.9° from its targets | Risk (sim-to-real) | Joint 6 always stops 0.59 to 0.62° short, in the direction of the movement (2026-12-28, 10° turns at speed 15). Joints 1 to 3: up to 0.88° (2026-12-26, single readings). The simulation now does the same, 0.5 to 0.9° (2026-12-28) |
-| The firmware's flange height and the URDF's differ by about 10 mm with the arm upright | Open, but harmless for the game | 420.3 against 410.6 mm; 6.2 mm total difference when folded (2026-12-26). At the start of the Easy track the model is right to about 1 mm (ruler, 2026-12-30). Cause unknown |
 | Error information 2 on arm B | Resolved (explained) | It means joint 2 is past its limit. The arm had been folded to −141.76° (limit ±140°). The code stayed after the joint was back in range and blocked no move |
 | Error information 19 on arm B: joint 2 did not move | Resolved (2026-12-29) | First real run of `play_policy.py` (user, 2026-12-28): it stopped at the first unfolding step, before the policy played. The arm stood at [−6.67, 7.11, −26.54, −136.4, 1.84, 113.55] and joint 2 did not move at all. `pymycobot` says 16 to 19 is collision protection. In the simulation's shapes the end plate touches the upper arm in that pose, and still did after each of the first four planned moves; so the arm probably refused (inference). The program now opens joint 4 first in such a pose. On 2026-12-29 the arm unfolded from a similar pose (joint 4 at −136.7°, joint 3 at −0.4°) in the new order without an error (EXP-024). `mount_reach_test.py` still unfolds joint 2 first: use `play_policy.py --home` before it |
-| The stock reach task accepts a 5 cm error | Fact to account for | An episode ends in success within 0.05 m and 0.2 rad, so EXP-007's error stays near 0.047 m. The myCobot task needs a tighter tolerance |
 | The user's photos and LEGO STLs | Resolved (2026-12-18) | The photos are in `hardware/mycobot/photos/` and the two STLs in `cad/lego/`; Git ignores both folders, so they stay local. The user downloaded the STLs, and their source and licence are not recorded. They were pushed in `a00f256` and removed the same day (section 8). GitHub may keep the erased commit reachable by its hash for a while (general knowledge); the repo is private |
 | The Franka reach's penalties jump at iteration 188 | Resolved (observed) | In EXP-007 the reward dipped from −0.06 (iteration 185) to −0.28 (iteration 200) and was positive by iteration 250 |
-| Runs with the same seed are not identical | Fact to account for | EXP-003 and EXP-006 drifted apart from iteration 2 (training_protocol.md section 8). Experiments need several seeds |
 | Elephant Robotics' docs contradict themselves on the voltage (12V 5A in the specs table, "8.4V 5A" adapter in the socket text) | Resolved for both arms | Arm A's base label reads "12V 60W" (2026-12-07) and arm B's "DC 12 V 60 W" (2026-12-16). Trust the label over the docs for any future replacement |
-| The mount's strength over time is not tested | Risk | It held at full reach on 2026-12-26 with 8 pins. Check the pins, bolts and clamps before each session. Four 4.4 mm holes at ±22 mm are a possible screw fixing (untested) |
 | The mount needs four M3 × 25 mm bolts and four M3 nuts | Resolved (2026-12-26) | The user bolted the halves together; the bolt size used was not stated |
 | The arm could tip over when it reaches out | Mitigated (2026-12-26) | It is on the clamped mount. The user wants to avoid damaging arm B (2026-12-16) |
-| myCobot 280 servos: position control only, limited accuracy and command rate | Risk | Partly measured (2026-12-28): answers take 13.0 ms (about 75 a second), and an order takes 140 to 225 ms to show. It follows at most 23 orders a second (D-016), and joint 6 at least 47 degrees/s. Still to measure: the other joints (TODO P3) |
-| Arm B's servos run at two voltages: joints 1–3 read 12.2–12.3 V, joints 4–6 read 7.4–7.6 V | Fact to account for | `get_servo_voltages`, 2026-12-16. The wrist servos are probably a lower-voltage type fed through a converter inside the arm (hypothesis). A replacement servo must match its joint's group |
 | Importing the myCobot URDF into Isaac Lab 3.0 | Resolved (2026-12-27) | The user ran it; command and result in environment_setup.md section 8 |
-| A touch in the game is calculated, not simulated | Fact to account for | The ring and track do not push each other in the simulator, and the check runs 20 times a second. Real contact is not modelled |
 | Isaac Lab 3.0 may not ship a Franka reach task with a Newton preset | Resolved (2026-12-18) | `Isaac-Reach-Franka` runs on Newton (EXP-002 to EXP-006) |
 | The Isaac Lab and Isaac Sim facts in the docs were fetched on 2026-10-29 | Resolved (2026-12-18) | Re-checked: 3.0.0 is still the newest release, and `release/3.0.0` has later bug fixes but no new tag. The website docs show `main`, which has moved past 3.0.0, so read the docs at the tag |
 | The official myCobot 280 M5 URDF has no masses, placeholder limits, a G Base mesh, and a wrong `Y_UP` tag on six of seven meshes | Resolved in the corrected copy (2026-12-26) | Fixes are listed in [assets/mycobot_280_m5/README.md](assets/mycobot_280_m5/README.md) |
-| The simulated masses, speed limit (3.14 rad/s) and torque limits (5 and 1.5 N·m) are estimates | Risk (sim-to-real) | No published speed or torque was found (2026-12-26). Replace them with measurements on arm B (TODO P3). The ring and stick have no weight in the simulation |
 | Newton's own URDF reader ignores the velocity limit | Resolved for our use | It loaded as 1,000,000 rad/s (2026-12-26). The USD that Isaac Lab's importer writes keeps the limit (2026-12-27) |
-| 8 GB VRAM | Low risk so far | The Franka reach peaked at 792 MiB with 4096 environments (EXP-005, `nvidia-smi` samples one second apart). The game showed 3146 MiB in one sample during start-up, with SolidCraft open (EXP-010); its peak was not recorded. Isaac Sim's 16 GB minimum does not apply to the Newton-only install |
-| 31.7 GB RAM vs Isaac Sim's 32 GB minimum | Low risk | Applies only if Isaac Sim is added. Avoid other heavy apps during simulation |
-| The repo is in OneDrive and its path has spaces | Risk (mitigated) | Isaac Lab and its logs live at `C:\dev\IsaacLab` (D-006, Accepted). Project code that runs from this repo must write its logs outside OneDrive |
 | The original brief says "my PyTorch CUDA build suggests I have one", but the only PyTorch found is a CPU build | Resolved as a fact | An NVIDIA GPU exists (verified). Isaac Lab's uv setup installs its own CUDA PyTorch |
 | `gh auth status` still shows the old account name `nuhshaheer-2007` | Cosmetic | Fetching and `gh repo view` work. The CLI caches the login name locally |
 | `uv` is not installed | Resolved (2026-12-18) | uv 0.14.0 installed. `release/3.0.0` does not pin a uv version (`[tool.uv]` in its `pyproject.toml`). The first `uv run --locked` did not change `uv.lock` (`git status` clean afterwards) |
-| Minor warnings in EXP-001 from stock code | Low risk | A Newton `FutureWarning` about shape-color replacement, and RSL-RL `UserWarning`s that `obs_groups` is empty (it falls back to the `policy` group). Revisit if they appear in this project's own task |
 
 ## 12. Checkpoints and experiment artifacts
 
@@ -420,6 +429,7 @@ See [TODO.md](TODO.md) for details and verification criteria.
   - Hard was played first with 4 to 7 touches a lap (EXP-025). The user said that the ring sat wrong. A video showed that it was turned by about 45 degrees; after a correction of joint 6 there were no more beeps (EXP-026).
   - Extra hard: seven silent laps (EXP-027). Brutal: a long touch at each start (EXP-028), gone with a better start pose (EXP-029: eight silent laps).
   - `play_policy.py` got `--stay`, the correction and the choice of the start pose (D-020). No training.
+  - The user committed and pushed it (`915547e`) and called the project a big success. The state in this file and in the README was rewritten to say so, with solved problems moved to their own table.
 
 - 2026-12-28 to 2026-12-29: a policy on the real arm, smaller rings, and the printed track.
   - The user found that arm B follows 20 orders a second. The game was changed to that pace (D-016) and trained again (EXP-016: 99.8% clean tries on arms with errors).

@@ -12,6 +12,8 @@ Labels used here: **Fact** (established or verified), **Hypothesis** (believed b
   A trained policy alone is not the goal. The project must also produce a controlled, measured result.
 - **Fact (the user, 2026-11-17):** the user's aim is to learn RL, Isaac Lab and related skills. The robot and task are a
   means to that, so the user dropped the walking policy in favor of a robot arm they own (D-008).
+- **Fact (2026-12-30):** the first half of the deliverable is reached, and more than the brief asked for: the trained policy also plays the game on a real arm, without a beep in 22 of 22 recorded laps on
+  three tracks (EXP-026, EXP-027, EXP-029). The user called the project a big success. The second half, the measured finding, has first results in simulation; the final comparison (D-015) is open.
 - This is project 3 of a series by the same author. Project 1 is a mecanum-wheel SLAM robot, which is relevant to the
   Phase 2 sim-to-real option. Project 2 is a wind tunnel.
 

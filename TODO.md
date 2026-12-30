@@ -5,6 +5,9 @@
 Prioritized task list. Keep it consistent with [PROJECT_STATUS.md](PROJECT_STATUS.md). `/wrap` updates it at the end of every session.
 Each task has a **Done when** line: the evidence that proves it is finished. Tasks marked **(user)** need the user's own action.
 
+**Where the project stands (2026-12-30):** the main goal is reached. The trained policy plays the real buzz wire game, 22 of 22 recorded laps without a beep on three tracks (EXP-026, EXP-027, EXP-029).
+Of the original brief only the final comparison about training is open (P4, and the perfect-arm run in P3). Everything else below is optional or improves the setup.
+
 The plan follows D-008 (2026-11-17): a 6-DOF arm, the user's myCobot 280, instead of legged locomotion. D-014
 (2026-12-27) sets the task: a buzz wire game, carrying a ring along a track and back without touching it. D-015 sets the
 experiment: does training with real-arm errors reduce touches? **Rough effort estimate** (the agent's
@@ -158,6 +161,7 @@ The user runs these; the agent walks them through each command and its output.
 
 ## Done
 
+- [x] 2026-12-30: **the first real games committed and pushed (user):** `915547e`. Evidence: `git_sync.sh` reported ahead 0 and behind 0.
 - [x] 2026-12-30: **the work of 2026-12-28 and 2026-12-29 committed and pushed (user):** `ddeb060` and `96cf1e8`. Evidence: `git_sync.sh` reported ahead 0 and behind 0.
 - [x] 2026-12-29: **the work of 2026-12-27 and 2026-12-28 committed and pushed (user):** `026154d`, `f740577`, `c9639ba`, `476504a`. Evidence: `git_sync.sh` reported ahead 0 and behind 0.
 - [x] 2026-12-29: **moved the four WhatsApp photos to `hardware/mycobot/photos/` (agent, at the user's request).** Git ignores that folder. They hold no location or other EXIF data

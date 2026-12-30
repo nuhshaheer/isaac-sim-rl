@@ -1,38 +1,64 @@
 # isaac-sim-rl
 
-Reinforcement learning development, simulation environments, training, and evaluation in NVIDIA Isaac Sim.
+A robot arm that learned to play a buzz wire game in simulation, and then played it for real.
 
-## Objective
+**The project is a success (2026-12-30).** A policy trained with reinforcement learning on a laptop carries a ring along 3D-printed, copper-wrapped tracks on a real desktop arm, there and
+back, at full speed, without a beep. It had never practised on these tracks, and it has no camera: it is only told the track's shape as numbers.
 
-The goal is to learn RL and Isaac Lab by owning a reinforcement learning training loop end to end. A 6-DOF desktop
-robot arm, an Elephant Robotics **myCobot 280 M5**, learns with **PPO** in **NVIDIA Isaac Lab** to **play a buzz wire game**: carry
-a ring along a curved track and back without touching it (D-014 in [DECISIONS.md](DECISIONS.md)). This replaced the
-original legged-locomotion plan (D-008) and a pointing task (D-012).
+## The result
 
-1. Check the pipeline once on a stock arm task (Isaac Lab's Franka reach).
-2. Train the myCobot 280 environment and reward written in this repo.
-3. Run the policy on the real arm, along a 3D-printed track, with an Arduino counting the touches.
-4. Run one controlled experiment (D-015): does practising with the errors of a real arm reduce touches?
+The arm is an Elephant Robotics **myCobot 280 M5** with 6 joints. The policy was trained with **PPO** in **NVIDIA Isaac Lab 3.0** (Newton physics, without Isaac Sim) in about 18 minutes, on an
+RTX 5070 Laptop GPU with 8 GB.
 
-The deliverable is **a trained policy plus a measured finding about how it was trained**. The full brief and
-background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
+**On the real arm** (30 mm ring, 6 mm track, full speed; one lap is there and back):
 
-## Current state (2026-12-30)
+| Track | Length | Recorded laps without a beep | Time per lap | Source |
+|---|---|---|---|---|
+| Hard | 368 mm | 7 of 7 | 15.7 to 15.8 s | EXP-026 |
+| Extra hard | 425 mm | 7 of 7 | 19.4 s | EXP-027 |
+| Brutal | 406 mm | 8 of 8 | 18.2 to 18.3 s | EXP-029 |
 
-| Part | Status |
+Two things had to be corrected on the way. At first Hard had 4 to 7 touches a lap, because the ring sat about 45 degrees turned (EXP-025). Later Brutal had one long touch near each start,
+because of the pose in which the arm began (EXP-028). The policy itself was never changed (D-020 in [DECISIONS.md](DECISIONS.md)). Beeps were judged by ear, and the buzzer was tested by hand.
+
+**In simulation** the same policy played 1000 of 1000 tries without a touch, on 100 tracks it had never practised on, with a 30 mm ring and the simulated errors of a real arm (EXP-022).
+
+## What was learned about training
+
+The first three are measured in simulation, with one training run per policy. That is a first result, not a final one.
+
+- **Practising with a smaller ring helps.** With a 30 mm ring, the policy that had practised with a 20 mm ring played 100% of tries clean, the one that had practised with 30 mm 95.6%. The ring
+  was the only difference in their training (EXP-022, EXP-021).
+- **Practising with the errors of a real arm helps.** On arms with errors: 99.8% clean tries with such practice, 61.3% without (EXP-015, EXP-014). This was an older version of the game, with a shorter
+  delay than the real arm has. The comparison still has to be repeated with the present version (D-015).
+- **A simulated error can hide a fault.** Two policies shook, and only an exam on perfect arms showed it: 74.0% and 0% clean. After longer training in which shaking does not pay: 98.0% and 100% (EXP-018, EXP-019, EXP-021, EXP-022; D-017).
+- **On the real arm, it matters a lot how the ring is mounted.** One correction of 45 degrees took Hard from 4 to 7 touches a lap to none heard (EXP-025, EXP-026).
+
+## The goals, and where they stand
+
+| Goal of the original brief | Status |
 |---|---|
-| Isaac Lab 3.0 (`release/3.0.0`, Newton physics, no Isaac Sim) on Windows 11, RTX 5070 Laptop GPU (8 GB) | **Installed and working** (EXP-001) |
-| Stock Franka reach pipeline test | **Trained** in full (EXP-007). Not formally evaluated |
-| myCobot 280 M5 simulation model | **Working** in Isaac Lab ([assets/mycobot_280_m5/](assets/mycobot_280_m5/)) |
-| Buzz wire game: environment, reward, training ([sim/](sim/)) | **Evaluated in simulation** on 100 tracks it never practised on. The best policy plays 100% of tries clean with a 30 or 40 mm ring and real-arm errors (EXP-022, one seed) |
-| Experiment: practice with real-arm errors | **First result, simulation only:** 99.8% clean tries on arms with errors, against 61.3% without such practice (EXP-015, EXP-014). One seed each, and an older version of the game |
-| Real arm (arm B) | **Plays the real game.** With a printed 30 mm ring: 22 laps at full speed without a beep, on the tracks Hard, Extra hard and Brutal, after two corrections (EXP-025 to EXP-029, D-020) |
-| Desk mount | Built and in use ([cad/](cad/)) |
-| Touch counter (Arduino) | Works in the real game ([hardware/buzz_wire/](hardware/buzz_wire/)). `play_policy.py` does not read it yet |
-| Printed ring and track | Printed and in use ([cad/README.md](cad/README.md)): both rings, the stand and three of the five tracks |
+| Install Isaac Lab | **Done** (EXP-001) |
+| Run a stock task | **Done**, with a robot arm instead of a walking robot (EXP-007, D-008) |
+| An environment and reward of our own | **Done**: the buzz wire game in [sim/ring_task/](sim/ring_task/) (D-014) |
+| Train with PPO | **Done**: 22 recorded runs, short tests included (EXP-001 to EXP-022) |
+| Study one real question | **First results** (above). The final comparison of D-015, with several training runs per policy, is not done |
+| Optional: bring a policy to a physical robot | **Done**: EXP-023 to EXP-029 |
 
-The authoritative, detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, the next tasks are in
-**[TODO.md](TODO.md)**, and every training run is in **[docs/experiment_log.md](docs/experiment_log.md)**.
+The full brief is in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md). The detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, the open tasks are in
+**[TODO.md](TODO.md)**, and every run is in **[docs/experiment_log.md](docs/experiment_log.md)**.
+
+## What was built
+
+| Part | Where |
+|---|---|
+| The game in simulation: tracks, rewards, simulated arm errors, training and scoring | [sim/](sim/) |
+| A corrected simulation model of the arm | [assets/mycobot_280_m5/](assets/mycobot_280_m5/) |
+| The program that lets the policy move the real arm | [hardware/mycobot/play_policy.py](hardware/mycobot/play_policy.py) |
+| The touch counter with a buzzer (Arduino) | [hardware/buzz_wire/](hardware/buzz_wire/) |
+| The 3D-printed desk mount, rings and stand, and five track designs, of which three are printed and played | [cad/](cad/README.md) |
+
+How to play the real game, step by step: [docs/training_protocol.md](docs/training_protocol.md) section 17.
 
 ## Repository layout
 
