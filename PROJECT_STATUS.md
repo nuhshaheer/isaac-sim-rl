@@ -5,7 +5,7 @@
 > [docs/experiment_log.md](docs/experiment_log.md).
 
 **Last updated:** 2026-12-30, by session [2026-12-30-first-real-buzz-wire-games](docs/sessions/2026-12-30-first-real-buzz-wire-games.md)
-**Code revision:** `915547e` on `main`, which is on GitHub (`git_sync.sh`, 2026-12-30: ahead 0, behind 0). `play_policy.py` in it is the version that played EXP-029.
+**Code revision:** `0531138` on `main`, which is on GitHub (`git_sync.sh`, 2026-12-30: ahead 0, behind 0). `play_policy.py` in it is the version that played EXP-029.
 **Stage:** build steps 1 to 4 are done. Step 5, the experiment, has first results.
 
 **The project is a success: the trained policy plays the real buzz wire game.** The user, 2026-12-30: "This project was a big sucess".
@@ -158,7 +158,7 @@ closed for real training.
 | Item | Status | Evidence |
 |---|---|---|
 | Git repository (`main`) with `.gitignore` and `.gitattributes` | Verified | `git status`; audit shows no large or secret files would be published |
-| Private GitHub repo `nuhshaheer/isaac-sim-rl`, set as `origin` | Verified | created 2026-10-29 as `nuhshaheer-2007/isaac-sim-rl`; the user renamed the account to `nuhshaheer` (stated 2026-11-17). On 2026-11-17 `gh repo view` resolved both names to `nuhshaheer/isaac-sim-rl`, PRIVATE |
+| GitHub repo `nuhshaheer/isaac-sim-rl`, set as `origin`. Created private, **public** when checked on 2026-12-30 (`gh api`) | Verified | created 2026-10-29 as `nuhshaheer-2007/isaac-sim-rl`; the user renamed the account to `nuhshaheer` (stated 2026-11-17). On 2026-11-17 `gh repo view` resolved both names to `nuhshaheer/isaac-sim-rl`, PRIVATE |
 | Initial setup committed and pushed | Verified | commit `f23eb58` (2026-10-29 11:16 -0400); `git_sync.sh` on 2026-11-17: ahead 0, behind 0; `gh repo view` pushedAt 2026-10-29T15:16:31Z |
 | 2026-11-17 session (D-008 arm switch) committed and pushed | Verified | commit `4f59560` (2026-11-17 12:08 -0500); `git branch -r --contains 4f59560` lists `origin/main`; `git_sync.sh` on 2026-12-07: ahead 0, behind 0 |
 | Both 2026-12-12 sessions committed and pushed | Verified | commits `3c435a0` (2026-12-12 18:43 -0500) and `b78e4ff` (2026-12-13 08:29 -0500); `git branch -r --contains b78e4ff` lists `origin/main`; `git_sync.sh` on 2026-12-16: ahead 0, behind 0 |
@@ -207,10 +207,11 @@ closed for real training.
 | Delay tests, `hardware/mycobot/read_speed_test.py` and `delay_test.py` | Verified (run on arm B, 2026-12-28: the first once, the second twice) | environment_setup.md section 9; every reading of the second run is in `hardware/mycobot/measurements/` |
 | Plain-language documentation in all project code | Done | the user's request, 2026-12-27. In the five older scripts only documentation changed (their code compared equal to `a87871b`) |
 | Stream test, `hardware/mycobot/stream_test.py` | Verified (run on arm B five times, 2026-12-28) | environment_setup.md section 9; the messages are in `hardware/mycobot/measurements/` |
-| The work of 2026-12-27 and 2026-12-28 committed and pushed | Verified | commits `026154d`, `f740577`, `c9639ba` and `476504a`; `git_sync.sh` on 2026-12-29: `RESULT: up-to-date`, ahead 0, behind 0 |
-| The work of 2026-12-28 and 2026-12-29 committed and pushed | Verified | commits `ddeb060` and `96cf1e8`; `git_sync.sh` on 2026-12-30: `RESULT: up-to-date`, ahead 0, behind 0 |
-| The first real games of 2026-12-30 committed and pushed | Verified | commit `915547e`; `git_sync.sh` on 2026-12-30: `RESULT: up-to-date`, ahead 0, behind 0 |
+| The work of 2026-12-27 and 2026-12-28 committed and pushed | Verified | commits `c663eae`, `0b132b4`, `3e201dd` and `64eb431`; `git_sync.sh` on 2026-12-29: `RESULT: up-to-date`, ahead 0, behind 0 |
+| The work of 2026-12-28 and 2026-12-29 committed and pushed | Verified | commits `edb09fb` and `e7c921f`; `git_sync.sh` on 2026-12-30: `RESULT: up-to-date`, ahead 0, behind 0 |
+| The first real games of 2026-12-30 committed and pushed | Verified | commit `0531138`; `git_sync.sh` on 2026-12-30: `RESULT: up-to-date`, ahead 0, behind 0 |
 | The game with a real ring and track | Evaluated on three tracks, 30 mm ring | section 10, EXP-025 to EXP-029 |
+| Claude removed from the commit messages | Done on this computer; on GitHub after the user's push | 2026-12-30, at the user's request: the last 8 commits got new numbers, files unchanged (D-021) |
 | The full D-015 experiment | Planned; first result in simulation (EXP-014, EXP-015) | section 10 |
 
 ## 9. Training runs completed
@@ -429,7 +430,7 @@ See [TODO.md](TODO.md) for details and verification criteria.
   - Hard was played first with 4 to 7 touches a lap (EXP-025). The user said that the ring sat wrong. A video showed that it was turned by about 45 degrees; after a correction of joint 6 there were no more beeps (EXP-026).
   - Extra hard: seven silent laps (EXP-027). Brutal: a long touch at each start (EXP-028), gone with a better start pose (EXP-029: eight silent laps).
   - `play_policy.py` got `--stay`, the correction and the choice of the start pose (D-020). No training.
-  - The user committed and pushed it (`915547e`) and called the project a big success. The state in this file and in the README was rewritten to say so, with solved problems moved to their own table.
+  - The user committed and pushed it (`0531138`) and called the project a big success. The state in this file and in the README was rewritten to say so, with solved problems moved to their own table.
 
 - 2026-12-28 to 2026-12-29: a policy on the real arm, smaller rings, and the printed track.
   - The user found that arm B follows 20 orders a second. The game was changed to that pace (D-016) and trained again (EXP-016: 99.8% clean tries on arms with errors).

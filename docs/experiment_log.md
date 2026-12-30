@@ -643,7 +643,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (validation tracks, simulation)
 - **Dates:** started 2026-12-28 17:43:27 −05:00 (run-folder name); last event written 17:50:47 (file time)
 - **Objective:** can the arm still learn the game at the pace arm B can follow, with the delay measured on it? (D-015, D-016)
-- **Code revision:** isaac-sim-rl `f740577`, committed 50 s before the start; the only uncommitted files were four photos. Isaac Lab `release/3.0.0` at
+- **Code revision:** isaac-sim-rl `0b132b4`, committed 50 s before the start; the only uncommitted files were four photos. Isaac Lab `release/3.0.0` at
   `0e073af84d22439a71dcbb5078d37e354673c058`
 - **Task / environment:** `MyCobot-Buzz-Wire-Errors` (`sim/ring_task/`), 4096 environments, 600 training tracks, Newton MJWarp, `cuda:0`, no viewer
 - **Config:** task defaults. Changed since EXP-015: `decimation` 6 (was 4), delay of the readings 1 to 3 decisions of 50 ms (was 0 to 2 of 33 ms), joints
@@ -686,7 +686,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (validation tracks, simulation)
 - **Dates:** started 2026-12-28 18:34:20 −05:00 (run-folder name); last event written 18:41:12 (file time)
 - **Objective:** how do touches change when the ring gets smaller? Compare with EXP-016 (50 mm)
-- **Code revision:** isaac-sim-rl `c9639ba`, committed 12 s before the first start; Isaac Lab `release/3.0.0` at `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Code revision:** isaac-sim-rl `3e201dd`, committed 12 s before the first start; Isaac Lab `release/3.0.0` at `0e073af84d22439a71dcbb5078d37e354673c058`
 - **Task / environment:** `MyCobot-Buzz-Wire-Errors`, 4096 environments, 600 training tracks, Newton MJWarp, `cuda:0`, no viewer
 - **Config:** as in EXP-016, except `commands.track.ring_hole_mm`. A smaller ring also starts closer to the centre and counts `off_centre` compared with
   its own hole (training_protocol.md section 3). Dumped config: `params/` in each run folder; hole, `decimation: 6` and error size 1.0 were confirmed there
@@ -749,7 +749,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (validation tracks, simulation)
 - **Dates:** started 2026-12-28 18:41:17 −05:00 (run-folder name); last event written 18:50:16 (file time)
 - **Objective:** as EXP-017, with a 30 mm hole
-- **Code revision:** isaac-sim-rl `c9639ba`; Isaac Lab as in EXP-017
+- **Code revision:** isaac-sim-rl `3e201dd`; Isaac Lab as in EXP-017
 - **Config:** as EXP-017, with `env.commands.track.ring_hole_mm=30`
 - **Command:** the same loop as EXP-017, with `$hole` = 30
 - **Seed(s):** 42
@@ -765,7 +765,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (validation tracks, simulation)
 - **Dates:** started 2026-12-28 18:50:31 −05:00 (run-folder name); last event written 19:03:33 (file time)
 - **Objective:** as EXP-017, with a 20 mm hole
-- **Code revision:** isaac-sim-rl `c9639ba`; Isaac Lab as in EXP-017
+- **Code revision:** isaac-sim-rl `3e201dd`; Isaac Lab as in EXP-017
 - **Config:** as EXP-017, with `env.commands.track.ring_hole_mm=20`
 - **Command:** the same loop as EXP-017, with `$hole` = 20
 - **Seed(s):** 42
@@ -781,7 +781,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (validation tracks, simulation)
 - **Dates:** started 2026-12-28 19:03:39 −05:00 (run-folder name); last event written 19:14:08 (file time)
 - **Objective:** as EXP-017, with a 10 mm hole
-- **Code revision:** isaac-sim-rl `c9639ba`; Isaac Lab as in EXP-017
+- **Code revision:** isaac-sim-rl `3e201dd`; Isaac Lab as in EXP-017
 - **Config:** as EXP-017, with `env.commands.track.ring_hole_mm=10`
 - **Command:** the same loop as EXP-017, with `$hole` = 10
 - **Seed(s):** 42
@@ -797,7 +797,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (validation tracks, simulation)
 - **Dates:** started 2026-12-28 20:38:21 −05:00 (run-folder name); last event written 20:56:48 (file time)
 - **Objective:** does the changed training (D-017) give a policy for the 30 mm ring that does not shake? Compare with EXP-018
-- **Code revision:** isaac-sim-rl `476504a`, committed 20:16:58; Isaac Lab `release/3.0.0` at `0e073af84d22439a71dcbb5078d37e354673c058`
+- **Code revision:** isaac-sim-rl `64eb431`, committed 20:16:58; Isaac Lab `release/3.0.0` at `0e073af84d22439a71dcbb5078d37e354673c058`
 - **Task / environment:** `MyCobot-Buzz-Wire-Errors`, 4096 environments, 600 training tracks, Newton MJWarp, `cuda:0`, no viewer
 - **Config:** as EXP-018, with the two changes of D-017 (`tight_arms: 0.25`; `jerky` from -0.01 to -0.2 between iterations 150 and 300) and 1000 iterations
   instead of 400. All confirmed in the dumped config, `params/` in the run folder
@@ -808,7 +808,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Run folder:** `C:\dev\IsaacLab\logs\rsl_rl\mycobot_buzz_wire\2026-12-28_20-38-21_ring30mm_smooth`
 - **Checkpoint location:** `model_*.pt` in the run folder, the last is `model_999.pt`
 - **Evaluation:** 95.6% clean tries on arms with errors, 98.0% on perfect arms, with the 30 mm ring. 2026-12-28, run by the user with
-  `sim/score_track_game.py` at `476504a`: 100 validation tracks, 10 tries each, 20 s per try, seed 0, best action (files written 21:28 to 21:30; console
+  `sim/score_track_game.py` at `64eb431`: 100 validation tracks, 10 tries each, 20 s per try, seed 0, best action (files written 21:28 to 21:30; console
   output not pasted). Source: the `score_validation_*model_999.json` files in the run folders. The test tracks have not been used. With EXP-022:
 
   | Policy | Played with | Arms | Clean tries | Trips | Speed (mm/s) | Median smallest gap (mm) | Fastest joint (deg/s) | Shaky |
@@ -863,7 +863,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (validation tracks, simulation)
 - **Dates:** started 2026-12-28 20:56:53 −05:00 (run-folder name); last event written 21:15:21 (file time)
 - **Objective:** as EXP-021, with a 20 mm hole. Compare with EXP-019
-- **Code revision:** isaac-sim-rl `476504a`; Isaac Lab as in EXP-021
+- **Code revision:** isaac-sim-rl `64eb431`; Isaac Lab as in EXP-021
 - **Config:** as EXP-021, with `env.commands.track.ring_hole_mm=20`
 - **Command:** the same loop as EXP-021, with `$hole` = 20
 - **Seed(s):** 42
@@ -886,7 +886,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (real arm, without a ring and a track; one try of two trips)
 - **Dates:** 2026-12-28; the readings were saved at 22:52:19 (file name)
 - **Objective:** can the policy of EXP-022 move arm B along the track as it does in simulation?
-- **Code revision:** isaac-sim-rl `476504a`, dirty: yes (`play_policy.py`, `policy_brain.py` and `pack_policy.py` were not committed yet); Isaac Lab was not used for the run
+- **Code revision:** isaac-sim-rl `64eb431`, dirty: yes (`play_policy.py`, `policy_brain.py` and `pack_policy.py` were not committed yet); Isaac Lab was not used for the run
 - **Task / environment:** arm B on its mount, nothing on the end plate, no track on the table. The track is the design in `sim/buzz_track.py`, 385 mm, which the policy did not practise on
 - **Config:** `play_policy.py full`: 20 decisions and orders a second, speed setting 35, refresh mode on
 - **Command:** `C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py full`, from the main folder, run by the user
@@ -912,7 +912,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (real arm, without a ring and a track; one try of two trips)
 - **Dates:** 2026-12-29; the readings were saved at 00:16:10 (file name)
 - **Objective:** can arm B follow the hardest track that the program allows at the moment, before it is printed (D-019)?
-- **Code revision:** isaac-sim-rl `476504a`, dirty: yes (`play_policy.py`, `policy_brain.py`, `pack_policy.py` and `show_tracks.py` were not committed yet); Isaac Lab `0e073af84`, only to pack the policy
+- **Code revision:** isaac-sim-rl `64eb431`, dirty: yes (`play_policy.py`, `policy_brain.py`, `pack_policy.py` and `show_tracks.py` were not committed yet); Isaac Lab `0e073af84`, only to pack the policy
 - **Task / environment:** arm B on its mount, nothing on the end plate, no track on the table. The track is Extra hard from `sim/show_tracks.py`, 425 mm
 - **Config:** as in EXP-023: 20 decisions and orders a second, speed setting 35, refresh mode on
 - **Command:** two, run by the user:
@@ -939,7 +939,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (real arm, real ring, real track)
 - **Dates:** 2026-12-30; six recordings saved between 02:43:46 and 02:52:01 (file names)
 - **Objective:** can the policy play the real game?
-- **Code revision:** isaac-sim-rl `96cf1e8`, dirty: yes (`play_policy.py` with the new `--stay`, `pretend_arm.py`, `mount_reach_test.py`)
+- **Code revision:** isaac-sim-rl `e7c921f`, dirty: yes (`play_policy.py` with the new `--stay`, `pretend_arm.py`, `mount_reach_test.py`)
 - **Task / environment:** arm B on its mount, printed legs and Hard rod (368 mm), ring with a 30 mm hole (the user, earlier that night), copper tape on both, touch counter on an Arduino Mega (`buzz_wire.ino`, buzzer at 1000 Hz)
 - **Config:** as in EXP-023: 20 decisions and orders a second, speed setting 35, refresh mode on
 - **Command:** run by the user from the main folder: `C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py full --stay`. The policy was packed with `sim/pack_policy.py ... --show hard`
@@ -963,7 +963,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (real arm, real ring, real track; seven laps)
 - **Dates:** 2026-12-30; recordings saved at 02:56:49, 02:57:54, 03:16:58, 03:17:17, 03:17:38, 03:17:57 and 03:18:16 (file names)
 - **Objective:** does the correction remove the touches of EXP-025?
-- **Code revision:** as in EXP-025, plus `turned()` and `RING_TURN_DEG = 45` in `play_policy.py` (not committed at the time; both are in `915547e`)
+- **Code revision:** as in EXP-025, plus `turned()` and `RING_TURN_DEG = 45` in `play_policy.py` (not committed at the time; both are in `0531138`)
 - **Command:** as in EXP-025
 - **Checkpoint location:** as in EXP-025
 - **Task / environment, config:** as in EXP-025. The ring and the rod were not refitted. In a check with 1885 recorded readings the policy saw and decided the same as before; only the real joint 6 turns 45 degrees further
@@ -1005,7 +1005,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (real arm, real ring, real track; three laps)
 - **Dates:** 2026-12-30; recordings saved at 04:11:08, 04:11:41 and 04:12:11 (file names)
 - **Objective:** can the policy play the hardest of the five tracks?
-- **Code revision:** isaac-sim-rl `96cf1e8`, dirty: yes (`play_policy.py` with the joint 6 correction and a `--stay` that goes straight to the start)
+- **Code revision:** isaac-sim-rl `e7c921f`, dirty: yes (`play_policy.py` with the joint 6 correction and a `--stay` that goes straight to the start)
 - **Task / environment:** as in EXP-027, with the printed Brutal rod (406 mm)
 - **Config:** as in EXP-023: 20 decisions and orders a second, speed setting 35, refresh mode on
 - **Command:** given to the user with "half"; the recordings show full speed: `C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py full --stay`, after `sim/pack_policy.py ... --show brutal`
@@ -1027,7 +1027,7 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Status:** evaluated (real arm, real ring, real track; eight laps)
 - **Dates:** 2026-12-30; recordings saved at 04:22:33, 04:23:43, 04:24:07, 04:24:27, 04:24:47, 04:25:07, 04:25:27 and 04:25:47 (file names)
 - **Objective:** does a better start pose remove the touch of EXP-028?
-- **Code revision:** as in EXP-028, plus `choose_start()` and a stricter rule for moving back in `play_policy.py`. Not committed at the time, but the same file as in `915547e`: it was last changed at 04:15, before these laps
+- **Code revision:** as in EXP-028, plus `choose_start()` and a stricter rule for moving back in `play_policy.py`. Not committed at the time, but the same file as in `0531138`: it was last changed at 04:15, before these laps
 - **Task / environment:** as in EXP-028
 - **Config:** as in EXP-028. New: the program first plays two laps in its own sums, and begins in the pose in which a lap ends if the planned pose leaves a 30 mm ring less than 4 mm
 - **Command:** `C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py full --stay`

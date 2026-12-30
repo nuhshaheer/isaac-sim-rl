@@ -180,4 +180,4 @@ git push -u origin main          # first push; afterwards just: git push
   `git add <file>` and `git rebase --continue`, or back out with `git rebase --abort`. Then push.
 - **Never force-push.**
 
-The GitHub repository is **private**: https://github.com/nuhshaheer/isaac-sim-rl.
+The GitHub repository is **public**: https://github.com/nuhshaheer/isaac-sim-rl.

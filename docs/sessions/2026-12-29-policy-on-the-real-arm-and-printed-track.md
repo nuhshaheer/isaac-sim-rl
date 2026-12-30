@@ -3,12 +3,12 @@
 **Date:** 2026-12-29 (started on 2026-12-28)
 **Session ID:** 835b055d-3130-45e9-ad99-0f8c8ddda59d
 **Agent:** Claude Code (claude-opus-5-6), VS Code extension
-**Starting commit:** 026154d Build, train and score a buzz wire game for the myCobot (EXP-008 to EXP-015, D-014, D-015) and measure arm B's delay
-**Ending commit:** `96cf1e8`. Commits on the way: `f740577`, `c9639ba`, `476504a` and `ddeb060`
+**Starting commit:** c663eae Build, train and score a buzz wire game for the myCobot (EXP-008 to EXP-015, D-014, D-015) and measure arm B's delay
+**Ending commit:** `e7c921f`. Commits on the way: `0b132b4`, `3e201dd`, `64eb431` and `edb09fb`
 
 ## Starting state and objective
 
-- `/catchup` on 2026-12-28, on `main` at `026154d`. The policies of EXP-014 and EXP-015 had practised with a delay that was too short for arm B.
+- `/catchup` on 2026-12-28, on `main` at `c663eae`. The policies of EXP-014 and EXP-015 had practised with a delay that was too short for arm B.
 - Objective as it developed: find a pace that arm B can follow, train for it, find out how small the ring can be, run a policy on the real arm, and
   design the ring and the track for printing.
 
@@ -27,17 +27,17 @@
 8. **CAD in SolidCraft** (D-019): a new bottom half with slots (the user's idea), two legs with posts, five rods, the ring on its stick, and four fit-test pieces.
 9. **Bambu Studio project** with nine plates for the user's P1S.
 10. **The Extra hard track on arm B** (EXP-024), at full speed in the air.
-11. The user started printing plate 1, the fit tests. `/wrap`, and commit `ddeb060`.
+11. The user started printing plate 1, the fit tests. `/wrap`, and commit `edb09fb`.
 12. **After the wrap:** the user tried the fit tests (three photos) and asked for a tighter rod end and a slightly tighter leg end. The slot for the leg went from 18.4 to 18.2 mm and the
     rod channel from 8.6 to 8.4 mm. In the first photo the rod end was rolled a quarter turn, which caused most of its play.
 13. The user decided not to test the new sizes. The print project now has eight plates, without the fit tests, and the user started printing plate 1, the bottom half.
 
 ## Files changed
 
-In `f740577`, `c9639ba` and `476504a`: `hardware/mycobot/stream_test.py` and five of its recordings, `sim/ring_task/`, `sim/score_track_game.py`,
+In `0b132b4`, `3e201dd` and `64eb431`: `hardware/mycobot/stream_test.py` and five of its recordings, `sim/ring_task/`, `sim/score_track_game.py`,
 `sim/check_track_game.py`, `sim/buzz_track.py`, `sim/ring_task/track_env.py` (new), and the notes.
 
-After `476504a`, new:
+After `64eb431`, new:
 
 - `hardware/mycobot/play_policy.py`, `policy_brain.py`, `pretend_arm.py`; two recordings `measurements/play_policy_2026-12-28_22-52-19.csv` and
   `play_policy_2026-12-29_00-16-10.csv`
@@ -46,7 +46,7 @@ After `476504a`, new:
 - `cad/track/`: `buzz-wire-stand.sc`, `build_rods.py`, `check_stand.py`, `buzz-wire_P1S.3mf` and 12 STL files
 - this log
 
-After `476504a`, changed: `CLAUDE.md`, `README.md`, `DECISIONS.md`, `PROJECT_STATUS.md`, `PROJECT_BACKGROUND.md`, `TODO.md`, `cad/README.md`, `docs/environment_setup.md`,
+After `64eb431`, changed: `CLAUDE.md`, `README.md`, `DECISIONS.md`, `PROJECT_STATUS.md`, `PROJECT_BACKGROUND.md`, `TODO.md`, `cad/README.md`, `docs/environment_setup.md`,
 `docs/experiment_log.md`, `docs/training_protocol.md`, `docs/sessions/SESSION_LOG.md`, and `docs/sessions/2026-12-28-buzz-wire-game-and-arm-delay.md`
 (**Ending commit** backfilled, the only change).
 
@@ -152,5 +152,5 @@ environment_setup.md section 9, and the user knows whether plate 3 (the legs) ca
 
 ## Commit
 
-The main work is `ddeb060`, pushed by the user (`git_sync.sh`: ahead 0, behind 0). The follow-up (points 12 and 13) is uncommitted at the time of writing. Message of `ddeb060`: "Run a policy on the real arm (D-018, EXP-023, EXP-024), score
+The main work is `edb09fb`, pushed by the user (`git_sync.sh`: ahead 0, behind 0). The follow-up (points 12 and 13) is uncommitted at the time of writing. Message of `edb09fb`: "Run a policy on the real arm (D-018, EXP-023, EXP-024), score
 EXP-021 and EXP-022, and design the printed track (D-019)".

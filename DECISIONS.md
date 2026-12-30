@@ -499,3 +499,28 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
   correction belongs in the arm's model instead (TODO P3).
 - **Evidence:** a camera fit to three video frames: best at -50, -40 and -40 degrees. Hard: 4 to 7 touches a lap before (EXP-025), none heard in seven laps after (EXP-026). Brutal: a long touch in each of
   three laps before (EXP-028), none heard in eight laps after (EXP-029). On 1885 recorded readings the corrected program decides the same as before.
+
+### D-021: Take the Claude line out of the commit messages, with one force push
+
+- **Date:** 2026-12-30
+- **Status:** Accepted (the user: "yes, back it up and take claude out")
+- **Question:** GitHub listed Claude as a contributor. Why, and how can that be undone safely?
+- **Decision:**
+  - Six commits of 2026-12-28 and 2026-12-29 ended with `Co-Authored-By: Claude`, from commit commands that Claude had given to the user. The line is removed, and must not come back (CLAUDE.md, Git rules).
+  - This rewrites the last 8 commits, so GitHub needs one force push. The user does it, once, with `--force-with-lease`, which refuses if GitHub has something else than expected. It is an exception: the rule
+    "never force anything" stays.
+- **Consequences:** those 8 commits have new numbers. The documents use the new ones. Older records outside this repository, such as the training run folders, may still name the old ones:
+
+  | Old | New |
+  |---|---|
+  | `026154d` | `c663eae` |
+  | `f740577` | `0b132b4` |
+  | `c9639ba` | `3e201dd` |
+  | `476504a` | `64eb431` |
+  | `ddeb060` | `edb09fb` |
+  | `96cf1e8` | `e7c921f` |
+  | `915547e` | `0531138` |
+  | `c3a25a7` | `f6229df` |
+
+- **Evidence:** all 19 commits are there; files, dates, authors and the rest of the messages are the same as before (compared commit by commit). Backup of the old history:
+  `C:\dev\backups\isaac-sim-rl_before-cleanup_2026-12-30.bundle`, restored once as a test.

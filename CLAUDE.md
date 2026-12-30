@@ -52,11 +52,13 @@ Then check the documents against the code, logs and checkpoints. Documentation c
   `git restore` on changes you did not make, and no `git stash drop`. Stop and ask instead.
 - Do not commit unless the user explicitly authorizes a local commit in the current session. By default,
   leave changes uncommitted and unstaged, and give the user the commands.
+- **No Claude line in commit messages (the user, 2026-12-30):** never put `Co-Authored-By: Claude` or "Generated with Claude Code" into a commit message, a pull request or a commit command
+  that you give to the user. GitHub would list Claude as a contributor. `.claude/settings.json` switches it off too (D-021).
 - Never `git add -A` or `git add .`. Name the files.
 - Uncommitted changes you did not make belong to the user. Preserve them and mention them.
 - Pulling is allowed only as a fast-forward when it is safe (`git_sync.sh` enforces this). Report divergence or
   conflicts. Do not resolve them destructively.
-- Branch: `main`. Remote: `origin` = https://github.com/nuhshaheer/isaac-sim-rl (private). The account was renamed from
+- Branch: `main`. Remote: `origin` = https://github.com/nuhshaheer/isaac-sim-rl (public, seen on 2026-12-30: anyone can read what is pushed). The account was renamed from
   `nuhshaheer-2007`; GitHub redirects the old name.
 
 ## Evidence rules

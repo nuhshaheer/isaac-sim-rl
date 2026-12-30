@@ -161,9 +161,9 @@ The user runs these; the agent walks them through each command and its output.
 
 ## Done
 
-- [x] 2026-12-30: **the first real games committed and pushed (user):** `915547e`. Evidence: `git_sync.sh` reported ahead 0 and behind 0.
-- [x] 2026-12-30: **the work of 2026-12-28 and 2026-12-29 committed and pushed (user):** `ddeb060` and `96cf1e8`. Evidence: `git_sync.sh` reported ahead 0 and behind 0.
-- [x] 2026-12-29: **the work of 2026-12-27 and 2026-12-28 committed and pushed (user):** `026154d`, `f740577`, `c9639ba`, `476504a`. Evidence: `git_sync.sh` reported ahead 0 and behind 0.
+- [x] 2026-12-30: **the first real games committed and pushed (user):** `0531138`. Evidence: `git_sync.sh` reported ahead 0 and behind 0.
+- [x] 2026-12-30: **the work of 2026-12-28 and 2026-12-29 committed and pushed (user):** `edb09fb` and `e7c921f`. Evidence: `git_sync.sh` reported ahead 0 and behind 0.
+- [x] 2026-12-29: **the work of 2026-12-27 and 2026-12-28 committed and pushed (user):** `c663eae`, `0b132b4`, `3e201dd`, `64eb431`. Evidence: `git_sync.sh` reported ahead 0 and behind 0.
 - [x] 2026-12-29: **moved the four WhatsApp photos to `hardware/mycobot/photos/` (agent, at the user's request).** Git ignores that folder. They hold no location or other EXIF data
   (checked before the move).
 - [x] 2026-12-29: **designed the ring, the stand and five tracks, and made the print plates (agent, at the user's request), D-019.** Evidence: `cad/track/check_stand.py`: "Everything
