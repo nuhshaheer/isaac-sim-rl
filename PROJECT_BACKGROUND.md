@@ -145,6 +145,10 @@ All verified on 2026-10-29:
 ## 8. Previous approaches and lessons learned
 
 - The pipeline was proven on the stock Franka reach (EXP-007, 2026-12-26), and the project's own game first trained on 2026-12-27 (EXP-010).
+- Sim-to-real lesson (2026-12-30): a policy can follow the track well and still touch it. The arm's readings said 1.2 mm from the middle, while the ring itself sat 45 degrees turned (EXP-025). The
+  readings cannot show how a tool is mounted: compare a photo of the real robot with the model in the same pose before blaming the policy. The user saw it first.
+- Sim-to-real lesson (2026-12-30): the same place can be reached with the arm bent in different ways, and it matters in which one a try begins (EXP-028, EXP-029). The rehearsal without the arm had
+  predicted that touch, so take a bad rehearsal seriously.
 - Sim-to-real lesson (2026-12-28): measure the real robot's delay before training. Of all the simulated errors, only the delay made the policy
   that had practised on a perfect arm fail (66.3% clean tries; 98.5 to 98.8% with each of the others; EXP-015), and the guess for it was too short.
 - Training lesson (2026-12-28): a simulated error can hide a fault. Joints that stay behind swallowed the shaking of the small-ring policies, so they scored 87 to 94% on arms with

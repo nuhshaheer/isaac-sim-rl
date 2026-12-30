@@ -132,7 +132,8 @@ The project code:
   `--external_callback ring_task.register` (training_protocol.md section 3).
 - `hardware/mycobot/`: real-arm scripts that use `pymycobot` from the venv `C:\dev\mycobot-venv` (D-011). Never send a motion
   command to the real arm without the user's go-ahead in the current session: the user must be at the arm. Its desk mount is
-  tested only for slow moves in front of the arm (D-010), plus two full-speed policy runs in the air (EXP-023, EXP-024).
+  tested only in front of the arm: slow moves (D-010) and full-speed games along the printed tracks (EXP-023 to EXP-029).
+  The ring sits about 45 degrees turned on the real arm, and `play_policy.py` corrects that for one way of mounting the ring (D-020).
   `play_policy.py` runs a trained policy on the arm (D-018). It repeats the game's sums in `policy_brain.py`, so after any change to what the policy sees or does,
   run `sim/check_policy_brain.py` too.
 - `hardware/buzz_wire/`: the Arduino touch counter.

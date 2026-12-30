@@ -302,7 +302,7 @@ On 2026-12-16 the first two scripts were run from their scratchpad copies, which
 
 **The mount's place on the table (the user, 2026-12-27):** "now its on the table in the middle of the longer side". The table is 18.2 mm thick. The
 simulation places the arm's centre 55 mm from the clamped edge (`sim/arm_model.py`; calculated, not measured). The mount test below was done in the
-earlier place, on the short side, and has not been repeated.
+earlier place, on the short side. On 2026-12-30 the user said that it had been repeated in the new place; the output was not seen.
 
 **Delay of arm B, measured 2026-12-28** (run by the user; console output; first version of `delay_test.py`, 5 turns there and back):
 
@@ -544,6 +544,14 @@ at a time in steps of at most 20°.
 - **Model check:** the firmware's flange position and the URDF's agreed within 6.2 mm (folded) and 9.7 mm (upright). At
   upright nearly all of it was height (420.3 against 410.6 mm); the cause is not known. Joint 1 positive turns left and joint 2 negative
   leans forward, as in the URDF.
+- **Full-speed games, 2026-12-30:** the mount, in the middle of the longer side and with the new bottom half and the track's legs, held through 31 laps of the real game (EXP-025 to EXP-029).
+- **Joint 6, 2026-12-30: on the real arm the ring sits about 45 degrees away from where the simulation has it**, turned about its own stick (EXP-025). The holes in the end plate only allow quarter
+  turns, so `play_policy.py` corrects it: joint 6 turns 45 degrees further (`RING_TURN_DEG`). This is right only while the ring's plate stays in the holes it was in that night, or half a turn away. Why it is off is not known.
+- **End plate height, measured by the user on 2026-12-30** at the start of the Easy track, where the plate faces straight down: **186.7 mm** from the table to
+  its underside (ruler 180 mm, plus 6.7 mm of blank ruler below the 0). From the joint angles that the arm reported there, our model gives 187.4 to 188.1 mm
+  (`hardware/mycobot/measurements/play_policy_2026-12-30_00-38-11.csv`, calculated with `sim/arm_model.py`). So the model is right to about 1 mm in this pose, and the
+  printed legs (`track_h` 110) need no correction. One reading, one pose. The upright difference above is not explained: the user's estimate there was 450 mm, with a
+  ruler too short for it, and the firmware's height at the start of the track was not read.
 - **Error information 2** means joint 2 is past its limit (`pymycobot` docstring). The arm had been folded to −141.76° (limit ±140°).
   The code stayed at 2 after the joint was back in range and did not block any move.
 - **Error information 16 to 19** means collision protection (`pymycobot` docstring). Seen as 19 on 2026-12-28, when the end plate was folded back

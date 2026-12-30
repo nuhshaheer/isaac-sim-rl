@@ -1,6 +1,6 @@
 # TODO: isaac-sim-rl
 
-**Last updated:** 2026-12-29
+**Last updated:** 2026-12-30
 
 Prioritized task list. Keep it consistent with [PROJECT_STATUS.md](PROJECT_STATUS.md). `/wrap` updates it at the end of every session.
 Each task has a **Done when** line: the evidence that proves it is finished. Tasks marked **(user)** need the user's own action.
@@ -27,34 +27,20 @@ The project has one real arm: **arm B**, a myCobot 280 M5 (PROJECT_STATUS sectio
 - [ ] **Add weights low on the table (user, optional).** It stands on carpet and shook very slightly on one move (2026-12-26). Do it
   before measuring accuracy.
   - Done when: the table does not visibly move during a slow full-reach route.
-- [ ] **Repeat the slow mount test in the mount's new place (user, at arm B).** The user said on 2026-12-27 that it now sits in the middle of
-  the table's longer side. The test of 2026-12-26 was on the short side. The game needs 45 degrees to each side; the old route turned only
-  25 degrees to the right. `mount_reach_test.py` still unfolds joint 2 first, which arm B refused once (error 19): bring the arm upright with `play_policy.py --home` before it.
-  - Also measure from the clamped table edge to the arm's centre. `sim/arm_model.py` uses 55 mm, which is calculated.
-  - Done when: `mount_reach_test.py` has run there, and the result and the distance are in environment_setup.md section 9.
-- [ ] **Print and fit the ring and the track (user).** Designed by the agent on 2026-12-28 at the user's request (D-019); files, print order and assembly are in
-  [cad/README.md](cad/README.md). Everything is on eight plates in `cad/track/buzz-wire_P1S.3mf` (Bambu Studio). **The first fit tests are printed (2026-12-29). The user asked for a
-  tighter fit and then to go on without a second test.** Plate 1, the bottom half, is printing (2026-12-29). Next: plate 2, the rings.
-  Do the ruler test (P3) before printing plate 3, the legs. The simulation uses (`sim/buzz_track.py`):
-  - ring: 50 mm wide inside unless set otherwise, made of 4 mm rod; its centre 80 mm from the model's `flange` frame, on an 8 mm stick. That
-    frame is about 1.7 mm inside the flange's outermost face, so measure 78.3 mm from the face
-  - track: a 6 mm rod on two 10 mm posts, on average 200 mm from the arm's centre and 110 mm above the table
-  - The holder must have no play on the flange, which has 4 brass threaded inserts around its rim and a 3 × 3 grid of Technic
-    holes (environment_setup.md section 9). The inserts' holes measure about 1.8 mm across (the user's calipers, 2026-12-18), and the
-    user thinks they take M2 screws. That reading falls between the inner thread diameters of M2 (about 1.6 mm) and M2.5 (about 2.0 mm)
-    (inference). **Test-fit an M2 screw first and do not force it**; if it does not bite, try M2.5. Also measure the insert
-    circle: centre to centre across two opposite inserts.
-  - The user's idea for the conductor (2026-12-28): print the track in plastic and wrap it in a spiral with copper tape they have at home. The printed shape stays exact, and
-    nothing has to be bought. (The first idea, strands from a 14 gauge wire, was dropped: hard to strip.) Print a short test rod of about 5.8 mm, wrap it and measure it: it
-    should come out at 6 mm. Use one long strip where possible. The glue may not conduct, so fold the first centimetre of the next strip under, and test every
-    overlap with the Arduino counter. Not tried yet.
-  - Both need a conductor and a wire to the Arduino. Weigh the printed ring and stick: the simulation gives them no weight yet.
-  - Say whether the slots, the pins, the nuts and the rod ends fit, so that the agent can change the sizes.
-  - Afterwards repeat the slow mount test with the new bottom half (D-010).
-  - Done when: both are printed and fitted, and their sizes, mass and screw size are recorded in environment_setup.md section 9.
-- [ ] **Test the touch counter with the real ring and track (user).** `hardware/buzz_wire/buzz_wire.ino` counted 5 of 5 taps of loose wires
-  (2026-12-27).
-  - Done when: a long hold and a scrape along the track are counted sensibly, and the result is in training_protocol.md section 17.
+- [x] 2026-12-30: **slow mount test in the mount's new place (user), by the user's word only.** They said that it had already been done. Its output was not pasted, and whether the new bottom half was
+  on is not recorded. The full-speed games of that night ran on this mount without a reported problem. `mount_reach_test.py` now turns 45 degrees to both sides.
+- [ ] **Mark how the ring sits (user, one minute).** Draw a line with a pen across the ring's plate and the arm's end plate, before the ring comes off. The 45 degree correction in
+  `play_policy.py` is right only for these holes, or half a turn away (D-020). Also mark the right end of each rod, seen from the arm: a rod goes in turned over too.
+  - Done when: the marks are there, and the ring has been taken off and put back once and stands straight across the rod at the start.
+- [x] 2026-12-30: **printed, taped, wired and fitted the ring and the track (user), D-019.** Both rings, the bottom half, both legs, and the rods Hard, Extra hard and Brutal. Evidence: the user's
+  photos and videos, and the games EXP-025 to EXP-029.
+- [ ] **Measure the printed ring and rods (user, a few minutes).** With the tape on: the ring's hole (planned: 30 and 40 mm), the thickness of a rod (planned: 6 mm), and the mass of a ring with its
+  stick on a kitchen scale. The simulation gives the ring no weight yet. Also the distance from the clamped table edge to the arm's centre (55 mm by calculation).
+  - Done when: the numbers are in environment_setup.md section 9.
+- [ ] **Print the rods Easy and Medium (user, optional).** Plates 4 and 5 of `cad/track/buzz-wire_P1S.3mf`. The three harder tracks already work.
+  - Done when: both have been played and have an EXP entry.
+- [x] 2026-12-30: **tested the touch counter with the real ring and track (user).** It counted scrapes and a hold of 2.5 s sensibly, and beeped in a test by hand after a silent lap
+  (EXP-025, EXP-027, EXP-028; training_protocol.md section 17).
 - [ ] **Record arm B's serial number (user).** Read it from the base label.
   - Done when: it is in environment_setup.md section 9.
 
@@ -89,7 +75,7 @@ The user runs these; the agent walks them through each command and its output.
   - Scored by the user on 2026-12-28, clean tries with errors / on perfect arms: 30 mm 95.6 / 98.0%, 20 mm 84.0 / 100%. Shaky on perfect arms: 0.8 and 2.2%. **The 20 mm
     policy with a 30 mm ring: 100% with errors.**
   - The ring to print: 40 mm first, then 30 mm, both with the 20 mm policy (EXP-022), which played 100% of tries clean with either (exams of 2026-12-28; D-019). Both are on
-    plate 2. After EXP-024 the 30 mm ring looks too small for Extra hard on the real arm.
+    plate 2. After EXP-024 the 30 mm ring looked too small for Extra hard on the real arm, but it played seven laps there without a beep (EXP-027).
   - More training is not expected to help at 20 mm: the arm's errors limit it now, above all the reading offset and the track's misplacement, both guesses (EXP-022).
   - The size is a setting now (agent, 2026-12-28): `env.commands.track.ring_hole_mm=30` at the end of the training command (training_protocol.md section 3).
   - What to expect (calculated without physics, 100 validation tracks, 10 random sets of errors each, posts left out; scratch script, 2026-12-28): an arm that
@@ -112,25 +98,33 @@ The user runs these; the agent walks them through each command and its output.
 - [x] **Let the policy move the real arm in the air (user at the arm).** Done at full speed, 2026-12-28 (EXP-023). Program: `hardware/mycobot/play_policy.py` (D-018). No ring and
   no track. First repeat the slow mount test in its new place. Then `--pretend`, then `quarter`, `half` and `full`, each only if the one before looked good.
   - Done when: an EXP entry records the real-arm test with its conditions.
-- [ ] **Run the five tracks in the air (user at the arm).** Pack one with `pack_policy.py <model> --show easy` (then medium, hard, extra-hard, brutal), rehearse with
+- [ ] **Run Easy and Medium in the air (user at the arm, optional).** Pack one with `pack_policy.py <model> --show easy` (then medium, hard, extra-hard, brutal), rehearse with
   `--pretend`, then play it. Nothing has to be printed for this. Rehearsed at full speed with the pretend arm (agent, 2026-12-28): Easy, Medium, Hard and Extra hard went there
   and back, with 6.2 to 13.6 mm of space for a 40 mm ring.
-  - Extra hard ran on the real arm at full speed on 2026-12-29 (EXP-024): 3.8 mm of space for a 40 mm ring. Left: Easy, Medium and Hard.
-  - **Brutal is refused for now:** it starts 191.6 mm to the side, and `TABLE_HALF_W` in `mount_reach_test.py` allows 190.5 mm. That is half the table's shorter side, from
-    the mount's old place. Needed from the user: the length of the table's longer side.
+  - Extra hard ran on the real arm at full speed on 2026-12-29 (EXP-024): 3.8 mm of space for a 40 mm ring.
+  - Hard, Extra hard and Brutal were played with a real ring and rod on 2026-12-30 (EXP-025 to EXP-029), so they no longer need a run in the air. Left: Easy and Medium, if they are wanted
+    before their rods are printed. Brutal is no longer refused.
   - Done when: an EXP entry has the space that a 40 mm ring would have had on each track.
-- [ ] **Play the first real track (user at the arm): Easy, with the 40 mm ring.** After the prints fit, both are taped, the touch counter works with them and the slow mount test
-  has passed. Put the rod in when `play_policy.py` waits at the start; take it out before the arm goes back to upright, and before `--home` ([cad/README.md](cad/README.md)).
-  - Done when: an EXP entry has the number of touches, the time and the conditions.
-- [ ] **Let `play_policy.py` stop at a touch (agent).** It has to read the Arduino (ring to pin 2, track to GND) while the policy plays.
-  - Done when: a touch by hand stops the pretend arm, and then the real arm in the air.
-- [ ] **Check the end plate's height with a ruler (user at the arm). Before printing the legs.** Arm upright: from the table to the middle of the end plate. Our model says about 443 mm, the firmware about 452 mm.
-  - Done when: the measured height is in environment_setup.md section 9, and the wrong side of the 10 mm difference is known.
+- [x] 2026-12-30: **played the first real track (user at the arm): Hard, with the 30 mm ring.** 4 to 7 touches a lap with the ring about 45° off, none heard in the filmed lap after joint 6 was corrected
+  (EXP-025, EXP-026). Extra hard: seven laps without a beep, and the buzzer was tested by hand (EXP-027). Brutal: one touch at the start of each lap,
+  and none after the start pose was changed (EXP-028, EXP-029).
+- [ ] **Let `play_policy.py` read the touch counter (agent).** It has to read the Arduino (ring to pin 2, track to GND) while the policy plays: count the touches of each lap, save them
+  with the readings, and stop if a touch lasts too long. The experiment needs this: on 2026-12-30 most laps were judged by ear.
+  - Done when: touches made by hand are in the saved file of a lap, and a long one stops the pretend arm and then the real arm in the air.
+- [ ] **Find out why the end plate is 45 degrees off (agent and user).** Compare the real end plate with the 3D model when the arm reports 0 degrees on joint 6: a photo from the front, and
+  the maker's drawings. Until then `RING_TURN_DEG` in `play_policy.py` corrects it (D-020).
+  - Done when: the cause is in environment_setup.md section 9, and it is decided whether the correction moves into the arm's model or a new ring plate.
+- [ ] **A better start between laps on Brutal (agent, optional).** After the move back the ring is about 9 mm off the middle (EXP-029).
+  - Done when: a 30 mm ring keeps at least 4 mm at the start in a rehearsal and by the real arm's readings.
+- [x] 2026-12-30: **checked the end plate's height with a ruler (user at the arm).** At the start of the Easy track: 186.7 mm measured, 187.4 to 188.1 mm by our model. The legs, which the
+  user had already printed, have the right height. Evidence: environment_setup.md section 9. Why the firmware says 10 mm more when upright is still not known.
 
 ## P4: Research question (build step 5)
 
 - [ ] **Finish the experiment design for D-015.** The question is decided: does training with real-arm errors reduce touches? Still to fix before the
   final runs: the hypothesis, the number of seeds and iterations, how many real-arm tries per policy, and a stopping rule.
+  - Since 2026-12-30 the real game works with EXP-022's policy, 22 laps on three tracks without a beep. So touches can be counted on the real arm. Choose a track and a ring on which the
+    policies can differ: probably Brutal, or a smaller ring (inference).
   - Done when: a design section exists in [docs/experiment_log.md](docs/experiment_log.md), and D-015 points to it.
 - [ ] **Score the final policies once on the 100 test tracks (user).** Only at the very end: `--track_set test` in `sim/score_track_game.py`.
   - Done when: the numbers are in the experiment log, and nothing is chosen by them.
@@ -164,6 +158,7 @@ The user runs these; the agent walks them through each command and its output.
 
 ## Done
 
+- [x] 2026-12-30: **the work of 2026-12-28 and 2026-12-29 committed and pushed (user):** `ddeb060` and `96cf1e8`. Evidence: `git_sync.sh` reported ahead 0 and behind 0.
 - [x] 2026-12-29: **the work of 2026-12-27 and 2026-12-28 committed and pushed (user):** `026154d`, `f740577`, `c9639ba`, `476504a`. Evidence: `git_sync.sh` reported ahead 0 and behind 0.
 - [x] 2026-12-29: **moved the four WhatsApp photos to `hardware/mycobot/photos/` (agent, at the user's request).** Git ignores that folder. They hold no location or other EXIF data
   (checked before the move).

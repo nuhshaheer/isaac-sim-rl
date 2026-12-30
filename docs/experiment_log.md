@@ -43,6 +43,11 @@ a session log says what an agent did, while this file says what each run was and
 | EXP-022 | 2026-12-28 | Buzz wire game, 20 mm hole again, with tight arms and expensive shaking (D-017) | evaluated | `2026-12-28_20-56-53_ring20mm_smooth` | On 100 validation tracks: 84.0% clean tries on arms with errors, 100% on perfect arms, and **100% with errors when it plays with a 30 or 40 mm ring**. It no longer shakes (2.2% on perfect arms). Touches in training hardly fell: 21.4% of tries (training tracks, mean of iterations 950 to 999, TensorBoard), against 25.0% in EXP-019, and level since about iteration 500 |
 | EXP-023 | 2026-12-28 | First run of a policy on the real arm: EXP-022's, in the air, at full speed | evaluated | none (readings in `hardware/mycobot/measurements/`) | There and back once in 16.6 s without a stop. By the arm's own readings a 40 mm ring would have kept at least 11.0 mm of space, a 30 mm ring 7.2 mm. No ring, no track, one try |
 | EXP-024 | 2026-12-29 | The Extra hard track on the real arm: EXP-022's policy, in the air, at full speed | evaluated | none (readings in `hardware/mycobot/measurements/`) | There and back once in 19.4 s without a stop. By the arm's own readings a 40 mm ring would have kept at least 3.8 mm of space, a 30 mm ring 0.5 mm. No ring, no track, one try |
+| EXP-025 | 2026-12-30 | First real games: EXP-022's policy on the printed Hard track, 30 mm ring, full speed, **ring sitting about 45° off** | evaluated | none (readings in `hardware/mycobot/measurements/`) | 6 laps there and back in 15.9 s each. The touch counter's 4 pasted counts: 6, 5, 7 and 4 touches, 1328, 1020, 1164 and 1060 ms. Cause: the ring was turned about its stick |
+| EXP-026 | 2026-12-30 | The same game after joint 6 was corrected by 45° | evaluated | none (readings in `hardware/mycobot/measurements/`) | 7 laps recorded, 15.7 to 15.8 s each. **No beeps, by the user's ears**; no buzz in the sound of the one filmed lap. The buzzer still beeped in a test by hand later that night (EXP-027) |
+| EXP-027 | 2026-12-30 | The printed Extra hard track, EXP-022's policy, 30 mm ring, full speed, joint 6 corrected | evaluated | none (readings in `hardware/mycobot/measurements/`) | **7 laps there and back, 19.4 s each, not one beep**, by the user's ears. No buzz in the sound of the filmed lap, and the buzzer beeped in a test by hand after the first lap. By the arm's own readings a 30 mm ring kept only 0.3 to 1.0 mm of space at the tightest place |
+| EXP-028 | 2026-12-30 | The printed Brutal track, EXP-022's policy, 30 mm ring, full speed, from the planned start pose | evaluated | none (readings in `hardware/mycobot/measurements/`) | 3 laps, 17.6 to 17.7 s each. **One long touch near the start of every lap**, 1650 ms in the one that was counted. 5 more touches (2781 ms) came after the lap, when the program moved the arm back with the rod still in |
+| EXP-029 | 2026-12-30 | Brutal again, starting in the pose in which a lap ends | evaluated | none (readings in `hardware/mycobot/measurements/`) | **8 laps there and back, 18.2 to 18.3 s each, no touches**, by the user's ears. By the arm's own readings a 30 mm ring kept at least 1.8 mm of space |
 
 *The real-arm hardware checks of 2026-12-16 (state readout and a joint 6 move, no policy) are not experiments; they are recorded in [training_protocol.md](training_protocol.md) section 17 and [environment_setup.md](environment_setup.md) section 9.*
 
@@ -929,3 +934,111 @@ and fill in every field. Write "n/a" or "unknown" rather than leaving a field ou
 - **Interpretation and limitations:** as in EXP-023: no real ring or track, no extra weight, and the arm's own errors and bending do not show. With 3.8 mm to spare, an error of a few
   millimetres in the place of the track or the ring could cause a touch here, so start with Easy. A 30 mm ring is probably too small for this track on the real arm
 - **Follow-up:** the same as for EXP-023. Easy, Medium and Hard have not run on the real arm
+
+### EXP-025: First real games on the printed Hard track, with the ring about 45 degrees off
+- **Status:** evaluated (real arm, real ring, real track)
+- **Dates:** 2026-12-30; six recordings saved between 02:43:46 and 02:52:01 (file names)
+- **Objective:** can the policy play the real game?
+- **Code revision:** isaac-sim-rl `96cf1e8`, dirty: yes (`play_policy.py` with the new `--stay`, `pretend_arm.py`, `mount_reach_test.py`)
+- **Task / environment:** arm B on its mount, printed legs and Hard rod (368 mm), ring with a 30 mm hole (the user, earlier that night), copper tape on both, touch counter on an Arduino Mega (`buzz_wire.ino`, buzzer at 1000 Hz)
+- **Config:** as in EXP-023: 20 decisions and orders a second, speed setting 35, refresh mode on
+- **Command:** run by the user from the main folder: `C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py full --stay`. The policy was packed with `sim/pack_policy.py ... --show hard`
+- **Seed(s):** n/a
+- **Duration:** six laps of two trips, 15.9 s each
+- **Checkpoint location:** `model_999.pt` of EXP-022, packed in `hardware/mycobot/policy_pack.npz` (not in Git)
+- **Evaluation:** the touch counter, and the readings in `play_policy_2026-12-30_02-43-46.csv`, `02-44-44`, `02-50-27`, `02-51-02`, `02-51-27` and `02-52-01`
+- **Results:**
+  - Touch counter, pasted by the user: **6 touches / 1328 ms, 5 / 1020, 7 / 1164 and 4 / 1060**. On average 5.5 touches and 1143 ms. There are four counts for six laps, and which lap each belongs to was not noted
+  - By the arm's own readings the ring's middle was 1.1 to 1.2 mm from the track's middle (median), 3.5 to 6.3 mm at worst, and a ring standing straight would have kept at least 5.8 mm
+  - A video of one lap has the buzzer at 1.2, 5.7, 6.5 and 8.0 s after the start: all on the way to the left end
+- **Failures / anomalies:** the ring was turned about 45 degrees about its own stick, compared with the simulation. Measured by fitting the camera to three video frames (the rod within 2 px of
+  the model on average): best at -50, -40 and -40 degrees, tested in steps of 10; at 0 degrees the misfit was about five times larger. Calculated with a ring turned by 45 degrees, the tight places
+  on the way left are at about 1.5, 6 to 7 and 8 to 8.5 s, where the buzzer sounded
+- **Before these laps:** one practice lap without the ring at a quarter of the speed (`02-09-53`, 62.3 s, 1.3 mm median, 4.1 mm at worst). Then a lap at full speed (`02-11-47`, 16 s; whether the ring was on is not
+  recorded). The rod was first in the posts turned over, with its ends swapped; the user corrected that. A lap at full speed (`02-18-01`) was stopped after 3 s of play
+- **Interpretation and limitations:** the policy followed the track well; the touches came from how the ring sat. Why the end plate is 45 degrees off is not known (joint 6's zero, or the plate's place on the motor)
+- **Follow-up:** EXP-026
+
+### EXP-026: The printed Hard track again, with joint 6 corrected by 45 degrees
+- **Status:** evaluated (real arm, real ring, real track; seven laps)
+- **Dates:** 2026-12-30; recordings saved at 02:56:49, 02:57:54, 03:16:58, 03:17:17, 03:17:38, 03:17:57 and 03:18:16 (file names)
+- **Objective:** does the correction remove the touches of EXP-025?
+- **Code revision:** as in EXP-025, plus `turned()` and `RING_TURN_DEG = 45` in `play_policy.py` (not committed)
+- **Command:** as in EXP-025
+- **Checkpoint location:** as in EXP-025
+- **Task / environment, config:** as in EXP-025. The ring and the rod were not refitted. In a check with 1885 recorded readings the policy saw and decided the same as before; only the real joint 6 turns 45 degrees further
+- **Seed(s):** n/a
+- **Duration:** seven laps of two trips, 15.7 to 15.8 s each
+- **Evaluation:** the user's ears, the sound of the video, and the readings in the seven `play_policy_2026-12-30_*.csv` files with the times above
+- **Results:**
+  - The user: **"No beeps!"**, and later "i must have played hard like 10 times. no beeps!" (seven laps are recorded). The sound of the video (19.8 s, one whole lap) has no buzz: the buzzer's tones, clear in EXP-025's video, never stand out
+  - The video shows the ring standing straight across the rod
+  - By the arm's own readings: 1.2 mm from the middle (median), 5.6 to 6.5 mm at worst. A 30 mm ring kept at least 5.6 mm, a 40 mm ring 10.5 mm
+- **Failures / anomalies:** none seen
+- **Interpretation and limitations:** the touches went from 4 to 7 a lap to none heard in seven laps, with the same policy, ring and track, and only the ring's turn changed. Only one lap was filmed, and the
+  counter's own output was not pasted. After EXP-027 the buzzer beeped when ring and rod were joined by hand, so the ring's side of the circuit worked; the Hard rod's own connection was not tested again, but it had beeped in EXP-025 and was not refitted
+- **Follow-up:** EXP-027
+
+### EXP-027: The printed Extra hard track, with joint 6 corrected
+- **Status:** evaluated (real arm, real ring, real track; seven laps)
+- **Dates:** 2026-12-30; recordings saved at 03:41:17, 03:41:51, 03:42:16, 03:43:31, 03:43:54, 03:44:18 and 03:44:42 (file names). The first lap was played before 03:35 and saved later
+- **Objective:** can the policy play the hardest track it has been tried on so far, with the 30 mm ring?
+- **Code revision:** as in EXP-026
+- **Task / environment:** as in EXP-026, with the printed Extra hard rod (425 mm), taped by the user, instead of Hard
+- **Config:** as in EXP-023: 20 decisions and orders a second, speed setting 35, refresh mode on
+- **Command:** given to the user: `sim/pack_policy.py ... --show extra-hard` (as in EXP-024), then `C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py full`
+- **Seed(s):** n/a
+- **Duration:** seven laps of two trips, 389 rounds in 19.4 s each
+- **Checkpoint location:** `model_999.pt` of EXP-022, packed in `hardware/mycobot/policy_pack.npz` (not in Git)
+- **Evaluation:** the user's ears, the sound of the video, a test of the buzzer by hand, and the readings in the seven `play_policy_2026-12-30_*.csv` files with the times above
+- **Results:**
+  - The user: **"No beeps let's go!"** after the first lap, and "not one beep!" after all of them. The sound of the video (23.0 s, one whole lap) has no buzz
+  - By the arm's own readings: 1.8 to 1.9 mm from the middle (median), 4.8 to 6.3 mm at worst. Least space for a 30 mm ring 0.3 to 1.0 mm, each time about 385 mm along the track, just after
+    turning round at the left end; for a 40 mm ring 3.7 to 4.3 mm
+  - After the first lap the user joined the ring and the rod by hand with something metal: **it beeped**. So the silence was a clean lap and not a loose wire
+- **Failures / anomalies:** none seen
+- **Interpretation and limitations:** better than expected: in the air (EXP-024) a 30 mm ring would have had only 0.5 mm to spare by the arm's readings, and here it was
+  as little as 0.3 mm. So the real errors at that place were too small, or in a lucky direction, to cause a touch. The counter's own output was not pasted
+- **Follow-up:** Brutal, where a full-speed rehearsal with the pretend arm had even a 40 mm ring touching
+
+### EXP-028: The printed Brutal track, from the planned start pose
+- **Status:** evaluated (real arm, real ring, real track; three laps)
+- **Dates:** 2026-12-30; recordings saved at 04:11:08, 04:11:41 and 04:12:11 (file names)
+- **Objective:** can the policy play the hardest of the five tracks?
+- **Code revision:** isaac-sim-rl `96cf1e8`, dirty: yes (`play_policy.py` with the joint 6 correction and a `--stay` that goes straight to the start)
+- **Task / environment:** as in EXP-027, with the printed Brutal rod (406 mm)
+- **Config:** as in EXP-023: 20 decisions and orders a second, speed setting 35, refresh mode on
+- **Command:** given to the user with "half"; the recordings show full speed: `C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py full --stay`, after `sim/pack_policy.py ... --show brutal`
+- **Seed(s):** n/a
+- **Duration:** three laps of two trips, 17.6 to 17.7 s each
+- **Checkpoint location:** `model_999.pt` of EXP-022, packed in `hardware/mycobot/policy_pack.npz` (not in Git)
+- **Evaluation:** the touch counter, the sound of a video (29.8 s), and the readings in `play_policy_2026-12-30_04-11-08.csv`, `04-11-41` and `04-12-11`
+- **Results:**
+  - Touch counter, pasted by the user for one lap: touch 1 lasted **1650 ms**; touches 2 to 6 lasted 62, 131, 46, 2481 and 61 ms, total 4431 ms. The user: it happened in all three laps, first a big touch, then about five while moving back to the start
+  - In the video the buzzer sounds for 1.5 s near the start of the lap, and then not until the lap is over and the arm moves back. So the lap itself had one touch
+  - By the arm's own readings the least space for a 30 mm ring was 0.8, -1.7 and -1.7 mm, about 1.8 to 2.5 s after the start, 87 to 122 mm along. On the way back it was at least 6.5 mm
+- **Failures / anomalies:** two causes, neither of them the steering along the track
+  - The planned start pose. The ring can be at the start with the arm bent in different ways; the policy soon bends it another way (joint 4 by about 80 degrees), and the ring touches the rod meanwhile
+  - An error of the agent in `play_policy.py`: its rule for moving back with the rod in was too loose, so the arm swung back to the planned pose by up to 84 degrees
+- **Interpretation and limitations:** the rehearsal with the pretend arm had predicted the first touch, at the same place. Only one lap was counted
+- **Follow-up:** EXP-029
+
+### EXP-029: Brutal, starting in the pose in which a lap ends
+- **Status:** evaluated (real arm, real ring, real track; eight laps)
+- **Dates:** 2026-12-30; recordings saved at 04:22:33, 04:23:43, 04:24:07, 04:24:27, 04:24:47, 04:25:07, 04:25:27 and 04:25:47 (file names)
+- **Objective:** does a better start pose remove the touch of EXP-028?
+- **Code revision:** as in EXP-028, plus `choose_start()` and a stricter rule for moving back in `play_policy.py` (not committed)
+- **Task / environment:** as in EXP-028
+- **Config:** as in EXP-028. New: the program first plays two laps in its own sums, and begins in the pose in which a lap ends if the planned pose leaves a 30 mm ring less than 4 mm
+- **Command:** `C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py full --stay`
+- **Seed(s):** n/a
+- **Duration:** eight laps of two trips, 18.2 to 18.3 s each
+- **Checkpoint location:** as in EXP-028
+- **Evaluation:** the user's ears, and the readings in the eight `play_policy_2026-12-30_*.csv` files with the times above
+- **Results:**
+  - The user: **"NO TOUCHES!"** after the first lap, and "i did it more times no beeps!" after the others
+  - By the arm's own readings: 1.5 to 1.6 mm from the middle (median), 5.9 to 9.1 mm at worst. In laps 2 to 8 the tightest moment was the very start, with 1.8 to 2.4 mm for a 30 mm ring; in lap 1 it was 4.5 mm,
+    1.7 s after the start. On the way back it was at least 5.8 mm
+- **Failures / anomalies:** none seen
+- **Interpretation and limitations:** the same policy, ring and rod; only the start pose changed. No video, and the counter's own output was not pasted. Whether the buzzer was tested by hand before it was not reported
+- **Follow-up:** the small move back between laps leaves the ring about 9 mm off the middle at the start, so it could be better; `choose_start()` also picks another start for Extra hard, which has only been rehearsed with the pretend arm

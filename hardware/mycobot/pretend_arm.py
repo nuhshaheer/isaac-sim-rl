@@ -78,14 +78,16 @@ class PretendPort:
 class MyCobot280:
     """Stands in for pymycobot's class of the same name, with only the commands that play_policy.py uses."""
 
-    def __init__(self, fault: str = ""):
-        """Start upright and standing still.
+    def __init__(self, fault: str = "", place=None):
+        """Start standing still.
 
         Args:
             fault: What should go wrong: "silent", "stuck", or nothing.
+            place: Where the joints are at the start, in degrees. Upright if nothing is given.
         """
         self.fault, self._serial_port = fault, PretendPort(self)
-        self.place = np.array([0.4, -0.3, 0.2, 0.5, -0.4, 10.0])        # where the joints are
+        upright = [0.4, -0.3, 0.2, 0.5, -0.4, 10.0]
+        self.place = np.array(upright if place is None else place, dtype=float)     # where the joints are
         self.goal, self.speed = self.place.copy(), 15
         self.waiting, self.moved_at, self.count, self.mode = deque(), time.perf_counter(), 0, 0
 

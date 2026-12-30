@@ -1,10 +1,14 @@
-"""Let the trained policy move the real arm, in the air: no ring, no track. WITHOUT --pretend THE ARM MOVES: stand next to it.
+"""Let the trained policy move the real arm, in the air or with the ring on the track. WITHOUT --pretend THE ARM MOVES: stand next to it.
 
 What this program does
     1. Checks the arm, and moves it slowly from upright to where the track would begin, on the arm's right.
     2. Lets the policy play: 20 times a second it asks the arm where it is, and the policy chooses the next small step. The end
        plate should glide along an invisible track to the left, turn around, and come back.
     3. Goes back to upright, prints how well it went, and saves every reading and order in hardware/mycobot/measurements/.
+
+The ring must sit on the end plate the way it did on 2026-12-30
+    Its holes also fit after a quarter turn, but then the ring lies along the rod and touches it. Mark the plate and the arm with
+    a pen. At the start of the track the ring must stand straight across the rod. If it does not, press Ctrl+C.
 
 Why without a ring and a track first
     Nothing can bend, break or get stuck while we find out whether the policy handles the real arm. The arm knows where its ring
@@ -17,7 +21,10 @@ How to run it (PowerShell, from the project's main folder). First make the file 
     ... play_policy.py --pretend stuck      the same, but a joint gets stuck
     ... play_policy.py                      THE REAL ARM, at a quarter of the speed
     ... play_policy.py half                 at half speed; "full" is the speed that it learned with
-    ... play_policy.py --home               after a stop: only go back to upright, slowly
+    ... play_policy.py --stay               go straight to the start of the track, without going to upright first, and stay there
+        after the lap. Then you can play another one. If the arm is already at the start, the ring can stay on the rod.
+        Otherwise the program asks you to take the rod out first. It works with a speed too, for example "--stay half".
+    ... play_policy.py --home               after a stop: only go back to upright, slowly. Take the rod out first
     Then fold the arm with  mount_reach_test.py --fold  before you switch it off.
 
 How slow motion works
@@ -72,12 +79,88 @@ UPRIGHT_DEG = 3.0                           # joints 1 to 5 this close to 0 coun
 NEAR_TRACK_DEG = 25.0                       # a pose this close to the track's poses may go straight to upright
 WRIST_BACK_DEG = 90.0                       # joint 4 bent further than this can press the end plate against the upper arm
 SHOW_HOLES_MM = (40, 30)                    # the rings to report about
+STAY_MM = 30.0                              # --stay: the ring may be at most this far along the track from the start
+STAY_SPACE_MM = 4.0                         # --stay: a 30 mm ring must keep this much space on the short way to the start
+STAY_SWING_DEG = 45.0                       # --stay: no joint may turn further than this with the ring on the rod
+RING_TURN_DEG = 45.0                        # joint 6 must turn this much further than in the simulation (see turned())
 
 assert max(SPEED.values()) <= 35 and GLIDE_DEG_S <= 20, "these speeds have not been tested on the arm"
 
 
 class Halt(Exception):
     """Raised when the arm must stop. It says why, in words."""
+
+
+def turned(pack: dict, degrees: float) -> dict:
+    """Make the policy fit the way the ring really sits on the arm.
+
+    The video of the first real game (2026-12-30) showed the ring about 45 degrees away from where the simulation has it, turned
+    about its own stick. So it went along the rod at a slant and touched it. The holes in the end plate only allow quarter
+    turns, so the ring cannot be put right by hand. Instead, joint 6 turns 45 degrees further.
+
+    This changes the four things in the policy's file that have to do with joint 6. After that, all angles in this program are
+    the ones that the real arm reports. The policy itself does not notice: it sees the same ring in the same place as before.
+
+    Args:
+        pack: The contents of the policy's file.
+        degrees: How much further the real joint 6 must turn than the one in the simulation.
+
+    Returns:
+        A changed copy.
+    """
+    pack, more = {name: np.array(value) for name, value in pack.items()}, np.radians(degrees)
+    c, s = np.cos(more), np.sin(more)
+    pack["joint_frames"][5][:3, :3] = pack["joint_frames"][5][:3, :3] @ np.array([[c, s, 0.0], [-s, c, 0.0], [0.0, 0.0, 1.0]])
+    pack["plan"][:, 5] += more
+    pack["normal_pose"][5] += more
+    pack["limits"][5] += more
+    return pack
+
+
+def choose_start(brain: Brain) -> None:
+    """Pick the pose in which the arm begins a lap, by playing two laps in the computer's head first. Nothing moves.
+
+    The ring can be at the start of the track with the arm bent in different ways. Usually the planned pose is fine. But on Brutal
+    the policy soon wants to bend the arm another way, and while it does that the ring touches the rod (real arm, 2026-12-30:
+    one long touch at the beginning of all three laps). The pose in which a lap ends is one that the policy likes. So if the
+    first lap is too tight, the arm begins in that pose instead, if that is better.
+
+    Args:
+        brain: The policy. If another start is better, it is put in front of the planned poses.
+    """
+    def lap(start) -> tuple[np.ndarray, float]:
+        """Play there and back with an arm that does everything two decisions late.
+
+        Returns:
+            The pose at the end, and the least space that a 30 mm ring had, in mm.
+        """
+        brain.begin(start)
+        poses, least = [np.array(start)] * 3, np.inf
+        for _ in range(int(4 * brain.length / 0.040 * 20)):
+            now = poses[-3]
+            least = min(least, brain.gap(now, 30) * 1000)
+            aim = brain.decide(now)
+            if brain.trips == 2:
+                return now, least
+            poses.append(aim)
+        return now, -np.inf                     # it never arrived
+
+    end, planned = lap(brain.plan[0])
+    if planned < STAY_SPACE_MM and lap(end)[1] > planned:
+        brain.plan = np.vstack([end, brain.plan])
+        print("the arm begins in the pose in which a lap ends, because the planned one is too tight here")
+    brain.begin(brain.plan[0])
+
+
+def straight_way(start, goal) -> list[list[float]]:
+    """List six poses on the way from one pose to another, with all joints turning together.
+
+    Args:
+        start: The six joint angles to begin with, in degrees.
+        goal: The six joint angles to end with, in degrees.
+    """
+    start, goal = np.asarray(start, dtype=float), np.asarray(goal, dtype=float)
+    return [(start + (goal - start) * part).tolist() for part in np.linspace(0, 1, 6)]
 
 
 class Arm:
@@ -159,8 +242,7 @@ class Arm:
             Halt: If the way there is not safe. Nothing has moved then.
         """
         start, goal = self.orders[-1][1], np.asarray(goal, dtype=float)
-        way = [(start + (goal - start) * part).tolist() for part in np.linspace(0, 1, 6)]
-        problems = check(way)
+        problems = check(straight_way(start, goal))
         if problems:
             raise Halt(f"the way {what} is not safe: {'; '.join(problems)}")
         # A cosine makes the speed rise and fall gently. Halfway it is pi/2 times the average.
@@ -318,7 +400,8 @@ def get_upright(mc, arm: Arm, brain: Brain, angles: list[float]) -> None:
     upright = [0.0] * 5 + [angles[5]]
     if np.abs(angles[:5]).max() <= UPRIGHT_DEG:
         return
-    if np.abs(np.degrees(brain.plan) - angles).max(axis=1).min() <= NEAR_TRACK_DEG:
+    # Joint 6 only spins the end plate, so it does not matter here.
+    if np.abs(np.degrees(brain.plan) - angles)[:, :5].max(axis=1).min() <= NEAR_TRACK_DEG:
         arm.wake(angles)
         arm.glide(upright, "to upright")
         return
@@ -333,24 +416,91 @@ def get_upright(mc, arm: Arm, brain: Brain, angles: list[float]) -> None:
         raise Halt(f"{problem}\n  (error information 16 to 19 means that the arm's own collision protection is on)") from problem
 
 
+def back_to_start(arm: Arm, brain: Brain) -> bool:
+    """Move to the exact start of the track without going to upright first.
+
+    After a lap the arm is a few millimetres from the start. Then the ring can stay on the rod, if it is a small move and a 30 mm
+    ring keeps enough space around the rod all the way. If the ring already has less space than that, it may still go, as long as
+    the way never makes it tighter. In all other cases, for example after a change of track, the rod must come out first.
+
+    Args:
+        arm: The arm, standing still. Its last order says where it is.
+        brain: The policy, which knows the track.
+
+    Returns:
+        True when the arm waits at the start. False if the user typed q; then nothing has moved.
+
+    Raises:
+        Halt: If the arm is folded, or the way is not safe. Nothing has moved then.
+    """
+    here, start = arm.orders[-1][1], np.degrees(brain.plan[0])
+    along, first = (brain.on_track(brain.ring(np.radians(pose))[0])[0] * 1000 for pose in (here, start))
+    space = [brain.gap(np.radians(here + (start - here) * part), 30) * 1000 for part in np.linspace(0, 1, 50)]
+    if (abs(along - first) <= STAY_MM and np.abs(start - here).max() <= STAY_SWING_DEG
+            and min(space) >= min(STAY_SPACE_MM, space[0])):
+        arm.glide(start, "to the exact start of the track")
+        return True
+    if abs(here[3]) > WRIST_BACK_DEG or abs(here[1]) >= 90:
+        raise Halt("the arm is folded, so it cannot go straight to the start. Nothing was moved.\n"
+                   "  Run this program once without --stay: it unfolds the arm step by step")
+    if input("The arm will now go straight to the start of the track. TAKE THE ROD OUT of the posts first.\n"
+             "Press Enter when it is out, or type q to stop here: ").strip():
+        return False
+    arm.glide(start, "straight to the start of the track")
+    print("Now put the rod in, through the ring.")
+    return True
+
+
+def play_laps(mc, arm: Arm, brain: Brain, pace: str, trips: int, pretend: bool) -> None:
+    """Play lap after lap from the start of the track, without going to upright in between.
+
+    Every lap gets its own report and its own file.
+
+    Args:
+        mc: The connection to the arm.
+        arm: The same arm, with the notes.
+        brain: The policy.
+        pace: "quarter", "half" or "full".
+        trips: How often to go from one end to the other in one lap. An even number, so that a lap ends where it began.
+        pretend: True for a rehearsal. Then nothing is saved.
+    """
+    arm.wake(read(mc.get_angles, six))
+    while True:
+        if not back_to_start(arm, brain) or input("Press Enter to let the policy play, or type q to stop here: ").strip():
+            arm.rows.clear()
+            print("the arm stays where it is, with its motors on. Take the rod out before you use --home")
+            return
+        arm.rows.clear()
+        arm.asked = arm.missed = 0
+        aims = play(arm, brain, pace, trips)
+        if not pretend:
+            save(arm)
+        report(arm, brain, aims)
+
+
 def main() -> None:
     """Check everything, move to the track, play, and go back. On any problem, stop the arm."""
-    parser = argparse.ArgumentParser(description="Let the policy move the arm in the air, without a ring or a track.")
+    parser = argparse.ArgumentParser(description="Let the policy move the arm along the track, in the air or with the ring on.")
     parser.add_argument("pace", nargs="?", default="quarter", choices=SPLIT, help="how fast; quarter is the slowest")
     parser.add_argument("--pretend", nargs="?", const="", choices=("", "silent", "stuck"), help="rehearse; nothing moves")
-    parser.add_argument("--home", action="store_true", help="only go back to upright")
+    where = parser.add_mutually_exclusive_group()
+    where.add_argument("--home", action="store_true", help="only go back to upright")
+    where.add_argument("--stay", action="store_true", help="go straight to the start, not to upright, and stay there")
     parser.add_argument("--trips", type=int, default=2, choices=range(1, 11), help="2 is there and back")
     parser.add_argument("--port", default="COM5")
     args = parser.parse_args()
+    if args.stay and args.trips % 2:
+        sys.exit("--stay needs an even number of trips, so that every lap ends where it began")
     if not PACK.exists():
         sys.exit(f"{PACK} is missing. Run sim/pack_policy.py first.")
-    brain = Brain(PACK)
+    brain = Brain(turned(dict(np.load(PACK)), RING_TURN_DEG))
     print(f"policy {brain.name}\ntrack  {brain.track_name}, {brain.length * 1000:.0f} mm long")
+    choose_start(brain)
 
     pretend = args.pretend is not None
     if pretend:
         from pretend_arm import MyCobot280
-        mc = MyCobot280(args.pretend)
+        mc = MyCobot280(args.pretend, np.degrees(brain.plan[0]) if args.stay else None)
         print("PRETEND ARM: nothing is connected and nothing moves")
     else:
         from pymycobot import MyCobot280
@@ -367,10 +517,16 @@ def main() -> None:
             seconds = args.trips * brain.length / 0.040 * SPLIT[args.pace]
             print(f"\nthe policy will make {args.trips} trip{'s' * (args.trips > 1)} at {args.pace} speed, in about "
                   f"{seconds:.0f} seconds. The end plate moves up to 130 mm to each side,\nabout 200 mm in front of the arm. "
-                  "Nothing may be attached to it, and no track may stand on the table.")
+                  + ("The program says when the rod must come out." if args.stay else
+                     "There must be no rod in the posts until the arm waits at the start of the track.")
+                  + "\nThe program does not notice a touch: if the ring pushes against the rod, press Ctrl+C.")
         if input("Stand next to the arm, one hand near the power plug. Press Enter to start, or type q to quit: ").strip():
             sys.exit("nothing was moved")
         old_mode, moving = refresh_on(mc), True
+        if args.stay:
+            play_laps(mc, arm, brain, args.pace, args.trips, pretend)
+            moving = False
+            return
         get_upright(mc, arm, brain, angles)
         if args.home:
             moving = False
@@ -381,7 +537,7 @@ def main() -> None:
         if input("Press Enter to let the policy play, or type q to quit: ").strip():
             raise Halt("you typed q")
         aims = play(arm, brain, args.pace, args.trips)
-        if input("Done. Press Enter to go back to upright: ").strip():
+        if input("Done. Take the rod out if there is one. Then press Enter to go back to upright: ").strip():
             raise Halt("you typed something else than Enter")
         here = arm.orders[-1][1]
         arm.wake(here)
@@ -394,8 +550,8 @@ def main() -> None:
             except Exception:                   # the cable came loose, for example
                 print("\nthe stop order could not be sent, but without new orders the arm stays where it is")
             reason = "you pressed Ctrl+C" if isinstance(problem, KeyboardInterrupt) else f"{problem or type(problem).__name__}"
-            print(f"\nSTOPPED: {reason}\nThe motors are on and hold the arm. Look at it first. Then run this program with --home "
-                  "to go back to upright.")
+            print(f"\nSTOPPED: {reason}\nThe motors are on and hold the arm. Look at it first. Take the rod out if there is one, "
+                  "then run this program with --home to go back to upright.")
         if not moving or not isinstance(problem, (Halt, KeyboardInterrupt)):
             raise                               # show where in the program it went wrong
     finally:

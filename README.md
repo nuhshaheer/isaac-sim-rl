@@ -17,7 +17,7 @@ original legged-locomotion plan (D-008) and a pointing task (D-012).
 The deliverable is **a trained policy plus a measured finding about how it was trained**. The full brief and
 background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 
-## Current state (2026-12-29)
+## Current state (2026-12-30)
 
 | Part | Status |
 |---|---|
@@ -26,10 +26,10 @@ background are in [PROJECT_BACKGROUND.md](PROJECT_BACKGROUND.md).
 | myCobot 280 M5 simulation model | **Working** in Isaac Lab ([assets/mycobot_280_m5/](assets/mycobot_280_m5/)) |
 | Buzz wire game: environment, reward, training ([sim/](sim/)) | **Evaluated in simulation** on 100 tracks it never practised on. The best policy plays 100% of tries clean with a 30 or 40 mm ring and real-arm errors (EXP-022, one seed) |
 | Experiment: practice with real-arm errors | **First result, simulation only:** 99.8% clean tries on arms with errors, against 61.3% without such practice (EXP-015, EXP-014). One seed each, and an older version of the game |
-| Real arm (arm B) | **The policy moved it twice at full speed, in the air** (EXP-023, EXP-024). Not yet with a real ring and track |
-| Desk mount | Built and tested for slow moves ([cad/](cad/)) |
-| Touch counter (Arduino) | Works on the bench ([hardware/buzz_wire/](hardware/buzz_wire/)) |
-| Printed ring and track | Designed ([cad/README.md](cad/README.md)); the first test pieces are printing |
+| Real arm (arm B) | **Plays the real game.** With a printed 30 mm ring: 22 laps at full speed without a beep, on the tracks Hard, Extra hard and Brutal, after two corrections (EXP-025 to EXP-029, D-020) |
+| Desk mount | Built and in use ([cad/](cad/)) |
+| Touch counter (Arduino) | Works in the real game ([hardware/buzz_wire/](hardware/buzz_wire/)). `play_policy.py` does not read it yet |
+| Printed ring and track | Printed and in use ([cad/README.md](cad/README.md)): both rings, the stand and three of the five tracks |
 
 The authoritative, detailed state is in **[PROJECT_STATUS.md](PROJECT_STATUS.md)**, the next tasks are in
 **[TODO.md](TODO.md)**, and every training run is in **[docs/experiment_log.md](docs/experiment_log.md)**.

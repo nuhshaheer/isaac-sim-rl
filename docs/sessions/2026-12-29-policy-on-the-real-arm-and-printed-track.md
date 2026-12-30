@@ -4,7 +4,7 @@
 **Session ID:** 835b055d-3130-45e9-ad99-0f8c8ddda59d
 **Agent:** Claude Code (claude-opus-5-6), VS Code extension
 **Starting commit:** 026154d Build, train and score a buzz wire game for the myCobot (EXP-008 to EXP-015, D-014, D-015) and measure arm B's delay
-**Ending commit:** `ddeb060`, plus a follow-up on the fit of the printed parts, uncommitted at the time of writing (see Commit section). Commits on the way: `f740577`, `c9639ba` and `476504a`
+**Ending commit:** `96cf1e8`. Commits on the way: `f740577`, `c9639ba`, `476504a` and `ddeb060`
 
 ## Starting state and objective
 

@@ -1,7 +1,7 @@
 # Training and Evaluation Protocol
 
-**Status (2026-12-29): this repo's own task, a buzz wire game (D-014), trains and has been evaluated in simulation** (EXP-010 and
-EXP-014 to EXP-022). One policy has run on the real arm, twice in the air (EXP-023, EXP-024). The robot is the user's myCobot 280 (D-008). Isaac Lab's Cartpole and Franka reach tasks
+**Status (2026-12-30): this repo's own task, a buzz wire game (D-014), trains and has been evaluated in simulation** (EXP-010 and
+EXP-014 to EXP-022). One policy has run on the real arm, twice in the air (EXP-023, EXP-024) and then with a real ring and track (EXP-025 to EXP-029). The robot is the user's myCobot 280 (D-008). Isaac Lab's Cartpole and Franka reach tasks
 were used to check the pipeline (EXP-001 to EXP-007); the sections about the Franka reach are kept as a reference.
 Each section is labeled **Planned** (the intended procedure, from Isaac Lab documentation or standard practice) or
 **Verified** (run and recorded). When a step is exercised, replace the plan with what actually worked, and cite the
@@ -275,8 +275,9 @@ record a change here and in the experiment entry.
 - **Track sets:** validation tracks for every choice. The 100 test tracks are used once, at the very end (`--track_set test`).
 - **Only compare policies scored by the same code.** When the meaning of an observation changes, older policies cannot be scored any more. The program
   refuses policies from before the change of 2026-12-27, and policies that learned at another pace.
-- **On the real arm (Planned):** count touches with the Arduino over a fixed number of tries, on the same printed track for every policy. The pass
-  mark and the number of tries are open (TODO P4).
+- **On the real arm (tried out on 2026-12-30, EXP-025 to EXP-029; the comparison itself is Planned):** count touches with the Arduino over a fixed number of tries, on the same printed
+  track for every policy. Press `r` before each lap and write down the count after it: most laps of that night were judged by ear. Test the buzzer by hand before and after, so that silence means
+  a clean lap and not a loose wire. The pass mark and the number of tries are open (TODO P4).
 - Videos and `play` are qualitative evidence only.
 
 ## 13. Logging and visualization
@@ -345,11 +346,11 @@ that servo (PROJECT_STATUS section 11, [environment_setup.md](environment_setup.
   - **Stream of orders (2026-12-28, `stream_test.py`, run by the user):** 20 orders a second work, with a delay of 107 ms; the limit is between 23 and 24. Details are in
     environment_setup.md section 9.
   - Not measured yet: the delay of joints 1 to 5.
-- **Touch counter for the buzz wire game (D-014; bench test only, 2026-12-27):** `hardware/buzz_wire/buzz_wire.ino` on the user's
-  Arduino Mega 2560, with two loose wires standing in for the ring (pin 2) and the track (GND), and a Murata PKM22EPP-40 buzzer on pin 8.
-  The user reported that it buzzes, and 5 separate taps gave 5 touches of 141, 132, 134, 117 and 72 ms, 596 ms in total (the user's
-  Serial Monitor output). Not tested: a long hold, scraping, or a real ring and track on the arm.
-- **Running a policy (D-018; first run on the arm: EXP-023):** pack it, rehearse, then run it in the air at a quarter of the speed, with nothing on the end plate:
+- **Touch counter for the buzz wire game (D-014; Verified on the real ring and track, 2026-12-30):** `hardware/buzz_wire/buzz_wire.ino` on the user's
+  Arduino Mega 2560, with the ring on pin 2, the track on GND and a Murata PKM22EPP-40 buzzer on pin 8 (1000 Hz since 2026-12-30, the user's change: less loud).
+  - On the bench (2026-12-27) 5 separate taps gave 5 touches of 141, 132, 134, 117 and 72 ms, 596 ms in total (the user's Serial Monitor output).
+  - In the real game it counted scrapes along the track (4 to 7 touches a lap, EXP-025) and long touches of 1650 and 2481 ms (EXP-028).
+- **Running a new policy (D-018; first run on the arm: EXP-023):** pack it, rehearse, then run it in the air at a quarter of the speed, with nothing on the end plate:
 
   ```powershell
   cd C:\dev\IsaacLab
@@ -361,6 +362,18 @@ that servo (PROJECT_STATUS section 11, [environment_setup.md](environment_setup.
 
   To play one of the five tracks to be printed, add `--show easy` (or `medium`, `hard`, `extra-hard`, `brutal`) after the model's path (`sim/show_tracks.py`, D-019).
   It saves every reading and order in `hardware/mycobot/measurements/`. What makes it stop by itself is listed at the top of the file.
+- **Playing the real game (Verified, EXP-025 to EXP-029; D-020).** Pack the policy with the track that will be in the posts, then:
+
+  ```powershell
+  C:\dev\mycobot-venv\Scripts\python.exe -I hardware\mycobot\play_policy.py full --stay
+  ```
+
+  1. Rod out of the posts, ring on the end plate in its marked holes, touch counter on. The rod must be out because the ring could hit it on the way to the start.
+  2. The arm goes straight to the start. **The ring must now stand straight across the place where the rod will be.** If it does not, press Ctrl+C: it sits in the wrong holes.
+  3. Put the rod through the ring and into the posts, flat side down and the right way round. Touch ring and rod together with something metal: it must beep. Then press `r` in the Serial Monitor.
+  4. Enter plays one lap. Afterwards the arm waits at the start again: Enter plays another one, `q` stops. The program asks for the rod to come out when the way back is not safe.
+  5. The program does not notice touches. If the ring pushes against the rod, press Ctrl+C.
+  6. At the end: rod out, `play_policy.py --home`, **ring off** (in the 3D models it comes within 0.3 mm of the arm while folding), `mount_reach_test.py --fold`, then the power.
 - **Power:** a 12 V 5 A wall adapter, not a battery, so that the supply voltage is the same in every measurement (D-010).
 - **Measure before designing the simulated task**, and record each value with its command and date:
   - the highest command rate the arm reliably follows

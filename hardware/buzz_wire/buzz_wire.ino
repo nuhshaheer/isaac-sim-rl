@@ -17,7 +17,7 @@
 
 const int RING_PIN = 2;              // the ring
 const int BUZZER_PIN = 8;            // the buzzer
-const unsigned int BUZZ_HZ = 4000;   // pitch of the buzz, in vibrations per second
+const unsigned int BUZZ_HZ = 1000;   // pitch of the buzz, in vibrations per second
 
 // A scraping ring makes and breaks contact many times in a moment. A touch only counts as finished once the ring has been
 // clear for this many milliseconds, so one scrape is not counted as dozens of touches.

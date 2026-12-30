@@ -6,8 +6,8 @@
 |---|---|---|
 | `lego/` | LEGO Technic reference parts used to design the arm's mount | Local only: downloaded, not made for this project, so Git ignores them |
 | `mount/` | The desk mount for the myCobot 280 M5 (D-010) | Built, and tested slowly at full reach on arm B (2026-12-26) |
-| `ring/` | The ring on its stick, for the arm's end plate (D-014, D-019) | Designed 2026-12-28, ready to print |
-| `track/` | The stand for the track: a new bottom half for the mount, two legs with posts, and five rods (D-019). Also the Bambu Studio project for all of these parts | Designed 2026-12-28. The first fit tests are printed (2026-12-29); two sizes were made tighter after them, and the user chose to print the real parts without a second test. The legs wait for the ruler test |
+| `ring/` | The ring on its stick, for the arm's end plate (D-014, D-019) | Both sizes printed. The 30 mm ring plays the real game (2026-12-30) |
+| `track/` | The stand for the track: a new bottom half for the mount, two legs with posts, and five rods (D-019). Also the Bambu Studio project for all of these parts | Printed and in use since 2026-12-30: the bottom half, both legs, and the rods Hard, Extra hard and Brutal (EXP-025 to EXP-029). Easy and Medium are not printed as far as recorded |
 
 ## `lego/`
 
@@ -82,7 +82,9 @@ One part: a 40 mm or 30 mm ring, an 8 mm stick and a round holder plate that LEG
 | `pin_d`, `rec_d`, `rec_h`, `plate_h` | 5.0, 6.5, 0.9, 7.1 | pin holes as in the mount |
 | `m2_d` | 2.6 | four optional holes for screws into the end plate's brass inserts. Their places come from the maker's 3D model, not from a measurement |
 
-The plate fits on in four directions. The right one has the track passing through the ring.
+**The plate fits on in four directions, and two of them are right** (half a turn apart). With the arm at the start of the track the ring must stand straight across the rod. In the other two it lies along
+the rod. Mark the plate and the end plate with a pen. On the real arm the end plate itself is about 45 degrees off, which `play_policy.py` corrects; so judge the ring only when that
+program has moved the arm to the start (D-020). **Take the ring off before folding the arm:** in the 3D models it comes within 0.2 to 0.3 mm of the arm.
 
 A small 45 degree **brace** joins the stick to the ring (added 2026-12-29). It makes the thinnest place stronger, and the ring needs less support while printing. Copper
 tape cannot be wound around the ring where the brace is, so put one long strip around the inside of the hole there and fold its edges outwards.
@@ -105,7 +107,7 @@ corner screw clamps the top half, the leg and the bottom half together, into a n
 
 | Parameter | Value | Meaning |
 |---|---|---|
-| `track_h` | 110 | height of the middle of the track above the table. **Check it with the ruler test (TODO P3) before printing the legs** |
+| `track_h` | 110 | height of the middle of the track above the table. Confirmed with a ruler on 2026-12-30, to about 1 mm (environment_setup.md section 9) |
 | `slot_w`, `leg_w` | 18.2, 18 | the slot is 0.1 mm wider than the leg on each side (18.4 in the first fit test) |
 | `slot_h` | 8 | depth of the slot, and thickness of the leg's end |
 | `track_r` | 200 | distance of the posts from the arm's middle. The legs' direction does not follow it by itself |
@@ -122,25 +124,28 @@ looser and sticks out at the top.
 rolled a quarter turn, so most of its play (about 1.7 mm, measured in the photo) came from that. Flat side down it was 0.6 mm; now it is 0.4 mm, without tape. A third photo
 shows it flat side down in the first holder: the screw presses it against the far wall, and about 1 mm of gap is left on the screw's side (measured in the photo, part of it
 the viewing angle). **The user decided not to test again** and to print the real parts, so the
-new sizes and the rod end with copper tape on it are not tried yet. If a leg is too tight for its slot, sand the leg, not the base.
+new sizes were first tried with the real parts: on 2026-12-30 everything went together, with copper tape on the rods. How tight it is was not recorded. If a leg is too tight for its slot, sand the leg, not the base.
+
+**A rod also goes in turned over, with its ends swapped** (it happened with Hard on 2026-12-30). Mark the end that belongs on the arm's right.
 
 **Putting a rod in:** the ring is closed, so the rod must go through it. `play_policy.py` waits for Enter twice: with the arm at the start of the track (put the rod
 through the ring and into the posts), and at the end (take it out before the arm goes back to upright). After a stop, take the rod out before `--home`.
+With `--stay` the arm goes straight to the start, and the rod can stay in between laps; the program says when it must come out.
 
 **Checked (2026-12-28, and again with the ring's brace on 2026-12-29), by calculation only:** every volume agrees with a separate calculation; no parts overlap; screws,
-nuts and rod ends fit; `check_stand.py` finds at least 7.9 mm between the ring and the stand (with the tighter channel) and 29 mm between the arm and any part. **Not checked:** the strength of the posts and the slot joint, the printed
-sizes, and anything on the real arm.
+nuts and rod ends fit; `check_stand.py` finds at least 7.9 mm between the ring and the stand (with the tighter channel) and 29 mm between the arm and any part. **Not checked:** the strength of the posts and the slot joint, and the printed
+sizes. On the real arm the stand held through 31 laps (2026-12-30).
 
 ### The eight plates
 
-Open `buzz-wire_P1S.3mf` in Bambu Studio and choose a plate at the bottom or right. Press "Slice plate", then "Print plate". Never "Print all": plate 3 has to wait.
+Open `buzz-wire_P1S.3mf` in Bambu Studio and choose a plate at the bottom or right. Press "Slice plate", then "Print plate". Never "Print all". Printed so far: 1, 2, 3, 6, 7 and 8.
 Times and weights are Bambu Studio's estimates for the user's P1S (0.4 mm nozzle, Generic PLA, Textured PEI plate), sliced on 2026-12-29 without warnings.
 
 | Plate | What is on it | Time | Filament |
 |---|---|---|---|
 | 1 | Bottom half with the slots. **Print first** | 3 h 19 min | 86 g |
 | 2 | Rings, 40 and 30 mm | 1 h 53 min | 27 g |
-| 3 | Both legs. **Not before the ruler test** (TODO P3): it can change their height | 3 h 54 min | 98 g |
+| 3 | Both legs | 3 h 54 min | 98 g |
 | 4 | Rod Easy | 24 min | 11 g |
 | 5 | Rod Medium | 1 h 2 min | 16 g |
 | 6 | Rod Hard | 1 h 12 min | 19 g |
@@ -152,12 +157,11 @@ Times and weights are Bambu Studio's estimates for the user's P1S (0.4 mm nozzle
   They are set for each part, so the project's main support setting stays off. Do not use "Auto orient": every part already lies as intended.
   Remove the supports completely from the rods and from the inside of the rings: a leftover bump there would be a touch.
 - **After a change to a part**, replace it in the project too. The `.3mf` file does not update by itself.
-- Print the other rods when Easy works. The mount needs its slow test again with the new bottom half (D-010).
 
 ## What the simulation needs from the ring and the track
 
 The simulation uses the sizes at the top of [sim/buzz_track.py](../sim/buzz_track.py): the ring's centre is 80 mm from the model's `flange` frame (about
-78.3 mm from the flange's outermost face), and the track is 6 mm thick. The size of the hole is a setting. When the real ones are printed, measure and record:
+78.3 mm from the flange's outermost face), and the track is 6 mm thick. The size of the hole is a setting. Of the real ones, still to measure and record (TODO P0-hardware):
 
 - the ring's inside width and thickness, and where its centre sits relative to the centre of the flange face (x, y, z)
 - the printed mass of the ring and stick, well under the arm's 250 g payload

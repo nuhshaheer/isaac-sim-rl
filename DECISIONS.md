@@ -445,7 +445,7 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 ### D-018: How the policy runs on the real arm
 
 - **Date:** 2026-12-28
-- **Status:** Accepted (the user: "yes start writing the program for the real arm"). The details below are the agent's choices. Run on the arm twice, in the air, at full speed (EXP-023, 2026-12-28; EXP-024, 2026-12-29).
+- **Status:** Accepted (the user: "yes start writing the program for the real arm"). The details below are the agent's choices. Run on the arm twice, in the air, at full speed (EXP-023, 2026-12-28; EXP-024, 2026-12-29). Since 2026-12-30 also with a real ring and track (EXP-025 to EXP-029), with the corrections of [D-020](#d-020-correct-the-rings-45-degree-turn-in-software-and-let-the-program-choose-the-start-pose).
 - **Question:** How do we let a policy trained in Isaac Lab move arm B, safely?
 - **Decision:**
   - `sim/pack_policy.py` puts the network, one track and the arm's measurements into one file. `hardware/mycobot/policy_brain.py` does the sums of the game
@@ -463,7 +463,7 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 ### D-019: The printed track: legs that slide into the mount, and five rods that lift out
 
 - **Date:** 2026-12-28
-- **Status:** Tentative until the fit tests are printed. The shape is the user's idea; the sizes are the agent's.
+- **Status:** Accepted on 2026-12-30: the parts are printed, fit, and were played on (EXP-025 to EXP-029). Before that Tentative. The shape is the user's idea; the sizes are the agent's.
 - **Question:** How do we hold a printed track in exactly the place that the policy is told, and which tracks do we print?
 - **Decision:**
   - The mount gets a new bottom half with a U-shaped slot in each front corner. Two separate legs with posts slide in, and the corner screws hold them.
@@ -475,7 +475,27 @@ recorded, no decision yet) · `Superseded` (replaced; see link) · `Rejected` (c
 - **Alternatives:** posts on a new one-piece bottom half (too large for the 256 mm bed, or a short track); a track called Impossible (0 of 2000 tries clean, so
   Brutal replaced it: 38 of 200 with a 40 mm ring).
 - **Consequences:** the mount must pass its slow test again. The height of the posts waits for the ruler test: our model and the firmware disagree by about 10 mm.
+- **Follow-up (2026-12-30):** the user printed the legs before the ruler test, and the test then agreed with our model to about 1 mm, so they are right. The first real games used the 30 mm ring, not the
+  40 mm one. The user said that the mount test had been repeated; its output was not seen.
 - **Evidence:** 200 tries per track there and back without physics, with the arm's errors, policy EXP-022; clean tries with a 40 / 30 mm ring: Easy, Medium and Hard
   100 / 100%, Extra hard 98.5 / 67%, Brutal 19 / 1% (scratch script, 2026-12-28; not an evaluation). `cad/track/check_stand.py`: everything fits, smallest space between
   ring and stand 7.9 mm (2026-12-29). The first fit tests were a little loose (the user, 2026-12-29), so the leg slot went from 18.4 to 18.2 mm and the rod channel from 8.6 to 8.4 mm. The user chose to print the real parts without testing these sizes.
 
+### D-020: Correct the ring's 45 degree turn in software, and let the program choose the start pose
+
+- **Date:** 2026-12-30
+- **Status:** Accepted. The agent's choices, made while the user was playing; all later laps used them.
+- **Question:** the policy followed the real track well and still touched it. How do we fix that without training again?
+- **Decision:**
+  - `play_policy.py` turns joint 6 by 45 degrees more than the simulation says (`RING_TURN_DEG`, `turned()`). It changes the arm's description that the policy's sums use, so the policy itself sees
+    the same ring in the same place as in training.
+  - The program first plays two laps in its own sums. If the planned start pose leaves a 30 mm ring less than 4 mm of space, and the pose in which a lap ends is better, it begins there (`choose_start()`).
+  - With `--stay` the ring may stay on the rod between laps only for a small and roomy move: at most 30 mm along the track and at most 45 degrees per joint. Otherwise the rod must come out.
+- **Rationale:** the ring sat about 45 degrees turned about its own stick, and the holes in the end plate only allow quarter turns. On Brutal the ring can be at the start with the arm bent in different
+  ways, and the policy soon left the planned one, with the ring on the rod.
+- **Alternatives:** a new ring plate with its holes turned by 45 degrees (another print, and the cause is not known yet); setting joint 6's zero again in the arm (changes the arm itself); training again with
+  more start poses (not needed for these tracks).
+- **Consequences:** the correction is right only while the ring's plate sits in the holes used on 2026-12-30, or half a turn away. A quarter turn off, the ring would lie along the rod. If the cause is found, the
+  correction belongs in the arm's model instead (TODO P3).
+- **Evidence:** a camera fit to three video frames: best at -50, -40 and -40 degrees. Hard: 4 to 7 touches a lap before (EXP-025), none heard in seven laps after (EXP-026). Brutal: a long touch in each of
+  three laps before (EXP-028), none heard in eight laps after (EXP-029). On 1885 recorded readings the corrected program decides the same as before.
